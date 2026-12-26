@@ -1,0 +1,804 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Abelian symmetries and the local lemma for diagonal Ramsey numbers},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Abelian symmetries}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\now}{\mathbin{:}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bfone}{\mathbf{1}}
+\newcommand{\bct}{\operatorname{ex}}
+\newcommand{\fix}{\operatorname{Fix}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Pa}{\mathcal P}
+\title{\color{navy}\bfseries Abelian symmetries and the local lemma\\for diagonal Ramsey numbers}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a finite abelian group act on the vertices of a complete graph.
+Between distinct vertex orbits, give each edge orbit an independent fair
+colour. Within a vertex orbit use independent edge colours or independent
+edge-orbit colours. Merge all identical monochromatic $K_k$ events.
+At $\log_2 n=k/2+o(k)$ the maximum probability sum at a colour
+variable is at least $(1/2-o(1))2^{1-\binom{k}{2}}\binom{n-2}{k-2}$.
+With independent colours inside the parts the factor is $1-o(1)$.
+In this latter case we also recover the full asymptotic threshold
+of the usual local lemma product inequalities for independent edges.
+The proof forces small point stabilisers outside a negligible set,
+then recovers typical cliques from their sets of colour variables.
+\end{abstract}
+
+\section{The model and the bounds}
+Write $R(k)$ for the least order forcing a monochromatic $K_k$ in
+every two-colouring of the edges of a complete graph. Erd\H{o}s
+\cite{erdos} asks whether $R(k)/(k2^{k/2})\to\infty$.
+Spencer \cite{spencer} reached the leading constant $\sqrt2/e$
+using the local lemma. Recent work on lower order terms includes
+Gu \cite{gu} and Lu \cite{lu}. In Lu's construction many sets
+have identical constraints, and field automorphisms help to reduce
+the number charged to one variable. We study how much can be saved
+by a class of abelian actions. The semilinear group and signed
+identifications in \cite{lu} are outside our hypotheses.
+Appendix~A of that paper uses fixed points and orbits to prove
+a high-probability obstruction for two norm factors. Here we
+count distinct events and bound product criteria for arbitrary
+abelian actions in the model below.
+
+Let $G$ be any finite abelian group acting on a set $V$ of size $n$.
+Its vertex orbits are called parts. Colour the edges between
+distinct parts using one independent fair bit per $G$-orbit of
+unordered edges. Within each part choose either of the following
+rules, independently of the realisation of the bits.
+\begin{enumerate}
+\item Give each edge a separate independent fair bit.
+\item Give each $G$-orbit of edges a separate independent fair bit.
+\end{enumerate}
+All bits are mutually independent. An edge always reads its bit
+without a sign change. Call the case with rule 1 in every part
+\emph{independent interiors}. With one part and rule 2 this is
+the uniform undirected abelian Cayley graph model. For context,
+Conlon, Fox, Pham and Yepremyan \cite{cfpy} and Li \cite{li}
+study typical clique sizes in random Cayley graphs. Our statements
+concern the sums and product inequalities below.
+
+Set
+\[
+ m=\binom k2,\quad d=\binom{n-2}{k-2},\quad q=2^{1-m},\quad
+ \lambda=dq.
+\]
+For a $k$-set $A$ let $D(A)$ denote the set of distinct bits read
+by its edges. Use the family $\D$ of \emph{distinct} supports $D(A)$.
+This merges identical events even for sets in different group orbits.
+A support $D$ gives a monochromatic event of probability $p_D=2^{1-|D|}$.
+Define
+\[
+ W=\sum_{D\in\D}p_D,\qquad
+ W_z=\sum_{D\in\D:z\in D}p_D .
+\]
+For $k\ge4$ all supports have size at least two and different
+supports give different events. Indeed an internal bit has degree
+at most two at any vertex and different pairs of parts use
+different bits. For two parts with one represented more than
+once, the internal and crossing bits are also distinct.
+
+We consider two specific versions of the product inequalities.
+\begin{itemize}
+\item For the \emph{intersection graph}, use one event per $D$
+with probability $p_D$, adjacent for intersection of supports.
+\item For the \emph{opposite-colour graph}, split each event
+into its two constant assignments, each of probability $p_D/2$.
+Join opposite assignments whose supports meet, including the two
+on the same support.
+\end{itemize}
+Both are valid for the corresponding local lemma \cite{lll,lopsided}.
+For the second, fix the bits outside a given support. Avoidance of
+nonneighbours is then either impossible or is monotone against
+the colour of this event on the remaining bits. Conditioning on
+such avoidance cannot increase its probability.
+
+With $P_i$ the indicated event probability and $\nb(i)$ the
+specified neighbours, the criterion asks for numbers $0\le x_i<1$
+such that
+\begin{equation}\label{lll}
+ P_i\le x_i\prod_{j\in\nb(i)}(1-x_j)\quad\text{for all }i.
+\end{equation}
+Use $\sigma=1$ for the intersection graph and $\sigma=2$ for
+the opposite-colour graph.
+
+\begin{theorem}\label{main}
+Suppose $\log_2 n=k/2+o(k)$ as $k\to\infty$. Uniformly over
+the actions and choices above,
+\begin{equation}\label{mass}
+ \max_z W_z\ \ge\ (1/2-o(1))\lambda.
+\end{equation}
+If \eqref{lll} holds, necessarily
+\begin{equation}\label{prod}
+ m\lambda\le 2\sigma/e+o(1).
+\end{equation}
+If every part using rule 2 has size at most $n-n^{0.99995}$,
+the respective bounds improve to $(1-o(1))\lambda$ and
+$\sigma/e+o(1)$. In particular these improvements hold for
+independent interiors. Both improved constants are sharp
+within that class.
+\end{theorem}
+
+For sharpness take the trivial group. Then $W_z=\lambda$.
+In either graph the maximum degree is at most $md$ and
+$P_i=q/\sigma$. Thus $x_i=1/(md+1)$ works with any fixed
+slack below $\sigma/e$ for $m\lambda$. Such scales exist by
+Stirling's formula and the negligible relative change of $d$
+per step in $n$ at this scale. In fact for
+$n=\lfloor(\sqrt2/e)2^{k/2}(k+b)\rfloor$, $b=O(\log k)$,
+\[
+ \lambda\sim e^{2+b}/\sqrt{2\pi k}.
+\]
+Thus even the general necessary condition \eqref{prod}
+requires $b\le-\tfrac32\log k+O(1)$ in this range.
+The theorem gives a limitation of these criteria. Neither
+nonexistence of good colourings nor a bound on all possible
+local lemma arguments follows.
+
+\paragraph{Strategy.}
+If the total mass $W$ is large the conclusions follow immediately.
+Otherwise we find a vertex whose inclusion controls the number
+of representations of a support. Partial orbits then rule out
+large sets of fixed points. With a negligible deletion this forces
+point stabilisers of order at most two. We finish by constructing
+a family of typical supports with many neighbours inside the
+family, so that asymmetric choices of $x_i$ also face the bound.
+
+\section{An anchor for counting distinct supports}
+It suffices to work on any sequence with
+\begin{equation}\label{W}
+ W\le 2^{o(k^2)}.
+\end{equation}
+Indeed, on a subsequence contradicting \eqref{mass} or its
+improvement we have $W\le\binom n2\max_z W_z\le n^2\lambda$
+and $\log_2\lambda=o(k^2)$. If \eqref{lll} holds, consider
+an event using $z$. Its neighbours have total probability at
+least $W_z/\sigma-1$ in either graph. Since $x_j\ge P_j$,
+\begin{equation}\label{trivial}
+ q/\sigma\le \exp(1-W_z/\sigma),
+\end{equation}
+so $\max_z W_z=O(k^2)$ and $W\le O(n^2 k^2)$.
+
+Use additive notation for abelian groups, writing $g v$ for the
+action at $v$. On a part $B$ all point stabilisers coincide.
+Their common subgroup $K_B$ fixes $B$ pointwise, and $G/K_B$
+acts regularly on $B$. Each bit name identifies the unordered
+pair of its parts, repetitions allowed. Within a part the edges
+of one bit at a given vertex have at most two other endpoints,
+since under rule 2 the difference in $G/K_B$ is specified up
+to sign. Between different parts $B,C$, the edges of a fixed
+bit at a vertex of $B$ have their endpoints in $C$ in a single
+$K_B$-orbit. All of these facts follow by translating a fixed
+edge.
+
+We measure binary logarithms of counts and probability sums
+in units of $k^2/2$. Thus $n^{a k+o(k)}$ contributes $a+o(1)$
+in these units, a cost of $b k^2/2+o(k^2)$ bits contributes
+$-b+o(1)$, and a strictly positive limiting lower bound for
+the resulting mass contradicts \eqref{W}. Constants below are
+chosen with slack.
+
+\begin{lemma}\label{anchor}
+Assume \eqref{W}. There is a union $V_0$ of parts of size
+$|V_0|\ge n-n^{0.995}$ and a vertex $z_0\in V_0$ such that
+any support has at most
+\begin{equation}\label{represent}
+ n^{0.0001 k+o(k)}
+\end{equation}
+representations by $k$-sets in $V_0$ containing $z_0$.
+\end{lemma}
+\begin{proof}
+Take a largest part $B$ and $z_0\in B$.
+If $|B|\le n^{0.0001}$ use all vertices. Given the support,
+each other vertex can be chosen by first specifying the bit on
+its edge to $z_0$ in at most $m$ ways and then the endpoint
+in at most $|B|$ ways. This suffices.
+
+Suppose $n^{0.0001}<|B|\le n^{0.99}$. Take
+$l=128$, $p=2^l$, $T=2\cdot3^l$, all fixed. Let $X$ consist of
+the vertices $x$ with $|K_B x|\ge T$. This is a union of parts
+outside $B$. We claim $|X|<n^{0.995}$. Otherwise take $l$
+independent uniform elements $h_i$ of $K_B$. For each $x\in X$
+the $p$ subset sums applied to $x$ are all distinct with
+probability at least $1-3^l/T=1/2$. Each nonzero relation with
+coefficients in $\{-1,0,1\}$ has probability at most $1/T$ by
+exposing a term of coefficient $\pm1$ last. Fix a choice working
+on at least $|X|/2$ vertices. Write $P$ for the set of subset
+sums, so $|P-P|\le3^l$.
+
+Let $\beta=0.00005$, and choose $a=\lfloor(1-\beta)k/p\rfloor$
+vertices $x_i$ where this works in distinct parts. There are
+enough parts since $|B|\le n^{0.99}$. Fix the $a$ sets
+$P x_i$ and fill the remaining $k-ap=\beta k+O(1)$ positions
+from $B$, including $z_0$. Edges between two of the fixed sets
+read at most $3^l$ bits, by translating one endpoint back to its
+base vertex. From a fixed set to any vertex of $B$ just one bit
+is read. Edges within each fixed set cost at most $\binom p2$.
+The support size in units of $k^2/2$ is thus at most
+\[
+ \beta^2+2\beta/p+(3/4)^l+o(1).
+\]
+The choices inside $B$ contribute at least $0.0001\beta+o(1)$
+in these units. Each support yields at most $(2m)^k$ such
+choices via the bit names at $z_0$ within $B$. Since
+$0.0001\beta>\beta^2+2\beta/p+(3/4)^l$, this contradicts
+\eqref{W}. Remove $X$. Every bit at $z_0$ now has at most $T$
+other endpoints, giving the bound $(mT)^k$.
+
+Finally suppose $|B|>n^{0.99}$. Let $X$ consist of vertices moved
+by some member of $K_B$. If $|X|\ge n^{0.995}$ we choose
+$\lfloor k/20\rfloor$ disjoint pairs, each within a nontrivial
+$K_B$-orbit. Fill the remaining positions from $B$ including
+$z_0$. The two endpoints of any chosen pair give the same bit
+to each vertex in $B$. Thus the cost in our units is at most
+$1-0.1\cdot0.9+o(1)$. The choices in $B$ alone contribute
+at least $0.99\cdot0.9+o(1)$ and have multiplicity at most
+$(2m)^k$ given the support.
+
+If $X$ contains a part $C$ of size at least $n^{0.4}$, take all
+the pairs from a fixed matching of size at least $|C|/3$
+formed by pairing within the $K_B$-orbits in $C$. These choices
+contribute at least $0.4/20+o(1)$ in our units. The vertices in
+$C$ are recovered up to $n(2m)^k$ choices by specifying one
+of them, then using internal bits at that vertex. If all parts
+in $X$ have size below $n^{0.4}$, take the matching instead
+on $X$ with size at least $|X|/3$. Its choices contribute at
+least $0.995/20+o(1)$, with multiplicity at most
+$(mn^{0.4})^{\lfloor k/20\rfloor}$, since an internal bit
+specifies at most $n^{0.4}$ edges there. Either way the net
+contribution from the pairs is at least $0.02+o(1)$. Thus the exponent
+is at least $0.99\cdot0.9+0.02-1+0.1\cdot0.9+o(1)=0.001+o(1)$,
+contradicting \eqref{W}.
+Remove $X$. Every bit at $z_0$ then has at most two other
+endpoints, completing the proof.
+\end{proof}
+
+\section{Small stabilisers on almost all vertices}
+\begin{lemma}\label{stab}
+Assume \eqref{W}. There exists a union $V_2$ of parts of size
+$n-O(n^{0.9999})$ on which the induced permutation group $H$
+has point stabilisers of order at most two. Every nonidentity
+element fixes fewer than $n^{0.96}$ vertices of $V_2$.
+\end{lemma}
+\begin{proof}
+Use $V_0$ and $z_0$ of Lemma~\ref{anchor}. In each count we
+reserve one of the $k$ positions for $z_0$, keeping it out of
+the other choices. This adds at most $k-1$ bits. Rounding the
+numbers of positions by bounded amounts is harmless. Deduct
+$0.0001+o(1)$ in our units for multiplicity by \eqref{represent}.
+
+No element can both move at least $n^{0.9}$ vertices in $V_0$
+and fix at least $n^{0.96}$ there. Indeed take $\lfloor k/8\rfloor$
+pairs $\{x,gx\}$ from a fixed matching of such pairs on the moved
+vertices of $g$. A matching of size at least a third of their
+number is available from the cycles, losing at most one pair
+at $z_0$. Fill the other positions, apart from $z_0$, from
+the fixed vertices. Since $G$ is abelian, the moved and fixed
+vertices belong to different parts. Each pair reads just one bit
+towards each fixed vertex. The exponent after merging is at least
+\[
+ 0.9/8+0.96\cdot0.75-1+0.25\cdot0.75-0.0001+o(1)>0,
+\]
+a contradiction.
+
+The elements moving fewer than $n^{0.9}$ vertices there form a
+subgroup $K$. Indeed, a product of two moves at most $2n^{0.9}$
+vertices, so it fixes more than $n^{0.96}$ and the dichotomy
+applies. At most $2n^{0.9}$ vertices are moved by some element of
+$K$, since each such vertex is moved by at least half the elements.
+Delete their union, a union of parts, to get $V_1$. On $V_1$
+the action of $H=G/K$ is faithful. Every element outside $K$
+fixes fewer than $n^{0.96}$ vertices of $V_0$, hence also of $V_1$.
+The anchor need not survive. We still use it as an additional
+vertex from $V_0$ in the following counts.
+
+Let $E\subset V_1$ consist of vertices with $H$-stabiliser
+of order at least three. Suppose for contradiction
+$|E|\ge n^{0.9999}$. All parts in $E$ have size below $n^{0.96}$,
+since a nonidentity stabiliser element fixes the entire part.
+
+\paragraph{Counting a repeated configuration.}
+Consider a fixed set $P$ of $s\ge2$ elements of $H$, with
+$s$ bounded independently of $k$, and $j=|P-P|$.
+A vertex $x$ of $E$ has $|P x|=s$ except on at most
+$s^2 n^{0.96}$ vertices, by the bound on fixed points.
+Suppose at least $n^f$ vertices in $V_1$ are fixed by every
+element of $P$. Choose $a=\lfloor 0.95 k/s\rfloor$ sets $P x_i$
+from $E$ in distinct parts and choose the remaining positions,
+apart from the anchor, from these common fixed points. Each part
+with $|P x|=s$ is disjoint from the fixed parts. At each step
+there are at least $n^{0.9999}/2$ choices of $x_i$ for large $k$,
+even avoiding the anchor, since previously used parts omit at
+most $O(k n^{0.96})$ vertices. The ordered choices give the same
+vertex set at most $k^{O(k)}$ times, as one point in a set and its
+group element determine its base vertex. When filling the fixed
+positions only values of $f\ge0.4$ will be used.
+
+As in the cube argument, two different sets read at most $j$ bits
+between them, and each set reads one bit towards each common fixed
+point. Within the sets there are at most $a\binom s2=O(k)$ bits.
+This gives a lower bound for the mass exponent of
+\begin{equation}\label{cost}
+ \frac{0.95\cdot0.9999}{s}+0.05 f
+ -\frac{0.95^2 j}{s^2}
+ -\frac{2\cdot0.95\cdot0.05}{s}-0.05^2-0.0001+o(1).
+\end{equation}
+All colour identifications just used are valid in the original
+system because the action on surviving parts is induced from $G$.
+
+\paragraph{Consequences.}
+For an involution take its subgroup, so $s=j=2$. With $f=0.55$
+the expression \eqref{cost} is positive. For any subgroup of
+order $3\le s\le256$, take $j=s$ and $f=0.4$. The bound is
+again positive, with worst value at $s=3$. For an element of
+order greater than $256$ use its first $256$ powers beginning
+with the identity. Then $s=256$, $j\le511$, and \eqref{cost}
+is positive at $f=0.4$. Each of these conclusions contradicts
+\eqref{W} if that many fixed points exist.
+Thus every nonidentity element of $H$ fixes fewer than $n^{0.55}$
+vertices. Every stabiliser of order at least three fixes fewer
+than $n^{0.4}$ vertices in common. Indeed it either contains an
+element of order greater than two or contains a subgroup of
+order four generated by two distinct involutions.
+
+By counting pairs of nonidentity elements and their fixed vertices,
+the number of parts with nontrivial stabiliser is at most
+$2n^{0.55}$. Each such part of size $b$ contributes
+$b(|H|/b-1)=|H|-b\ge |H|/2$. Each part of $E$ has size less
+than $n^{0.4}$ by the common fixed point bound. This gives
+$|E|\le 2n^{0.95}$, a contradiction. Hence $|E|<n^{0.9999}$.
+Take $V_2=V_1\setminus E$. Faithfulness and the fixed point
+bound persist since $|V_2|>n^{0.96}$.
+\end{proof}
+
+\section{Typical supports and the product inequalities}
+Work on $V_2$ with the induced group $H$ of Lemma~\ref{stab}.
+Put $h=|H|$. All asymptotic statements about extending two
+fixed vertices refer to choosing $k-2$ others uniformly without
+replacement in $V_2$. The total number of extensions is
+$(1-o(1))d$ since $k n^{-0.0001}=o(1)$.
+
+Here is a useful sufficient condition for the two lower bounds
+on load and degree that we need. Suppose a nonempty family
+$\F\subset\D$ of supports of size $m$ has the following property.
+For every $D\in\F$, for at least $(1-o(1))m$ bits $z\in D$
+there are at least $(c-o(1))d$ supports $D'\in\F$ with
+$D\cap D'=\{z\}$. Then
+\begin{equation}\label{degree}
+ \max_z W_z\ge(c-o(1))\lambda,\qquad
+ \eqref{lll}\ \Longrightarrow\ m\lambda\le \sigma/(ce)+o(1).
+\end{equation}
+Indeed, for each event over $\F$ there are at least
+$r=(c-o(1))md$ neighbours over $\F$, counted without overlap.
+In the opposite-colour case use the opposite choice at every
+such neighbour. Take the smallest $x_i$ over the events of
+$\F$, including both colours when split. Then
+\[
+ q/\sigma\le x_i(1-x_i)^r\le
+ \frac{1}{r+1}\left(\frac{r}{r+1}\right)^r
+ \sim \frac{1}{er}.
+\]
+The mass bound is immediate from the same counts.
+
+\subsection{Small parts}
+Suppose all parts of $V_2$ have size at most $n^{0.97}$.
+Call a $k$-set good if its parts are distinct and the following
+conditions hold for their stabilisers. Among the nontrivial
+stabilisers the unique involutions are distinct, and no three
+sum to zero. A fixed pair in distinct parts with trivial
+intersection of stabilisers extends to a good set with probability
+$1-o(1)$. Indeed at each step exclude the used parts and the
+fixed points of the previously specified involutions and their
+nonzero pair sums. This excludes at most
+$k n^{0.97}+O(k^2n^{0.96})$ vertices. Such a starting pair
+exists by the same bounds.
+
+In a good set, fix the actual vertices $x,y$ of any two of its
+parts. The bit names identify all the parts and specify one bit
+between each pair. A further vertex $v$ is uniquely determined.
+Any alternative $v'$ in that part must be both $g v$ for
+$g\in\Stab(x)$ and $g'v$ for $g'\in\Stab(y)$, by the two bit
+names. If $v'\ne v$, both elements are nonidentity, distinct,
+and their sum belongs to $\Stab(v)$, contrary to goodness.
+This proves uniqueness with the pair fixed.
+
+Let $\F$ be the supports of good sets. Given $D\in\F$ and $z\in D$,
+fix as $x,y$ the endpoints realising $z$ in a good representation.
+Require every other part of an extension to avoid all parts of
+$D$. This extra condition costs $o(1)$ in probability. Its support
+intersects $D$ just in $z$ and all these extensions have distinct
+supports by uniqueness. Thus \eqref{degree} holds with $c=1$.
+
+\subsection{Regular actions}
+In the remaining case some part has size greater than $n^{0.97}$,
+so $h>n^{0.97}$. All parts have size at least $h/2>n^{0.96}$
+for large $n$. The fixed point bound therefore makes the action
+regular on each part. Choose one origin per part, identifying its
+vertices with $H$ so that every element acts by the same translation
+on all parts.
+
+With independent interiors, conditional on any fixed pair,
+the probability of a repeated bit in a random extension is
+$O(k^4/n)$. Edges sharing a vertex cannot repeat a bit by
+regularity and rule 1. For disjoint edges expose all but a random
+endpoint, which has at most one choice realising the repetition.
+
+Likewise, when extending an edge reading $z\in D$ for a fixed
+support $D$ of size $m$, the probability that any other edge
+reads a bit in $D$ is $O(k^4/n)$ in either model. In this case
+at least one endpoint is random and each bit at a vertex has
+degree at most two.
+
+\paragraph{Independent interiors.}
+This case applies whenever all parts remaining in $V_2$ use
+rule 1, even if some deleted parts used rule 2.
+If $h\le n/\sqrt{k}$ require $m$ distinct bits and at most
+$k^{-1/4}m$ internal edges. This happens with probability $1-o(1)$
+even extending any fixed cross edge, since the expected number
+of internal edges is $O(m/\sqrt{k})$ and the repetition estimate
+above applies. Use the resulting supports as $\F$.
+
+For a fixed $D\in\F$ and any cross bit $z\in D$ there are $h$
+edges reading $z$. Extend each of them as above and avoid every
+bit of $D$ on other edges. This gives $(1-o(1))hd$ pairs
+of an edge and its extension. Each resulting support occurs
+at most $h$ times. Indeed, the internal bits identify exactly
+the selected vertices in every part represented at least twice.
+All the remaining occupied parts are singletons. Between them
+the bit names specify their differences, oriented by fixing
+an order of the parts. Their positions are determined up to
+a common translation, even for a single singleton. In each
+representation just one edge reads $z$. This proves the claimed
+multiplicity. Thus $c=1$ works in \eqref{degree}.
+
+If $h>n/\sqrt{k}$ require $m$ distinct bits and at least two
+vertices in every part of $V_2$. For any fixed pair the latter
+condition holds with probability $1-o(1)$, by a union bound over
+at most $\sqrt{k}$ parts. Indeed the chance of at most one hit
+among the new vertices in any specified part is at most
+$k(1-(h-2)/n)^{k-3}$. Now all positions are determined by the
+internal bit names. Taking just one edge for each $z\in D$ and
+extending it while avoiding the other intersections as before
+proves \eqref{degree} with $c=1$.
+
+\subsection{Allowing orbit colours inside parts}
+A bit name determines a difference in $H$ up to sign, even for
+an internal edge with a separate bit. Say a representation is
+good if the $m$ bit names are distinct and the following test
+holds. Whenever three distinct edges have differences with
+some choice of signs summing to zero, they form a triangle.
+All actual triangles pass the zero-sum test.
+
+\begin{lemma}\label{rigid}
+Two good representations of the same support are related by
+a part-preserving bijection whose effect on the coordinates is
+a common translation or a common translation after inversion.
+In particular, for a prescribed pair in the representation with
+coordinate difference $d_0$ satisfying $2d_0\ne0$, there are at
+most two good representations containing that pair. The same
+holds for any pair when $2H=0$.
+\end{lemma}
+\begin{proof}
+Matching bit names gives a bijection of edge sets preserving the
+triangle triples in both directions. Two different edges meet
+exactly when they belong to a triangle together. For $k\ge5$
+the $k-1$ pairwise meeting edges at any vertex must therefore
+map to a star. Indeed any pairwise intersecting family of at
+least four distinct pairs has a common point. This recovers
+the vertex bijection. The pair of part labels of each edge is
+preserved, so the part at every vertex is preserved as well.
+For example, for any fixed part the sum of its multiplicities
+on incident edges is its total number of vertices in the set
+plus $k-2$ times the indicator for this vertex. The total is
+read off from all edges by division by $k-1$.
+
+Subtract the coordinate of the same matched vertex on both
+sides, using its own value on each side. Each new coordinate
+is equal to the old one up to sign. If two coordinates $a,b$
+are both outside the subgroup $H[2]=\{x:2x=0\}$ and have
+different signs, we must have $a+b=\pm(a-b)$, impossible.
+Thus one common sign suffices, proving the first assertion.
+
+In two representations containing a prescribed pair, its unique
+bit forces the bijection to fix that pair setwise. If $2d_0\ne0$
+there is at most one common translation fixing the pair and
+at most one translated inversion swapping it, with no other
+possibilities. When $2H=0$, inversion is the identity and at
+most two translations preserve a pair.
+\end{proof}
+
+Here and below the last two assertions of Lemma~\ref{rigid}
+are used only with distinct vertices and distinct coordinates.
+We detail the random extension test. Prescribe an edge whose
+coordinate difference $d_0$ is nonzero. Assume either
+\begin{equation}\label{torsion}
+ |H[2]|\le\sqrt h\qquad\text{or}\qquad d_0\notin 2H.
+\end{equation}
+Then a random extension is good with probability $1-o(1)$.
+A repetition on two edges implies a signed relation between
+their two differences. An accidental triangle gives a signed
+zero sum on three edges of a forest. In both tests the chosen
+edges form a forest with two or three edges. If a leaf is
+random, condition on all other sampled vertices. Its coordinate
+is determined by a relation with coefficient $\pm1$, of
+probability $O(1/h)$ since each coordinate occurs once per part.
+If no leaf is random, the forest is a path between the prescribed
+vertices. The two endpoint coefficients are $\pm1$ and the
+internal ones are $0,\pm2$. With all internal coefficients zero
+the relation is impossible since $d_0\ne0$. Otherwise it demands
+$d_0\in2H$ by reduction modulo $2H$, and fixing all but one
+vertex of nonzero internal coefficient gives probability at most
+$O(|H[2]|/h)$. Thus \eqref{torsion} and a union bound over
+$O(k^6)$ signed tests suffice.
+
+There is always a choice of $d_0$ for this argument to which the
+two-representation bound applies. If $2H=0$ take any nonzero
+difference. If $2H\ne0$ take a difference outside $H[2]$, also
+outside $2H$ if $|H[2]|>\sqrt h$. In the latter case both
+subgroups are proper and two proper subgroups cannot cover a
+group. Such an edge is available within one regular part.
+Extend it and use Lemma~\ref{rigid}. Its bit belongs to at least
+$(1/2-o(1))d$ distinct supports of size $m$. This proves
+\eqref{mass} even in the case of many involutions.
+
+For \eqref{prod}, suppose \eqref{lll} holds, with at least
+one part in $V_2$ using rule 2. Necessarily $|H[2]|\le\sqrt h$ for all
+large $k$. Otherwise write $H[2]$ as a binary vector space of
+dimension $D_0>\tfrac12\log_2 h=\Omega(k)$ and take
+$l=\lceil\log_2 k\rceil$. For every $l$-dimensional subspace,
+choose any $k$ points of it inside the part with rule 2. The
+points occupy more than half of the subspace, so their differences
+represent every nonzero vector in it. Distinct subspaces give
+distinct supports of size $2^l-1$. There are at least
+$2^{l(D_0-l)}$ such subspaces, by taking graphs of linear maps
+from a fixed $l$-space into a complementary space. Consequently
+\[
+ W\ge 2^{l(D_0-l)+2-2^l}=2^{\Omega(k\log k)},
+\]
+contradicting $W=O(n^2 k^2)$ from \eqref{trivial}.
+
+Finally take as $\F$ the supports of good representations in which
+every pair of coordinates has difference outside $H[2]$. Extending
+any edge with that property gives such a representation with
+probability $1-o(1)$ by \eqref{torsion}, since each further pair
+has probability $O(|H[2]|/h)$ of violating the extra condition.
+For any $D\in\F$ and $z\in D$, fix the actual edge for $z$ in
+a good representation. As before we can avoid all bits of $D$
+on the other edges of the extension with probability $1-o(1)$.
+The multiplicity is at most two by Lemma~\ref{rigid}. Hence
+\eqref{degree} applies with $c=1/2$.
+
+\paragraph{The improvement with two or more surviving parts.}
+Suppose $V_2$ contains at least two regular parts. For the mass
+bound choose the prescribed pair with the difference $d_0$ used
+above \emph{between} two parts. Its bit forces a part-preserving
+bijection between two good representations containing that pair
+to fix both endpoints individually. This rules out any nonidentity
+translation and also a translated inversion when $2d_0\ne0$.
+When $2H=0$ inversion is the identity. Thus the support
+multiplicity with this pair prescribed is one, giving
+$\max_z W_z\ge(1-o(1))\lambda$.
+
+For the product bound, when some surviving part uses rule 2,
+we already have $|H[2]|\le\sqrt h$. Require in addition that
+a good extension in the preceding family meet at least two
+parts. This costs $o(1)$ since $h\le|V_2|/2$. Every such support
+contains a cross bit. It specifies an \emph{oriented} difference
+once we order the parts. That difference is outside $H[2]$, so
+the common inversion in Lemma~\ref{rigid} is impossible. A
+translation preserving the prescribed edge setwise is the
+identity, even for an internal edge, since its difference too is
+outside $H[2]$. Thus $c=1$ works in \eqref{degree}.
+
+If all parts using rule 2 have size at most $n-n^{0.99995}$,
+then $V_2$ cannot consist of just one such part by
+Lemma~\ref{stab}. All other cases give both improvements,
+completing the proof of Theorem~\ref{main}.
+
+\section{Sharpness of the general mass bound}
+The following example is above the range where the product
+criterion can work. It addresses \eqref{mass} only.
+
+\begin{proposition}\label{prime}
+Let $n$ be prime with $n\ge 2048 k^2 2^{k/2}$ and
+$\log_2 n=k/2+o(k)$. Use one regular part
+$H=\mathbb Z/n\mathbb Z$ with rule 2. Then
+$\max_z W_z=(1/2+o(1))\lambda$.
+\end{proposition}
+Such primes exist by Bertrand's postulate.
+\begin{proof}
+For an ordered injective tuple $x=(x_1,\ldots,x_k)$, put
+$r=m-|D(x)|$ where $D(x)$ uses the underlying set.
+Consider the real span $U$ of all relation vectors
+\[
+ e_i-e_j-e_a+e_b\quad\text{for which}\quad
+ x_i-x_j=x_a-x_b,\qquad i\ne j,\quad a\ne b
+\]
+with equality of differences taken in $H$. Write $t=\dim U$.
+We use the projection argument of Li \cite[Theorem 2.5]{li}
+also for \emph{partial} relation spaces.
+
+For any $i$-dimensional subspace $L\subset U$, put two
+unordered pairs in the same class if they can be oriented so
+that their incidence vectors agree modulo $L$ and their actual
+differences in $H$ agree in these orientations. Requiring both
+conditions avoids any inference from real linear combinations
+to congruences. If there are $m-r_L$ classes, then $r_U=r$ and
+\begin{equation}\label{li}
+ r_L\le ki/2 .
+\end{equation}
+
+For clarity, project orthogonally onto the complement of
+$L+\langle\mathbf 1\rangle$ in $\mathbb R^k$. Summed over the
+$m$ pairs, squared projected lengths equal $k(k-1-i)$ since
+the sum of outer products of their incidence vectors is
+$kI-\mathbf 1\mathbf 1^\top$. Within one class orient all pairs
+to have the same actual difference and projection. The sum of
+the original vectors has squared norm at most twice the class
+size, since each index appears at most once in each position.
+Its projection is the class size times one projected vector.
+Hence each class contributes at most two to the length sum,
+giving \eqref{li}.
+
+We claim
+\begin{equation}\label{rep}
+ \sum_{x:\ t\ge1}2^r=o(n^k).
+\end{equation}
+For fixed $t,r$ take a spanning tree on the unordered pairs in
+each actual difference class, oriented to the same difference.
+Its links over all classes supply $r$ labelled relations spanning
+$U$. For any $i$ independent links at most $ki/2$ of the $r$
+links lie in their span. Indeed, links in the span give a forest
+within the refined classes of \eqref{li}, with at most $r_L$
+edges. Thus, with $\ell=\lfloor 2r/k\rfloor\le t$, there are at
+least
+\[
+ \prod_{i=0}^{\ell-1}(r-ki/2)\ \ge\ (k/2)^\ell \ell!
+\]
+ordered choices of the first $\ell$ links of a basis. Each extends
+to an ordered basis. We count links with their ordered index
+quadruples, even if different links give the same row vector.
+
+There are at most $k^{4t}$ possible ordered lists of $t$ labelled
+relations. Each independent list has at most $4^t n^{k-t}$
+solutions. Indeed choose a nonzero integer minor of size $t$.
+Its absolute determinant is at most $4^t$ by Hadamard's
+inequality. After fixing the other coordinates, the number of
+solutions on this minor is at most that determinant in absolute
+value, by Smith normal form (each diagonal entry $d$ gives at
+most $\gcd(n,|d|)\le |d|$ choices).
+
+If $1\le t\le k/32$, then $r\le\binom{4t}{2}\le kt/4$.
+Every vertex in a repeated pair occurs in some relation with
+nonzero coefficient, as cancellation of a shared index would
+force equal entries of $x$. All such indices occur in the union
+of the supports of any basis of relation vectors. Thus the
+contribution divided by $n^k$ is at most
+$\sum_{t\ge1}(4k^4 2^{k/4}/n)^t=o(1)$.
+For $t>k/32$ put $\Delta=kt/2-r\ge0$. Since
+$t-\ell\le 1+2\Delta/k$, for large $k$
+\[
+ \frac{2^{-\Delta}}{(k/2)^\ell\ell!}
+ \le \frac{2^{-\Delta}(kt/2)^{t-\ell}}{(k/2)^t t!}
+ \le \frac{k^2}{(k/2)^t t!}.
+\]
+Divide the count of lists and solutions by the lower bound on
+bases per tuple. For each $t,r$ the contribution divided by $n^k$
+is at most
+\[
+ k^2\left(\frac{8e k^3 2^{k/2}}{tn}\right)^t
+ \le k^2 (256e/2048)^t.
+\]
+There are only $O(k^3)$ choices of $t,r$, proving \eqref{rep}.
+
+Translations of any $k$-set give $n$ distinct sets with the
+same support, since $n$ is prime. When $t=0$ all differences
+up to sign are distinct. Inverting the set gives another $n$
+translations disjoint from the first family, since a reflection
+preserving the set would have to fix each edge setwise and hence
+every vertex. Thus \eqref{rep} gives
+\[
+ W\le\frac{q}{2n}\binom nk+\frac{q}{n k!}o(n^k)
+     =(1+o(1))\frac{q}{2n}\binom nk .
+\]
+Multiplication by nonzero field elements permutes the
+$(n-1)/2$ bits transitively while preserving the family of
+supports and weights. Consequently $\max_z W_z\le 2m W/(n-1)
+\le (1/2+o(1))\lambda$. The reverse bound is \eqref{mass}.
+\end{proof}
+
+\section{What the obstruction uses}
+The action can have arbitrary order, and does not have to be
+transitive or faithful. The counting argument uses the fact
+that a repeated reading imposes no contradiction on a proposed
+monochromatic set. Complemented readings need separate treatment.
+The product bound applies to the two graphs specified here.
+In particular, an argument using a restriction, a repair or a
+different family of bad events need not satisfy \eqref{lll}.
+
+The accompanying Python checks compare merged supports on small
+actions, test the triangle reconstruction and compute the exponent
+inequalities with rational arithmetic. The asymptotic proof is
+independent of these computations.
+Lidia L\'opez Sanz directed the project. OpenAI Codex (GPT-6)
+developed and wrote the mathematics and code. No formal certification,
+human peer review or priority determination is claimed.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{cfpy}
+D. Conlon, J. Fox, H. T. Pham and L. Yepremyan,
+\emph{On the clique number of random Cayley graphs and related topics},
+\href{https://arxiv.org/abs/2412.21194}{arXiv:2412.21194}.
+\bibitem{lll}
+P. Erd\H{o}s and L. Lov\'asz,
+\href{https://users.renyi.hu/~p_erdos/1975-34.pdf}{Problems and results
+on 3-chromatic hypergraphs and some related questions},
+\emph{Infinite and Finite Sets}, Colloq. Math. Soc. J. Bolyai
+\textbf{10} (1975), 609--627.
+\bibitem{lopsided}
+P. Erd\H{o}s and J. Spencer, Lopsided Lov\'asz Local Lemma and Latin
+transversals, \emph{Discrete Appl. Math.} \textbf{30} (1991), 151--154.
+\bibitem{li}
+Q. Li, \emph{Sharp Ramsey bounds and edge discrepancy of random
+Cayley graphs on abelian groups},
+\href{https://arxiv.org/abs/2612.34536}{arXiv:2612.34536}.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{gu}
+Q. (Alex) Gu, \emph{Upper and lower bounds for diagonal Ramsey numbers},
+preprint (2026), \href{https://zenodo.org/records/25225278}{Zenodo 25225278},
+Theorem~1.1, Proposition~2.1 and Lemma~3.1.
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, second edition (2026),
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688},
+Part I and Appendix A.
+\bibitem{spencer}
+J. Spencer, Ramsey's theorem---a new lower bound,
+\emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 108--115.
+\end{thebibliography}
+\end{document}

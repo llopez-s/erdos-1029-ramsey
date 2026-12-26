@@ -1,12 +1,13 @@
 # Colourings near the diagonal Ramsey bound
 
-Three manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Four manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 | Manuscript | Main conclusion | Files |
 | --- | --- | --- |
 | Counting colourings | A uniform lower bound for the count and an upper bound on the number of edits needed from a random start | [PDF](counting.pdf) · [TeX](counting.tex) |
 | Block ranks | Matching orders of growth for the least possible maximum binary rank between parts, and a rank-two construction | [PDF](blocks.pdf) · [TeX](blocks.tex) |
 | Sparse intersections | A general counting theorem, an improved constant for the count in the first paper, and a logarithmic gain for linear hypergraphs | [PDF](sparse.pdf) · [TeX](sparse.tex) |
+| Abelian symmetries | Lower bounds on probability sums after merging identical constraints, and limits of two local lemma criteria | [PDF](abelian.pdf) · [TeX](abelian.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -106,6 +107,30 @@ Run `python -I -B check_sparse.py` with Python 3.10 or later. To build the PDF u
 | Direct enumeration versus branch recursion | All 60 probabilities agree exactly. In these small examples 19 differ from the asymptotic target. |
 | Deterministic repair with one cycle | 16,384 exhaustive patterns and 500 seeded samples in two orders. The largest witness collection has 43 clauses. |
 
+## 4. Abelian symmetries and the local lemma for diagonal Ramsey numbers
+
+The [fourth manuscript](abelian.pdf) studies **a limitation of a construction method**. A finite abelian group acts on vertices. Between distinct vertex orbits, each orbit of edges gets a fair random bit. Inside each vertex orbit use separate bits on edges or one per edge orbit. The bits are independent and are always read without a sign change. The theorem permits arbitrary group order, fixed points and nontransitive actions.
+
+Use $m,\lambda$ from Section 1 with any $n$ such that $\log_2 n=k/2+o(k)$. Merge all identical monochromatic clique events. Let $W_z$ sum the event probabilities over distinct supports containing the bit $z$.
+
+* Always $\max_z W_z\ge (1/2-o(1))\lambda$. Proposition 5 attains the factor $1/2$ with a prime cyclic group above the local lemma range.
+* If every part using orbit colours internally has size at most $n-n^{0.99995}$, then $\max_z W_z\ge(1-o(1))\lambda$. This includes independent interiors.
+* The usual product inequalities in the intersection graph require $m\lambda\le 2/e+o(1)$ in general and $m\lambda\le 1/e+o(1)$ in the second case. The constants double for the specified graph on opposite colours. The improved constants in the second case are sharp. The optimal general product constant remains undetermined.
+
+The theorem concerns only these models and criteria. It permits the possibility of successful colourings by other arguments. [Lu's semilinear signed construction](https://zenodo.org/records/25605688) falls outside this model.
+
+### Checking the abelian actions manuscript
+
+Run `python -I -B check_abelian.py` with Python 3.10 or later. To build the PDF use `tectonic abelian.tex`. The [script](check_abelian.py) uses integers and rational arithmetic.
+
+| Check | Expected output |
+| --- | --- |
+| Merged supports in 18 models | 348,573 subsets and 30,720 recoveries with two vertices fixed |
+| Reconstruction from triangles | 17,909 good samples in 37,164 tests, including no good example for the prescribed pair in the group of order 41 |
+| Two regular parts | 1,512 distinct supports with an internal pair fixed and 1,728 with a cross pair fixed |
+| Partial spaces of relations | 1,007 sets and 48,644 independent subsets of the forest links |
+| Exponents | The original erroneous choice gives $-1/50$. Corrected margins are $1/1000$, $43/4000$ and $199/10000$. |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The three papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The four papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
