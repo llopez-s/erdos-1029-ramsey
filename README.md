@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Twenty-four manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Twenty-five manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -36,6 +36,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | One direction in each part | Two sharp regimes for concentrated cliques and a bound on the largest direction cells in the restricted construction | [PDF](cells.pdf) · [TeX](cells.tex) |
 | Two directions in each part | A bound on concentration across a small fraction of the parts, including very unequal occupancies | [PDF](twocells.pdf) · [TeX](twocells.tex) |
 | Threshold for two directions | Bounded error in the largest clique size for half or more of the reference number of parts, with a robust upper bound | [PDF](coverage.pdf) · [TeX](coverage.tex) |
+| Three directions in few parts | A covering bound of $(4/5+o(1))k$ by counting products in both orientations | [PDF](threecells.pdf) · [TeX](threecells.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -654,6 +655,23 @@ Build with `tectonic coverage.tex`. Run `python -I -B check_coverage.py`. The [c
 | Ordering the neighbours | 258,082 cases |
 | Placements and the threshold | 11,629 placement sums, 224 threshold and overlap identities |
 
+## 25. Three directions in few parts
+
+In [the twenty-fifth paper](threecells.pdf) the model and prime choice are as in [coverage.pdf](coverage.pdf). For each $\epsilon>0$ there is some $\delta>0$ such that at most three direction cells per part in at most $\delta k$ parts cover fewer than $(4/5+\epsilon)k$ vertices of a monochromatic clique, with probability tending to one. The bound also holds simultaneously with the construction in Corollary 2 of the preceding paper. The constant $4/5$ is an upper bound and its sharpness is open.
+
+The proof tracks the directions and scales of entire cells separately. When a moving direction gives a triple coincidence, a pencil of binary cubics limits the choices for the opposite part. In other cases the two partitions of a product table into components give an estimate with an extra term for the number of components on the opposite side.
+
+### Checking the twenty-fifth paper
+
+Build with `tectonic threecells.tex`. Run `python -I -B check_threecells.py`. The [checks](check_threecells.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Scale table partitions | Of 20,000 trials, 4,427 are compatible, 1,353 compatible with both sides split |
+| Dimension and cell inequalities | 2,560 and 62,160 cases |
+| Two orientations | 1,440 comparisons and 400 tests of the rank cutoffs |
+| Cubic pencils | 3,020 pencils, 9,261 finite triples and 251,523 evaluations |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-four papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-five papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
