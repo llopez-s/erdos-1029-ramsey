@@ -1,0 +1,1138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The threshold for two directions},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}The threshold for two directions}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\moda}{\mathrm{S}}
+\newcommand{\modb}{\mathrm{I}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\nuu}{\operatorname{null}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\mm}[1]{\tbinom{#1}{2}}
+\newcommand{\ap}{A_+}
+\newcommand{\am}{A_-}
+\newcommand{\NN}{\mathcal N}
+\allowdisplaybreaks[2]
+\newcommand{\HH}{\mathcal H}
+\newcommand{\smallp}{\mathcal S}
+\newcommand{\largep}{\mathcal T}
+\newcommand{\HHs}{H_{\rm s}}
+\newcommand{\HHt}{H_{\rm t}}
+\newcommand{\alg}{\overline{\F}_p}
+\title{\color{navy}\bfseries The threshold for two directions\\ in projective norm colourings}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a complete graph on $\Theta(k2^{k/2})$ vertices
+coloured by signed projective norm readings
+between parts, with independent colours at zero and random
+orders inside parts. We determine to bounded error the
+maximum size of a monochromatic clique in at most $\beta k$
+parts with two directions allowed separately in each part,
+for $1/2\le\beta<1$. The answer is
+$k-8(1-\beta)\sqrt k+2(1-\beta)\log_2 k+O(1)$.
+The upper bound allows a small positive fraction of arbitrary
+extra positions in the clique. For $\beta<1/2$ there is
+a linear gap below $k$. We use primes with no small odd
+factor in $p-1$. The proof separates directions which can
+be specified in advance, and pays for repeated readings at
+these directions by counting edges of zero determinant.
+In the restricted Ramsey construction of leading factor
+$2^{3/4}/e$, every remaining monochromatic $K_k$ can be
+forced to have a linear number of positions outside its
+two largest cells per part.
+\end{abstract}
+
+\section{Statements}
+
+The ordinary question of Erd\H{o}s \cite{erdos} is whether
+$R(k,k)/(k2^{k/2})\to\infty$. We study a restricted
+avoidance property in the projective construction
+\cite{projective,concentration}. The question of the
+ordinary leading factor is left open.
+
+\paragraph{Model.}
+Take a prime $p>3$, $F=\F_{p^3}$ and the norm
+$N:F\to\F_p$. For each projective direction $d\in\proj^1(F)$,
+fix a representative vector $v_d\in F^2$. A label $(d,a)$
+consists of the direction and a scale $a\in\F_p^\times$.
+In each of $M$ ordered parts use all $V=(p^3+1)(p-1)$
+labels. A direction within one part is called a cell.
+Use the reading
+\[
+ P((d,a),(e,b))=abN(\det(v_d,v_e)).
+\]
+For each pair of parts use one independent fair bit per
+class $\{u,-u\}$ of nonzero readings, oriented from the
+earlier to the later part. Give a fixed representative
+the bit's colour and its negative the other colour. Use an
+independent fair bit on every individual crossing edge
+of reading zero.
+
+Inside one cell, group edges by scale ratio up to inversion.
+For each ratio class other than $-1$ direct the edges by
+multiplication by a fixed representative, take a uniform
+random order on the cell and colour forward edges red and
+backward edges blue. Give each edge of ratio $-1$ an independent
+fair bit. Between cells
+within a part use one random order of the labels per nonzero
+class $\{u,-u\}$ in that part, directing by the representative
+reading $u$ and using the same forward/backward rule.
+All orders and bits are mutually independent. This is model I
+of \cite{concentration}. All uses of nonzero readings in a
+crossing table compare them with one common orientation.
+Reversing the entire table negates the readings.
+
+Put $n=MV$. Throughout the paper assume
+\begin{equation}\label{parameters}
+  \ell=\lgx M=4\sqrt k+O(1),\qquad n\asymp k2^{k/2},\qquad
+  p-1\text{ has no odd prime factor at most }k^2 .
+\end{equation}
+Here $\lgx$ is the binary logarithm, so
+$4L=4\lgx p=k/2+\lgx k-\ell+O(1)$.
+See \cite[Section 6]{cells} for the prime choice.
+For a set $U$ let $g(U)$ be its number of occupied parts
+and put
+\[
+ j_2(U)=\sum_i(s_i-a_i-b_i),
+\]
+where $s_i$ is the size in part $i$ and $a_i,b_i$ are
+its two largest cell sizes, using zeros when needed.
+The directions can differ in every part.
+
+\begin{theorem}\label{threshold}
+Fix $0<\beta<1$. For a given colour let $Z(\beta,\rho)$
+be the maximum size of a clique $U$ in that colour with
+$g(U)\le\beta k$ and $j_2(U)\le\rho k$.
+For some $\rho>0$, with probability tending to one
+the following bounds hold.
+\begin{enumerate}
+\item If $1/2\le\beta<1$, put
+\[
+      T_\beta=k-8(1-\beta)\sqrt k+2(1-\beta)\lgx k .
+\]
+Then
+\[
+       T_\beta-O(1)\le Z(\beta,0)\le Z(\beta,\rho)
+                          \le T_\beta+O(1).
+\]
+\item If $0<\beta<1/2$, there is a constant $\xi>0$
+such that $Z(\beta,\rho)\le(1-\xi)k$.
+\end{enumerate}
+The upper bounds can be imposed simultaneously with the
+construction in Corollary~\ref{application} for any fixed
+finite list of choices of $\beta$.
+\end{theorem}
+
+\begin{corollary}\label{application}
+For all sufficiently large $k$ there are colourings of order
+at least
+\[
+                 (2^{3/4}/e)2^{k/2}(k-5\sqrt k)
+\]
+satisfying the independent-zero conclusions of
+\cite[Theorem 3]{concentration} and
+\cite[Corollary 3]{twocells} in which every monochromatic
+$K_k$ has $j_2(U)>\rho k$ for an absolute constant $\rho>0$.
+\end{corollary}
+
+With one direction the limiting fraction at each fixed
+$\beta<1$ is strictly less than one \cite[Theorem 1]{cells}.
+The result of \cite{twocells} for two directions requires
+few parts. Here we reach every fixed $\beta<1$.
+The crossing tables between large and small parts present
+a difficulty. Repeated readings at one direction can occur
+at a positive fraction of all target positions, even if the
+projective coordinate responsible for them is unique.
+A bound for the cost on each table separately would lose
+a term of leading order. We compensate these losses across
+different kinds of tables.
+
+\section{Descriptions for a set on two cells}\label{setting}
+
+First take $t$ positions with $t\sim k$, $t\le k$ and
+$j_2=0$. We work with this restriction through
+Section~\ref{rigid}. Write $g$ for the number of
+occupied parts. In a table between two parts let a class
+consist of all occurrences of a common nonzero signed
+reading, with one singleton class for each zero edge.
+We assume compatibility, so no opposite nonzero readings
+occur together. Write $C$ for the total number of classes
+and
+\[
+                   B=\sum_i\left(\mm{a_i}+\mm{b_i}\right).
+\]
+The probability of monochromaticity is at most $2^{1-C-B}$.
+This counts just the crossings and the edges within individual
+cells. In one ratio class inside a cell we have disjoint
+paths or an impossible directed cycle. A path on $v$
+vertices costs $\lgx(v!)\ge v-1$ bits, and the relative orders
+on disjoint paths are independent. Ratio $-1$ uses independent
+bits. We also retain all deterministic necessary conditions
+on internal edges, in particular the exclusion of directed
+cycles for a common nonzero signed reading.
+
+\paragraph{Two families of parts.}
+Put $b=k^{1/100}$ and $T=k^{1/2}$. Put in a list $\HH$
+all directions occurring anywhere in a part larger than $b$
+and all directions with total multiplicity greater than $T$.
+Then $|\HH|\le2k/b+k/T=o(k)$. We give the directions on
+this list explicitly. Call directions on the list specified
+and the others ordinary. Use the partition
+\[
+\begin{array}{c|l|c}
+ &\text{parts}&\text{total size}\\ \hline
+ \smallp &\text{at least one ordinary direction}&s\\
+ \largep &\text{only specified directions}&u
+\end{array}
+\qquad s+u=t.
+\]
+Every part of $\smallp$ has size at most $b$ and at most
+one specified direction. Let $C_{ss},C_{st},C_{tt}$ be the
+corresponding counts of crossing classes and $B_t$ the
+contribution to $B$ of $\largep$. The subscript $t$ here
+refers to $\largep$. For $d\in\HH$ let $m_d,h_d$ be the
+numbers of positions in that direction in $\smallp,\largep$
+respectively. Set
+\[
+          \HHs^2=\sum_{d\in\HH}m_d^2,\qquad
+          \HHt^2=\sum_{d\in\HH}h_d^2 .
+\]
+
+\paragraph{Budget.}
+A description in $D$ units will cost $DL+o(k^2)$
+bits, including $O(k\log k+g\ell)$ bits for placing the
+positions and the $o(k)$ explicitly specified labels and
+directions. The $o(k^2)$ terms below are uniform. Descriptions
+come in a fixed number of formats. Once given, each determines
+at most one tuple. We may impose
+\begin{equation}\label{budget}
+               8(C+B)\le tD+o(k^2)
+\end{equation}
+for each of the descriptions below. More precisely, for
+all $t\le k$ forbid each tuple with $C+B$ greater than
+its binary length plus $k^{3/2}$. The sum of the probabilities
+of these events is $2^{-\Omega(k^{3/2})}$, by summing
+over the possible integer lengths $O(k^2)$. Along $t\sim k$
+we have $8L=t+o(k)$ and $D=O(k)$, giving \eqref{budget}.
+This first-moment argument also applies to every subset of
+a clique. The descriptions can be chosen using the tuple,
+without using the colouring.
+
+\section{Linear conditions on the small parts}\label{geometry}
+
+Over $K=\alg$ use the pure tensors
+\[
+            Z(d,a)=a\,v_d\otimes v_d^p\otimes v_d^{p^2}
+                   \in (K^2)^{\otimes3}.
+\]
+The three-fold product of determinant forms gives $P$.
+Nonzero pure tensors have one scale and three projective
+coordinates. Actual labels have one scale in $\F_p^\times$
+and one direction in $\proj^1(F)$, whose conjugates give
+the split projective coordinates. We use representatives
+$(x,1)$ and $(1,0)$, reparametrising the scales if needed.
+All dimensions are over $K$.
+
+We record two facts from \cite[Section 2]{projective}
+and \cite[Section 5]{cells}.
+\begin{enumerate}
+\item Prescribed nonzero readings at $j$ anchors in distinct
+actual directions leave dimension at most $4-j$ for
+$1\le j\le4$, also over a larger field. At $j=4$ there
+are at most six choices. Move the first anchor to infinity,
+fixing the scale. The other equations prescribe products of
+three coordinate differences. One such equation defines an
+irreducible surface by solving for the third coordinate.
+Two such surfaces are distinct and intersect in dimension
+at most one. For three equations the projective closure
+in $(\proj^1)^3$ has no point at infinity. At most two
+finite coordinates would have to meet three anchors distinct
+in every column. The fibre is affine and proper, hence finite,
+with multihomogeneous degree bound six.
+\item If a row has absolute dimension at least three, meaning
+the dimension of its image in the cone, and gives two
+identical nonzero readings at different actual anchors,
+there is only one possible unordered pair of anchor
+directions for such an identity. Its projective image has
+dimension at least two. The equality defines an irreducible
+surface in $(\proj^1)^3$, since after moving the anchors to
+zero and infinity it prescribes a nonzero product of the
+three coordinates and has no boundary component. Two such
+surfaces containing the image must agree. Their forms of
+multidegree $(1,1,1)$ are proportional. A difference of
+the two anchor tensors determines its two projective
+summands, as the anchors differ in all three columns.
+Contracting the first factor gives a plane of matrices
+with just two rank-one lines, which determine both terms.
+In absolute dimension four no such equality is possible.
+\end{enumerate}
+
+\subsection{Preserving the identities}
+
+For each part $i\in\smallp$ we will use a variety $V_i$
+of its labels, containing the actual tuple. Between two
+such parts we want all actual equalities of nonzero readings
+to hold on $V_i\times V_j$, with few exceptions. Between
+$\smallp$ and $\largep$ the second argument is fixed at
+its actual value. In both cases an actual nonzero reading
+remains nonzero as a function.
+
+\paragraph{Between small parts.}
+Use the following linear construction from
+\cite[Section 5]{projective}. List all ordered pairs of
+positions $(x,x')$ within parts of $\smallp$, allowing
+$x=x'$. There are at most $kb$ entries. Each gives a
+vector $(Z(x),Z(x'))$ in dimension 16, with the difference
+of the two tensor pairings as bilinear form. Orthogonality
+means equality of readings. Initially give each vector
+the whole space. While a subspace contains more than
+$\sqrt k$ listed vectors, with multiplicity, whose assigned
+spaces are not contained in it, take the span of these
+vectors and intersect their spaces with that span.
+The sum of dimensions decreases by more than $\sqrt k$.
+Each span is specified by giving at most 16 actual pairs,
+and each entry records at most 16 reductions. This costs
+$O(k^{1.51}\log k)$ bits. At termination apply the stopping
+condition to the orthogonal complement of each vector and
+then to that of each assigned space. Except on
+$O(k^{1.51})$ ordered pairs of entries, orthogonal vectors
+now have orthogonal assigned spaces. Impose membership of
+all entries in their assigned spaces. Ignore all tables
+with an exception, at a cost of $O(k^{1.51}b^2)=o(k^2)$
+positions in the tables.
+
+\paragraph{Towards parts of $\largep$.}
+Here forming the whole list on the second side could be too
+expensive. For each $(x,x')$ in the preceding list, make a
+list of ordered pairs $y,y'$ within parts of $\largep$
+such that
+\[
+                P(x,y)=P(x',y')\ne0 .
+\]
+Each index $y$ occurs at most twice as first entry and
+at most twice as second entry. Indeed for any nonzero
+reading there is at most one label in each target cell
+giving it at a fixed source.
+
+There is a sample of $O(k^{3/4})$ positions in $\largep$
+such that, on each list, all but $O(k^{3/4})$ of its vectors
+$(Z(y),Z(y'))$ lie in the span of the vectors with both
+indices sampled. To prove this take positions independently
+at rate $k^{-1/4}$. A possible span has a basis of at most
+16 list vectors, so there are polynomially many candidates
+over all lists. If it misses more than $k^{3/4}$ entries
+of its list, a greedy matching gives $\Omega(k^{3/4})$
+missed entries with pairwise disjoint sets of indices,
+including possible loops. The probability of sampling
+none of these entries in full is at most
+$\exp(-\Omega(k^{1/4}))$. Take a union bound and use
+Markov's inequality for the sample size.
+
+Give the sampled labels explicitly, then the basis indices
+of each span. This uses $o(k^2)$ bits. Impose orthogonality
+to the span at $(x,x')$. Discard every class with a missed
+identity from the estimates on $\smallp,\largep$ tables.
+Each class contains at most $2b$ positions, so this loses
+$O(kb\,k^{3/4}b)=o(k^2)$ table positions. This discarding
+is for the estimates only. We need not communicate any list
+of exceptional positions to the decoder.
+
+\paragraph{Cost of the varieties.}
+Use the actual chart of each label, equate directions inside
+each cell and fix all specified directions. For each part
+of $\smallp$ take an irreducible component $V_i$ containing
+the actual point under all the stated conditions. This can
+be done in affine coordinates, adjoining inverses of scales.
+Every component is stable under simultaneous multiplication
+of its scales by a nonzero scalar, since the linear conditions
+are homogeneous in the tensors and the multiplicative group
+is irreducible. Write
+\[
+                       D_s=\sum_{i\in\smallp}\dim V_i .
+\]
+These parts cost $D_s$ units. The equations use $O(s_i)$
+variables and bounded degrees. The sum of component degrees
+is at most $2^{O(s_i)}$ by successive affine B\'ezout cuts,
+since on each branch a proper cut lowers dimension. One may
+specify the component index and the index of the actual
+point among at most $\deg(V_i)p^{\dim V_i}$ points. For
+this last bound, use prime-field coordinates before splitting
+the three conjugates by an invertible linear change. Slice
+by a nonconstant coordinate and induct on dimension, using
+the sum of degrees on each slice. The chart at infinity
+has all three projective coordinates fixed. These arguments
+are as in \cite[Section 5]{projective}.
+
+\subsection{Orders of the rows}
+
+Use the function field of $V_i$. The positions of the
+part are its rows. In a part with two ordinary directions
+choose as first row a row of maximum absolute dimension,
+then one row of the other cell, then all remaining rows.
+Call the first two the leaders. In a part with just one
+ordinary direction take a row in it first, then all other
+rows in any order. Write $a(x)$ for the transcendence
+degree of the label of $x$ over $K$ and the earlier labels
+of its part. Call a row active if $a(x)>0$. The sum of
+these increments is $D_s$. Except for a first row or the
+second leader, any active row varies just in its scale over
+the earlier rows, so has increment one. This includes rows
+in specified directions.
+
+For any class say that an occurrence at an active row is
+old if the class has occurred in an earlier row of this
+part. Use only tables or classes where the identities have
+been preserved as above, and specialise the other argument
+to its actual value. An old occurrence must be at a second
+leader. A varying scale with direction known cannot give
+a nonzero reading in the earlier field. In a part with
+leaders let $A,D'$ be their respective increments. At an
+old occurrence the second leader's reading at the actual
+target lies in the field of the first leader. Thus
+\begin{equation}\label{old}
+ 1\le D'\le A-1,\qquad
+ \#\{\text{target directions of old occurrences}\}\le4-D'.
+\end{equation}
+For the dimension drop, the second leader has absolute
+dimension at most $A$, and its nonzero evaluation is
+nonconstant on that image by scalar invariance. Prescribing
+its value over the earlier field gives a proper cut. The
+direction bound follows from the first geometric fact. These
+statements concern all its preserved classes together,
+including targets of both families.
+
+\section{The cost of old occurrences}\label{oldsec}
+
+Call a part of $\smallp$ exceptional if it has an old
+occurrence in the sense of \eqref{old} and
+\[
+            (A,D')\in\{(4,3),(4,2),(3,2),(3,1)\}.
+\]
+Write $r$ for the number of these parts. We include
+occurrences even if we will omit the table below. The
+points of this definition are that all exceptional parts
+have two active leaders and that one of them will contribute
+at most three on tables with ordinary targets.
+
+\subsection{Between parts with ordinary directions}
+
+Starting with the retained tables we omit a further
+$o(k^2)$ table positions by removing whole tables under
+the following rules. We apply them in both orientations.
+
+\begin{enumerate}
+\item Omit tables with a common ordinary direction or an
+old occurrence at an ordinary target. A direction outside
+$\HH$ occurs at most $T$ times, and \eqref{old} gives at
+most three old directions per second leader. This costs
+$O(kTb^2)$ positions.
+\item Omit tables where a row of absolute dimension at
+least three has the same nonzero reading at two different
+targets. Their directions are different, so at least one
+is ordinary. The second geometric fact gives one unordered
+pair of directions per such row. The cost is $O(kTb^2)$.
+\item When one part has two ordinary directions and the
+other part has one direction of each kind, consider a class
+using both kinds in the latter part. Omit the table if an
+ordinary row of the latter part in this class has absolute
+dimension greater than one. Indeed, fix two rows $y,y'$
+of the latter part with $y$ ordinary and $y'$ specified.
+For an identity $P(x,y)=P(x',y')\ne0$, specialise $x,x'$
+at their actual values. The evaluation at $x$ of the tensor
+of $y$ divided by the scale of $y'$ is then prescribed.
+Four distinct directions of $x$ would leave only finitely
+many values for this normalised tensor, forcing absolute
+dimension at most one for $y$. Otherwise at most three
+ordinary directions are involved for the fixed pair.
+The cost over the $O(kb)$ row pairs is $O(kb^3 T)$.
+\end{enumerate}
+
+Call the tables remaining here good. For each of their
+classes, charge $a(x)$ at each occurrence in a row $x$
+on one side, and do the same on the other. Let $w$ be
+the sum of both charges for that class. Define
+\[
+             U_+=\sum (8-w)_+,\qquad U_-=\sum(w-8)_+
+\]
+over these classes. Then
+\begin{equation}\label{ss}
+ 8C_{ss}\ge sD_s+U_+-U_--o(k^2),\qquad
+ U_-\le r\HHs,\qquad
+ U_+\ge 2r^2+3\HHs^2-o(k^2).
+\end{equation}
+
+\begin{proof}
+The first estimate sums the charges, adding back
+$O(kb)$ for rows in the same part and allowing the omitted
+positions. On a side with no old occurrence at most one
+active row contributes. A class occurs at most twice in
+that row and at most once if its increment is at least
+three. Thus this side contributes at most four.
+
+If there is an old occurrence, the source has two ordinary
+directions and the target has a specified direction. The
+charge from the target is at most two. Indeed its specified
+rows have increment at most one, and if an ordinary row
+is in the same class it has absolute dimension at most one
+by the third omission. That part cannot have an old
+occurrence. On the source side only the first two leaders
+can contribute to this class. The second contributes just
+$D'$ since any old entry is at a specified target, and
+there is just one such target direction. For $A\le2$
+the source charge is at most $2A+D'\le5$. For $A\ge3$
+it is at most $A+D'$. Only $(4,3)$ can exceed the
+combined allowance of eight, by at most one. For each
+such source all old entries occur at just one direction
+by \eqref{old}, giving at most $\max_d m_d\le\HHs$
+loss. Take the maximum to be zero for an empty list.
+
+To bound $U_+$, edges between equal specified directions
+are separate zero classes with charge at most two. Their
+contribution is at least $3\HHs^2-o(k^2)$, allowing for
+pairs in the same part and omissions. Also consider any
+good table between two exceptional parts. At each end
+each leader contributes at most four to a class and one
+of the two leaders contributes at most three. For $(3,D')$
+use the first leader. For $(4,3)$ use the second. For
+$(4,2)$ the second has absolute dimension at least three
+by the proper cut in \eqref{old}, so has no repeat either.
+No old occurrence is possible on this table. The four
+positions between leaders are in four different classes,
+as both leaders on both sides are active. On each side
+of such a class only its participating leader contributes.
+Hence these classes contribute in total at least
+$32-2(7+7)=4$ to $U_+$. Summing gives the other term in
+\eqref{ss}, disjoint from the specified zero classes.
+\end{proof}
+
+\subsection{Between the two families}
+
+For $j\in\largep$ join two distinct positions of $j$
+if there is a part of $\smallp$ where these two positions
+participate in the same nonzero class of its table with $j$.
+Let $h$ be the total number of components on the
+$\largep$ side, including isolated positions. Once
+$\smallp$ is known, all of $\largep$ costs at most $h$
+units. Give one scale per component, a spanning tree and
+the two source indices witnessing each tree edge.
+Directions here are known. Ratios of the two target scales
+follow from the equalities on the tree. We have
+\begin{align}
+                  s h&\le 2C_{st},\label{graph}\\
+             6C_{st}&\ge uD_s-2\sqrt2\,r\HHt-o(k^2).
+                      \label{st}
+\end{align}
+
+\begin{proof}
+In each table with a fixed source part of size $s_i$,
+give each occurrence at a target position the reciprocal
+of its component size. Each class meets only one component
+and uses each position at most twice, as the source has
+at most two directions. Thus the charge is at most two.
+Summing gives \eqref{graph}.
+
+For \eqref{st} use just the increments on the $\smallp$
+side and discard the exceptional classes of
+Section~\ref{geometry} with their $o(k^2)$ positions.
+An active row, if alone in the class among active rows,
+contributes at most six. It has at most two occurrences,
+or just one if its increment is four. With an old occurrence
+we have the first leader and the second leader. Write
+$z\in\{1,2\}$ for the number of occurrences at the second.
+All $z$ are old. The first leader contributes at most
+four when $A=4$, or $2A$ otherwise. The positive excess
+above six is bounded as follows.
+\[
+\begin{array}{c|c|c}
+ (A,D')&\text{excess at most}&
+              \text{number of possible old directions}\\ \hline
+ (4,3)&z&1\\
+ (4,2)&z&2\\
+ (3,2)&2z&2\\
+ (3,1)&z&3\\
+ \text{all others}&0&\text{at most three}
+\end{array}
+\]
+Indeed for $(4,3)$ we have $z=1$ since two different
+targets in one class differ in direction. In the remaining
+cases use $D'\le A-1$. Each target position is counted at
+most once per source part in the sum of $z$ over its old
+classes. Cauchy--Schwarz on the at most $4-D'$ directions
+gives total loss at most $2\sqrt2\,\HHt$ per exceptional
+part. This proves \eqref{st}.
+\end{proof}
+
+\subsection{Among parts with only specified directions}
+
+There is a second way to describe $\largep$, independent
+of the previous description by $h$. If $u>0$ put
+$W=\sum_{i\in\largep}s_i^2$. Give the scales of one part
+$j$ explicitly, with $j$ chosen with probabilities $s_j/u$.
+At every other part $i\in\largep$ join positions sharing
+a nonzero reading against the larger cell of $j$. For
+each component give one scale, using a tree and witnessing
+target indices as before. If there are $r_{ij}$ components
+and $c_{ij}$ classes in that table then
+$r_{ij}s_j/2\le c_{ij}$. Indeed one position per component
+gives disjoint lists with at least $s_j/2$ distinct classes
+each, including the individual zeros. The mean number of
+units is at most $(W+4C_{tt})/u$.
+
+We may therefore use a description with $D=D_s+D_t$ in
+\eqref{budget}, where $D_t$ is the smaller of $h$ and the
+minimum cost in units of this second method. Set $D_t=0$
+when $u=0$. Each method uses $O(k)$ additional indices
+with polynomially many possibilities per index. The sampled
+labels from $\largep$ in Section~\ref{geometry} are always
+given explicitly before $\smallp$ and can be sent again.
+There is no circular dependence. We have
+\begin{equation}\label{within}
+  D_t\ge|\largep|,\qquad
+  8(C_{tt}+B_t)\ge
+       \max\{2uD_t,4\HHt^2\}-O(k).
+\end{equation}
+Indeed both methods give at least one scale per occupied
+part. Also $8B_t\ge2W-4u$ gives the first term. All pairs
+in a common direction are charged individually in $B_t$
+or $C_{tt}$, giving the second.
+
+\section{Rigidity of the surviving tuples}\label{rigid}
+
+\begin{lemma}\label{rigidity}
+Suppose $t\sim k$, $t\le k$, $j_2=0$, and $g\gg k$.
+For compatible tuples satisfying the internal cycle exclusions
+and the budget \eqref{budget} of the preceding descriptions,
+all but $o(k)$ positions are in parts of size at most two,
+and
+\[
+                        \binom t2-C=o(k^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $Y=8(C_{tt}+B_t)-uD_t$ and $Z=2C_{st}-sD_t$.
+By \eqref{graph} and \eqref{within},
+\[
+     Z\ge0,\qquad Y\ge\max\{uD_t,4\HHt^2-uD_t\}-O(k)
+                         \ge 2\HHt^2-O(k).
+\]
+Adding \eqref{ss}, \eqref{st} and the terms in $Y,Z$
+and using \eqref{budget} gives
+\[
+   U_+ +Y+Z\le r\HHs+2\sqrt2\,r\HHt+o(k^2).
+\]
+In particular
+\begin{align*}
+ o(k^2)&\ge 2r^2+3\HHs^2+2\HHt^2-r\HHs-2\sqrt2\,r\HHt\\
+       &=\tfrac{11}{12}r^2+3(\HHs-r/6)^2
+                            +2(\HHt-r/\sqrt2)^2.
+\end{align*}
+Consequently $r,\HHs,\HHt=o(k)$ and
+\begin{equation}\label{smallcost}
+          U_+,Y,Z,uD_t=o(k^2).
+\end{equation}
+If $u\gg k$ on a subsequence then $D_t=o(k)$, so
+$|\largep|=o(k)$ and $|\smallp|\gg k$. Each table from
+a part of $\smallp$ to a part of $\largep$ has at least
+half the size of the latter in classes, using just one
+source position. Thus $Z\gg k^2$, impossible. We have
+$u=o(k)$ and $|\smallp|\gg k$.
+
+\subsection*{Finding linearly many full parts}
+
+Call a part full if all increments are four. Choose a fixed
+integer $J$ large enough that there are $\gg k$ parts of
+$\smallp$ of size at most $J$, using $|\smallp|\gg k$ and
+$t\le k$. Consider only these bounded parts for now.
+In addition to the earlier omissions, omit all their pairs
+with a common specified direction, or with any old occurrence.
+The former number at most $\HHs^2/2$ and the latter at most
+$3k\HHs$ by \eqref{old}. Hence we have omitted $o(k^2)$
+pairs. On remaining pairs each side of a class contributes
+at most four.
+
+There are only $o(k)$ rows of increment one through three
+among these bounded parts. We include the rank argument from
+\cite[Section 9]{projective}. For each such row $y$ take
+\[
+       f_y(X)=\prod_{y'}\langle Z(y)-Z(y'), X\rangle ,
+\]
+where the product is over the rows of its part in directions
+other than that of $y$, and the brackets denote the tensor
+pairing. Then $f_y(Z(y))\ne0$. At an opposite row $x$
+of increment one through three on a remaining pair,
+$f_y(Z(x))\ne0$ ensures the entry in row $x$ at $y$
+occurs only once in row $x$. Distinct scales in the same
+direction cannot repeat this nonzero reading. Hence the
+charge from $x$ is at most three and the other side gives
+at most four. Each such pair uses a unit of $U_+$ up to
+a factor of two for orientation, since each side has at
+most one active row per class. The matrix of these tests
+on the indicated rows has rank bounded in terms of $J$
+alone, by expansion into monomials of degree at most $J$
+in eight coordinates. A matrix with nonzero diagonal on
+$z$ indices and rank $R$ has $\Omega(z^2/R)-O(z)$
+nonzero off-diagonal entries. Join two indices if either
+entry is nonzero and use the independent set bound
+$z^2/(z+2e)$ for a graph with $e$ edges. An independent
+set has size at most $R$. By \eqref{smallcost} and the
+bounded part sizes this proves the assertion.
+
+Discard the bounded parts containing any such row. In all
+others the increments are zero or four. All but $o(k^2)$
+pairs among them are remaining pairs on which every class
+is charged four on each side, by \eqref{smallcost}. Call
+these pairs complete. The triangle argument of
+\cite[Section 9]{projective} gives that in a triangle
+of complete pairs all parts are full. Here are the details
+to specify its use in this setting.
+
+The rows with increment four in each part are jointly
+dominant on a product of the pure cones, by addition of
+transcendence degrees. Call them the free rows. On each
+complete table all classes occur exactly once among entries
+with free first row and exactly once among those with free
+second row. All readings are nonzero and identities hold
+on the product of the varieties. For any row $X'$ and
+opposite free row $Y$, written as tensors, we therefore have
+\[
+                    \langle X',Y\rangle=\langle X,Y'\rangle
+\]
+for a free $X$ and a row $Y'$. Specialising $Y$ at a
+basis of eight values solves for $X'=D X$ with a nonzero
+linear map $D$. Dominance now gives $Y'=D^*Y$, with adjoint
+in the tensor pairing. Each representation of a row in
+terms of a free row and a map is unique by joint dominance.
+
+For each free row collect the maps giving the rows represented
+by it. These sets contain the identity. The identity of
+pairings just proved shows that the sets for any two opposite
+free rows are adjoints of each other, using both directions.
+Around a triangle this gives a common finite set closed
+under adjoint. For any two of its maps $D,H$ the pairing
+$\langle DX,HY\rangle$ is nonzero and by coverage equals
+$\langle X_0,H_0Y_0\rangle$ for free $X_0,Y_0$ and a map
+in the set. Varying the independent scales forces $X_0=X$
+and $Y_0=Y$. Spanning gives $D^*H=H_0$. Thus the set is
+closed under products and $D^*D$ is never zero.
+
+Every map preserves the closed cone by dominance. By the
+linear map classification in \cite[Section 2]{projective}
+its image is totally isotropic or it permutes the factors
+and acts invertibly on each. The former would give
+$D^*D=0$, so we have a finite group and $D^*D$ is scalar.
+A scalar in this group belongs to $\F_p^\times$, by applying
+it to an actual label. An order greater than two gives a
+forbidden cycle at a common ratio. The scalar $-1$ gives
+opposite crossing readings. Thus $D^*D=1$. If $D$ moves
+an actual free label to a different direction, following
+its orbit gives a cycle at a constant nonzero reading by
+preservation of the pairing. Length two is impossible by
+alternation, and longer cycles contradict the internal
+orders. Movement within a direction is equally impossible
+by the scalar ratio along the orbit or by opposite readings.
+Thus every map fixes every actual free label. As the labels
+in a part are distinct, there can be no other rows. This
+proves the triangle assertion.
+
+The subgraph of parts in no complete triangle is triangle-free.
+By Mantel's bound, if its size is $v$ it has at least
+$v^2/4-O(v)$ missing pairs. Therefore $v=o(k)$ and
+there are $\gg k$ full parts.
+
+\subsection*{Using the full parts}
+
+Return to all parts of $\smallp$ and just the original good
+tables. In a good table with a full part all entries are
+different classes. A free row can neither give a repeat
+nor have an old occurrence, and zeros are separate. If the
+full part has size $s_i$ the contribution to $U_+$ is exactly
+\[
+                    s_i\left(4s_j-\dim V_j\right).
+\]
+Counting either orientation at most twice and using that
+the omitted tables have $o(k^2)$ positions shows
+$\sum_{j\in\smallp}(4s_j-\dim V_j)=o(k)$, by the linear
+number of full parts. The terms omitted on the diagonal
+cost $O(kb)$. A nonfull part of size one or two loses
+at least one. For $s_j\ge3$ its loss is at least
+$3(s_j-2)\ge s_j$, since only two rows can supply a
+direction. Thus all but $o(k)$ positions belong to full
+parts of size at most two. This also proves the estimate
+on $C$, since their good tables use one class per entry.
+\end{proof}
+
+\section{Upper bound with extra positions}\label{upper}
+
+We first spell out the uniformity needed in applying
+Lemma~\ref{rigidity}. Use the individual prohibitions
+from our description budget and those of \cite{twocells}.
+The latter ensure that no set of $(1-o(1))k$ vertices
+of a clique can lie in two cells in each of $o(k)$ parts.
+For each fixed $\eta>0$ there is some $\rho>0$ such that
+for large $k$, any monochromatic set of size $t$ with
+\[
+          (1-\rho)k\le t\le k,\qquad j_2\le\rho k
+\]
+under these prohibitions has the two properties
+\begin{equation}\label{coarse}
+   \sum_{i:s_i>2}s_i\le\eta k,\qquad
+             \binom t2-C\le\eta k^2 .
+\end{equation}
+Here $C$ counts crossing classes in the whole set.
+Indeed, otherwise choose a violating sequence as $\rho\to0$
+and $k\to\infty$. Keep the two largest cells per part.
+Their number of occupied parts must be $\gg k$ by
+\cite[Theorem 1 and its proof]{twocells}. They satisfy
+the budget and have size $(1-o(1))k$, so the lemma applies.
+Adding back $o(k)$ positions cannot decrease $C$. Among
+the parts of size at most two before this addition, the
+parts touched by added positions supply only $o(k)$ old
+positions. This proves \eqref{coarse}.
+
+For $\beta<1/2$ choose $\eta<1-2\beta$ and reduce
+$\rho$ so $1-\rho>2\beta+\eta$. The first inequality of
+\eqref{coarse} now excludes any such set in $\le\beta k$
+parts. Taking a subset preserves both upper restrictions
+on $g$ and $j_2$, so this proves the second assertion of
+Theorem~\ref{threshold} with, for example, $\xi=\rho/2$.
+
+Now fix $1/2\le\beta<1$ and put
+\[
+  t=\lceil T_\beta+C_0\rceil,\quad
+  g_0=\lfloor\beta k\rfloor,\quad
+  m=\binom t2,\quad f=\lfloor10^{-5}k\rfloor
+\]
+for a sufficiently large positive constant $C_0$.
+We have $t\sim k$ and $t\le k$ eventually. Use
+\eqref{coarse} with $\eta=10^{-8}$ and the corresponding
+$\rho$. In addition to the earlier prohibitions we use
+individual events of monochromaticity for sets satisfying
+\eqref{coarse} with at most $g_0$ parts. We show that
+their total probability is exponentially small.
+
+\paragraph{Removing damaged tables.}
+At any placement of $t$ positions in parts draw independent
+uniform labels, requiring distinct labels within each part
+at a cost factor $1+o(1)$. Join two parts of sizes at most
+two if their table contains a zero or two equal signed
+readings. A specified pair has this property with probability
+$O(1/p)$, by the nonzero scale choices when the directions
+are different and by counting coincident directions.
+A matching of size $f$ therefore has probability at most
+$(k^{O(1)}/p)^f$ after summing over choices. For all
+compatible tuples under consideration the monochromatic
+probability is bounded by $2^{1-m+\eta k^2}$. The
+total probability sum in this case is bounded by
+\[
+  (1+o(1))n^t 2^{1-m+\eta k^2}(k^{O(1)}/p)^f
+                       =2^{-\Omega(k^2)},
+\]
+since $t\lgx n-m=O(k^{3/2})$ and $L\sim k/8$.
+
+Otherwise take all parts of size greater than two and the
+endpoints of a maximal matching in that graph. Their union
+$S$ has $z\le\eta k+4f\le10^{-4}k$ positions. Every table
+between distinct parts outside $S$ has distinct nonzero
+readings. We may sum over all $2^t$ possible choices of
+$S$ at a given placement.
+
+For clarity, define the loss $J'$ on edges meeting $S$
+as their number less the following count. Use one per
+nonzero signed reading in each crossing table and one
+per nonzero unsigned class in each internal table. Ignore
+zeros for this count. The probability for compatible sets
+is at most
+\[
+                    2^{1-m+J'+t},
+\]
+ignoring the internal comparisons outside $S$. Let
+$\mathcal E$ require distinct labels within each part.
+For independent uniform labels at this placement, the
+estimate from \cite[Section 4]{projective} is
+\[
+             \EE\big[4^{J'}\mid\mathcal E\big]\le1+o(1)
+\]
+without imposing any condition on the outside tables.
+We recall the proof as we use $t$ in place of $k$.
+
+For losses internal to $S$, use a test per zero and tests
+pairing disjoint entries within each repeated class, giving
+at least half the loss in tests. Every position occurs
+in at most $z$ tests, so a maximal position-disjoint family
+of $a$ tests bounds the loss by $8az$. Each test on uniform
+labels has probability $O(1/p)$, as the equalities up to
+sign are nontrivial, including on adjacent edges. The
+positive terms are bounded by a geometric sum with ratio
+$2^{16z}k^{O(1)}/p=o(1)$. Next condition on the labels in
+$S$, distinct in each part, and use disjointness just in
+the outside positions to bound the boundary loss in the
+same way. Each outside position is used in at most $z$
+tests. A test comparing two edges at the same outside
+position compares the readings at distinct fixed labels
+in one part. Their tensor difference gives a nonzero
+linear form on the cone since pure tensors span. The
+probability is $O(1/p)$ by the polynomial bound in the
+finite chart, with infinity costing $O(p^{-3})$.
+Other tests follow directly by the uniform scales and the
+zero probability. The resulting conditional estimate is
+uniform, and the distinctness conditioning costs $1+o(1)$.
+
+\paragraph{The placement factor.}
+Using $\EE[2^{J'}\mid\mathcal E]\le1+o(1)$, dividing the ordered count
+by $t!$, and summing over choices of $S$, we are left
+with at most
+\begin{equation}\label{placements}
+  2^{-m+O(k)} V^t\sum_{g=1}^{g_0}\binom Mg\,\frac{g^t}{t!}
+      \le 2^{-m+O(k)} V^t(M/k)^{g_0}.
+\end{equation}
+Indeed $g^t/t!\le e^{O(k)}$ and
+$\binom Mg\le(M/k)^g(ek/g)^g\le(M/k)^g e^{O(k)}$.
+The constants can be taken independently of fixed $C_0$
+once $k$ is sufficiently large. The binary logarithm on
+the right is at most
+\begin{equation}\label{thresholdcalc}
+ \frac{t(k-t)}2-(\ell-\lgx k)(t-g_0)+O(k)
+              =-C_0 k/2+O(k)+o_{C_0}(k).
+\end{equation}
+In the last expression the first error is independent of
+$C_0$. This follows by substitution, since
+$k-T_\beta=2(1-\beta)(4\sqrt k-\lgx k)$.
+A sufficiently large constant therefore suffices.
+Monotonicity under subsets gives the asserted upper bound.
+
+\begin{proof}[Proof of Corollary~\ref{application} and simultaneity]
+Take the parameters and prohibitions in
+\cite[Corollary 3]{twocells}. Add those from our description
+budget and the two cases above for the desired finite list
+and also for $\beta=1-10^{-6}$. The new events have total
+probability $o(1)$ and each depends on $O(k^2)$ independent
+inputs, using independent continuous keys for the orders.
+For each old event its neighbour probability sum increases
+by $o(1)$. For each new event the dispersed prohibitions
+of \cite[Section 9]{concentration} have smaller than
+inverse-polynomial probability sum per input, to every
+fixed power. The other old events have total probability
+$o(1)$, including the event with large internal support.
+Thus all neighbour sums are uniformly $o(1)$. Twice each
+nonnull event probability works in the product form of
+the local lemma. By \cite[Theorem 3]{concentration} each
+remaining monochromatic $K_k$ has $g<(1-10^{-6})k$.
+Since $T_{1-10^{-6}}+O(1)<k$ eventually, the new bound
+applies and proves the claim.
+\end{proof}
+
+\section{Lower bound at bounded distance}\label{lower}
+
+We prove the lower bound of Theorem~\ref{threshold} for
+$1/2\le\beta<1$. Choose a large fixed $C_0$ and take
+$t=\lfloor T_\beta-C_0\rfloor$ and $g_0=\lfloor\beta k\rfloor$,
+so $g_0\le t\le 2g_0$ for large $k$. Give $t-g_0$ of
+$g_0$ groups size two and the others size one. Choose a
+uniform injection of these groups into the $M$ parts.
+Draw an independent uniform label for each position.
+Call the candidate admissible if all its directions are
+different and all nonzero readings within each crossing
+table are distinct up to sign. This has probability
+$1-O(k^2/p)$ by testing directions and scales.
+For an admissible candidate the probability of the given
+colour is exactly $P_0=2^{-\binom t2}$. Internal pairs
+use one comparison in each of their separate parts.
+
+Fix an admissible candidate $Y$ and draw an independent
+candidate $X$. Join two positions of $X$ in distinct parts
+if their crossing bit also occurs in $Y$ on the same pair
+of parts, requiring nonzero readings. Let $b_0$ be the
+edge count in this graph. Let $I$ be the number of groups
+of $X$ assigned to parts also used by $Y$. For admissible
+$X$ the joint probability is at most
+$P_0^2 2^{b_0+I}$. Indeed each shared part can cost at most
+one bit from the internal comparisons. We show uniformly
+in $Y$ that
+\begin{equation}\label{second}
+       \EE_X[\ind_{\{X\ {\rm admissible}\}}2^{b_0+I}]
+                     \le1+o(1).
+\end{equation}
+This suffices by the second moment applied to the fraction
+of candidates that are admissible and give the prescribed
+clique. Its mean is $(1-o(1))P_0$.
+
+\paragraph{Few shared bits.}
+First, $\EE 4^I\le(1+3g_0/(M-g_0))^{g_0}=1+o(1)$
+by sequential exposure of the injection. This handles
+$b_0=0$. Given all part names, for any forest of $a$
+edges the probability of all the indicated overlaps is
+at most $(8/(p-1))^a$. Reveal labels from roots to leaves.
+For each child its reading at the parent has at most eight
+possible nonzero values, each fixing the scale given the
+direction. This uses the unconditioned labels. For
+$1\le b_0\le\gamma k^2$ there is a spanning forest with
+$a\ge\sqrt{b_0}$ edges, since $b_0\le\binom{a+1}2$.
+For a fixed sufficiently small $\gamma>0$ the expectation
+of $2^{2b_0}$ on this range is bounded by
+\[
+             \sum_{a=1}^t t^{2a}
+                   \left(\frac8{p-1}\right)^a
+                   2^{2\sqrt\gamma\,ka}=o(1).
+\]
+Cauchy--Schwarz handles the factor $2^I$.
+
+\paragraph{Dense overlap.}
+Suppose $b_0>\gamma k^2$. Fix $0<\lambda<\gamma/4$
+and call a position high if it has degree at least
+$\lambda k$. Write $h$ for the number of high positions.
+Summing degrees shows $h\ge\gamma k$ for large $k$.
+We have
+\[
+       b_0\le\binom h2+\lambda k(t-h).
+\]
+A specified set of $h$ high positions uses at least
+$g_0-(t-h)$ groups. Each such group must be assigned to
+a part used by $Y$. The probability of this requirement
+is at most
+\[
+       2^{-(\ell-\lgx k)(g_0-(t-h))+O(k)}.
+\]
+Use the sequential bound for the specified groups. If the
+displayed number of groups is negative the estimate is
+just a trivial upper bound.
+
+We need a bound with $O(k)$ bits of overhead for recovering
+the high labels. Giving four arbitrary witnesses per position
+with their full indices would use $O(k\log k)$ bits and
+lose the logarithmic term. Instead take an independent
+uniform random ordering of all $t$ positions. For a fixed
+realised overlap graph let $R_x$ be the rank in this
+ordering of the fourth earliest neighbour of a high $x$.
+If its degree is $d_x$, then
+\[
+          \EE R_x=\frac{4(t+1)}{d_x+1},\qquad
+          \PP(x\text{ precedes its fourth neighbour})
+                        =\frac4{d_x+1}.
+\]
+The first formula follows from the equal expected gaps
+in a uniform subset of ranks. Thus with probability at
+least $1/2$ over the ordering, the sum of the $R_x$
+is $O_\lambda(k)$ and only $O_\lambda(1)$ high positions
+precede their fourth neighbour. This follows by Markov's
+inequality for both quantities, with sufficiently large
+constants.
+
+Fix any ordering and part assignment and count admissible
+label choices for which the ordering has these properties.
+Give all nonhigh labels and the $O_\lambda(1)$ early
+exceptions directly. Each other high position, when reached
+in order, is specified by the ranks of its four earliest
+neighbours and the corresponding readings. Use unary codes
+for the ranks. The sum of their lengths is at most
+$4\sum_x R_x+O(k)$. Given the part names and $Y$, each
+reading has at most eight choices. The four anchors are
+in distinct directions by admissibility, so six possibilities
+for the new label suffice by Section~\ref{geometry}.
+Allowing for the choices of the sets of high and exceptional
+positions, the conditional probability bound for the labels
+at a specified high set is
+\[
+                      2^{-4Lh+O_\lambda(k)} .
+\]
+This follows by dividing the count by $V^t$, since each
+early exception costs $O(k)$ extra bits. There is no charge
+for the ordering. Averaging this bound over the independent
+ordering and multiplying by two bounds the full probability,
+as every graph has at least half the orderings suitable.
+We have used no independence of the realised high set
+and the labels.
+
+Including the choices of the high set and $I\le k$, the
+binary logarithm of the contribution for each $h$ is at
+most
+\begin{align*}
+ &\binom h2+\lambda k(t-h)-4Lh
+       -(\ell-\lgx k)(g_0-(t-h))+O_\lambda(k)\\
+ &\quad=-\frac{t(k-t)}2+(\ell-\lgx k)(t-g_0)
+       -(t-h)\left(\frac{t+h-k}2-\lambda k\right)
+       +O_\lambda(k).
+\end{align*}
+The bracket is positive as $h\ge\gamma k$.
+The first two terms are $-C_0 k/2+O(k)+o_{C_0}(k)$
+by the calculation of \eqref{thresholdcalc} with the
+opposite shift and sign. Thus a sufficiently large $C_0$
+gives an exponentially small bound even after summing
+over $h$. This proves \eqref{second} and Theorem~\ref{threshold}.
+
+\section{Scope and checks}
+
+The simultaneous conclusion forces a linear number of
+positions outside the two largest cells per part. With
+three directions, an active row can meet one class three
+times, and there are two possible later leaders with old
+occurrences. The estimates in \eqref{ss} and \eqref{st}
+do not cover this situation. No bound of leading factor
+$2^{3/4}/e$ for ordinary diagonal Ramsey numbers follows
+from this paper.
+
+The accompanying program \texttt{check\_coverage.py}
+tests the local charge inequalities, the component counts,
+the quadratic comparison and the placement and overlap
+calculations. It does not certify geometric dimension
+arguments or asymptotic statements.
+
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+T. F. Bloom, \href{https://www.erdosproblems.com/1029}{Erd\H{o}s problem 1029}.
+\bibitem{projective}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/8ddecd0b4e9808f98ecf388f39dfe527634df60b/projective.pdf}{Projective norm colourings and Ramsey cliques},
+research manuscript (2026).
+\bibitem{concentration}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/8ddecd0b4e9808f98ecf388f39dfe527634df60b/concentration.pdf}{Concentration of monochromatic cliques in projective norm colourings},
+research manuscript (2026).
+\bibitem{twocells}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/2731720ce14ab8a98af05b719308bdd1a2a5cfc6/twocells.pdf}{Two directions per part in projective norm colourings},
+research manuscript (2026).
+\bibitem{cells}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/652bdf5357a875d4553e4fa09eadcf968c080d03/cells.pdf}{Cliques using one direction per part in projective norm colourings},
+research manuscript (2026).
+\end{thebibliography}
+\end{document}

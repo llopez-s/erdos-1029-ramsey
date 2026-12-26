@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Twenty-three manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Twenty-four manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -35,6 +35,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Incomplete product distances | Finite ambiguity after deletions and with multiple unknown readings per block | [PDF](robust.pdf) · [TeX](robust.tex) |
 | One direction in each part | Two sharp regimes for concentrated cliques and a bound on the largest direction cells in the restricted construction | [PDF](cells.pdf) · [TeX](cells.tex) |
 | Two directions in each part | A bound on concentration across a small fraction of the parts, including very unequal occupancies | [PDF](twocells.pdf) · [TeX](twocells.tex) |
+| Threshold for two directions | Bounded error in the largest clique size for half or more of the reference number of parts, with a robust upper bound | [PDF](coverage.pdf) · [TeX](coverage.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -632,6 +633,27 @@ Build with `tectonic twocells.tex`. Run `python -I -B check_twocells.py`. The [c
 | Pair estimates | 65,536 comparisons and one algebraic example of negative surplus with four times the surplus equal to −34 |
 | Sums with unequal sizes | 5,000 tests of the finite identities and lower bounds |
 
+## 24. The threshold for two directions
+
+The [twenty-fourth paper](coverage.pdf) removes the restriction to few occupied parts in the preceding result on $K_k$. In the independent-zero model with the same prime choice, let $Z(\beta,\rho)$ be the largest clique of a given colour using at most $\beta k$ parts and with at most $\rho k$ of its vertices outside the two largest direction cells of each part, counted in total. For each fixed $1/2\le\beta<1$ and some $\rho>0$, both $Z(\beta,0)$ and $Z(\beta,\rho)$ are, with probability tending to one,
+
+$$
+ k-8(1-\beta)\sqrt k+2(1-\beta)\log_2 k+O(1).
+$$
+
+For each fixed $0<\beta<1/2$ there is a linear gap below $k$ for sufficiently small $\rho>0$. Combining the upper bounds with [concentration.pdf](concentration.pdf) gives a colouring at the restricted leading factor $2^{3/4}/e$ in which **every monochromatic $K_k$ has a positive fraction of its vertices outside the two largest cells per part**. The unrestricted Ramsey question remains open.
+
+### Checking the twenty-fourth paper
+
+Build with `tectonic coverage.tex`. Run `python -I -B check_coverage.py`. The [checks](check_coverage.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Local charges and positive quadratic form | 22 leader checks and 68,921 evaluations |
+| Components | 2,000 trials including 1,810 with joins, 16,408 star terms |
+| Ordering the neighbours | 258,082 cases |
+| Placements and the threshold | 11,629 placement sums, 224 threshold and overlap identities |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-three papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-four papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
