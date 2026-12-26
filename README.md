@@ -1,6 +1,14 @@
 # Colourings near the diagonal Ramsey bound
 
-Six manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Seven manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+
+The [seventh paper](endpoint.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
+
+$$
+ R(k,k)>\frac{\sqrt 2}{e}\,2^{k/2}\left(k+\frac56\log k-C\right).
+$$
+
+All logarithms in this statement are natural. [Lu's second edition](https://zenodo.org/records/25605688) obtains every fixed coefficient below $5/6$. The new assertion bounds the deficit at $5/6$ by a constant. It uses both Part I of that work and the [sparse intersections paper](sparse.pdf). See [Section 7 below](#7-the-logarithmic-term-in-the-ordinary-ramsey-bound) for a reading guide.
 
 | Manuscript | Main conclusion | Files |
 | --- | --- | --- |
@@ -10,6 +18,7 @@ Six manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.c
 | Abelian symmetries | Lower bounds on probability sums after merging identical constraints, and limits of two local lemma criteria | [PDF](abelian.pdf) · [TeX](abelian.tex) |
 | Prime cyclic groups | A parity-dependent random threshold, a count of cyclic Ramsey colourings and sharp general constants for the preceding paper | [PDF](cyclic.pdf) · [TeX](cyclic.tex) |
 | Shared binary vectors | Optimal leading dimension for a common vector across all blocks in a range of part sizes and a bound for few parts | [PDF](shared.pdf) · [TeX](shared.tex) |
+| Logarithmic term | A uniform bound on the deficit at coefficient $5/6$ in the ordinary diagonal Ramsey lower bound | [PDF](endpoint.pdf) · [TeX](endpoint.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -38,7 +47,7 @@ Here $\mu$ is the expected number of violations under independent fair edge bits
 * **Corollary 2.** The same lower bound counts ordinary Ramsey colourings and works for any assignment of lists of two distinct colours to edges. Sharpness for ordinary colourings is not asserted.
 * **Theorem 3.** With probability tending to one a uniform random assignment can be made valid by changing at most $(1+o(1))(N/m)\log\lambda$ bits. This is asymptotically smaller than $\mu$ because $\lambda\to\infty$.
 
-The usual Ramsey case forbids the two constant patterns. For ordinary existence [Lu, second edition, Theorem 1.1](https://zenodo.org/records/25605688) reports a stronger asymptotic lower bound on $R(k)$. This work does not claim a new record for that number. The proof here is independent of Lu's theorem.
+The usual Ramsey case forbids the two constant patterns. For ordinary existence [Lu, second edition, Theorem 1.1](https://zenodo.org/records/25605688) reports a stronger asymptotic lower bound on $R(k)$. The first paper is independent of Lu's theorem. For an improvement to the ordinary bound see [the seventh paper](endpoint.pdf).
 
 ### Checking the counting manuscript
 
@@ -145,7 +154,7 @@ $$
 $$
 
   The difference is caused by sets of opposite pairs around a common centre. If $r2^{r/2}=en$ and $j=\lfloor r-1/2\rfloor$, the clique and independence numbers both lie in $\{j,j+1\}$ with high probability. [Li, Theorem 1.2](https://arxiv.org/abs/2612.34536) proves the leading term for more general groups.
-* **Theorem 2** counts valid cyclic colourings at orders $n=(\sqrt2/e)2^{k/2}(k+\frac12\log k+\log\log k+\log\sqrt{2\pi}-2-\delta+o(1))$ for each fixed $\delta>0$. At least a fraction $\exp(-(1+o(1))2^{-m}\binom nk/n)$ are valid. This uses the [sparse intersections manuscript](sparse.pdf). Lu's bound for unrestricted existence remains stronger.
+* **Theorem 2** counts valid cyclic colourings at orders $n=(\sqrt2/e)2^{k/2}(k+\frac12\log k+\log\log k+\log\sqrt{2\pi}-2-\delta+o(1))$ for each fixed $\delta>0$. At least a fraction $\exp(-(1+o(1))2^{-m}\binom nk/n)$ are valid. This uses the [sparse intersections manuscript](sparse.pdf). The bounds of Lu and the [seventh paper](endpoint.pdf) for unrestricted existence are stronger.
 * **Theorem 6** counts all distinct supports at $n\sim(\sqrt2/e)k2^{k/2}$. The incident mass is $(1/2+o(1))\lambda$ at every bit. Both general product constants in the abelian actions manuscript are sharp.
 
 ### Checking the prime cyclic manuscript
@@ -194,6 +203,34 @@ Run `python -I -B check_shared.py` with Python 3.10 or later. To build the PDF u
 | Isotropic spaces and quotient matrices | 414 spaces, 11,682 orthogonal row pairs |
 | Rounding in the selection argument | 10,009 checks |
 
+## 7. The logarithmic term in the ordinary Ramsey bound
+
+[The proof](endpoint.pdf) uses Lu's signed norm construction at an extension degree on the scale $k^{1/3}/\log k$, up to a factor depending on the allowed deficit. Theorem 1 is a one-sided estimate. No upper bound on the excess or numerical value for the remainder constant is claimed.
+
+* Sections 2–3 select the primes, quotient by the symmetries and bound the overlaps of transversal supports.
+* Sections 4–6 give descriptions of sets meeting few parts, with parameters that allow several appearances of a coordinate within a group of parts.
+* Section 7 bounds dependent pairs after conditioning the function field of a joint variety. Equality of the sums of pole divisors is important in the closure argument. A rational example on page 14 explains why.
+* Sections 8–10 allow several freely varying rows in a part and test a union of two orbits to control the overhead of describing positions outside the regular parts.
+* Section 11 uses the restriction and existence argument in Sections 2–5 of [sparse.pdf](sparse.pdf). The entropy bound in that paper is unnecessary here.
+
+The reference for Lu is [Zenodo 25605688](https://zenodo.org/records/25605688), second edition of 24 December 2026. Its local geometric lemmas are inputs to this paper.
+
+### Checking the seventh paper
+
+Run `python -I -B check_endpoint.py` with Python 3.10 or later. To build the PDF use `tectonic endpoint.tex`. The [checks](check_endpoint.py) are finite tests of individual steps and possible failure modes.
+
+| Check | Expected output |
+| --- | --- |
+| Conditioning of subspace ranks | 5,028 systems and 242,632 dimension drops, with 72 initial dependent pairs at deficiency 8 in a separate example |
+| Rational product identities | 14,700 specialisations, of which 13,812 are coordinatewise distinct with nonzero product |
+| Inseparable multiplicities | 656 checks |
+| Group inclusions | 84,224 pairs of subsets, 19 common subgroups |
+| Cubic norm fields | 15,000 operations and 12,600 tables, with 86 having multiple representatives on both sides and no repetition among designated entries |
+| Two orbits | 28,000 tests, 1,785 passes, and an example with single losses 0 and 0 but joint loss 2 |
+| Finite fibres | 15,000 points with anchors, maximum counts 6 and 18 for raw and squared readings |
+| Exterior cost and short parts | 13,515 and 13,260 tests |
+| Prime sieve | 587 trials, 370 accepted |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The six papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The seven papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

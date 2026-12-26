@@ -4,6 +4,20 @@
 
 [Problem 1029](https://www.erdosproblemaday.com/problem/1029) asks whether $R(k)/(k2^{k/2})\to\infty$ for ordinary two-colour Ramsey numbers. [Bloom's entry](https://www.erdosproblems.com/1029) gives the source as Erdős (1993), page 337. We consulted the [community catalogue](https://github.com/teorth/erdosproblems) and the [Problem a Day board](https://www.erdosproblemaday.com/). The public problem page showed a skipped report from July and no published reader submissions at selection. Private submissions cannot be ruled out.
 
+### A uniform deficit at the logarithmic term
+
+The [seventh paper](endpoint.pdf) concerns ordinary existence. In the notation $L_k=(\sqrt{2}/e)2^{k/2}$ it gives $R(k,k)/L_k>k+\frac56\log k-C$ with an absolute constant for all sufficiently large $k$. Theorem 1.1 in the [second edition of Lu's paper](https://zenodo.org/records/25605688) gives the bound with each fixed coefficient strictly below $5/6$. That lower limit alone would allow an unbounded deficit such as $\sqrt{\log k}$. We rely on local results in Part I of that edition. Its PDF, dated 24 December 2026, has 48 pages and SHA-256 `36F6122DAA32B59E8A585C04E1B1A017F14C8131F564B6DEC2ACDCBFD8C14965`.
+
+Several tempting shortcuts failed.
+
+* Charging each lost dimension to a whole part discards too many rows. Charging every pair of dependent fields before sampling can also be too expensive. Nine copies of a single one-dimensional space have deficiency eight and 72 ordered dependent pairs. Section 7 differentiates an expected conditional deficiency to pay for pairs after sampling.
+* Replacing both rows in a product identity can produce a constant coordinate on one side. The example in Section 7.2 demonstrates this and motivates keeping the pole divisors in the closure property.
+* Two single orbits can have no individual loss of readings but collide with one another. The [finite test](check_endpoint.py) in the cubic field of order $47^3$ reproduces a compatible example supplied during review. It checks the specified tables and witnesses only.
+
+Three independent AI reviews examined the parameters and accounting, the argument on curves, the recovery of a common group, the exterior and the application of the sparse intersection result. In an earlier draft the closure argument did not require a replacement on the second side to stay in its original part. Repeated coordinates in different parts of a group make the unrestricted statement false. The revised statement has this requirement, as the application uses one original table. The other changes specify the use of whole targets in Lu's Lemma 5.4, the geometric multiplicities, the hypotheses on designated rows, the expected cost of sampling and conditioning on the sample time. The revised passages were checked again.
+
+The source of the revised paper has SHA-256 `C3840E143145A3B5326AC625DACE359B3FC9465B4B089BCC87C88AA934460108`. The [diagnostics](check_endpoint.py) test individual claims using finite exact arithmetic. Neither the diagnostics nor the internal reviews establish correctness of the full asymptotic argument. An outstanding question is how much information is actually needed to specify the rows in a part when most of their readings agree.
+
 ### Shared binary vectors
 
 The [sixth manuscript](shared.pdf) asks what happens when the same vector must serve in every block incident to a vertex. The second manuscript provides the lower bound once the common contribution is removed on a coset of an isotropic subspace. The upper bound has to control the common labels and the independent labels together. For two parts with one difference per part and $D=b=1$, imposing zero separately on the two products costs $9/16$. The probability that the products agree is $10/16$. Even when $b=0$, three one-bit labels are pairwise orthogonal with probability $1/2$, greater than the product $27/64$ of the three marginals. Instead we bound the probability on each exact span twice and take the geometric mean.
