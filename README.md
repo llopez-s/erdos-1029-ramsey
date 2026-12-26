@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Twenty-five manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Twenty-six manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -37,6 +37,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Two directions in each part | A bound on concentration across a small fraction of the parts, including very unequal occupancies | [PDF](twocells.pdf) · [TeX](twocells.tex) |
 | Threshold for two directions | Bounded error in the largest clique size for half or more of the reference number of parts, with a robust upper bound | [PDF](coverage.pdf) · [TeX](coverage.tex) |
 | Three directions in few parts | A covering bound of $(4/5+o(1))k$ by counting products in both orientations | [PDF](threecells.pdf) · [TeX](threecells.tex) |
+| Up to five directions in few parts | Bounds of 75% asymptotically for three directions, 88% for four and 96% for five | [PDF](fivecells.pdf) · [TeX](fivecells.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -672,6 +673,23 @@ Build with `tectonic threecells.tex`. Run `python -I -B check_threecells.py`. Th
 | Two orientations | 1,440 comparisons and 400 tests of the rank cutoffs |
 | Cubic pencils | 3,020 pencils, 9,261 finite triples and 251,523 evaluations |
 
+## 26. Up to five directions in few parts
+
+In [the twenty-sixth paper](fivecells.pdf) the model and prime choice are again those of [coverage.pdf](coverage.pdf). For each $\epsilon>0$ there is some $\delta>0$ such that in at most $\delta k$ parts a monochromatic clique has fewer than $(3/4+\epsilon)k$ vertices covered by three direction cells per part, fewer than $22k/25$ covered by four and fewer than $24k/25$ covered by five. These bounds hold simultaneously with high probability. They are also compatible with the restricted construction in Corollary 2 of [coverage.pdf](coverage.pdf).
+
+The proof uses a single rational vector space for all crossing tables. The classes in that space track rectangles with only one nonzero reading across many tables. A second step assigns each component of the graph of repeated readings to the first direction cell it meets. This improves the bound for three directions in the preceding paper and avoids the classification of cubic pencils for these conclusions.
+
+### Checking the twenty-sixth paper
+
+Build with `tectonic fivecells.tex`. Run `python -I -B check_fivecells.py`. The [checks](check_fivecells.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Conditional dimensions and high ranks | 3,984 cases and 206,625 pairs |
+| Positive margins for four and five directions | $69/379456$ and $19/48000$ |
+| Synthetic tables | 4,293 tables, 21,949 component assignments and 15,716 rectangles |
+| Constant rectangles in the rational partition | 1,273 without zeros, including 4 with at least eight positions on the two sides together |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-five papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-six papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

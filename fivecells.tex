@@ -1,0 +1,951 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Up to five directions in few parts},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Up to five directions in few parts}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\moda}{\mathrm{S}}
+\newcommand{\modb}{\mathrm{I}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\nuu}{\operatorname{null}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\mm}[1]{\tbinom{#1}{2}}
+\newcommand{\ap}{A_+}
+\newcommand{\am}{A_-}
+\newcommand{\NN}{\mathcal N}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries Up to five directions in few parts\\ in projective norm colourings}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the multipartite projective norm construction
+with independent colours at zero determinants, at order
+comparable with $k2^{k/2}$. Among vertices of a monochromatic
+clique in $o(k)$ parts, the number covered by the three,
+four or five largest direction cells in each part is at
+most $(3/4+o(1))k$, $0.88k$ or $0.96k$, respectively,
+with high probability, for the prime choices specified below.
+A rational space attached to all multiplicative coincidences
+partitions the tables into rectangles. A rectangle with
+one reading and many positions forces a class in this space
+that is independent of the opposite part. We control such
+classes by the four-anchor bound. At the smaller scale we
+relate conditional dimensions to a quantile of graph component
+counts by tracking the first cell visited by each component.
+\end{abstract}
+
+\section{The covering problem}
+
+The ordinary question of Erd\H{o}s \cite{erdos} is whether
+$R(k,k)/(k2^{k/2})\to\infty$. We continue the study of
+the restricted projective construction
+\cite{projective,concentration}. After the results on
+one and two directions \cite{cells,twocells,coverage},
+the three-direction estimate of \cite{threecells} bounds
+the fraction covered in few parts by $4/5+o(1)$.
+Here we improve that bound and treat two more cases.
+
+\paragraph{Model.}
+Take a prime $p>3$, $F=\F_{p^3}$ and the norm
+$N:F\to\F_p$. For each projective direction $d\in\proj^1(F)$,
+fix a representative vector $v_d\in F^2$. A label $(d,a)$
+consists of the direction and a scale $a\in\F_p^\times$.
+In each of $M$ ordered parts use all $V=(p^3+1)(p-1)$
+labels. A direction within one part is called a cell.
+Use the reading
+\[
+ P((d,a),(e,b))=abN(\det(v_d,v_e)).
+\]
+For each pair of parts use one independent fair bit per
+class $\{u,-u\}$ of nonzero readings, oriented from the
+earlier to the later part. Give a fixed representative
+the bit's colour and its negative the other colour. Use an
+independent fair bit on every individual crossing edge
+of reading zero.
+
+Inside one cell, group edges by scale ratio up to inversion.
+For each ratio class other than $-1$ direct the edges by
+multiplication by a fixed representative, take a uniform
+random order on the cell and colour forward edges red and
+backward edges blue. Give each edge of ratio $-1$ an independent
+fair bit. Between cells
+within a part use one random order of the labels per nonzero
+class $\{u,-u\}$ in that part, directing by the representative
+reading $u$ and using the same forward/backward rule.
+All orders and bits are mutually independent. This is model I
+of \cite{concentration}. All uses of nonzero readings in a
+crossing table compare them with one common orientation.
+Reversing the entire table negates the readings.
+
+Put $N_0=MV$. Throughout the paper assume
+\begin{equation}\label{parameters}
+  \ell=\lgx M=4\sqrt k+O(1),\qquad N_0\asymp k2^{k/2},\qquad
+  p-1\text{ has no odd prime factor at most }k^2 .
+\end{equation}
+Here $\lgx$ is the binary logarithm, so
+$4L=4\lgx p=k/2+\lgx k-\ell+O(1)$.
+See \cite[Section 6]{cells} for the prime choice.
+
+\begin{theorem}\label{main}
+For each $\eps>0$ there is $\delta>0$ such that with
+probability tending to one the following holds simultaneously
+for $d=3,4,5$. In any monochromatic clique, a selection of
+at most $d$ cells per part in at most $\delta k$ parts covers
+fewer than $\alpha_d k$ vertices, where
+\[
+  \alpha_3=\tfrac34+\eps,\qquad
+  \alpha_4=\tfrac{22}{25},\qquad \alpha_5=\tfrac{24}{25}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{joint}
+For each $\eps>0$ the bound of Theorem~\ref{main} can
+also be imposed on the colourings of
+\cite[Corollary 2]{coverage} of order at least
+\[
+                    (2^{3/4}/e)2^{k/2}(k-5\sqrt k).
+\]
+\end{corollary}
+
+The direction choices are separate in each part. There is
+no requirement on the vertices outside the selected cells.
+We do not claim these constants are sharp. In the corollary
+the leading constant remains a restricted one.
+
+\section{Counting and internal comparisons}\label{internal}
+
+Use $t\le k$ positions in $g$ occupied parts with at most
+$d$ cells per part. Let $s_i$ be their number in part $i$,
+and $a_i$ the largest occupied cell size there, breaking
+ties in a fixed order. Put
+\[
+ W=\sum_i s_i^2,\quad X=\sum_{\text{cells }U}|U|^2,\quad
+ G=gt,\quad C=\sum_{i<j}c_{ij},
+\]
+where $c_{ij}=c_{ji}$ counts distinct nonzero signed readings
+between parts plus the number of individual zero edges.
+Assume compatibility, so the pair of parts never gives
+opposite nonzero readings. Fix a colour. Within parts let
+$J$ be minus the binary logarithm of the probability of
+all required comparisons and bits. The probability for the
+set is then $2^{-J-C}$. We consider only positive probabilities.
+
+\paragraph{Internal cost.}
+Edges in one cell together cost at least one bit per edge.
+In each ratio order we have disjoint paths or an impossible
+cycle. A path on $v$ vertices costs $\lgx(v!)\ge v-1$ bits,
+with independent relative orders on disjoint paths. The ratio
+$-1$ uses independent bits. In particular $8J\ge4X-4t$.
+
+Between cells in the same part and for a fixed class of
+readings up to sign, an order compares pairs on a graph
+of maximum degree at most $f=2(d-1)$. Indeed a neighbour
+in a given cell is fixed up to its sign. If $g\ge2$,
+at most one cell per part can contain opposite scales.
+Every position in another part would have to be in its
+direction by compatibility. Thus we can take $f=d$ in this
+case. Realise the order by independent uniform real keys.
+The probability of $e$ required comparisons is at most
+$2^{-e/f}$. For completeness, integrate the product of their
+indicators one key at a time. At each step apply H\"older
+with exponent $f$ to the factors involving that key, padding
+with ones. The factors retain their separate remaining
+variables. Each finishes as the $L^f$ norm of the original
+indicator, namely $2^{-1/f}$.
+
+Consequently
+\begin{equation}\label{bin}
+    8J\ge(4-4/f)X+(4/f)W-4t\ge b_f W-4t,
+              \qquad b_f=4/f+(4-4/f)/d .
+\end{equation}
+For $d=3$ we will only need $8J\ge (4/3)W-4t$.
+
+\paragraph{The counting convention.}
+One unit of description gives a choice from at most $p$
+possibilities, up to factors polynomial in $k$. A direction
+costs three units and a scale one unit. The constructions
+below use at most $O(k)$ units and $O(k)$ position or
+instruction indices with polynomially many possibilities
+each, and give the $g$ part names separately. Thus with
+$D$ units the total cost is at most
+\[
+               DL+g\ell+O(k\log k)\quad\text{bits}.
+\]
+We may impose the deterministic condition
+\begin{equation}\label{hard}
+                J+C\le DL+g\ell+O(k\log k)
+\end{equation}
+for every one of these descriptions of every monochromatic
+set. Indeed each binary description decodes at
+most one set. Summing at fixed integer parameters, with a large
+enough absolute constant in the error, all individual violations
+have total probability at most $2^{-k\log k}$, including
+the polynomial number of parameters. The descriptions are
+fixed formats, independent of the colouring. They may use
+any index choices made by the encoder. A bound for the mean
+cost suffices since some realisation costs no more.
+
+\paragraph{Rooted descriptions.}
+For each ordered pair $i,j$ make a graph on the positions
+of $i$. Use the largest cell of $j$ as target. Join two
+positions if their lists of readings to that target share
+a nonzero signed value. Write $r_{ij}$ for the number of
+components, including isolated positions. One position in
+each component gives disjoint lists, counting zeros individually.
+Consequently
+\begin{equation}\label{root}
+        c_{ij}\ge r_{ij}a_j\ge r_{ij}s_j/d.
+\end{equation}
+Given $j$, part $i$ costs at most $3d+r_{ij}$ units.
+Give the directions in $i$ and one scale per component.
+A spanning tree per component and the two target indices
+witnessing each edge determine all remaining scales. Even
+before giving the directions, ratios of scales within a
+cell and component are known. Indeed each edge determines
+the ratio of the two evaluations at the target direction
+of scale one. Along a path between positions of the same
+cell the determinant factors cancel. This is the component
+description of \cite[Section 2]{twocells}.
+
+Write $q_{ij}$ for the analogous count with the whole of
+$j$ as target. Then $q_{ij}\le r_{ij}$. Given the directions
+of $i$ as well as all of $j$, the trees towards this larger
+target again recover all scales from just $q_{ij}$ scales.
+The early recovery of ratios before giving directions will
+be used only with a one-cell target.
+
+\subsection{Trimming}
+
+Take $0<\eps<1/4$. If the description bounds do not suffice,
+take successively smaller positive fractions of the parts
+allowed, in units of $k$, and increasingly large $k$.
+Passing to a subsequence and fixing $d$, we have sets of
+$t=\lceil\alpha k\rceil$ monochromatic positions in
+$g=o(k)$ parts satisfying \eqref{hard} also on all subsets,
+where $\alpha=\alpha_d$. We derive a contradiction.
+
+We can trim with loss $o(k)$, renaming $t,g$, so
+$t\sim\alpha k$, $n=t/g\to\infty$ and
+\begin{equation}\label{trim}
+       |U|\gg n^{3/4},\qquad |U|\gg s_i n^{-1/8}
+\end{equation}
+for every occupied cell $U$ of part $i$.
+At current mean $n'$ remove cells smaller than $(n')^{3/4}$,
+losing a fraction at most $d(n')^{-1/4}$. Repeat if the
+part count has fallen by a factor at least two. The mean
+then increases by at least $3/2$, so the total fractional
+loss is $o(1)$. At stopping the new mean is at most twice
+the preceding one. Finally remove cells of relative size
+below the current mean to power $-1/8$. No part is lost
+and the additional fractional loss is $o(1)$.
+
+\section{Getting the scale right}\label{coarse}
+
+Our first goal is
+\begin{equation}\label{scale}
+ C+W=O(G),\qquad g\gg\sqrt k,\qquad
+ \max_i s_i/t=O(n^{-1/2}),\qquad n=O(g).
+\end{equation}
+The first bound implies the others by $W\ge t^2/g$.
+For $d=3$ we recall the argument of \cite{threecells}.
+Give one initial part $j$ explicitly, choosing it with
+probabilities $s_j/t$. Give each other part by its components
+towards $j$. By \eqref{root} the mean cost is at most
+$9g+W/t+6C/t$. Since $8L\sim t/\alpha$,
+\eqref{hard} gives
+\[
+  \alpha(8C+(4/3)W)\le9G+W+6C+o(G+W+C).
+\]
+Here $G+W\gg t^{3/2}$ and $g\ell=o(G)$.
+Since $\alpha>3/4$, this proves the bound for $d=3$.
+
+Now take $d=4$ or $5$. One part alone is impossible by
+giving all directions and scales and using \eqref{bin},
+as $\alpha b_{2(d-1)}>1$. Hence $g\ge2$, and write
+$b=b_d$. Suppose, passing to another subsequence,
+that $(C+W)/G\to\infty$.
+
+
+\subsection{One rational space for all tables}
+
+Give the directions in $3dg$ units. Introduce a rational basis
+vector for every position and quotient by every relation
+\[
+ e_x+e_y=e_{x'}+e_{y'}
+ \quad\text{arising from}\quad
+ P(x,y)=P(x',y')\ne0
+\]
+within a crossing table, where $x,x'$ are in its first part.
+Write $v_x$ for the image of $e_x$, $H$ for the dimension
+of the quotient, $E_i$ for the span of the images of part $i$
+and $h_i=\dim E_i$. The scales cost at most $H$ units with
+the permitted overhead. As in \cite[Section 2]{cells}, give
+a basis of $t-H$ relations by indices. The equations for
+the scales are multiplicative, with known constants from
+the directions. Outside a nonsingular minor give all scales.
+Inside, Smith normal form bounds the number of choices by
+the absolute determinant, at most $2^{t-H}$ by the row
+norm bound. Indeed each nonzero Smith entry $a$ contributes
+at most $\gcd(a,p-1)$ choices.
+
+By \eqref{hard}, $G=o(C+W)$ and $G+W\gg t^{3/2}$,
+we have $8(C+J)\le(\alpha^{-1}+o(1))tH+o(C+W)$.
+Using \eqref{bin} absorbs the last term. Thus
+\begin{equation}\label{conflict}
+  8(C+J)\le(\alpha^{-1}+o(1))tH,\qquad
+  W\le((\alpha b)^{-1}+o(1))tH .
+\end{equation}
+
+For $i\ne j$ partition the positions of $i$ by $v_x$ modulo
+$E_j$. Use the reverse partition on $j$. Their rectangles
+have disjoint nonzero reading sets, since any equality
+forces the two congruences. Zero edges count separately.
+For a rectangle of side sizes $u,v$, let $c$ count the
+readings with this convention. Then
+\begin{equation}\label{kneser}
+                 c\ge u/d+v/d-1 .
+\end{equation}
+Use the largest cell on each side inside this rectangle.
+With equal directions use the zero edges. Otherwise the
+scales give a product set, up to a nonzero constant.
+Any such product set here has size at most $k^2$ and no
+opposite elements. Its stabiliser cannot have even order
+since that would give $-1$, or nontrivial odd order by
+\eqref{parameters}. Thus Kneser's theorem \cite{kneser}
+gives at least the sum of the two cell sizes minus one.
+
+Let $m_{ij}$ be the number of classes on the side of $i$.
+The sum of $u+v$ over all rectangles of unordered tables is
+\begin{equation}\label{perimeter}
+   \sum_{i\ne j}m_{ij}s_j
+      \ge tH-\sum_j s_j h_j\ge tH-W .
+\end{equation}
+Indeed, for fixed $j$, the classes on the other parts span
+the quotient by $E_j$. We will also use smaller partitions.
+Fix an ordering of parts, put $E_{<i}=\sum_{l<i}E_l$, and let
+$D_i$ be the dimension contributed by $E_i$ modulo $E_{<i}$.
+Let $D_{ij}$ be its contribution modulo $E_{<i}+E_j$.
+Then
+\[
+   \sum_i D_i=H,\quad \sum_{i\ne j} D_{ij}=H-h_j
+     \quad\text{for fixed }j,\qquad
+   D_{ij}\le\min(D_i,m_{ij}).
+\]
+Coarsen each side partition to $D_{ij}$ classes, taking
+one if this number is zero. Summing \eqref{kneser} gives
+\[
+ c_{ij}\ge (D_{ij}s_j+D_{ji}s_i)/d-D_{ij}D_{ji}.
+\]
+If one contribution is zero, use a single position per class
+on the other side against a largest cell, as in \eqref{root}.
+Since $\sum_{i<j}D_iD_j\le H^2/2$, we obtain
+\[
+              8C\ge (8/d)(tH-W)-4H^2 .
+\]
+Combining with \eqref{bin} and \eqref{conflict}, using
+$8/d>b$, gives
+\begin{equation}\label{positive}
+     H/t\ge h_*-o(1),\qquad
+     h_*=\tfrac14\left(\tfrac8d-\tfrac1\alpha
+                          -\frac{8/d-b}{\alpha b}\right)>0 .
+\end{equation}
+
+\subsection{Rectangles with one reading}
+
+We return to the original partitions. Put $z$ equal to the
+number of zero edges in a rectangle, so $c-z$ counts nonzero
+readings. Our constants are given by
+\[
+\begin{array}{c|ccccc}
+d& \alpha & b & A & \gamma & w\\ \hline
+4 & 22/25 & 7/4 & 8/7 & 4 & 1/28\\
+5 & 24/25 & 36/25 & 16/15 & 18/5 & 4/75
+\end{array}
+\]
+We seek
+\begin{equation}\label{rectangle}
+                    8c\ge A(u+v)+\gamma z.
+\end{equation}
+If $z=0$ and $c\ge2$ this follows from $u+v\le d(c+1)$.
+If $z>0$, take a common direction with side sizes $a,b'$
+in this rectangle, so $a+b'\le2ab'\le2z$.
+Remove this direction from each side. Match the remaining
+cells in $d-1$ slots per side padded with empty cells,
+avoiding equal nonempty directions. The forbidden pairs
+are a partial matching, so this is possible by completing
+them to a permutation and shifting it cyclically.
+Write $r=c-z$. Each nonempty remaining cell has size at
+most $r$ by using one opposite position in the removed
+direction. Two matched nonempty cells have total size
+at most $r+1$ by the product bound. If $r>0$, we get
+\[
+                u+v\le2z+(d-1)(r+1),
+\]
+which suffices since $2A+\gamma\le8$ and $2A(d-1)$
+may exceed eight only for $d=5$.
+For $d=5$ and $r\ge2$ use $A(d-1)(r+1)\le8r$.
+For $d=5$ and $r=1$ the excess $8A-8$ is less than
+$8-2A-\gamma$ and $z\ge1$. If $r=0$ just use $u+v\le2z$.
+
+The only outstanding rectangles have one common nonzero
+reading and no zeros. Within each side every position has
+a different direction, so $u,v\le d$. More importantly,
+each side is an entire class of equal vectors $v_x$ in its
+part, independent of the opposite part. In fact fixing a
+position on one side of the rectangle forces equality of
+the vectors on the other side by the defining relations.
+Conversely a class modulo $E_j$ always contains whole
+classes of equal vectors.
+
+For $1\le u,v\le d$ we bound the deficit in \eqref{rectangle} by
+\begin{equation}\label{charge}
+     \pos{A(u+v)-8}\le wuv\left(\ind_{\{u\ge4\}}
+                                      +\ind_{\{v\ge4\}}\right).
+\end{equation}
+For $d=4$ the deficit is positive only at $(4,4)$.
+For $d=5$ it is positive at the unordered pairs $(3,5)$,
+$(4,4)$, $(4,5)$ and $(5,5)$. Use the corresponding term
+on each side of size at least four.
+
+Let $m_e$ count all positions in direction $e$ and set
+$T^2=\sum_e m_e^2$. Fix a class of equal vectors in one
+part of size $u\ge4$, with distinct directions.
+All opposite positions in these one-reading rectangles
+come from at most six directions in total. Indeed normalise
+each opposite label so that its readings against four
+fixed positions of the class are one. This is possible
+using a single scale change. The four-anchor bound
+\cite[Section 3]{coverage} leaves at most six choices.
+To recall the argument, move one anchor to infinity to
+fix the scale, and split the norm into three factors over
+$\overline{\F}_p$. The other three equations prescribe
+nonzero products of coordinate differences. On the boundary
+of the three projective lines any coordinates still finite
+would have to meet three anchors distinct in each column.
+There are at most two such coordinates. The intersection
+is therefore affine and proper, hence finite, of degree
+at most six by multihomogeneous B\'ezout.
+
+Each opposite position can occur at most once against
+the fixed class. The sum of the corresponding $v$ is at
+most $\sqrt6\,T$ by Cauchy--Schwarz. The classes are
+disjoint within each part and have total size at most $t$.
+Thus the entire deficit is at most $w\sqrt6\,Tt$.
+
+\subsection{The contradiction at positive dimension}
+
+The total number of crossing zero edges is $(T^2-X)/2$.
+Summing \eqref{rectangle} with the preceding deficit and
+using \eqref{perimeter} and \eqref{bin} gives
+\begin{align*}
+ 8(C+J)&\ge A tH+(\gamma/2)T^2-w\sqrt6\,Tt-4t\\
+       &\quad +(4-4/d-\gamma/2)X+(4/d-A)W\\
+       &\ge A tH-(3w^2/\gamma)t^2-4t .
+\end{align*}
+The terms on the second line have nonnegative sum by
+$X\ge W/d$ and the table of constants. By direct substitution,
+\[
+           (A-1/\alpha)h_*-3w^2/\gamma>1/10000
+                       \quad(d=4,5).
+\]
+Since $A>1/\alpha$, this contradicts \eqref{positive}
+and \eqref{conflict}. This proves \eqref{scale} in all cases.
+
+In particular the overhead $g\ell+O(k\log k)$ is now $o(G)$.
+
+Give the set of occupied parts the probability measure
+\[
+                  \mu_j=\tfrac12(1/g+s_j/t).
+\]
+For every fixed direction the set of parts containing it
+has measure $O(n^{-1/4})$, uniformly in the direction.
+In fact the total number of positions in it is at most
+$O(\sqrt{C+W})=O(t/\sqrt n)$ by the separate zero edges
+and the within-part squares. The first bound in \eqref{trim}
+gives a fraction $O(n^{-1/4})$ of the parts. The second gives
+a fraction $O(n^{-3/8})$ of the positions, counting whole
+parts containing the direction. Also $\max_j\mu_j=O(n^{-1/2})$.
+
+\section{Encoding a part from sampled targets}\label{sampling}
+
+Put $\eta=n^{-1/50}$. For each $i$ take $r_i$ least with
+$\mu\{j\ne i:r_{ij}\le r_i\}\ge\eta$ and define $q_i$
+in the same way using $q_{ij}$. Thus $1\le q_i\le r_i$.
+We have
+\begin{equation}\label{quant}
+     \sum_i r_i=O(g),\qquad
+     \sum_{i\ne j}s_j\big((r_i-r_{ij})_++(q_i-q_{ij})_+\big)=o(G).
+\end{equation}
+Indeed, for each $i$ the targets with smaller $r_{ij}$
+have total size at most $2\eta t$, and likewise for $q_{ij}$.
+Use $\sum_{i\ne j}s_j r_{ij}\le2dC$ and
+$\max_i s_i=o(t)$, by \eqref{root} and \eqref{scale}.
+Call a part large in rank when $r_i>150$, and regular
+otherwise. This is just a designation by component counts.
+
+Take two independent samples of $\lceil n^{1/10}\rceil$
+parts each with replacement under $\mu$. For each regular part
+$i$ use a target $j\ne i$ in the first sample with $r_{ij}\le r_i$.
+For each large rank instead seek $q_{ij}\le q_i$.
+The failure probability is at most $\exp(-\eta n^{1/10})$.
+When $r_i>150$ use the whole target in the tree description,
+at cost at most
+\[
+                              d_i=3d+q_i.
+\]
+
+
+Over $K=\overline{\F}_p$ use the pure tensors
+\[
+            Z(d,a)=a\,v_d\otimes v_d^p\otimes v_d^{p^2}
+                   \in (K^2)^{\otimes3}.
+\]
+The three-fold product of determinant forms gives $P$.
+Nonzero pure tensors have one scale and three projective
+coordinates. Actual labels have one scale in $\F_p^\times$
+and one direction in $\proj^1(F)$, whose conjugates give
+the split projective coordinates. We use representatives
+$(x,1)$ and $(1,0)$, reparametrising the scales if needed.
+All dimensions are over $K$.
+
+For a regular part, first send the trees towards the largest
+target cell and their witness indices, with the cell memberships.
+Each nonempty intersection of a cell and a component is a
+packet. We have at most $dr_i$ packets. All scale ratios within
+a packet are known from the trees. Use one unknown label per
+packet, imposing the direction identities inside each cell and
+all the witness equalities of the trees. Thus the original
+positions are constant multiples of their packet representatives.
+All these equations have bounded degree on boundedly many
+variables in actual charts. The trees may give many equations,
+but after the packet substitutions they are linear in the
+tensors of the representatives. Retain a basis of at most
+$8d\cdot150$ such equations, which leaves their common
+zero set unchanged.
+
+\paragraph{Additional identities.}
+For a target, consider all equalities of nonzero readings
+between entries of the table, with this target fixed at
+its actual labels. They are linear equations in the tensors
+of the packet representatives. Take the linear span of the
+equations supplied by the second sample, ignoring draws
+of $i$. Except with probability $o(1)$ for each regular
+$i$, the targets other than $i$ whose equations are not
+all in that span have $\mu$-measure less than $\eta^2$.
+Indeed the dimension of the ambient linear space is at
+most $8d\cdot150$. Split the sample into one more than
+this many batches. While the missed measure is at least
+$\eta^2$, a batch fails to increase the span with probability
+at most $\exp(-\Omega(\eta^2 n^{1/10}))$. Condition here
+on the first sample and the fixed tuple.
+
+Give a basis of the span by indices and impose the equations.
+Use an irreducible component $V_i$ containing the actual point,
+and put $d_i=\dim V_i$. Then
+\begin{equation}\label{di}
+             1\le d_i\le3d+r_i .
+\end{equation}
+In fact the directions have dimension at most $3d$.
+Once they are given the trees determine all
+scales from at most $r_i$ scales, since their witness readings
+are nonzero at the actual point and hence generically. The
+component is invariant under simultaneous scalar multiplication,
+which preserves all conditions and acts by an irreducible
+group. This gives the lower bound. Giving its component and
+point indices costs $d_i$ units. The bounded number and degree
+of the equations bound the sum of component degrees by
+B\'ezout. The component has at most $\deg(V_i)p^{d_i}$ actual
+points by slicing successively with a nonconstant coordinate
+in prime-field coordinates, where splitting conjugates is an
+invertible linear change. The direction at infinity may be
+imposed exactly. Nonzero scales can use an auxiliary inverse.
+
+\paragraph{Initial transmissions and failures.}
+Choose an independent root $l$ with probabilities $s_l/t$.
+Send it explicitly, then send all other sampled parts and
+the parts failing a sample requirement by their original
+trees towards $l$. A given part has probability $o(1)$
+of being sampled since $\max_j\mu_j=O(n^{-1/2})$.
+The membership tests for this preliminary list before
+removing $l$ are independent of $l$ and have failure or
+inclusion probability $o(1)$ uniformly per part. Hence its
+expected extra cost beyond the root is at most
+\[
+           o(1)\sum_i\left(3d+\sum_{l\ne i}\frac{s_l}t r_{il}\right)
+                      =o(g).
+\]
+Its expected part count is $o(g)$ and its expected mass
+is $o(t)$, even including the root. Give each regular
+part on this list, including a regular root, the dummy
+value $d_i=1$. For large ranks keep $d_i=3d+q_i$.
+
+We may choose realisations with negligible preliminary
+count, mass and extra cost and with root cost at most
+$W/t+o(g)$. Indeed the first three bounds hold with
+probability $1-o(1)$ with sufficiently slow errors, and
+conditioning on them increases the expected root cost
+of $3d+W/t=O(g)$ by at most $o(g)$. All other parts use
+the previous descriptions after the sampled labels are
+given. Thus the total cost satisfies
+\begin{equation}\label{cost}
+                  D\le W/t+\sum_i d_i+o(g).
+\end{equation}
+There are $O(k)$ indices in all, since tree edges cost a
+bounded number per position, all basis lists have bounded
+length per regular part and only the witnesses and indices
+are sent. The decoder need not compute quantiles or check
+which targets were missed.
+
+\section{When a component first meets a cell}\label{pay}
+
+We write $A_{ij}\gtrsim_* B_{ij}$ to mean
+$A_{ij}\ge B_{ij}-e_{ij}$ with $e_{ij}\ge0$ and total
+error $o(G)$ over the indicated ordered pairs. We use only
+bounded nonnegative combinations of finitely many such
+bounds, including choices of the bounds according to the
+pair. All sums below concern $i\ne j$.
+
+In a regular part off the preliminary list order the cells
+by decreasing size. Work in the function field of $V_i$.
+For a cell $U$ let $p_U$ be the transcendence degree of
+its projective coordinates over the preceding cells, and
+$z_U$ the further transcendence degree of all its scales.
+Then
+\[
+           0\le p_U\le3,\qquad
+           \sum_{U\text{ in }i}(p_U+z_U)=d_i .
+\]
+Call a cell moving when $p_U>0$. Always include the largest
+cell together with the moving cells in a collection $\mathcal A_i$.
+Define
+\[
+ M_U=\max\{z_U,\ind_{\{U\in\mathcal A_i\}}\},\qquad
+ h_U^*=\begin{cases}
+  d & p_U=0,\\
+  3 & p_U=1,\\
+  1 & p_U\ge2.
+ \end{cases}
+\]
+We will prove
+\begin{equation}\label{newrank}
+                       r_i\ge\sum_{U\text{ in }i}M_U .
+\end{equation}
+
+\paragraph{Normal targets.}
+Fix this regular source $i$. Omit targets missing any required
+identity in Section~\ref{sampling} and those sharing a direction.
+Their $\mu$-measure is $o(\eta)$ uniformly per source by the
+second sample condition and the direction mass bound. We
+make two further omissions of this size.
+
+\begin{enumerate}
+\item Omit targets where a position of a moving cell gives
+the same reading as some position in a preceding cell, even
+at different target positions. Also omit targets where a
+position of a moving cell is connected to a position of a
+preceding cell in the graph towards the largest target cell.
+For each packet the representative's evaluations at all such
+target directions on the moving side are prescribed over the
+preceding cells. Indeed, the first case uses a single identity
+and the known ratios within a packet. In the second case the
+target has one direction along the path. The path prescribes
+the ratio of the evaluations at that direction by constants
+from the target scales. This is an identity of functions
+even if the path goes through later cells. In both cases
+the prescribed evaluation is nonzero generically.
+There can be at most three such directions per packet by
+the four-anchor bound over the field of preceding cells,
+since $p_U>0$. There are boundedly many packets.
+
+\item At a cell of $p_U\ge2$, omit targets where one position
+in the cell gives a repeated reading against distinct target
+positions. The anchors in such a repetition must differ in
+direction. At most one unordered pair of directions can
+arise for each cell. Indeed its projective image has dimension
+at least two. The equality defines an irreducible surface in
+$(\proj^1)^3$ of multidegree $(1,1,1)$ as is seen by moving
+the two anchors to zero and infinity in all columns. It
+prescribes a nonzero product and has no boundary component.
+Two such surfaces containing the image must agree, hence their
+forms are proportional. A difference of two anchor tensors
+determines both projective summands since the directions
+differ in all three columns. Contracting the first factor
+gives a plane of matrices with just two rank-one lines,
+determining the terms. See \cite[Section 2]{projective}.
+\end{enumerate}
+The direction mass bound justifies the omitted measures.
+Call the remaining targets normal.
+
+\paragraph{Proof of \eqref{newrank}.}
+Choose a normal target with $r_{ij}\le r_i$. This is possible
+precisely because the omitted measure is $o(\eta)$. Assign
+each of the $r_{ij}$ components to the first cell it meets.
+For a cell $U$, use the field of preceding cells enlarged
+by the current direction. In any component already meeting a
+preceding cell, all scales of positions in $U$ are determined
+over this field. In a component first meeting $U$, one such
+scale determines all the others in $U$. Both statements
+follow by taking ratios along paths at the single target
+direction, regardless of the intervening cells. There must
+therefore be at least $z_U$ components assigned to $U$.
+For $U\in\mathcal A_i$ at least one is assigned since there
+are no paths to preceding cells. Summing proves
+\eqref{newrank}.
+
+\paragraph{Row multiplicities.}
+For a normal target $j$ and cell $U$ form $Y_U$, the set of
+readings against $j$ at scale one in $U$. There are no zeros.
+Every reading has multiplicity at most $h_U^*$, whence
+$|Y_U|\ge s_j/h_U^*$. For $p_U=0$ use at most one position
+per target cell, and for $p_U\ge2$ use the omissions above.
+For $p_U=1$, four equal readings would prescribe the same
+nonzero value at four distinct anchor directions after one
+scale change. The four-anchor bound would then make the
+direction constant.
+
+\subsection{The opposite components}
+
+Take any nonempty scale set $A'$ in $U$ against a nonempty
+$Y\subseteq Y_U$. By the product argument of
+Section~\ref{coarse},
+\begin{equation}\label{product}
+                 |A'Y|\ge |A'|+|Y|-1.
+\end{equation}
+
+Count just the readings new to the current cell, relative
+to all preceding cells. Join positions of $U$ that give
+a common reading against $j$. Readings of different
+components are disjoint. A component meeting a reading
+from an earlier cell has all its scales algebraic over
+the earlier cells and the current direction. The shared
+reading fixes one scale and the tree equalities recover the
+others, as identities on $V_i$ with $j$ held fixed.
+A component without such a meeting needs only one scale
+over that field. There are therefore at least $z_U$
+components without a meeting. For $U\in\mathcal A_i$ there
+is no meeting at all, by the choice of normal targets or
+because the cell is first. Summing \eqref{product} over
+components gives the following lower bound on new readings,
+where $m_U$ is the number of components without a meeting,
+\begin{equation}\label{fromcell}
+       m_U |Y_U|+\ind_{\{U\in\mathcal A_i\}}|U|-m_U .
+\end{equation}
+In the other cells we merely used the weaker bound shown.
+In \eqref{fromcell} we can replace both occurrences of
+$m_U$ by $M_U$, since $m_U\ge M_U$ and $|Y_U|\ge1$.
+This bounds the subtractions in terms of $d_i\le165$.
+
+The first cell gives an additional term. Its set of readings
+against $j$ is a product $A Y_U$ with $|A|=a_i$.
+Partition the target positions according to the $r_{ji}$
+components towards this first cell. Their scale-one readings
+in $Y_U$ are disjoint across components, and their products
+with $A$ are also disjoint. Applying \eqref{product} once
+for each gives
+\[
+                       |Y_U|+r_{ji}(a_i-1).
+\]
+To keep the factor $M_U$ on $|Y_U|$ at the same time
+we use both component decompositions. Partition $A$ by
+its $m_U$ components towards the whole target. For every
+pair of an $A$ component and a target component take
+the product of those sets of scales and scale-one readings.
+All these products are disjoint, since a repeated reading
+would put the two positions on each side in the same
+respective components. Thus the product bound gives
+\[
+        m_U|Y_U|+r_{ji}a_i-m_U r_{ji}
+             \ge M_U |Y_U|+r_{ji}a_i-M_U r_{ji}.
+\]
+For the last inequality use $|Y_U|\ge r_{ji}$.
+
+\paragraph{One orientation.}
+For a regular source off the preliminary list put
+$F_i=\sum_U 4M_U/h_U^*$. For a regular source on that list
+put $F_i=2/3$. For every regular source and any target
+we have, with the summed error convention,
+\begin{equation}\label{orientation}
+          4c_{ij}\gtrsim_* F_i s_j+(4/d) r_j s_i .
+\end{equation}
+For normal targets this follows by summing the cell bounds,
+using $a_i\ge s_i/d$ and replacing $r_{ji}$ by $r_j$
+at cost $o(G)$ by \eqref{quant}. The subtractions cost
+$o(G)$ since $g^2=o(G)$ and $\sum_{i\ne j} r_{ji}=o(G)$
+by \eqref{root}, \eqref{trim} and \eqref{scale}.
+For omitted targets and sources on the preliminary list
+use \eqref{root} in reverse, retaining the second term.
+The missing first terms total $o(G)$ since $F_i$ is bounded,
+the omissions have measure $o(1)$ per source, and there
+are $o(g)$ sources on the list.
+
+\section{Combining the two counts}
+
+Let
+\[
+     \lambda_3=\tfrac43,\qquad
+     \lambda_4=\tfrac76,\qquad
+     \lambda_5=\tfrac{16}{15},\qquad \lambda=\lambda_d.
+\]
+For regular parts
+\begin{equation}\label{weights}
+          F_i\ge\tfrac23 d_i,\qquad
+          F_i+(4/d)r_i\ge\lambda d_i.
+\end{equation}
+For the dummy values this is immediate. Otherwise use
+\eqref{newrank}. It suffices to check
+\[
+ \frac4{h_U^*} M_U\ge\tfrac23(p_U+z_U),\qquad
+ \left(\frac4{h_U^*}+\frac4d\right) M_U
+                              \ge\lambda(p_U+z_U).
+\]
+For $p_U=0$ use $M_U\ge z_U$. For $p_U=1$ use
+$M_U\ge(1+z_U)/2$. For $p_U\ge2$ use
+$M_U\ge(3+z_U)/4$.
+
+We claim
+\begin{equation}\label{weighted}
+              8c_{ij}\gtrsim_*\lambda(d_i s_j+d_j s_i).
+\end{equation}
+For two regular parts just add \eqref{orientation} in the
+two orientations and use \eqref{weights}. For regular $i$
+and large rank $j$ use twice \eqref{orientation}. Indeed
+$4/3\ge\lambda$ and $(8/d)r_j\ge\lambda(3d+q_j)$.
+
+For two large ranks we use two estimates. First add
+\eqref{root} in the two orientations and use \eqref{quant} to obtain
+\[
+         8c_{ij}\gtrsim_*(4/d)(r_i s_j+r_j s_i).
+\]
+Second, use components towards whole targets. Coarsen
+the partitions to $\min(q_i,q_{ij})$ groups on $i$ and
+$\min(q_j,q_{ji})$ groups on $j$. Products of groups on
+opposite sides give rectangles with disjoint nonzero
+reading sets by the definition of these components.
+By \eqref{kneser} and \eqref{quant},
+\[
+         8c_{ij}\gtrsim_*(8/d)(q_i s_j+q_j s_i).
+\]
+Indeed the total subtraction from the rectangles is
+$O((\sum_i q_i)^2)=O(g^2)=o(G)$. Averaging these two
+estimates suffices since
+\[
+       (2/d)r+(4/d)q\ge\lambda(3d+q)
+                        \quad(1\le q\le r,\ r>150).
+\]
+This proves \eqref{weighted} in every case.
+
+Now $\sum_i d_i=O(g)$ and
+$\sum_i d_i s_i\le O(g)\max_i s_i=o(G)$.
+Consequently
+\[
+    8C\ge\lambda t\sum_i d_i-o(G).
+\]
+Write $b'=4/3$ for $d=3$ and $b'=b_d$ for $d=4,5$.
+Using \eqref{bin}, \eqref{hard}, \eqref{scale} and
+\eqref{cost} gives
+\[
+ \left(\lambda\alpha-1\right)t\sum_i d_i+
+ \left(b'\alpha-1\right)W\le o(G).
+\]
+Both coefficients are positive and $\sum_i d_i\ge g$.
+The contradiction proves Theorem~\ref{main}.
+
+\begin{proof}[Proof of Corollary~\ref{joint}]
+Use the same prime, parameters and events as in
+\cite[Corollary 2]{coverage}. Add the individual violations
+used for \eqref{hard}. Their total probability is at most
+$2^{-k\log k}$ and each uses $O(k^2)$ independent inputs,
+taking independent keys per position for each order.
+Thus the increase in every old neighbour sum is $o(1)$.
+At each new event the dispersed prohibitions have smaller
+than inverse-polynomial probability sum per input to every
+fixed power. The remaining old families, including the
+event with large internal support, have total probability
+$o(1)$, by \cite[Section 9]{concentration} and
+\cite[Section 6]{coverage}. The product form of the local
+lemma with twice each nonnull probability therefore still
+applies.
+\end{proof}
+
+\paragraph{Scope.}
+The restriction to few parts is used both in sampling
+and in absorbing the number of rectangles for large ranks.
+At six directions the estimate for a moving cell with
+$p_U=z_U=1$ has no slack even at the full size $k$,
+and the argument for the first bound on $C+W$ would also
+need strengthening. The ordinary Ramsey problem remains open.
+
+\paragraph{Finite checks.}
+The accompanying program \texttt{check\_fivecells.py}
+tests rational quotients, rectangles in both partitions,
+the component assignment and the numerical inequalities.
+These checks are independent of the asymptotic proof.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{erdos}
+T. F. Bloom, \href{https://www.erdosproblems.com/1029}{Erd\H{o}s problem 1029}.
+\bibitem{projective}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/8ddecd0b4e9808f98ecf388f39dfe527634df60b/projective.pdf}{Projective norm colourings and Ramsey cliques},
+research manuscript (2026).
+\bibitem{concentration}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/8ddecd0b4e9808f98ecf388f39dfe527634df60b/concentration.pdf}{Concentration of monochromatic cliques in projective norm colourings},
+research manuscript (2026).
+\bibitem{kneser}
+M. DeVos,
+\href{https://arxiv.org/abs/1303.3539}{A short proof of
+Kneser's addition theorem for abelian groups} (2013).
+\bibitem{cells}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/652bdf5357a875d4553e4fa09eadcf968c080d03/cells.pdf}{Cliques using one direction per part in projective norm colourings},
+research manuscript (2026).
+\bibitem{twocells}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/2731720ce14ab8a98af05b719308bdd1a2a5cfc6/twocells.pdf}{Two directions per part in projective norm colourings},
+research manuscript (2026).
+\bibitem{coverage}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/7b949ca71b14af578cc6ac378347b23107e38f57/coverage.pdf}{The threshold for two directions in projective norm colourings},
+research manuscript (2026).
+\bibitem{threecells}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/c3ed03c3a856a7a5390db95ffb68bcd1483d8d7c/threecells.pdf}{Three directions in few parts in projective norm colourings},
+research manuscript (2026).
+\end{thebibliography}
+\end{document}
