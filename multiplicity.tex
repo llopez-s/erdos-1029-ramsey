@@ -1,0 +1,756 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Quadratic constructions for Ramsey multiplicity},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Quadratic constructions for Ramsey multiplicity}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\z}{\mathcal Z}
+\newcommand{\R}{\mathcal R}
+\newcommand{\bq}{\bar q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\e}{\varepsilon}
+\newcommand{\sig}{\operatorname{sgn}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries Quadratic constructions for Ramsey multiplicity\\
+\large A one-sided change of colour and its optimality}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $c_k$ be the two-colour Ramsey multiplicity constant of the
+complete graph on $k$ vertices. We prove that $c_k$ divided by
+the random-colouring value is less than $0.74976$ for every
+$k\ge6$ and less than $0.743032023$ for every $k\ge22$.
+We recolour a small proportion of the edges in one colour
+of a binary quadratic construction. For large $k$ the main
+contribution comes from matchings, and pairs of adjacent
+edges give the first correction. We determine the optimal
+limiting factor for nondegenerate quadratic forms in dimension
+at least $2k-o(k)$, allowing both an arbitrary independent
+graph added modulo two and a common stochastic rule applied
+independently to the edges. This limits a multiplicity approach
+to the diagonal Ramsey problem in this family.
+\end{abstract}
+
+\section{Statements}
+
+For a red-blue colouring of the edges of $K_N$ consider the
+fraction of $k$-subsets which are monochromatic. Its minimum
+is nondecreasing in $N$ by averaging, and the limit as
+$N\to\infty$ is denoted by $c_k$. Write
+\[
+  n=k-1,\qquad m=\binom k2,\qquad p_k=2^{1-m}.
+\]
+The expected fraction for independent fair edges is $p_k$.
+
+\begin{theorem}\label{bounds}
+We have
+\[
+ c_k/p_k<0.74976\quad(k\ge6),\qquad
+ c_k/p_k<0.743032023\quad(k\ge22).
+\]
+\end{theorem}
+
+Thomason \cite{tho} disproved the conjecture that random is
+optimal for $k\ge4$. For general bounds and constructions see
+\cite{jst,el,par,ef}. Tanaka's recent project \cite{tan} reports
+the factors $0.76962364$ for $k\ge6$ and $0.760438372$ for
+$k\ge64$, using the full binary quadratic space and sampling
+from a punctured neighbourhood. We use both sample spaces.
+There are stronger individual estimates for some small $k$.
+Weighted modifications have a history in this problem, including
+the results for small cliques discussed in \cite[Section 2.2]{ef}.
+We analyse a one-sided change at rate of order $k^{-2}$ for
+growing cliques and optimise over a larger family.
+
+\paragraph{Ramsey motivation.}
+R\"odl's question, as discussed in \cite{ef}, asks whether
+$c_k/p_k\to0$. A sufficiently rapid decrease would settle
+Erd\H{o}s problem 1029 \cite{erdos} affirmatively. Indeed
+\[
+ R(k,k)\ \ge\ (1-o(1))\frac{k}{e}\,2^{k/2}
+                  (p_k/c_k)^{1/(k-1)} .
+\]
+To see this, label $L$ vertices independently by random vertices
+of a much larger extremal colouring. Read the induced edge
+colours, using red whenever the two labels coincide. Each
+monochromaticity event has probability at most $c_k+o_N(1)$
+and depends on at most $k\binom{L-1}{k-1}$ other events, using
+intersection in a vertex. The local lemma \cite{lll} applies if
+$ec_k(1+kL^{k-1}/(k-1)!)<1$, taking $N$ large at fixed $k,L$.
+This gives the claim by Stirling's formula. Positivity of $c_k$
+follows by averaging at the Ramsey number. In particular a
+factor $\exp(-\omega(k))$ would suffice for the divergence
+question. Theorem~\ref{bounds} gives a constant factor. Both
+questions remain open.
+
+\paragraph{Model.}
+Take independent uniform labels $X_i\in\F^{2r}$ and a
+nondegenerate quadratic form $Q$ there. The initial bit at
+an edge is $Q(X_i+X_j)$, with zero red. Add modulo two any
+binary edge pattern $H$ independent of the labels. The pattern
+may be random with arbitrary dependence between its entries.
+Then apply the same binary transition matrix to each bit,
+independently, with fresh randomness. We call this the full
+space model. It includes forms of both signs. The sign of a
+nondegenerate form on $2r$ coordinates is the sign of the sum
+of $(-1)^Q$ over its inputs. A form of negative sign can be
+taken to be
+\begin{equation}\label{form}
+ Q(x,y)=\sum_{j=1}^r x_j y_j+x_1+y_1.
+\end{equation}
+All forms and ranks in the paper are over $\F$.
+
+Let $D_k$ be the probability of monochromaticity on $k$
+vertices in the specified model divided by $p_k$. All lower
+bounds on $D_k$ below apply already to a pattern on just
+those $k$ vertices. For upper bounds on $c_k/p_k$ we use a
+model defined for every $N$ in which this probability is the
+same on each $k$-subset. The first moment then gives
+$c_k/p_k\le D_k$.
+
+Define for integer $a$ and real $x\ge0$
+\begin{align}
+ b_j&=\prod_{\ell=1}^{\lfloor j/2\rfloor}(1-4^{-\ell})^{-1},
+ & Z(a)&=\sum_{j\ge0}(-1)^j b_j 2^{-aj-\binom j2},\label{Z}\\
+ F(x)&=\frac12\left(e^{-x}+\sum_{j\ge0}\frac{x^j}{j!}Z(j)\right),
+ & \gamma&=\min_{x\ge0}F(x).\label{F}
+\end{align}
+The unique minimiser $x_*$ and the minimum satisfy
+\begin{equation}\label{numbers}
+ .19706258<x_*<.19706259,\qquad
+ .7430320220<\gamma<.7430320221.
+\end{equation}
+
+\begin{theorem}\label{sharp}
+In the full space model the following bounds hold as $k\to\infty$.
+\begin{enumerate}
+\item If $r-n/2\to\infty$, then $\liminf D_k\ge Z(0)>.52087$.
+If $r-3n/4\to\infty$, then $\liminf D_k\ge\sqrt{Z(0)}$.
+\item If $(n-r)_+=o(n)$, then $\liminf D_k\ge\gamma$.
+\item Among all $r\ge n$, for all sufficiently large $k$ the
+minimum is attained with $r=n$, the form \eqref{form}, $H=0$,
+and changing blue to red with probability $x_k/m$, leaving
+red unchanged. Here $x_k\to x_*$. The minimum is
+\[
+  \gamma-\frac{\beta}{k}+O(k^{-2}),\qquad
+  \beta=x_*^2\sum_{j\ge0}\frac{x_*^j}{j!}
+                   \big(Z(j+2)-Z(j+1)\big)>.00629 .
+\]
+\end{enumerate}
+\end{theorem}
+The lower bounds do not restrict general colourings or the
+use of nonuniformly distributed labels. In particular, we will
+use a different distribution for $k=11,12$ in Theorem~\ref{bounds}.
+
+\section{Quadratic forms as edge patterns}
+
+For a quadratic form $q$ on $t$ variables let $B_q$ be its polar
+form $q(v+w)+q(v)+q(w)$. Write $2a$ for the rank of $B_q$ and
+$\eta$ for the sign of $\sum_v(-1)^{q(v)}$, allowing zero.
+A symplectic basis modulo the radical decomposes $q$ into $a$
+planes and a linear form on the radical. A plane is equivalent
+to $uv$ or $uv+u+v$, by choosing a singular nonzero basis vector
+if one exists and then adjusting its partner. These planes have
+character sums $2$ and $-2$, respectively. Thus $\eta=0$ exactly
+when the linear form on the radical is nonzero. Otherwise
+$\EE_v(-1)^{q(v)}=\eta 2^{-a}$. Two negative planes can be
+replaced by two positive ones. Indeed their sum contains a
+nonzero singular vector by taking one nonzero vector in each
+plane, so one can split off a positive plane and the other
+one has positive sign too. These observations give all
+classification facts used below.
+
+For a nondegenerate form $Q$ of sign $\e$ on $2r$ coordinates
+put
+\begin{equation}\label{weight}
+ W_{\e,r,t}(q)=2^{\binom{t+1}2}\PP\{Q\circ L=q\},
+\end{equation}
+where $L$ is a uniform linear map from $\F^t$ to $\F^{2r}$,
+not required to be injective. The weight depends on $q$ only
+through $t,a,\eta$. We also use $(a,\eta)$ in place of $q$ in
+this notation.
+
+For an edge pattern $J$ on $[k]$ put
+\[
+ q_J(v)=\sum_{ij\in J} v_i v_j
+ \quad\text{on}\quad E=\{v\in\F^k:\ \textstyle\sum_i v_i=0\}.
+\]
+Edges are unordered and counted once. These patterns give
+exactly all quadratic forms on the $n$-dimensional space $E$,
+since the values on the vectors $e_i+e_j$ recover the pattern
+and the cardinalities agree. The map $v\mapsto\sum_i v_i X_i$
+on $E$ is uniform, as is seen on the basis $e_i+e_k$, $i<k$.
+Write $W(J)=W_{\e,r,n}(q_J)$. Thus $2^{-m}W(J)$ is the
+probability of exactly $J$ as the set of blue edges before
+adding $H$. Complementing $J$ adds a form whose polar matrix
+on this basis has ones off the diagonal and zeros on it.
+In particular
+\begin{equation}\label{complement}
+  \rk B_{q_J}+\rk B_{q_{\bar J}}\ge n-1 .
+\end{equation}
+
+We may take $H$ deterministic for a lower bound, by averaging.
+Furthermore we may restrict to a one-sided change with some
+probability $p$. In fact after a possible exchange of output
+colours write $u$ for the probability of changing blue to red,
+$v$ for the reverse, with $u\ge v$. If $u+v>1$, complement
+the input (add the complete graph to $H$), replacing the two
+probabilities by $1-v,1-u$. For $u+v\le1$ first add independent
+bits of mean $v/(1-u+v)$ to $H$, then change blue to red with
+probability $p=u-v$. If $p=1$ the first step is unnecessary.
+Condition on all additions to $H$. We have reduced the problem
+to minimising
+\begin{equation}\label{tilt}
+ D_k(H,p)=\frac12\left((1-p)^m W(\bar H)
+           +\sum_{J\subseteq E(K_k)} p^{|J|}W(H\triangle J)\right).
+\end{equation}
+The first term comes from an all-blue graph and the second
+from changing every remaining blue edge to red.
+
+\section{Fourier estimates}
+
+We prove the estimates needed both for the optimisation and
+for the finite error terms. In the pairing of a symmetric
+$t$ by $t$ matrix $A$ with a quadratic form, count each
+off-diagonal coefficient just once. Specifically,
+\[
+ [A,q]=\sum_i A_{ii}q(e_i)+\sum_{i<j}A_{ij}B_q(e_i,e_j).
+\]
+Fourier inversion on the additive group of forms gives
+\begin{equation}\label{Fourier}
+ W_{\e,r,t}(q)=\sum_{A\in\Sym_t}(\e 2^{-r})^{\rk A}(-1)^{[A,q]}.
+\end{equation}
+For a positive plane the required expectation is that of
+$(-1)^{x^\top A y}$ on two independent uniform vectors, namely
+$2^{-\rk A}$. For a negative plane include the diagonal terms
+$\sum_i A_{ii}(x_i+y_i)$. A change of basis by congruence
+is valid since the diagonal of $P^\top A P$ is $P^\top
+\operatorname{diag}(A)$ in characteristic two. Split off
+one-dimensional blocks $(1)$ until the remaining symmetric
+bilinear form is alternating, then split off hyperbolic planes
+and zeros. Each $(1)$ contributes a minus sign, and the
+alternating blocks have even rank. This proves \eqref{Fourier}.
+
+There are
+\begin{equation}\label{number}
+ 2^{tj-\binom j2} b_j\prod_{i=0}^{j-1}(1-2^{i-t})
+\end{equation}
+symmetric $t$ by $t$ matrices of rank $j\le t$. Indeed the
+fraction of symmetric $j$ by $j$ matrices that are nonsingular
+is
+\[
+ d_j=\prod_{\ell=1}^{\lceil j/2\rceil}(1-2^{1-2\ell}).
+\]
+Conditioning on the first diagonal and the rest of the first
+row gives $d_j=(d_{j-1}+(1-2^{1-j})d_{j-2})/2$ for $j\ge2$,
+with $d_0=1,d_1=1/2$. When the diagonal vanishes and the
+row is nonzero use a basis of the remaining coordinates
+making its tail $(1,0,\ldots,0)$ and eliminate a nonsingular
+two by two block. In either elimination the remaining block
+is uniform symmetric by translation. The recurrence gives
+the stated product. Write a rank-$j$ matrix as $X D X^\top$
+where $X$ is a basis matrix for its image and $D$ is
+nonsingular symmetric. Each choice of basis gives one such
+description. Thus the count is
+\[
+ \frac{\prod_{i<j}(2^t-2^i)}{\prod_{i<j}(2^j-2^i)}
+                   2^{\binom{j+1}2}d_j
+\]
+with indices starting at zero, giving \eqref{number}.
+
+We use the elementary estimates
+\begin{equation}\label{sums}
+ b_j\le3/2,\qquad
+ \sum_{j\ge0} b_j 2^{-\binom j2}<2.86,\qquad
+ \sum_{j\ge0}(2^j-1)b_j 2^{-\binom j2}<5 .
+\end{equation}
+The first follows from $\prod(1-4^{-\ell})\ge1-\sum4^{-\ell}$.
+Sum through $j=6$ and use the first bound and a geometric tail
+for the other two. Thus $W_{\e,r,t}(q)<2.86$ for $r\ge t$.
+
+For $r=t=n$ we also have
+\begin{align}
+ |W_{-,n,n}(q)-Z(a)|&\le5\cdot2^{-n} &&(\eta=+1),\label{match}\\
+ |W_{\e,n,n}(q)-1|&\le2\cdot2^{-a}+5\cdot2^{-n}
+                         &&(\text{all signs}).\label{high}
+\end{align}
+In the rank-$j$ term average $(-1)^{[X D X^\top,q]}$
+over nonsingular symmetric $D$ and over independent uniform
+columns of $X$, with the indicator of full column rank. This
+indicator accounts for the product in \eqref{number}. Dropping
+it costs at most $(2^j-1)2^{-n}$ in the expectation by testing
+all nonzero dependencies. This bound works even for $j>n$,
+when the original term is zero. For unrestricted $X$, split
+$D$ by congruence as above. A singleton gives expectation
+$\eta 2^{-a}$ and a hyperbolic plane gives $2^{-2a}$ by
+averaging $(-1)^{B_q(u,v)}$. The expectation therefore has
+absolute value at most $2^{-aj}$, with equality and positive
+sign when $\eta=+1$. Use \eqref{sums}, noting that the terms
+with $j\ge1$ in the middle sum total less than two.
+
+\section{Exact weights and their lower bounds}
+
+Write $U_{\e,h}(t)=W_{\e,h,t}(0)$, with $U_{\e,h}(0)=1$.
+For $h\ge1$ conditioning on the first vector gives
+\begin{equation}\label{U}
+ U_{\e,h}(t)=2^{t-2h} U_{\e,h}(t-1)
+ +(1-\e 2^{-h})(1+\e 2^{1-h})U_{\e,h-1}(t-1)\quad(t>0).
+\end{equation}
+The zero vector gives the first term. There are
+$2^{2h-1}(1+\e 2^{-h})-1$ nonzero singular vectors. The
+quotient of the perpendicular space of any such vector by
+its span has sign $\e$ and dimension $2h-2$, by splitting
+off a positive plane. This gives the second term. Omit a
+term with zero coefficient, and take $U_{+,0}(t)=2^{\binom{t+1}2}$.
+
+For use with a nonzero linear form, let $I_h(t)$ be the
+probability of pairwise orthogonality of $t$ random vectors
+in a nondegenerate alternating space of dimension $2h$,
+multiplied by $2^{\binom t2}$. The same conditioning gives
+\begin{equation}\label{I}
+ I_h(t)=2^{t-1-2h}I_h(t-1)+(1-4^{-h})I_{h-1}(t-1),
+ \quad I_h(0)=1,\quad I_0(t)=2^{\binom t2}
+\end{equation}
+for $h,t>0$ in the recurrence. We have $I_h(t)\ge1$ since
+each preceding vector imposes at most one linear equation.
+
+Let $q$ have $n$ variables, polar rank $2a$ and sign $\eta$.
+Put $h=r-a$ and $t=n-2a$. For $h\ge1$ we have
+\begin{equation}\label{Wformula}
+ W_{\e,r,n}(q)=
+ \frac{\prod_{i=h+1}^r (1-4^{-i})}{1+\e 2^{-r}}
+ \begin{cases}
+ (1+\e\eta 2^{-h})U_{\e\eta,h}(t),&\eta=\pm1,\\
+ (1-4^{-h})I_{h-1}(t-1),&\eta=0.
+ \end{cases}
+\end{equation}
+To verify the first line, prescribe the nondegenerate planes
+first. In ambient dimension $2u$ of sign $s$, prescribing a
+plane of sign $b$ gives the normalised factor
+\[
+ (1-s2^{-u})(1+bs2^{1-u})=
+ (1-4^{-u})\frac{1+bs2^{1-u}}{1+s2^{-u}} .
+\]
+For a positive plane the first vector is nonzero singular and
+the second is singular with polar pairing one. Addition of the
+first vector toggles the second value on this hyperplane.
+For a negative plane the first vector has value one and the
+second must have value one and polar pairing one. If $x$
+is the first vector, then
+$\EE_y(-1)^{Q(y)+B_Q(x,y)}=-s2^{-u}$, by translation.
+This gives the displayed factor. Subsequent vectors are
+restricted to the perpendicular space, paying exactly the
+random benchmark for the polar pairings. Its sign is $bs$.
+The ratios telescope. When $\eta=0$ we can use positive
+planes by adjusting basis vectors with a radical vector of
+value one. In the remaining space prescribe this nonsingular
+vector first. Its normalised factor is $1-\e 2^{-h}$. In its
+perpendicular space each coset modulo its span has exactly
+one singular representative. The remaining polar conditions
+are therefore those in \eqref{I} on the quotient. This gives
+the second line.
+
+For the asymptotic estimates we will use
+\begin{align}
+ .52087674&< Z(0)<.52087675,\qquad
+ .64717<Z(1),Z(-1)<.64718,\label{zz}\\
+ Z(a)&\text{ is strictly increasing to one on the nonnegative
+ integers},\nonumber\\
+ Z(a)&\ge 2 Z(-1)\qquad(a\le-2).\nonumber
+\end{align}
+The numerical intervals follow from \eqref{Z} through $j=14$
+and a geometric bound on the tail. For $a\ge1$ the difference
+$Z(a+1)-Z(a)$ is an alternating series starting with positive
+term, with strictly decreasing absolute terms. In fact the
+second-to-first ratio is $2^{-a}$ and the later ratios are
+smaller. For the last line observe from \eqref{Fourier} and
+\eqref{number} that
+\begin{equation}\label{zlim}
+   U_{-,h}(h-a)\longrightarrow Z(a)
+\end{equation}
+for fixed integral $a$, by dominated convergence. Given $t$
+singular pairwise orthogonal vectors in a space of sign $-1$,
+their span has dimension $l\le h-1$, by splitting off $l$
+positive planes. The normalised probability of extending the
+list by one more such vector is
+\[
+ 2^{t-l}(1-2^{-(h-l)})\ge2^{t-h}.
+\]
+Indeed the form on the perpendicular space modulo the span
+has dimension $2(h-l)$ and sign $-1$. Use $t\ge h+1$ and
+\eqref{zlim}. This proves \eqref{zz}.
+
+Here is a useful uniform consequence. For $r-n/2\to\infty$ put
+$u=h-t=r-n+a$. The leading product in \eqref{Wformula} is
+$1+o(1)$ uniformly, since $h\ge r-n/2$. For the second line of
+\eqref{Wformula}, or for $\e\eta=+1$, the weight is at least
+$1-o(1)$ by \eqref{I} and \eqref{Fourier}. In the other case
+the factor $U_{-,h}(t)$ has limit $Z(u)$ if $u$ is fixed, tends
+to one if $u\to+\infty$ by \eqref{Fourier}--\eqref{sums}, and
+diverges if $u\to-\infty$ by the extension estimate. Consequently
+\begin{equation}\label{floor}
+ W_{\e,r,n}(q)\ge
+ \begin{cases}
+ 1-o(1),&u\to+\infty,\\
+ .64717-o(1),&u\ne0,\\
+ Z(0)-o(1),&\text{always}.
+ \end{cases}
+\end{equation}
+Here the estimates apply to arbitrary sequences of forms,
+passing to subsequences for the integer $u$ when necessary.
+For each fixed integer $u$ the weight is at least
+$\min(1,Z(u))-o(1)$.
+
+\section{Optimising the full space model}
+
+First, $F$ is strictly convex, $2F'(0)=Z(1)-1<0$ and $F'$ is
+eventually positive. This proves existence and uniqueness in
+\eqref{numbers}. Here are reproducible instructions to certify
+the decimals. Use $j=0,\ldots,14$ in \eqref{Z} for nonnegative
+arguments, with absolute error below $10^{-28}$. In the
+series for $e^{-x}$, $2F$, $2F'$ and $\beta$ truncate the
+outer sums after index 14, using $Z(j+1)$ for the derivative
+of the positive series. For $0\le x\le.2$ all errors are below
+$10^{-19}$. Indeed each individual series has tail majorised
+by $\sum_{j\ge15}x^j/j!$ with ratio at most $.2/16$.
+At the two
+rational endpoints in \eqref{numbers}, $F'$ is respectively
+negative and positive. Bound the minimum above by the value
+at the left endpoint and below by its tangent evaluated at
+the right endpoint. For $\beta$ use the left endpoint in
+the positive series and in the prefactor. The results are
+\eqref{numbers} and $.0062903<\beta<.0062904$, with the
+right endpoint used for the latter upper bound.
+
+\begin{proof}[Proof of Theorem~\ref{sharp}, lower bounds]
+Use the reduction \eqref{tilt}. We may restrict to sequences
+with bounded $D_k(H,p)$. By \eqref{floor} this forces $mp$
+bounded, since the total multiplier of the second term inside
+the parentheses in \eqref{tilt} is $(1+p)^m$. Pass to a
+subsequence with $mp\to x\ge0$. The two total multipliers tend
+to $e^{-x},e^x$. This gives the first lower bound by their
+arithmetic mean. For $r-3n/4\to\infty$ at least one of $H,\bar H$
+has half-rank at least $(n-1)/4$ by \eqref{complement}. For
+this pattern $u\to+\infty$, still true after toggling any fixed
+number $j$ of edges, since each changes the rank by at most two.
+The total weight at level $j$ in the second multiplier tends
+to $x^j/j!$. Thus either the blue term or the red term has
+asymptotic lower factor one in place of $Z(0)$. Here and below,
+for the red term keep any fixed number of levels and then
+let that number tend to infinity. The geometric mean gives
+the bound $\sqrt{Z(0)}$.
+
+Now suppose $(n-r)_+=o(n)$. If $u=r-n+a\to+\infty$ for $H$
+itself, we obtain the lower bound $(e^x+Z(0)e^{-x})/2\ge
+(1+Z(0))/2>\gamma$. Otherwise pass to a subsequence on which
+$u$ is bounded above. Then $a=o(n)$ and $\bar H$ gives a
+factor at least $1-o(1)$.
+
+For fixed $j$, let $J$ be a uniform $j$-set of edges.
+With probability $1-o(1)$ it is a matching and its $2j$
+endpoint coordinate functionals on $E$ are independent
+modulo the image of $B_{q_H}$ in $E^*$. Indeed the $k$
+coordinate functionals have just one dependency, their sum,
+so a subspace of dimension $2a+2j=o(k)$ contains at most
+$2a+2j$ of them. Expose successive distinct endpoints.
+On this event the new half-rank is exactly $a+j$.
+The polar matrix on $E$ is a sum of the old one and $j$
+hyperbolic blocks on the new independent functionals.
+To see the rank addition, use a basis of the old image,
+extend by these functionals, and complete to a basis of $E^*$.
+
+If $u=0$, \eqref{floor} and the fixed-$u$ observation after it
+give the lower bound $F(x)$. For $u\ne0$, even just improving
+the $j=0$ term in the general bound gives
+\[
+  \liminf D_k(H,p)\ \ge\
+   \frac{e^{-x}+Z(0)e^x+.64717-Z(0)}{2}
+   \ \ge\ \sqrt{Z(0)}+\frac{.64717-Z(0)}{2}>\gamma .
+\]
+This covers all subsequences.
+
+In particular for $r\ge n$, if $D_k(H,p)\to\gamma$ then
+$r=n$, $a=0$ eventually. At $a=0$ a
+nonzero linear form or $\e=+1$ gives at least $1-o(1)$ at
+level zero, again too large. Thus $\e=-1$ and $q_H=0$,
+i.e.\ $H=0$, eventually, and $mp\to x_*$ by strict
+convexity. This assertion concerns the deterministic
+representatives in \eqref{tilt}.
+\end{proof}
+
+\subsection{The first correction}
+
+Take $r=n$, $\e=-1$, $H=0$, and $p=x/m$. For any fixed $j$
+a matching with $j$ edges and at least one isolated vertex
+gives a form with parameters $(j,1)$. The isolated vertex
+absorbs the parity constraint on $E$, so one gets $j$
+positive planes and zeros. This already gives the limiting
+value $F(x)$ from \eqref{match}, \eqref{high} and the bound
+$W<2.86$ for the tails. The first correction comes from a
+single pair of incident edges.
+
+In detail, for $0\le j\le k^{1/4}$, a uniform $j$-edge graph has
+exactly one pair of incident edges with probability
+\[
+ 2j(j-1)/k+O((1+j)^4/k^2)
+\]
+and two or more such pairs with probability $O((1+j)^4/k^2)$.
+The expected count is $\binom j2\,2(k-2)/(m-1)$. Its second
+factorial moment is $O(j^4/k^2)$, since two specified incidence
+requirements have probability $O(k^{-2})$ even if they involve
+a common edge, by exposing that edge first. A single such
+pair gives parameters $(j-1,1)$, as $uv+uw=u(v+w)$.
+Using \eqref{match} and $\binom mj m^{-j}=(1+O(j^2/m))/j!$
+in \eqref{tilt} now gives, on any bounded interval of $x\ge0$,
+\begin{equation}\label{correct}
+ D_k(0,x/m)=F(x)-\frac{x^2}{k}
+    \sum_{j\ge0}\frac{x^j}{j!}(Z(j+2)-Z(j+1))+O(k^{-2}).
+\end{equation}
+The blue weight is $1+O(2^{-\lfloor n/2\rfloor})$ by
+\eqref{high}. The tails past $k^{1/4}$ are $o(k^{-2})$,
+by factorial decay. These estimates apply also after one
+derivative in $x$, since the terms $x^j/j!$ then give
+$x^{j-1}/(j-1)!$ and the differentiated blue factor converges
+with error $O(1/m)$ on bounded intervals.
+
+It follows that the minimum over $p$ in this construction is
+attained at $x_k=mp=x_*+O(1/k)$. Indeed the lower bound argument
+confines minimisers to a neighbourhood of $x_*$ and there
+$F''$ is bounded below by a positive constant. Use the
+derivative of \eqref{correct}. Substituting gives the expansion
+in Theorem~\ref{sharp}. If any other deterministic representatives
+with $r\ge n$ did better for arbitrarily large $k$, they would
+have limiting value $\gamma$, contradicting the necessary
+conditions just proved. Mixtures cannot do better. This
+completes Theorem~\ref{sharp}.
+
+\section{Uniform bounds for finite cliques}
+
+\subsection{The range \texorpdfstring{$k\ge40$}{k at least 40}}
+
+Use \eqref{tilt} with $r=n$, $\e=-1$, $H=0$, $p=x/m$
+and $x=x_*$. For an acyclic $J$ with an isolated vertex,
+write its form in a bipartition as $y^\top Mz$, absorbing
+the parity constraint at the isolate. This splits into at
+most $|J|$ positive planes and zeros, by row and column
+operations since $M$ has only $|J|$ ones. Therefore
+\[
+  W(J)\le Z(|J|)+5\cdot 2^{-n}
+\]
+by \eqref{match} and monotonicity. For all other graphs use
+$W(J)<3$. The sum of $p^{|J|}$ over graphs containing a cycle
+is at most
+\[
+ (1+p)^m\sum_{l\ge3}\frac{(kp)^l}{2l}
+ \le e^x\frac{(kp)^3}{6(1-kp)}.
+\]
+This follows by specifying a cycle. The sum for no isolated
+vertex is bounded by $\sum_{j\ge k/2}x^j/j!$.
+
+Bounding every binomial term $\binom mj p^j$ by $x^j/j!$,
+but keeping the exact value for $j=2$, now gives
+\begin{align*}
+ 2D_k(0,p)-2F(x)
+ \ \le\ &-\frac{x^2 Z(2)}{2m}
+   + 2\cdot 2^{-\lfloor n/2\rfloor}+5(1+e^x)2^{-n}\\
+ &+3e^x\frac{(kp)^3}{6(1-kp)}
+            +3\sum_{j\ge k/2}x^j/j! .
+\end{align*}
+Here we used \eqref{high} on the blue term.
+The saving exceeds $.019/k^2$ by \eqref{zz} and
+\eqref{numbers}. The two terms with powers of two total
+less than $.007/k^2$, by checking $40,41$ and increasing
+$k$ in steps of two. The last line is below $.05/k^3$
+since $kp<.41/k$, $e^x<1.23$ and the factorial tail times
+three is less than $.001/k^3$, again starting at $40,41$
+and increasing $k$ by two. Thus $D_k(0,p)<\gamma$ in
+this range.
+
+\subsection{Two sampling rules for \texorpdfstring{$6\le k\le39$}{k from 6 to 39}}
+
+In the full space use $r=k-1,\e=-1,H=0$, $x=197/1000$.
+Only for $k=11,12$ instead take $r=k,\e=-1,H=0$,
+$x=214/1000$ and use independent labels uniform on the
+nonzero singular vectors. Always change blue to red with
+probability $p=x/m$. Formula \eqref{tilt} holds for either
+rule with $W(J)$ defined as $2^m$ times the original pattern
+probability.
+
+For the second rule use
+\[
+ q_J^*(v)=\sum_{ij\in J} v_i v_j\qquad (v\in\F^k)
+\]
+without the parity constraint. Prescribe zero diagonal
+values $Q(X_i)$, so the pair colours are exactly the polar
+pairings. If $J$ has $z$ isolated vertices, put
+\[
+ C(a,\eta,z)=
+ \frac{\displaystyle\sum_{l=0}^z(-1)^l\binom zl
+    2^{-kl-\binom l2}W_{-,k,k-l}(a,\eta)}
+      {(1-2^{-k}-2^{1-2k})^k}.
+\]
+Then $W(J)=C(a,\eta,z)$ with parameters of $q_J^*$.
+Indeed only isolated vertices can have zero labels.
+Use inclusion-exclusion, paying $2^{-2kl}$ for $l$ zero
+labels and replacing $\binom{k+1}2$ by $\binom{k-l+1}2$ in
+the normalisation. Removing the corresponding zero rows
+does not change $a,\eta$. The denominator pays for the
+conditioning, relative to probability $2^{-k}$.
+Dropping the nonzero requirement in the numerator bounds
+$W(J)$ by $2.86/(1-2^{-k}-2^{1-2k})^k<3$ here.
+
+For the complete graph define its weight $B$ as follows,
+using \eqref{Wformula}. In the full space use
+$W_{-,k-1,k-1}(a,\eta)$ with $a=\lfloor n/2\rfloor$
+and $\eta$ given by row one of the following table, indexed
+by $n\bmod 8$. In the second rule use $C(\lfloor k/2\rfloor,
+\eta,0)$ and row two indexed by $k\bmod8$.
+\[
+ \begin{array}{c|rrrrrrrr}
+  &0&1&2&3&4&5&6&7\\\hline
+  \text{full}&1&0&-1&-1&-1&0&1&1\\
+  \text{singular}&1&1&1&0&-1&-1&-1&0
+ \end{array}
+\]
+Indeed the form at a vector of weight $w$ in the basis used
+is respectively $\binom{w+1}2$ or $\binom w2$ modulo two.
+The character sums follow by adding or subtracting the
+imaginary part of $(1+\mathrm i)^n$ or $(1+\mathrm i)^k$
+from the real part. Both polar matrices have all ones off
+the diagonal.
+
+\subsection{A short rational certificate}
+
+Let $A_j$ be the sum of $W(J)$ over graphs with $j$ edges.
+Use the following table through $j_0=3$ for $k\ge7$ and
+through $j_0=2$ for $k=6$. Each line contributes the number
+in the fourth column times the appropriate weight. For $v$
+nonisolated vertices the weight is $W_{-,k-1,k-1}(a,\eta)$
+in the full space or $C(a,\eta,k-v)$ in the second rule.
+\[
+\begin{array}{cccrl}
+\toprule
+ j&v&(a,\eta)&\text{number}&\text{nonisolated graph}\\
+\midrule
+ 0&0&(0,1)&1&\text{empty}\\
+ 1&2&(1,1)&m&K_2\\
+ 2&3&(1,1)&3\binom k3&P_3\\
+ 2&4&(2,1)&3\binom k4&2K_2\\
+ 3&3&(1,0)&\binom k3&K_3\\
+ 3&4&(1,1)&4\binom k4&K_{1,3}\\
+ 3&4&(2,1)&12\binom k4&P_4\\
+ 3&5&(2,1)&30\binom k5&P_3+K_2\\
+ 3&6&(3,1)&15\binom k6&3K_2\\
+\bottomrule
+\end{array}
+\]
+All graphs in use have an isolate. The forests give the
+indicated ranks by the bipartition calculation. On a
+triangle the all-ones vector on its three positions lies
+in the radical with value one. The counts come from choosing
+the $v$ vertices and labelling the indicated graph, up to
+its automorphisms.
+
+Using $W<3$ on the tail, the rational upper bound is
+\begin{equation}\label{certificate}
+ \frac12\left((1-p)^m B+
+   \sum_{j=0}^{j_0}p^j A_j+
+   3\left((1+p)^m-\sum_{j=0}^{j_0}\binom mj p^j\right)\right).
+\end{equation}
+For reproducibility the table shows the largest value in
+each range rounded \emph{up} to eight decimal places.
+It uses only \eqref{U}, \eqref{I}, \eqref{Wformula}, the
+two preceding tables and \eqref{certificate}.
+\[
+\begin{array}{crr}
+ \toprule
+ k&\text{maximising }k&\text{upper bound}\\\midrule
+ 6\text{--}10&6&.74451164\\
+ 11\text{--}12&12&.74975751\\
+ 13\text{--}21&13&.74890239\\
+ 22\text{--}39&39&.74291956\\
+ \bottomrule
+\end{array}
+\]
+Together with the large-clique estimate this proves
+Theorem~\ref{bounds}.
+
+\section{Scope and verification}
+
+The deterministic bounds in \eqref{tilt} hold even for
+patterns on $k$ vertices which need not arise with high
+probability from sampling a much larger graph. The matching
+calculation uses uniformity of the change probability over
+all edges. In particular it leaves open rules depending on
+the actual labels or specific pairs of vertices.
+The accompanying Python code checks the certificate using
+fractions, verifies the series enclosures and compares the
+quadratic-form calculations with direct counts in small
+spaces.
+
+Lidia L\'opez Sanz directed the project. OpenAI Codex (GPT-6)
+developed and wrote the mathematics and code. No formal
+verification of these new results, human peer review or
+priority determination is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems
+in graph theory, \emph{Quaestiones Mathematicae}
+\textbf{16} (1993), 333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{lll}
+P. Erd\H{o}s and L. Lov\'asz, Problems and results on
+3-chromatic hypergraphs and some related questions,
+\emph{Infinite and Finite Sets}, Colloq. Math. Soc. J. Bolyai
+\textbf{10} (1975), 609--627.
+\bibitem{ef}
+C. Even-Zohar and N. Feinstein,
+\href{https://arxiv.org/abs/2612.16697}{Improved constructions
+for Ramsey multiplicities}, arXiv:2612.16697 (2026).
+\bibitem{el}
+C. Even-Zohar and N. Linial,
+\href{https://arxiv.org/abs/1312.1205}{A note on the
+inducibility of 4-vertex graphs},
+\emph{Graphs Combin.} \textbf{31} (2015), 1367--1380.
+\bibitem{jst}
+C. Jagger, P. \v{S}\v{t}ov\'{\i}\v{c}ek and A. Thomason,
+\href{https://doi.org/10.1007/BF01300130}{Multiplicities of
+subgraphs}, \emph{Combinatorica} \textbf{16} (1996), 123--141.
+\bibitem{par}
+O. Parczyk, S. Pokutta, C. Spiegel and T. Szab\'o,
+\href{https://doi.org/10.1007/s10208-024-09675-6}{New Ramsey
+multiplicity bounds and search heuristics},
+\emph{Found. Comput. Math.} \textbf{25} (2025), 1777--1814.
+\bibitem{tan}
+T. Tanaka, Uniform upper bound $c_t<0.76962364\cdot 2^{1-\binom t2}$
+on the Ramsey multiplicity of cliques ($t\ge6$),
+\href{https://github.com/truth-mines/ramsey-multiplicity-uniform-bound/tree/1830dbdd72c33f1551ae7f03af4447d3f0cba784}{research repository},
+\href{https://isitsolved.com/journal/2612.01480/uniform-upper-bound-ct-0-76962364-2-1-choose-t-2-on-the}{iis:2612.01480} (2026).
+\bibitem{tho}
+A. Thomason, \href{https://doi.org/10.1112/jlms/s2-39.2.246}{A
+disproof of a conjecture of Erd\H{o}s in Ramsey theory},
+\emph{J. London Math. Soc.} (2) \textbf{39} (1989), 246--255.
+\end{thebibliography}
+\end{document}

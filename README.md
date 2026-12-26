@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Thirteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Fourteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -25,6 +25,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Dispersed cliques | An improved logarithmic term with simultaneous exclusion in two ranges of occupied parts | [PDF](dispersed.pdf) · [TeX](dispersed.tex) |
 | Full binary rank | Sublinear rank at Spencer's leading term and a tradeoff between rank and order | [PDF](globalrank.pdf) · [TeX](globalrank.tex) |
 | Alternating and symmetric groups | A grid obstruction with arbitrary interiors and sharp bounds on two product criteria after merging events | [PDF](alternating.pdf) · [TeX](alternating.tex) |
+| Ramsey multiplicity | A factor below 0.75 for all clique sizes at least six and an optimal limit within a quadratic family | [PDF](multiplicity.pdf) · [TeX](multiplicity.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -405,6 +406,30 @@ Run `python -I -B check_alternating.py` from the repository root. The [code](che
 | Commutators, triples, intervals, grid exchanges | 9,378 commutators, 1,024 systems of triples, 32,768 colourings, 256 ordered pairs |
 | Natural and quotient actions | 128 prescribed supports, 112,112 supports counted over 32 rules, 315 transversal checks and 45 mixed supports |
 
+## 14. Multiplicity and quadratic forms
+
+The [fourteenth paper](multiplicity.pdf) studies the least limiting proportion $c_k$ of monochromatic copies of $K_k$. Relative to the probability $p_k=2^{1-\binom{k}{2}}$ under independent fair edges we obtain
+
+$$
+ \frac{c_k}{p_k}<0.74976\quad(k\ge6),\qquad
+ \frac{c_k}{p_k}<0.743032023\quad(k\ge22).
+$$
+
+For large $k$, start with a quadratic form of negative sign in $2(k-1)$ binary coordinates, evaluated at the sum of two independent uniform labels. Independently recolour each blue edge red with probability $x/\binom{k}{2}$ for $x$ near $0.19706258$. Matchings give the limit and a pair of edges with a common vertex gives the leading correction. At $k=11,12$ we use nonzero singular labels in two more coordinates.
+
+In the uniform full space of dimension at least $2(k-1)$ we find the optimal factor for large $k$ up to an error of order $1/k^2$. It equals $\gamma-\beta/k+O(1/k^2)$ with $\gamma$ between $0.7430320220$ and $0.7430320221$, and $\beta$ between $0.0062903$ and $0.0062904$. The optimisation allows either sign, any independent graph added modulo two, and a common stochastic rule applied independently to each resulting edge. Achieving a factor $\exp(-\omega(k))$ in general would imply the divergence in problem 1029. Even the question of Rödl about decay to zero remains open.
+
+### Checking the fourteenth paper
+
+Run `python -I -B check_multiplicity.py` from the repository root. The [code](check_multiplicity.py) uses the Python standard library. Build with `tectonic multiplicity.tex`.
+
+| Check | Expected output |
+| --- | --- |
+| Rational certificate for sizes 6 through 39 | Peaks at 6, 12, 13 and 39 in the four ranges of Section 6 |
+| Series and large cliques | Rational bounds on the minimiser, minimum, leading correction and tails |
+| Sparse patterns and direct comparisons | 10,732 pattern checks, 234,219,425 ordered label quadruples counted in groups |
+| Binary transitions | 1,600 combinations of graph and probabilities |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The thirteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The fourteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
