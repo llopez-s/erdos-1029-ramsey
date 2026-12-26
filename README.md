@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Twenty-nine manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Thirty manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -41,6 +41,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Symplectic products | A Poisson law and a sharp gap before the first positive number of repeated parts | [PDF](symplectic.pdf) · [TeX](symplectic.tex) |
 | Largest symplectic cliques | A sharp profile for the maximum size at a given number of parts, with stability | [PDF](maximum.pdf) · [TeX](maximum.tex) |
 | Deleting vertices | A transition from quadratic to linear clique size at the square root of the part size | [PDF](deletions.pdf) · [TeX](deletions.tex) |
+| Three regimes for random restrictions | Sharp constants with sparse retained sets and a sharp boundary result for many parts | [PDF](phases.pdf) · [TeX](phases.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -744,6 +745,28 @@ Build with `tectonic deletions.tex`. Run `python -I -B check_deletions.py`. The 
 | Additional examples with rank-one prefixes and linear recovery | 8 |
 | Main examples, selected prefixes, coset indices, full labels and linear recoveries | 200, 52, 312, 1,465 and 2,824 |
 
+## 30. Three regimes for random restrictions
+
+The [thirtieth paper](phases.pdf) sharpens the sparse estimate in [deletions.pdf](deletions.pdf) for **random** retained sets. Suppose each of $M$ parts retains $\lceil V^{1-\gamma}\rceil$ labels, $K=2\log_2 V$, $2\log_2 M/K\to\rho$, and the growth hypotheses of the paper hold. For fixed $1/2<\gamma<1$ put $\delta=\gamma-1/2$. The maximum monochromatic clique size divided by $K$ converges in probability to
+
+$$
+\max\left\{\max_{0\le q\le 1+\rho-\gamma}\frac{q(1+\rho-q)}{\gamma},\ \frac{\rho^2}{4\delta}\right\}.
+$$
+
+The three regimes come from transversals, parallel lines and a maximal totally isotropic subspace. At $\gamma=1/2$ the paper also gives an asymptotic formula if $K=o((\log_2 M)^{3/2})$ and $D\log_2 K=o(\sqrt{\log_2 M})$. This boundary result does not cover the parameters from [symplectic.pdf](symplectic.pdf).
+
+### Checking the thirtieth paper
+
+Build with `tectonic phases.tex`. Run `python -I -B check_phases.py`. The [checks](check_phases.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Tuples, lost pairs, reference uses | 240, 18,807 and 704 |
+| Half weights, exceptions and strict improvements by the second encoding | 2,223, 204 and 200 |
+| Parameter tuples and feasible bounds | 793,611 and 282,083 |
+| Cases above the optimum, including the third regime | 41,156,093 in all, of which 41,133,884 in the third regime |
+| Two-level profiles and hit counts | 444 and 28 |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-nine papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The thirty papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

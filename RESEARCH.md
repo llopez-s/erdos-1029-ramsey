@@ -8,6 +8,14 @@
 
 By the afternoon of 26 December the public page also listed two reader submissions dated 25 December, both reviewed on the 26th. [Txena](https://www.erdosproblemaday.com/submission/czf7zs) studies the limit of criteria using a dependency graph with independent equally biased edges and separate events for each colour and vertex set. [David Balsa](https://www.erdosproblemaday.com/submission/gqj5wm) computes three classical sufficient bounds through $k=200$. Neither submission claims the divergence assertion or the bound of [our seventh paper](loglog.pdf). We checked the second edition of Lu against the file in [Zenodo 25605688](https://zenodo.org/records/25605688). These checks cannot establish priority.
 
+### Three regimes for random restrictions
+
+The [thirtieth paper](phases.pdf) combines the descriptions in [deletions.pdf](deletions.pdf) with a cover of the graph of lost pairs. Several reference positions pay for the cover. In the boundary regime a one-dimensional recurrence for the amount saved suffices. The constructions in the lower bound mix two consecutive list sizes when necessary. The weighted second moment must allow every sublist of the more expensive positions.
+
+An initial control failed because of a reversed product in the test program. The [corrected program](check_phases.py) now uses the orientation in the text. Three independent AI sessions tried to refute the draft. The reviews led to an explicit distinction between reusing a random variable and obtaining equal values, and to an extension of the grid of finite tests past the proposed optimum in all three regimes. The added tests cover 1,561, 20,648 and 41,133,884 configurations, respectively. Independent checks during review also covered 2,349 overlap patterns for the construction on lines and the encoding on the four-element field.
+
+The reviewers rechecked the final SHA-256 values `5BB20DACCE40AFCAB117381C78BDC98CE7CF17E58E8A8C2E45C3CA66DD5B3344` for the text and `4E1302FFC4624239C1EF04196702E02B232A47F463826784D894BB97C86D4BAF` for the code without an outstanding objection. They did not certify priority. At square root retention with fewer parts, the number of possible maximal totally isotropic subspaces can affect the leading term. A single fixed subspace may miss this effect.
+
 ### Deleting vertices
 
 The [twenty-ninth paper](deletions.pdf) studies deletion after observing the colours. A common symplectic transformation preserves quotient readings and distributes the retained labels in enough cosets. A Janson bound supplies monochromatic cliques in all sufficiently large internal sets at once. For the sparse upper bound, a vertex with few independent equations gives a short description of the labels preceding it. If too few such vertices occur, one can afford to list all their labels in full.

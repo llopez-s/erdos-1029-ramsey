@@ -1,0 +1,662 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Random restrictions of symplectic colourings},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Random restrictions of symplectic colourings}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\moda}{\mathrm{S}}
+\newcommand{\modb}{\mathrm{I}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\nuu}{\operatorname{null}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\mm}[1]{\tbinom{#1}{2}}
+\newcommand{\ap}{A_+}
+\newcommand{\am}{A_-}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries Random restrictions of symplectic colourings\\ and three competing clique constructions}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let each of $M$ ordered parts consist of a random subset
+of size $\lceil V^{1-\gamma}\rceil$ of a symplectic space
+of size $V$. Between two parts give each value of the
+symplectic product its own independent fair bit, and use
+independent fair bits on internal edges. Write
+$K=2\log_2 V$ and suppose $2\log_2 M/K\to\rho<\infty$.
+Under growth hypotheses, for every fixed $1/2<\gamma<1$
+we determine the leading constant in the largest
+monochromatic clique size. There are three regimes.
+Depending on $\rho$, a transversal, a collection of short
+lists on parallel lines or a single maximal totally
+isotropic subspace gives an asymptotically optimal clique.
+The upper bound uses a fractional vertex cover of a graph
+of repeated products. At $\gamma=1/2$ we also obtain a
+sharp asymptotic in a range where the size is superlinear
+in $K$.
+\end{abstract}
+
+\section{Results}
+
+Let $E=\F_p^D$ with a nondegenerate alternating form
+$[\,,\,]$. The dimension $D$ is even and $p$ is a prime
+power. Use binary logarithms. Write $V=p^D$, $L=\lgx p$,
+$K=2DL$ and $\ell=\lgx M$. We assume
+\begin{equation}\label{parameters}
+     D\to\infty,\qquad
+     \frac{\min(L,\ell)}{\lgx K}\to\infty,\qquad
+     \frac{2\ell}K\to\rho\in[0,\infty).
+\end{equation}
+In each of $M$ ordered parts retain a uniform random subset
+of $E$ of size $m=\lceil V^{1-\gamma}\rceil$, independently.
+Colour the edge from $v$ in part $i$ to $w$ in part $j>i$
+by $f_{ij}([v,w])$. Take all values of the binary functions
+$f_{ij}$ and all colours inside parts to be independent fair
+bits, independent also of the subsets. Let $T$ be the
+largest monochromatic clique size. With high probability
+means with probability tending to one.
+
+
+\begin{theorem}\label{main}
+Fix $1/2<\gamma<1$. Put $\delta=\gamma-1/2$ and
+$\rho_* = 2\delta+2\sqrt{\delta\gamma}$. With high probability
+$T=(C+o(1))K$, where
+\begin{equation}\label{constant}
+ C=\begin{cases}
+ 1+\rho-\gamma&0\le \rho\le 2\delta,\\[2pt]
+ (1+\rho)^2/(4\gamma)&2\delta\le\rho\le\rho_*,\\[2pt]
+ \rho^2/(4\delta)&\rho\ge\rho_*.
+ \end{cases}
+\end{equation}
+The same holds for the maximum in either prescribed colour.
+\end{theorem}
+
+\begin{theorem}\label{critical}
+Suppose $\gamma=1/2$, $K=o(\ell^{3/2})$ and
+$D\lgx K=o(\sqrt\ell)$. Then with high probability
+\[
+           T=\left(\frac{2}{3\sqrt3}+o(1)\right)(2\ell)^{3/2}.
+\]
+The same holds in either prescribed colour.
+\end{theorem}
+
+In the first regime of \eqref{constant}, the answer is
+asymptotic to twice the binary logarithm of the number of
+vertices, as in the independent random graph. More parts
+allow the use of several labels per part whose products
+against entire lists in other parts agree. In the middle
+regime we use a common line direction and work in its
+orthogonal quotient. In the last regime we use the zero
+reading on a maximal totally isotropic subspace. A count
+allowing all patterns of repeated readings matches the best
+of these constructions.
+
+The model is motivated by Erd\H{o}s problem 1029
+\cite{erdos}, asking whether $R(k,k)/(k2^{k/2})\to\infty$.
+The papers \cite{sym,max} study the case with all labels,
+and \cite{del} allows adversarial deletion. In particular
+\cite{del} gives a linear order estimate with random
+retention when $\gamma>1/2$. Here retention is random
+throughout. Our results do not give matching lower bounds
+for arbitrary retained sets. Nor do typical clique sizes
+here imply a divergent gain for ordinary Ramsey numbers.
+We give the proofs independently of the companion papers.
+
+
+\section{A graph of repeated readings}
+
+Fix $s$ positions in $g$ occupied parts with prescribed part
+sizes, listed in order of parts and in a fixed order of the
+labels in each part. Throughout the counts $s=O(K^2)$.
+Write $x_j$ for the label in position $j$, using position
+indices from now on. Process pairs of positions in increasing
+order of the later position, then of the earlier one.
+Call a crossing pair lost if its product has already occurred
+on this same part pair. The other crossing pairs read
+distinct bits. Give internal pairs their own bits as in
+the model. Denote by $H$ the graph of lost pairs and by $S$
+the total number of distinct bits read. Thus
+\[
+                |H|=\binom s2-S.
+\]
+Write $l_j$ for the number of lost pairs from $j$ to earlier
+positions.
+
+For each such pair $i<j$ we have a linear equation for
+$x_j$, determined by earlier positions once we give a
+witness to the loss. It has one of the forms
+\begin{equation}\label{witness}
+   [x_i,x_j]=[x_a,x_b]\quad (a<b<j),
+       \qquad [x_i-x_a,x_j]=0\quad(a<i).
+\end{equation}
+In each case use the first occurrence on the given part pair.
+In the second case $(a,j)$ is therefore not lost.
+Let $U_j$ denote the span of the test vectors $x_i$ or
+$x_i-x_a$ in these equations, and $r_j=\dim U_j$.
+Two descriptions will be useful.
+\begin{enumerate}
+\item In forward order describe $x_j$ by $r_j$ equations
+with independent test vectors, specified by types and
+indices in the list of positions. An index among their
+$p^{D-r_j}$ solutions then determines $x_j$.
+The cost is at most $(D-r_j)L+O(D\lgx K)$ bits per label.
+\item Choose a position $j$ as a reference and give a basis
+of $U_j$ explicitly, at cost $O(D^2L)$. For every earlier
+$i$ with $(i,j)$ lost, either $x_i\in U_j$ or
+$x_i\in x_a+U_j$ for an $a<i$. Encode $x_i$ by identifying
+the case and, if needed, $a$, then indexing it within
+that translate. The cost is $r_j L+O(\lgx K)$ bits per
+such label, plus the shared basis cost.
+\end{enumerate}
+Bases given explicitly are initial data and require no
+other labels. Either description refers only to labels
+already decoded. In particular we may choose between the
+descriptions separately at each position. Indices in a set
+of specified finite size always use the rounded-up binary
+length, with a fixed enumeration. These are extensions of
+the two descriptions in \cite[Section~6]{del}.
+
+\section{A fractional cover for the linear regime}
+
+Here $s=\Theta(K)$. We show that, up to $o(K^2)$ pairs,
+the graph $H$ has a fractional vertex cover whose cost in
+units of $DL$ is paid for by savings in the label descriptions.
+
+\begin{lemma}\label{cover}
+For each tuple there are weights
+$w_i\in\{0,1/2,1\}$ satisfying $w_i+w_j\ge1$ on all but
+$o(K^2)$ edges of $H$, such that the tuple can be described,
+given its part sizes and part names, in at most
+\begin{equation}\label{cost}
+                  (s-\sum_i w_i)DL+o(K^2)
+\end{equation}
+bits. All errors are uniform in the indicated size range.
+\end{lemma}
+
+
+\begin{proof}
+Write $a_i=r_i/D$. Start with $b_i=a_i$. Choose
+$\epsilon=(D/K)^{1/4}=o(1)$. Whenever some $j$ has at
+least $\epsilon s$ earlier lost neighbours $i$ with
+$b_i+a_j<1-\epsilon$, select $j$ as a reference and raise
+$b_i$ to $1-a_j$ for all these neighbours. Each step
+increases $\sum b_i$ by at least $\epsilon^2s$, so at most
+$\epsilon^{-2}$ references are used. Their bases cost
+$O(\epsilon^{-2}D^2 L)=o(K^2)$.
+Using the forward description where $b_i=a_i$ and a
+reference attaining the last increase elsewhere gives
+cost at most
+\[
+                    (s-\sum_i b_i)DL+o(K^2).
+\]
+Here the index of the reference, the choice of method,
+all basis lengths and the per-label overheads fit in the
+error since $sD\lgx K=o(K^2)$. No specification of the graph
+$H$ is needed.
+
+At termination, except on at most $\epsilon s^2$ edges,
+$b_i+b_j\ge b_i+a_j\ge 1-\epsilon$ for $i<j$ in $H$.
+Replace $b_i$ by $c_i=\min\{1,b_i/(1-\epsilon)\}$,
+at a total increase $o(K)$. To round, choose a uniform real
+$t\in(0,1/2)$ and replace $c_i$ by zero if $c_i<t$, by
+one if $c_i>1-t$, and by $1/2$ otherwise. Every covered
+edge stays covered. Each new value has expectation $c_i$.
+Some rounding therefore has total at most $\sum_i c_i$.
+Using it gives \eqref{cost}.
+\end{proof}
+
+\subsection{The cost of a colouring}
+
+Write $zK,bK,cK$ for the numbers of positions of weights
+$0,1/2,1$, respectively, so $y=s/K=z+b+c$.
+Of the $g$ occupied parts let $wK$ contain a zero weight
+and let $tK$ contain none. Thus $w\le z$. Of these last
+$tK$ parts, let $fK$ have only weights one. In particular
+$t-f\le b$, $t\le b+c$.
+
+Pairs of two zeros and pairs of a zero with a half cannot
+be lost except on $o(K^2)$ pairs. They therefore give
+distinct bits, including the internal pairs. Each pair of
+parts among the $tK$ parts contributes at least one further
+bit. So does each pair consisting of a part with a zero
+and one of the $fK$ parts. None of these additional part
+pairs was used in the previous lower bound. Thus
+\begin{equation}\label{Sbound}
+                  2S/K^2\ge z^2+2zb+t^2+2wf-o(1).
+\end{equation}
+
+
+For fixed choices of positions and labels the probability
+of survival and monochromaticity is at most
+$(m/V)^s2^{1-S}$ by sampling without replacement in each part.
+The part indices cost at most $g\ell+O(g)$ bits, and the
+lists of sizes, weights, counts and $S$ have $2^{o(K^2)}$
+possibilities. By Lemma~\ref{cover} and \eqref{Sbound},
+the logarithm of the expected count for given parameters,
+multiplied by $2/K^2$, is at most $\Phi+o(1)$ where
+\begin{equation}\label{objective}
+ \Phi=\rho(w+t)+(1-\gamma)z-\delta b-\gamma c
+                         -z^2-2zb-t^2-2wf.
+\end{equation}
+This counts the possible descriptions without conditioning
+on any event about the colours or the surviving labels.
+
+\subsection{Optimisation}
+
+Write $R=1+\rho-\gamma$ and put
+\[
+           C_1=\max_{0\le q\le R}\frac{q(1+\rho-q)}{\gamma},
+           \qquad C_2=\frac{\rho^2}{4\delta}.
+\]
+We prove that $\Phi\ge0$ implies $y\le\max\{C_1,C_2\}$.
+Notice $C_1\ge R$ by taking $q=R$.
+
+First let $z\le1/4$. Put $h=b+c=y-z$. Since
+$\gamma-\delta=1/2\ge 2z$ and $w\le z$,
+\[
+       \Phi\le z(R-z)-(\delta+2z)h+
+                         \max_{0\le u\le h}(\rho u-u^2).
+\]
+For $h\le\rho/2$ this is
+$(\rho-\delta)y+z/2-y^2\le y(R-y)$.
+For $h\ge\rho/2$, the maximum term is $\rho^2/4$.
+For fixed $y$ the resulting bound is convex as a function
+of $z$ on the enlarged interval $[0,y-\rho/2]$. At zero
+it is $\rho^2/4-\delta y$. At the other endpoint it is
+at most $y(R-y)$ by the preceding algebra at $h=\rho/2$.
+Thus $y\le\max\{C_2,R\}$ whenever $\Phi\ge0$.
+
+Now suppose $z\ge1/4$. Put $u=\min\{t,\rho/2\}$. Then
+\[
+ \rho t-t^2\le\rho u-u^2,\qquad
+ \rho(z-w)+2wf\ge z\min\{\rho,2f\}\ge2z(u-b)_+ .
+\]
+The last step uses $f\ge t-b$ and $u\le \rho/2$.
+Since $2z-1/2\ge0$ we have
+$(2z-1/2)b+2z(u-b)_+\ge(2z-1/2)u$. Substitution gives
+\[
+       \Phi\le (z+u)(1+\rho-z-u)-u/2-\gamma y.
+\]
+If $\Phi\ge0$, with $q=z+u\le y$ this forces
+$q\le R$ and $y\le C_1$.
+
+The maximum defining $C_1$ is at
+$q=\min\{R,(1+\rho)/2\}$, switching at $\rho=2\delta$.
+For $\rho\le2\delta$, $C_2\le\delta\le R$ at
+$\rho=2\delta$, and $C_2\le R$ throughout that interval
+by convexity of $C_2-R$ in $\rho$. For $\rho\ge2\delta$
+the two candidates cross at $\rho_*$, giving \eqref{constant}.
+For any fixed $y_0>C$ take $s=\lceil y_0 K\rceil$.
+The bound on $\Phi$ is strictly negative uniformly for
+large $K$ by compactness, since a convergent subsequence of
+parameters with limiting $\Phi\ge0$ would give $y_0\le C$.
+The first moment excludes even this one size, hence all
+larger sizes. This proves the upper bound in Theorem~\ref{main}.
+
+
+\section{Choosing the numbers in each part}
+
+For a construction attaining $C_1$ take
+\[
+        q=\min\{R,(1+\rho)/2\},\qquad
+        A=1+\rho,\quad B=\gamma.
+\]
+For a construction attaining $C_2$ we only need the
+case $\rho\ge\rho_*$. There take
+\[
+                  q=\rho/2,\qquad A=\rho,\quad B=\delta .
+\]
+In each instance set $\tau=(A-q)/B\ge1$. Thus
+$q\tau=C_1$ or $C_2$ respectively. Define the function
+$d(j)=A-Bj$. It will give the rate of available choices
+for a part carrying $j$ vertices.
+
+Fix $0<\eta<1$ and put $g=\lfloor(1-\eta)qK\rfloor$.
+Choose positive integers $j_1,\dots,j_g$ equal to the
+floor or ceiling of $\tau$ in proportions giving mean
+$\tau+O(1/g)$. If $\tau$ is an integer use just that
+integer. The total number of vertices is then
+$(1-\eta)q\tau K+O(1)$. For every nonempty subset $I$
+of positions, writing $h=|I|$, we claim
+\begin{equation}\label{margin}
+       \sum_{i\in I}d(j_i)\ge h(h/K+\kappa)
+\end{equation}
+for some fixed $\kappa>0$ and all sufficiently large $K$.
+
+If $\tau=1$ the claim follows from $d(1)=q$.
+Otherwise $A=2q$ and $q=B\tau$, so when $\tau$ is
+an integer the same reasoning works. For
+$\tau=a+\theta$ with $a\ge1$ integral and $0<\theta<1$,
+the smaller rate equals $B(a-1+2\theta)$, exceeding
+$q\theta$ because
+\[
+              a-1+2\theta-(a+\theta)\theta
+                      =(1-\theta)(a-1+\theta)>0.
+\]
+The number at that rate divided by $K$ tends to
+$(1-\eta)q\theta$. Taking the smallest rates first
+minimises the sum. Up to their count the margin follows
+from the strict inequality. Beyond that count the sum
+minus $h(h/K+\kappa)$ is concave in $h$, so check only
+the two endpoints. At $g$ the average rate is $q+O(1/g)$.
+This proves \eqref{margin}.
+
+In both constructions split parts into $g$ disjoint lists
+of size $P_0=\lfloor M/g\rfloor$, ignoring leftovers.
+The $i$th position chooses a part from its own list, with
+$j_i$ vertices required from that part. Use lists successive
+in the order of the parts. In particular
+$\lgx P_0=\ell-O(\lgx K)$ and $g/P_0=o(1)$.
+Fix either colour for the entire construction.
+
+
+\section{Parallel lines}\label{lines}
+
+Use the choices for $C_1$. Fix a nonzero vector $w$.
+In $w^\perp/\langle w\rangle$ the form is nondegenerate
+of dimension $r=D-2$. In each coset representing a quotient
+vector choose a fixed list of $j_i$ distinct lifts for
+position $i$. This is possible since the $j_i$ are bounded
+and $p\to\infty$. Between two lists in distinct parts all
+products equal the single quotient product.
+
+Choose the $g$ parts independently uniformly from their lists.
+Choose independently a uniform tuple of $g$ quotient vectors
+conditioned on regularity. This means that every at most
+$r/2$ positions give linearly independent vectors and
+every $2r$ span the quotient. Regularity has probability
+$1-o(1)$ before conditioning. Indeed at most
+$r g^{r/2}p^{-r/2}$ bounds the chance of a failure of the
+first property by successive exposure for large $K$, and
+$g^{2r}p^r p^{-2r}$ bounds a failure of the second by
+a union over hyperplanes. We have $rL\sim K/2$ and
+$r\lgx K=o(K)$.
+
+Let $Y$ be the fraction of samples retained and
+monochromatic in the prescribed colour. With
+$(m)_j$ denoting a falling factorial, put
+\[
+  p_i=2^{-\binom{j_i}2}\frac{(m)_{j_i}}{(V)_{j_i}},
+      \qquad
+  \lgx p_i=-\gamma j_i K/2+O(1).
+\]
+Thus $\EE Y=2^{-\binom g2}\prod_i p_i$.
+For the ratio $\EE Y^2/(\EE Y)^2$ sample twice independently.
+Fix the first regular sample. Let $J$ be the positions
+where the parts agree, and $I\subseteq J$ the positions
+where also the quotient labels agree. Put $l=|J|$,
+$h=|I|$.
+
+For these two samples the joint probability divided by
+the product of the probabilities is at most
+\[
+                       2^Z\prod_{i\in I}p_i^{-1},
+\]
+where $Z$ is the number of agreeing quotient products on
+pairs in $J$. Indeed the identical lifts in $I$ repeat
+the same survival and internal events. In $J\setminus I$
+the lists of lifts are disjoint, so the two internal events
+are independent and joint survival is bounded by the
+product by sampling without replacement. The two samples
+use the same crossing variable precisely at the $Z$ pairs.
+These tests precede averaging over the independent samples.
+
+
+For fixed $I\subseteq J$, the part agreement costs at most
+$P_0^{-l}$. Use independent second vectors, retaining the
+regularity indicator on $J$ and dividing by the original
+regularity probability. Forcing equality on $I$ costs
+$p^{-rh}$, and gives $\binom h2$ agreements. In the bound
+on the remaining moment of $2^Z$ we can drop the requirements
+of inequality on $J\setminus I$, since the displayed
+comparison for the exact pattern is a nonnegative function
+which we can sum over this larger set of vectors.
+
+Expose the remaining vectors on $J$ one at a time after the
+$h$ fixed vectors. Against $a$ regular previous vectors,
+let $u$ count agreements with those vectors for a new
+independent vector. We have
+\begin{equation}\label{agreement}
+        \EE 2^u\le 1+2^{-L/2}+2^{a-rL+O(r\lgx K)} .
+\end{equation}
+For $1\le j\le r/2$, the probability of at least $j$
+agreements is at most $\binom aj p^{-j}$ by the independent
+equations for the prescribed products. Sum with weights
+$2^j$ for $j<r/2$. For the range $r/2\le u<2r$ use the
+bound at $r/2$ with weight $2^{2r}$. Together these add
+at most $2^{-L/2}$ for large $K$ by \eqref{parameters}.
+If $u\ge 2r$ some $2r$ equations already determine the
+vector by spanning. A union bound with weight $2^a$
+gives the last term. The regularity of successive prefixes
+is necessary for final regularity, justifying iteration.
+
+Since $q\le(1+\rho)/2$, there is $c>0$ with
+$g-rL\le\ell-cK$ eventually. Thus each additional agreement
+of parts without forced equality of labels costs at most
+\[
+ P_0^{-1}\big(1+2^{-L/2}+2^{g-rL+O(r\lgx K)}\big)
+           \le b_K,\qquad g b_K=o(1).
+\]
+Here one can use $b_K=2/P_0+2^{-cK/2}$.
+For fixed $I$, summing over the other common parts costs
+at most $(1+b_K)^g=1+o(1)$. The logarithm of the remaining
+factor when $h\ge1$ is
+\begin{align*}
+ \lgx\left(P_0^{-h}p^{-rh}2^{\binom h2}
+                      \prod_{i\in I}p_i^{-1}\right)
+   &= -\frac K2\sum_{i\in I}d(j_i)+\binom h2+o(hK)\\
+   &\le -\kappa hK/2+o(hK).
+\end{align*}
+This uses $2\ell/K\to\rho$, $2rL/K\to1$ and
+\eqref{margin}. The error is uniform since the $j_i$
+are bounded. Summing over the at most $g^h$ choices at
+each $h\ge1$ is negligible. The empty $I$ contributes at
+most $1+o(1)$ including the conditioning factor.
+This proves $\EE Y^2/(\EE Y)^2\le1+o(1)$, hence success
+with high probability. Letting $\eta$ decrease proves
+the $C_1$ lower bound.
+
+
+\section{A maximal totally isotropic subspace}\label{isotropic}
+
+Take a fixed totally isotropic subspace $P$ of dimension
+$D/2$, for example the span of one member of each pair
+in a symplectic basis. Its size is $H=\sqrt V$.
+All crossing readings among these vertices are zero, so
+the crossing colours there give independent fair bits on
+the pairs of parts.
+
+For fixed $\gamma>1/2$ use the choices for $C_2$ when
+$\rho\ge\rho_*$. Call a part eligible in list $i$ if its
+retained set meets $P$ in exactly $j_i$ labels and those
+labels have all their internal edges of the prescribed
+colour. Its eligibility probability is
+\begin{equation}\label{eligible}
+              e_i=\frac{\binom H{j_i}\binom{V-H}{m-j_i}}
+                    {\binom Vm}\,2^{-\binom{j_i}2}.
+\end{equation}
+For fixed $j=j_i$ the hypergeometric probability is
+$(1+o(1))(mH/V)^j/j!$. Indeed choose $j$ hits, requiring
+their inclusion, and the expected number of further hits
+conditionally is $O(mH/V)=o(1)$. Thus
+$\lgx e_i=-\delta j_iK/2+O(1)$.
+
+Take one part uniformly from each list independently, asking
+that all be eligible and have all crossing bits at zero of
+the prescribed colour. The second moment divided by squared
+mean of the fraction successful is bounded above by
+\[
+                 \sum_{I\subseteq[g]} P_0^{-|I|}
+                      2^{\binom{|I|}2}\prod_{i\in I}e_i^{-1},
+\]
+using agreement of part choices at precisely the positions
+in $I$. With $h=|I|\ge1$, the logarithm of each term is
+at most $-\kappa hK/2+o(hK)$, exactly as in Section~\ref{lines}
+but now using $d(j)=\rho-\delta j$. This proves the
+$C_2$ lower bound and completes Theorem~\ref{main}.
+
+
+\subsection{The lower bound at the boundary}
+
+For $\gamma=1/2$ take
+\[
+               j=\lfloor\sqrt{2\ell/3}\rfloor,\qquad
+               g=\lfloor(1-\eta)4\ell/3\rfloor
+\]
+with $0<\eta<1$ fixed and use $j_i=j$ throughout.
+Again split into lists of size $P_0=\lfloor M/g\rfloor$.
+Here $m=H$ and $V=H^2$. The probability of exactly $j$
+hits in $P$ is
+\[
+           \binom Hj\frac{(H)_j}{(V)_j}
+                   \frac{\binom{V-H}{H-j}}{\binom{V-j}{H-j}}
+              =\frac{1+o(1)}{j!}\exp(-1+o(1)).
+\]
+Indeed $j=O(\sqrt K)=o(\sqrt H)$ gives the first approximation
+for the falling factorials. In the last ratio the factors
+are $1-(H-j)/(V-j-b)$ for $0\le b<H-j$. The sum of the
+subtracted terms tends to one and their squared sum tends
+to zero. Hence $\lgx e_i=-\ell/3+o(\ell)$ by
+\eqref{eligible}. For an overlap of size $h\ge1$ the
+logarithm of the summand above is now bounded by
+\[
+             -(2\ell/3+o(\ell))h+h g/2
+                        \le -\eta \ell h/2
+\]
+for large $K$. This still suffices since $\lgx g=o(\ell)$.
+With high probability there is a clique of size $gj$.
+Letting $\eta$ decrease proves the lower bound in
+Theorem~\ref{critical}.
+
+\section{An averaged saving at the boundary}
+
+We give a second way to combine the two descriptions in
+Section~2. It also applies when $s$ grows faster than $K$.
+For given part sizes and names and a given value of $S$,
+the number of possible label tuples is at most
+\begin{equation}\label{averaged}
+          2^{sDL-(DL/s)(\binom s2-S)+O(D^2L+sD\lgx K)} .
+\end{equation}
+To see this, put $E_0=0$ and for the positions in order let
+\[
+                E_j=\max\{E_{j-1}+r_j,\ l_j(D-r_j)\}.
+\]
+We can save $E_s$ field symbols compared with listing all
+$sD$ coordinates, up to the overhead in \eqref{averaged}.
+The first alternative uses the forward description after
+the previous saving. The second uses $j$ as a reference
+to encode the $l_j$ earlier labels of lost neighbours,
+giving the other labels up to and including $j$ in full.
+Resolving the maximum backwards uses at most one explicit
+basis since the reference alternative replaces all earlier
+encoding. Index and length costs are included in the error.
+Induction gives
+\[
+                    j E_j\ge D\sum_{i=1}^j l_i .
+\]
+Indeed $(j-1)E_j\ge(j-1)E_{j-1}+(j-1)r_j$, while
+$E_j\ge l_j(D-r_j)$ and $j-1\ge l_j$. Adding gives the
+induction step. This proves \eqref{averaged}.
+
+
+Take $s=\lceil c\ell^{3/2}\rceil$ for fixed
+$c>2^{5/2}/(3\sqrt3)$. For any $g\le s$ part names cost
+at most $g\ell+O(g)$ bits and part size lists cost $O(s\lgx K)$.
+Each tuple survives with probability at most
+$2^{-sK/4}$, and is monochromatic with probability
+$2^{1-S}$ independently of survival. By \eqref{averaged},
+the logarithm of the expected count for given $g,S$ is
+therefore at most
+\begin{equation}\label{end}
+      g\ell-(1-K/(2s))S+o(\ell^2).
+\end{equation}
+In fact $sDL-sK/4-(DL/s)\binom s2=K/4$, and
+$D^2 L=O(DK)=o(\ell^2)$ and $sD\lgx K=o(\ell^2)$
+by the hypotheses of Theorem~\ref{critical}.
+We always have
+\[
+             S\ge\binom g2+\sum_i\binom{s_i}2
+                   \ge (g^2+s^2/g)/2-(g+s)/2,
+\]
+where $s_i$ are the part sizes. Also $K/s=o(1)$.
+For \eqref{end} to be at least $-o(\ell^2)$ along any
+subsequence, we would need $g=\Theta(\ell)$ by these
+bounds. On passing to a limit $g/\ell\to v>0$ we would then
+have $c^2\le v^2(2-v)\le32/27$, a contradiction.
+Thus the exponent is at most $-\Omega(\ell^2)$ uniformly.
+Summing over the polynomially many $g,S$ proves the upper
+bound and completes Theorem~\ref{critical}.
+
+\paragraph{Limitations.}
+We do not determine the sharp boundary behaviour outside
+the parameter range of Theorem~\ref{critical}. In particular
+it does not include the choice $\ell=\Theta(\sqrt K)$
+from \cite{sym}. The sparse result of Theorem~\ref{main}
+does cover that choice for fixed $1/2<\gamma<1$.
+
+\paragraph{Finite checks.}
+The program \texttt{check\_phases.py} tests the two
+descriptions, fractional cover rounding, the optimisation
+and counting identities. These are finite checks separate
+from the asymptotic proofs.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{sym}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/8ad8dcf285f38cf1898f966d862637772e9bb6bd/symplectic.pdf}{Repeated parts in symplectic colourings at the diagonal Ramsey scale},
+research manuscript (2026).
+\bibitem{max}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/df3226cbda7549fc4e0bec496b960fa9f7b84553/maximum.pdf}{The largest monochromatic cliques in symplectic colourings},
+research manuscript (2026).
+\bibitem{del}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/85c1b9bcc394be98ffcac019771dfb0f721c7ef4/deletions.pdf}{Deleting vertices in symplectic colourings and the square root threshold},
+research manuscript (2026).
+\end{thebibliography}
+\end{document}
