@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Five manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Six manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 | Manuscript | Main conclusion | Files |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ Five manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.
 | Sparse intersections | A general counting theorem, an improved constant for the count in the first paper, and a logarithmic gain for linear hypergraphs | [PDF](sparse.pdf) · [TeX](sparse.tex) |
 | Abelian symmetries | Lower bounds on probability sums after merging identical constraints, and limits of two local lemma criteria | [PDF](abelian.pdf) · [TeX](abelian.tex) |
 | Prime cyclic groups | A parity-dependent random threshold, a count of cyclic Ramsey colourings and sharp general constants for the preceding paper | [PDF](cyclic.pdf) · [TeX](cyclic.tex) |
+| Shared binary vectors | Optimal leading dimension for a common vector across all blocks in a range of part sizes and a bound for few parts | [PDF](shared.pdf) · [TeX](shared.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -162,6 +163,37 @@ Run `python -I -B check_cyclic.py` with Python 3.10 or later. To build the PDF u
 | Marking after edge deletion | 4,185 covers, 1,518,440 triangles |
 | Short progressions with $k=8$ | 1,287 sets in 1,047 translation and inversion orbits giving just 67 supports |
 
+## 6. Shared binary vectors
+
+At the orders of the block rank manuscript, require the colour between $v\in V_i$ and $w\in V_j$, $i\ne j$, to have the form
+
+$$
+x_v\cdot x_w+y_{v,j}\cdot y_{w,i}+z_{v,j}+z_{w,i}\pmod 2 .
+$$
+
+Write $D$ for the dimension of $x$ and $b$ for the dimension of $y$. Each $z$ is a bit. Each part has $2^r$ vertices. Internal colourings are free.
+
+* **Theorem 1** bounds the minimum possible shared dimension $D_*$. With $L=\sqrt{(b+1)k}$, $0\le b\le k$ and $1\le r=o(k)$, it gives
+
+$$
+ 2r-O(L)\le D_*\le\max(0,\lceil 2r-L/4000+200r^2/k\rceil).
+$$
+
+  Thus $D_*=(2+o(1))r$ when $L=o(r)$. When $b=0$ we can use $(2-\epsilon)\sqrt k$ in place of $L/4000$ for any fixed $0<\epsilon<2$.
+
+* **Theorem 2** needs only $2\lceil\sqrt{2k/3}\rceil$ parts if $b=0$ and the $x$ labels are distinct inside each part. Then $r\le D/2+2\sqrt{6k}+O(\log k)$ with no restriction on $r$. The proof uses a random symplectic quotient and orthogonality of its character matrix. Corollary 4 treats a particular use of bounds on the number of Gram matrices.
+
+### Checking the shared vector manuscript
+
+Run `python -I -B check_shared.py` with Python 3.10 or later. To build the PDF use `tectonic shared.tex`. The [checks](check_shared.py) keep the dependence coming from the common labels.
+
+| Check | Expected output |
+| --- | --- |
+| Mixed systems | 93 systems, 145,692 common tuples and 10,884 pairs of spans and targets. Exact multiplicities account for 178,939,716,192 assignments. |
+| Profile inequalities | 28,627 partitions and 86,664 mixed estimates |
+| Isotropic spaces and quotient matrices | 414 spaces, 11,682 orthogonal row pairs |
+| Rounding in the selection argument | 10,009 checks |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The five papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The six papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

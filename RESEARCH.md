@@ -4,6 +4,14 @@
 
 [Problem 1029](https://www.erdosproblemaday.com/problem/1029) asks whether $R(k)/(k2^{k/2})\to\infty$ for ordinary two-colour Ramsey numbers. [Bloom's entry](https://www.erdosproblems.com/1029) gives the source as Erdős (1993), page 337. We consulted the [community catalogue](https://github.com/teorth/erdosproblems) and the [Problem a Day board](https://www.erdosproblemaday.com/). The public problem page showed a skipped report from July and no published reader submissions at selection. Private submissions cannot be ruled out.
 
+### Shared binary vectors
+
+The [sixth manuscript](shared.pdf) asks what happens when the same vector must serve in every block incident to a vertex. The second manuscript provides the lower bound once the common contribution is removed on a coset of an isotropic subspace. The upper bound has to control the common labels and the independent labels together. For two parts with one difference per part and $D=b=1$, imposing zero separately on the two products costs $9/16$. The probability that the products agree is $10/16$. Even when $b=0$, three one-bit labels are pairwise orthogonal with probability $1/2$, greater than the product $27/64$ of the three marginals. Instead we bound the probability on each exact span twice and take the geometric mean.
+
+Three independent AI reviews examined the joint cost, conditioning on injections, the local lemma, symplectic quotient, choice of lists and limitations of the rank count. The reviewers requested qualifications about empty families, the scope of the second theorem and the numerical expression without a prefactor. The revisions make these explicit. Distinctness and $b=0$ in Theorem 2 matter. For example, with $D=b=r$ the separate vectors can equal the common vectors, cancelling both products. Take $M=2\lceil\sqrt{2k/3}\rceil$ and $r=\lfloor k^{2/3}\rfloor$. First-moment colourings of the part pairs and interiors then give monochromatic cliques of size at most $O(r\log M)=o(k)$.
+
+The final source was rechecked after these changes and no mathematical objection remains from those reviews. SHA-256 of `shared.tex` is `F803D7C27BFD47B17A8F0D131CE0514F233314D51AF5BACF74DF816F600095EA`. See [the finite tests](check_shared.py) for exact counts and the [references](shared.pdf#page=7) for earlier uses of isotropic spaces. The remaining question is whether more structure in the lists of labels permits sharper counts of transversal patterns than the numerical bounds in Corollary 4.
+
 ### Prime cyclic groups
 
 The [fifth manuscript](cyclic.pdf) asks how a typical set is recovered from its differences. Replacing the sum of all exceptional probabilities by the sum of a few smaller restrictions is useful in Section 3. This argument alone gives no estimate on the mass of all distinct full supports. Section 7 takes up that separate question.

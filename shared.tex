@@ -1,0 +1,598 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Shared binary vectors in Ramsey colourings},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Shared binary vectors}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\lgx}{\log_2}
+\newcommand{\rect}{\operatorname{cov}}
+\newcommand{\e}{\mathrm e}
+\title{\color{navy}\bfseries Shared binary vectors in Ramsey colourings}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study colourings in which each vertex carries one binary
+vector for all other parts, and can also carry a separate vector
+and a bit for each other part. Between parts the colour is the
+sum of the two scalar products and the two bits. At the orders in \eqref{parameters},
+asymptotic to $(\sqrt2/e) k2^{k/2}$ with $2^r$ vertices in a
+part, $\sqrt k=o(r)$ and $r=o(k)$, the
+minimum shared dimension is $(2+o(1))r$ when the separate
+vectors are absent. We give bounds for the trade-off between
+the two dimensions. When the separate vectors are absent and
+the shared labels are distinct in each part, a separate obstruction
+works with only $O(\sqrt k)$ parts.
+\end{abstract}
+
+\section{The model}
+
+Partition a complete graph on $n=Ma$ labelled vertices into
+$M$ parts $V_i$ of size $a=2^r$, $r\ge1$ integral. The two
+edge colours are the elements of $\bits$. Call a colouring
+valid if it contains no monochromatic $K_k$. We place no
+restriction on edges within a part. For $v\in V_i$, $w\in V_j$,
+$i\ne j$, require
+\begin{equation}\label{model}
+ c(v,w)= x_v\cdot x_w+y_{v,j}\cdot y_{w,i}+z_{v,j}+z_{w,i}.
+\end{equation}
+Here $x_v\in\bits^D$ is the same for every other part,
+$y_{v,j}\in\bits^b$ can depend on the other part,
+and $z_{v,j}\in\bits$. Either dimension may be zero.
+In particular arbitrary complementation of rows and columns
+separately in each block is allowed.
+For fixed $k,M,r,b$ let $D_*$ be the least $D$ in a valid
+colouring, or infinity if none exists. Repeated labels are allowed.
+
+In all the following limits $k\to\infty$. Write $\lgx$ for
+binary logarithms and $\log$ for natural logarithms. For the
+existence results take the order used in \cite{blocks},
+\begin{equation}\label{parameters}
+ M=\left\lfloor \frac{\sqrt2}{e}\,2^{k/2-r}
+ \left(k-r\log 2-\tfrac32\log k-5\right)\right\rfloor,
+ \qquad 1\le r=o(k).
+\end{equation}
+
+\begin{theorem}\label{trade}
+Let $0\le b\le k$ be integral and put $L=\sqrt{(b+1)k}$.
+\begin{enumerate}
+\item For $M\ge2^{ck}$ with any fixed $c>0$ and $1\le r=o(k)$,
+\[
+ D_*\ge 2r-O_c(L).
+\]
+\item At \eqref{parameters} one has for all large $k$
+\begin{equation}\label{upper}
+ D_*\le\max\left(0,\left\lceil
+  2r-L/4000+200r^2/k\right\rceil\right).
+\end{equation}
+For $b=0$ one may replace $L/4000$ by
+$(2-\epsilon)\sqrt k$ for any fixed $0<\epsilon<2$.
+In each construction the shared labels can be required to be
+distinct inside each part by increasing the displayed dimension
+to at least $r$ if necessary.
+\end{enumerate}
+\end{theorem}
+\noindent
+In particular at \eqref{parameters}, if $L=o(r)$ then
+$D_*=(2+o(1))r$. If $r^2/k=o(L)$ then
+$2r-D_*=\Theta(\min(r,L))$. Both conclusions follow directly,
+since $M=2^{(1/2+o(1))k}$. For example with $b=0$ and
+$\sqrt k=o(r)$, $r=o(k^{3/4})$, the saving from $2r$ has
+order $\sqrt k$.
+
+\begin{theorem}\label{few}
+Suppose $b=0$ and the shared labels are distinct within each part.
+Put $m_0=\lceil\sqrt{2k/3}\rceil$. If $M\ge2m_0$, every valid
+colouring satisfies
+\[
+ r\le D/2+2\sqrt{6k}+O(\lgx k).
+\]
+This assertion has no hypothesis $r=o(k)$.
+\end{theorem}
+
+\paragraph{Context.}
+The diagonal Ramsey question of Erd\H{o}s \cite{erdos} asks
+whether $R(k,k)/(k2^{k/2})\to\infty$. Our constructions keep
+Spencer's leading constant \cite{spencer}. Lu \cite{lu} reports
+a stronger unrestricted existence bound. The present results
+describe a constraint on using symmetry to address the question.
+For $x$ shared and the two other terms absent except for constants
+on blocks, a transversal on $k$ parts reads a binary Gram matrix
+plus the constants. The Gram matrix rank can restrict the number of patterns.
+Theorem~\ref{few} controls how large the parts can be while that
+rank restriction is effective. We quantify this at the end.
+
+Kwan, Sah, Sauermann and Sawhney \cite[Lemma 10.1]{ksss}
+proved a robust result on approximation by blocks of bounded
+rank in Ramsey graphs. The companion paper \cite{blocks} gives
+the order of the minimum possible maximum block rank over
+$\bits$ for \eqref{parameters}. The lower bound in
+Theorem~\ref{trade} uses that paper's rectangle-cover bound.
+Here the same labels $x_v$ must serve simultaneously in all blocks.
+Related uses of bases and isotropic spaces appear in the
+multicolour constructions of Conlon and Ferber \cite{cf} and
+Sawin \cite[Lemma~8]{sawin}. The remark in \cite{cf} also
+records the earlier two-colour dot product construction of
+Pudl\'ak, R\"odl and Savick\'y.
+
+\section{The general lower bound}
+
+\begin{proof}[Proof of Theorem~\ref{trade}, part 1]
+In $\bits^D$ there is a totally isotropic subspace $R$ of
+dimension $\lfloor D/2\rfloor$, spanned by the sums of disjoint
+pairs of consecutive coordinate vectors. Thus $u\cdot v=0$ for
+all $u,v\in R$. In each part retain vertices in a most populated
+coset of $R$, with repeats counted. We may assume
+$r'=r-\lceil D/2\rceil\ge1$ and retain exactly $2^{r'}$ vertices.
+The coset may be chosen separately in each part.
+For $x_v=a_i+u$, $x_w=a_j+v'$ the shared product becomes
+\[
+ a_i\cdot a_j + u\cdot a_j + a_i\cdot v'.
+\]
+Absorb these terms into the two shifts. The remaining matrix
+between each pair of parts has rank at most $b+2$ over $\bits$.
+By \cite[Theorem 1]{blocks}, $1+(r')^2/k=O_c(b+2)$.
+This gives the assertion, including the trivial case $r'\le0$.
+\end{proof}
+
+\section{Equations for a prescribed set of vertices}
+
+We use uniformly random vectors and shifts, initially independent
+for all their indices. For the common labels, independence is
+over vertices. Fix a $k$-set on $t$ parts with part sizes
+$s_i=1+u_i$. Write
+\[
+ h=\sum_i u_i=k-t,\quad m=\binom k2,\quad
+ B=\sum_i\binom{s_i}2,\quad S_2=\sum_i u_i^2.
+\]
+In each part take one base vertex. When the four entries in any
+two rows and two columns of a block are added, the shifts cancel.
+Take as one row and one column the base vertices in that block.
+Write $X_i$ for the matrix of the $u_i$ other shared vectors
+minus the shared base vector. Write $Y_{ij}$ for the analogous
+matrix of differences of the $y$ labels in part $i$ facing $j$.
+These matrices have independent uniform entries, jointly, by
+conditioning on the base labels. A necessary condition for
+monochromaticity is that
+\begin{equation}\label{ortho}
+ X_iX_j^{\mathsf T}=Y_{ij}Y_{ji}^{\mathsf T}\qquad(i<j).
+\end{equation}
+When this holds, for a prescribed colour in a block it suffices to
+fix the base row and column in that colour. This costs a factor
+$2^{-(s_i+s_j-1)}$ in probability over the shifts, since the base
+row shift is free and the remaining shifts are determined.
+Over the occupied part pairs the exponent is
+\begin{equation}\label{cost}
+ \sum_{i<j}(s_i+s_j-1)
+ =k(t-1)-\binom t2=m-\binom{h+1}2.
+\end{equation}
+
+The shared matrices cause dependence between blocks. We will
+need a single bound using both sources of randomness.
+Set
+\[
+ J=\frac1{40}\sum_{i<j}
+ \min(u_i,u_j)\,\min(b,\max(u_i,u_j)).
+\]
+
+\begin{lemma}\label{joint}
+If $\max_i u_i\le2r$, then
+\begin{equation}\label{jointbound}
+ \PP\big(\text{\eqref{ortho} holds}\big)\le
+ 2^{-Dh/2-J/2+D^2+2rD+D\lgx k+O(\lgx k)}
+\end{equation}
+when $D\le3r$, $r=o(k)$. Requiring distinct shared labels within
+each part, by sampling without replacement when $D\ge r$,
+increases this upper bound by at most $e^k$.
+\end{lemma}
+
+\begin{proof}
+For independent uniform binary matrices $Y,Y'$ of $u,v$ rows
+and $b$ columns, $0\le u\le v$, and any fixed target matrix $T$,
+\begin{equation}\label{private}
+ \PP(YY'^{\mathsf T}=T)
+ \le\EE\,2^{-v\rk Y}
+ \le 2^{-u\min(v,b)/40}.
+\end{equation}
+The first inequality follows by fixing $Y$ and considering the
+$v$ linear systems. The second is \cite[Lemma 4]{blocks}. To
+recall its proof, a union bound over subspaces gives
+$\PP(\rk Y\le j)\le4\cdot 2^{-(b-j)(u-j)}$ for
+$0\le j\le\min(u,b)$, since the number of $j$-spaces in
+$\bits^b$ is at most $4\cdot2^{j(b-j)}$ by counting ordered
+bases. The factor four follows from
+$\prod_{i\ge1}(1-2^{-i})\ge1/4$. For $W=u\min(v,b)>0$,
+rank at least $\min(u,b)/4$ costs at most $2^{-W/4}$ in
+the expectation. The probability of smaller rank is at most
+$4\cdot2^{-9bu/16}$. These give \eqref{private} for $W\ge16$.
+For $1\le W<16$ the first row pair alone is orthogonal with
+probability $(1+2^{-b})/2\le3/4$, bounding the expectation,
+which equals the zero-target probability. If $W=0$ the bound
+is immediate.
+
+Fix a possible span $S$ of all $h$ shared difference rows.
+Write $q=\dim S$, let $R=S\cap S^\perp$, and put
+$p=\dim R$. Bounds on the probability of \eqref{ortho}
+together with this exact span will be obtained in two ways.
+First require all rows in $S$. Conditional on the shared
+matrices, the separate matrices for different unordered pairs
+are independent, so \eqref{private} gives the bound
+\begin{equation}\label{first}
+ 2^{-(D-q)h-J}.
+\end{equation}
+
+Second, condition on all the separate matrices, and specify a
+basis among the shared difference rows. There are at most
+$k^q$ choices of its indices. For each choice expose the values
+at these indices, retaining only a basis of $S$. If $p_i$ basis
+indices are in part $i$, a remaining row there must belong to
+$S$ and have prescribed scalar products with all the basis rows
+outside its part. On $S$ the map to scalar products with the
+entire basis has kernel $R$. Removing $p_i$ coordinates increases
+the nullity by at most $p_i$. Thus there are at most $2^{p+p_i}$
+possibilities for this row. The remaining rows are independent
+before imposing these conditions, and $\sum_i u_i p_i\le2rq$.
+The resulting bound is
+\begin{equation}\label{second}
+ k^q 2^{-(D-p)(h-q)+2r q}.
+\end{equation}
+We have not used independence after imposing any other equations.
+
+Take the geometric mean of \eqref{first} and \eqref{second},
+using $p+q\le D$ from $R\subseteq S^\perp$. The base-two
+logarithm is at most
+\[
+ -Dh/2-J/2+\tfrac12 D^2+rD+\tfrac12 D\lgx k .
+\]
+Sum over $S$. There are at most $4(D+1)2^{D^2/4}$ choices
+by the same subspace count, proving \eqref{jointbound}.
+For injections, the selected labels in each part are distributed
+as independent uniform labels conditioned to be distinct within
+that selection. With $N=2^D\ge a$ this event has probability
+at least $e^{-s_i}$, since the geometric mean of the largest
+$s_i$ integers up to $N$ is at least $(N!)^{1/N}\ge N/e$.
+This proves the last assertion.
+\end{proof}
+
+\section{Existence at the stated dimension}
+
+\begin{proof}[Proof of Theorem~\ref{trade}, part 2]
+Take $D$ equal to the displayed upper bound, using the alternative
+choice for $b=0$ if desired. For distinct shared labels replace
+$D$ by $\max(D,r)$ and use independent uniform injections in
+each part. For large $k$, $D\le3r$ in all cases. Sample the
+separate labels and shifts independently as above. Inside each
+part use an independent uniform edge colouring conditioned on
+no monochromatic $K_{2r+2}$. The conditioning event has
+probability at least $1/2$ by
+\[
+ 2^{1-\binom{2r+2}{2}}\binom{2^r}{2r+2}
+ \le 2^{-r}/(2r+2)! .
+\]
+Thus we need only consider sets with every $u_i\le2r$.
+
+Put $T_0=4(r+\lgx k+4)$, and
+$W_0=n^k2^{1-m}/k!$. We first show that for $t<T_0$ the sum of
+monochromatic probabilities is $2^{-\Omega(k^{3/2})}$ or
+smaller. This absolute bound allows a choice of all common labels
+and internal colourings before the local lemma.
+
+\paragraph{Few occupied parts.}
+Here $t=o(k)$ and $h=(1-o(1))k$. For a fixed admissible
+profile, the probability of monochromaticity is at most
+\[
+ 2^{1-m+\binom{h+1}2-B+t}
+ 2^{-Dh/2-J/2+D^2+2rD+D\lgx k+O(\lgx k)} e^k .
+\]
+Indeed use \eqref{cost} and Lemma~\ref{joint} for the crossing
+edges, and $2^{-B+t}$ for the internal edges in the prescribed
+colour, allowing a factor two per occupied part for conditioning.
+There are at most $M^t/t!$ choices of parts,
+$\binom{k-1}h$ choices of sizes in their fixed order, and
+$a^k$ choices of vertices. For the total probability sum $W_t$
+at $t$, omit $W_t=0$, divide by $W_0$, use $k!/t!\le k^h$ and
+$\lgx M\ge k/2+\lgx k-r-3$. This gives
+\begin{align}
+ \lgx(W_t/W_0)
+ &\le (r-D/2)h
+ -\left(\frac{h(t-1)}2+B+\frac J2\right)
+ +15r^2+O(k\lgx k), \label{profile}
+\end{align}
+using the worst admissible profile and $D\le3r$.
+We need two estimates on the parenthesis. Since
+$B=(S_2+h)/2$ and $S_2\ge h^2/t$,
+\begin{equation}\label{balance}
+ \frac{h(t-1)}2+B=\frac{ht+S_2}{2}\ge h^{3/2}.
+\end{equation}
+For $b\ge1$ put $P=\sum_{i<j}u_i u_j\ge h^2/4$ for large $k$,
+as $S_2\le2rh=o(h^2)$. By convexity and
+$\sum_{i<j}u_i u_j(u_i+u_j)\le hS_2$,
+\begin{equation}\label{mix}
+ J\ge\frac1{40}\sum_{i<j}u_i u_j\frac b{b+u_i+u_j}
+ \ge \frac{b h^3}{160(bh+4 S_2)} .
+\end{equation}
+If $S_2\ge h^{3/2}\sqrt b/10$, use $B\ge S_2/2$.
+Otherwise $b\le k\le2h$ and $160(\sqrt2+0.4)<300$ give $J\ge h^{3/2}\sqrt b/300$.
+Thus in all cases, including $b=0$ by \eqref{balance},
+\[
+ \frac{h(t-1)}2+B+\frac J2\ge kL/3000
+\]
+for large $k$. The choice in \eqref{upper} yields
+$r-D/2\le L/8000-100r^2/k$, even if the dimension was
+increased to $r$. This absorbs the positive terms in
+\eqref{profile} with room $\Omega(k^{3/2})$. For the alternative
+choice when $b=0$, use \eqref{balance} directly and
+$r-D/2\le(1-\epsilon/2)\sqrt k-100r^2/k$.
+The same conclusion follows since $h/k\to1$ uniformly over
+this range. As $W_0\le 2^{O(k)}$ by Stirling's formula, summing
+over $t<T_0$ proves the absolute bound.
+
+\paragraph{Freezing the shared data.}
+By averaging, fix the shared vectors and internal colourings so
+that the sum of the remaining conditional probabilities of
+monochromaticity for $t<T_0$ is at most $2^{-\Omega(k^{3/2})}$.
+Only the independent pairs $(y_{v,j},z_{v,j})$ are still random.
+For every eligible set $S$, take the event that it is monochromatic,
+using as inputs the pairs for every vertex and each other occupied
+part. This uses at most $k(t-1)\le k^2$ inputs. Discard
+zero-probability events. Each remaining event uses an input
+since $2r+1<k$ for large $k$.
+
+\paragraph{Many occupied parts.}
+For $t\ge T_0$, regardless of the frozen data, the probability
+is at most $2^{1-m+\binom{h+1}2}$ by \eqref{cost}.
+Use this majorant on \emph{all} $k$-sets with that $t$.
+For $h=0$ the sum is at most $W_0$. For $h\ge1$, omit empty
+families. The same profile count as before bounds the binary
+logarithm of the sum divided by $W_0$ by
+\[
+ h\left(r+3-\frac{t-1}2\right)+\lgx\binom{k-1}h
+ \le -ht/4.
+\]
+Indeed $\binom{k-1}h\le k^h$ and $t/4\ge r+\lgx k+4$.
+Thus the majorants sum to at most $(1+o(1))W_0$. These
+majorants and their input sets are symmetric in the $M(M-1)a$
+inputs even though the frozen data need not be symmetric.
+The maximum incident probability sum $\gamma$ therefore satisfies
+\[
+ \gamma\le 2^{-\Omega(k^{3/2})}
+        +(1+o(1))\frac{a k^2 W_0}{n^2}
+ \le \frac{1}{25k^2}.
+\]
+For the last inequality put $d=r\log 2+\tfrac32\log k+5=o(k)$.
+Using $n\le(\sqrt2/e)2^{k/2}(k-d)$ and
+$(1-d/k)^{k-2}\le\exp(-d+2d/k)$, Stirling gives
+\[
+ \frac{a k^2 W_0}{n^2}
+ \le(1+o(1))\frac{a e^{2-d}}{\sqrt{2\pi k}}
+ = (1+o(1))\frac{e^{-3}}{\sqrt{2\pi}\,k^2}.
+\]
+Join events sharing an input. Give each event twice its
+probability as local lemma parameter. Each parameter is below
+$1/2$ and the product of one minus these parameters over the
+neighbours of any event is at least
+$\exp(-4 k^2\gamma)>1/2$. The asymmetric local lemma
+\cite{lll} gives positive probability of avoiding all events.
+\end{proof}
+
+\section{Distinct labels and few parts}
+
+\begin{proof}[Proof of Theorem~\ref{few}]
+Write $m=m_0$, $s=\lceil k/m\rceil$ and take $\ell$ to be the
+least even integer at least $2m+100\lgx k$. We show that
+\begin{equation}\label{large}
+ r\ge D/2+\ell/2+2m+2s+5
+\end{equation}
+forces a monochromatic $K_k$. This suffices since
+$3m+2s=2\sqrt{6k}+O(1)$. Assume \eqref{large} and use just
+$2m$ of the parts. Distinctness gives $r\le D$, so $D>\ell+1$.
+
+\paragraph{A common quotient.}
+Pad the ambient dimension to an odd $D'\in\{D,D+1\}$ with
+zeros if necessary. Let $E$ be the subspace perpendicular to the
+all-ones vector $\ind$. Since $\ind\cdot\ind=1$, the dot
+product restricts to a nondegenerate alternating form on $E$,
+of even dimension $d=D'-1$. In each part retain at least
+$2^{r-1}$ vertices of one parity and write their distinct labels
+as $a_i\ind+v$, $a_i\in\bits$, $v\in E$. Absorb $a_i a_j$
+into the shifts. Use the same notation for retained vertices and
+their vectors $v$ within a part.
+
+Take a uniform totally isotropic subspace $R\subset E$ of dimension
+$q=(d-\ell)/2$. For any nonzero $v\in E$,
+\[
+ \PP(v\in R)=\frac{2^q-1}{2^d-1}\le 2^{q-d}.
+\]
+Indeed, every nonzero vector starts a symplectic basis.
+Choose a partner with product one and iterate on the perpendicular
+complement of their plane. This shows both existence of such $R$
+and transitivity on nonzero vectors.
+
+In each part independently choose a uniform offset $w_i\in E$.
+Use the bins $w_i+y+R$ indexed by $y+R\in Q=R^\perp/R$, with
+perpendicular taken in $E$. The induced form $\omega$ on $Q$
+is nondegenerate and $\dim Q=\ell$. A uniform bin given $R$
+and averaged over $w_i$ is a uniform coset of $R$ in $E$.
+Its occupancy in part $i$ has mean
+\[
+ \mu_i\ge2^{r-1+q-d}\ge 2^{r-1-D/2-\ell/2}.
+\]
+The variance, taken over both $R$ and the coset, is at most
+$\mu_i$. Indeed two distinct given points lie together in the
+random bin with probability
+$2^{q-d}(2^q-1)/(2^d-1)\le 2^{2(q-d)}$.
+By Chebyshev the expected fraction of bins with occupancy below
+$\mu_i/2$ is at most $4/\mu_i$. Since $\sum_i4/\mu_i=o(1)$,
+fix $R$ and all offsets so that in each part at least $3/4$
+of its bins have occupancy at least $\mu_i/2$.
+
+For vertices $v=w_i+v'$, $u=w_j+u'$ in the chosen bins,
+the product of $v'$ and $u'$ is $\omega(y,z)$ for their bin
+indices $y,z\in Q$. The other three terms from the offsets can
+be absorbed into the shifts. Thus the crossing colour is
+\[
+ \omega(y,z)+a_{v,j}+a_{u,i}
+\]
+for possibly new scalar shifts. In each large bin retain a
+largest class of vertices agreeing in their $2m-1$ shifts towards
+the other parts. It contains at least $\mu_i 2^{-2m}$ vertices,
+at least $2^{2s}$ by \eqref{large}. By the classical Ramsey
+bound \cite{es35}, it contains a monochromatic $K_s$.
+Choose one such clique per large bin.
+
+\paragraph{Selecting the bins.}
+In each part some colour occurs on the chosen cliques in at
+least $3/8$ of all bins. Take $m$ parts with the same such
+colour $C$, and retain their lists of these indices.
+Between any two lists the signs $(-1)^{c(v,u)+C}$ are constant
+on each product of selected cliques. As a matrix indexed by
+the bins they are the corresponding restriction of
+\[
+ \big((-1)^{\omega(y,z)}\big)_{y,z\in Q}
+\]
+up to row and column signs. This full matrix has mutually
+orthogonal rows of squared norm $N=2^\ell$, by nondegeneracy.
+Extend the row and column multipliers to all bins arbitrarily.
+
+Choose one bin at a time, keeping in each later list only bins
+joined in colour $C$ to the chosen one. For a later list of size
+$u$, at most $N k^2/u$ rows have fewer than $(1-1/k)u/2$
+neighbours in colour $C$ there. In fact their row sums on this
+list have modulus at least $u/k$, and the sum of all squared
+row sums is $Nu$. While every choice avoids those bad rows,
+every list keeps size at least
+\[
+ (3/8)N\,2^{-m}(1-1/k)^m\ge N2^{-m}/4 .
+\]
+Thus at most $4mk^2 2^m$ rows are bad for any later list
+combined, fewer than the current list size by the choice of $\ell$.
+The selection succeeds and the union of the $m$ cliques has at
+least $ms\ge k$ vertices in colour $C$.
+\end{proof}
+
+\section{A limitation of counting by rank alone}
+
+Suppose the shifts in \eqref{model} for $b=0$ give just a
+constant bit on each pair of parts, added to the shared product.
+Fix the shared labels and sample one independent fair bit per
+unordered part pair as the constant. Consider
+the strategy of counting possible Gram patterns of a transversal
+(one vertex from each of $k$ distinct parts) by rank alone.
+Writing $m=\binom k2$ again and $d=\min(k,D)$, the bound
+\[
+ 4(k+1) 2^{kd-d(d-1)/2}
+\]
+on the number of symmetric matrices of rank at most $D$
+follows by counting the image space of each dimension $j\le d$,
+then at most $2^{j(j+1)/2}$ symmetric forms on the quotient by
+its perpendicular space, which is the kernel. Projecting away
+the diagonal cannot increase the count. One can also count the
+$2^{kr}$ choices of the vertices, or all $2^m$ off-diagonals.
+
+\begin{corollary}\label{basic}
+Suppose shared labels are distinct within each part,
+$r\le k/2$, and $n/(k2^{k/2})\to\infty$.
+Along any such sequence admitting valid colourings, the numerical
+union bound on monochromatic transversals from these three
+pattern counts diverges. Even the smaller expression obtained
+by omitting the prefactor $4(k+1)$ diverges. We need no claim
+that this smaller expression is itself an upper bound. Explicitly,
+\[
+ 2\binom Mk 2^{-m+\min\{kr,m,kd-d(d-1)/2\}}\to\infty.
+\]
+\end{corollary}
+\begin{proof}
+Here $M/k\to\infty$, so Theorem~\ref{few} gives
+$d\ge\max(r,2r-A\sqrt k)$ for some fixed $A>0$.
+Hence $kd-d^2/2\ge kr-O(k)$. For $r\le A\sqrt k$
+this follows from $d\ge r$. Otherwise substitute
+$2r-A\sqrt k$ for $d$. The difference from $kr$ is concave
+in $r$ and at least $-A^2k/2$ at both ends of
+$[A\sqrt k,k/2]$. Also $m\ge kr-k/2$.
+Now use $\binom Mk\ge(M/k)^k$ to conclude.
+\end{proof}
+The corollary concerns these numerical upper bounds. The number
+of patterns actually attained by particular lists of vectors may
+be smaller, and more precise arguments may exploit their structure.
+
+\paragraph{Attribution.}
+Lidia L\'opez Sanz directed this project. OpenAI Codex (GPT-6)
+developed and wrote the mathematics and code. Finite tests are
+provided separately. No human peer review, formal verification
+or priority certification is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{lll}
+N. Alon and J. H. Spencer,
+\emph{The Probabilistic Method}, third edition,
+Wiley, 2008, Chapter~5.
+\bibitem{cf}
+D. Conlon and A. Ferber,
+\href{https://arxiv.org/abs/2009.10458}{Lower bounds for multicolor
+Ramsey numbers}, arXiv:2009.10458, pp.~3--4.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{es35}
+P. Erd\H{o}s and G. Szekeres, A combinatorial problem in geometry,
+\emph{Compositio Math.} \textbf{2} (1935), 463--470.
+\bibitem{blocks}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/af96087cedac770611741944c16419e194486856/blocks.pdf}{Block ranks near the diagonal Ramsey bound},
+research manuscript (2026), Theorem 1 and Lemma 4.
+\bibitem{ksss}
+M. Kwan, A. Sah, L. Sauermann and M. Sawhney,
+\emph{Anticoncentration in Ramsey graphs and a proof of the Erd\H{o}s--McKay
+conjecture}, \href{https://doi.org/10.1017/fmp.2023.17}{Forum Math. Pi
+\textbf{11} (2023), e21},
+Theorem~4.1 and Lemma~10.1.
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, second edition (2026),
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688}, Part I.
+\bibitem{sawin}
+W. Sawin, \href{https://arxiv.org/abs/2105.08850}{An improved lower
+bound for multicolor Ramsey numbers and the half-multiplicity
+Ramsey number problem}, arXiv:2105.08850.
+\bibitem{spencer}
+J. Spencer, Ramsey's theorem---a new lower bound,
+\emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 108--115.
+\end{thebibliography}
+\end{document}
