@@ -1,0 +1,748 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Binary ranks of Ramsey graphs},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Binary ranks of Ramsey graphs}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\lgx}{\log_2}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OC}{\overline{\mathbb F}_p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EP}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\jp}{\varkappa}
+\newcommand{\vtx}{\mathcal V}
+\newcommand{\src}[1]{\cite[#1]{lu}}
+\newcommand{\ov}{\overline}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\gl}{\mathfrak g}
+\newcommand{\ssum}{\textstyle\sum}
+\newcommand{\zetaA}{\delta}
+\newcommand{\dis}{\mathcal D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\gtwo}{\mathfrak b}
+\newcommand{\gr}{\Gamma}
+\title{\color{navy}\bfseries Binary ranks of Ramsey graphs\\ at Spencer's leading term}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n_0=\lfloor(\sqrt2/e)k2^{k/2}\rfloor$. On $n_0$ vertices we
+construct graphs with no clique or independent set of size $k$
+and with binary adjacency rank at most
+\[
+ \left(\frac{4e^2}{\sqrt{2\pi}}+o(1)\right)
+                \frac{n_0}{\sqrt k\log k}.
+\]
+For each fixed $0<\theta<1$ we also obtain order
+$(2^{\theta/2}/e+o(1))k2^{k/2}$ at rank $O(n^\theta)$, where $n$
+is the order attained. The construction uses a single alternating
+form on binary labels, with shifts indexed by a vertex and a
+foreign part. We count the admissible shifts via sparse intersections
+with a Hamming distance weight. If only one shift per pair of parts
+is used, we also prove a lower bound for the label dimension.
+\end{abstract}
+
+\section{Parameters and results}
+
+Call a red-blue colouring of $K_n$ \emph{valid} if it has no
+monochromatic $K_k$. Its matrix $A$ is the red adjacency matrix,
+zero on the diagonal, over $\bits$. All ranks are over $\bits$.
+Write $\lgx$ for binary logarithms and $\log$ for natural logarithms.
+Put
+\[
+ m=\binom k2,\quad q=2^{1-m},\quad L_k=(\sqrt2/e)2^{k/2},
+ \quad C_*=\log(\sqrt{2\pi}/2)-2 .
+\]
+Fix a parameter $h\in\{0,1\}$, and partition the vertices into $M$
+parts of size $a$. Write $i(v)$ for the part of $v$. Orient the
+complete graph of parts. Assign to each vertex $v$ a label
+$x_v\in\bits^{6k}$ and take the alternating form
+$[x,y]=x^{\mathsf T}Jy$ in which $J$ swaps the coordinates
+$2b-1$ and $2b$ for each $1\le b\le 3k$. For $v,w$ in
+parts $i,j$ with $i\to j$ put
+\begin{equation}\label{rule}
+ A_{vw}=A_{wv}=[x_v,x_w]+
+ \begin{cases}
+  \xi_{ij} & h=0,\\
+  \xi_{v,j} & h=1 .
+ \end{cases}
+\end{equation}
+Within parts simply put $A_{vw}=[x_v,x_w]$.
+Each displayed shift is one bit. Thus $V=a^h\binom M2$ bits
+remain once the labels have been chosen. For either rule,
+distinct bit strings give distinct colourings.
+
+\begin{theorem}\label{main}
+Fix $0<\alpha\le1$, $\delta>0$ and $c>0$. For any positive integer
+$a=a(k)$ put
+\begin{align}
+ B_k&=k+\tfrac12\log k+\log\log k+C_*+\log\alpha-\delta,\notag\\
+ M&=\left\lfloor L_k B_k\,a^{-1-(2-h)/(k-2)}\right\rfloor,
+ \qquad n=aM. \label{order}
+\end{align}
+Suppose $\lgx M\ge c k^\alpha$. For all sufficiently large $k$
+one can fix the orientation and the labels so that at least
+\begin{equation}\label{count}
+ 2^V\exp\left(-(1+o(1))\mu\right),\qquad
+ \mu=q a^k\binom Mk ,
+\end{equation}
+choices of the shifts give valid colourings. Every such colouring
+satisfies
+\begin{equation}\label{rank}
+ \rk A\le (1+h)M+6k.
+\end{equation}
+For $h=0$, or for $h=1$ and $a\ge2$, all but an $o(1)$ fraction of
+the valid choices for these labels have rank at least
+$(1+h-o(1))M$.
+\end{theorem}
+
+\begin{corollary}\label{scales}
+On $n_0=\lfloor kL_k\rfloor$ vertices there are valid colourings with
+\[
+  \rk A\le(2e^{-C_*}+o(1))\frac{n_0}{\sqrt k\log k}.
+\]
+For any fixed $0<\theta<1$ there are valid colourings of order
+$n$ with
+\[
+ n\ge\frac{2^{\theta/2}}{e}2^{k/2}
+ \left(k+(\theta-\tfrac12)\log k+\log\log k-O_\theta(1)\right),
+ \qquad \rk A=O(n^\theta).
+\]
+\end{corollary}
+\begin{proof}
+Use $h=\alpha=1$ throughout. For the first assertion take
+$a=\lfloor b\sqrt k\log k\rfloor$ for any fixed $0<b<e^{C_*}$.
+Then $n/L_k=k+C_*-\delta-\log b+o(1)$, so for small enough
+$\delta$ we can restrict to $n_0$ vertices. Passing to a principal
+submatrix cannot increase rank. Take $b$ arbitrarily close to
+$e^{C_*}$ from below. For the second assertion take
+$a=\lfloor(k2^{k/2})^{1-\theta}\rfloor$. Expanding $a^{-1/(k-2)}$
+gives a factor $2^{-(1-\theta)/2}$ times
+$1-(1-\theta)(\log k+\log 2)/k+O((\log k)^2/k^2)$.
+The error from the floor on $M$ in either application is $o(L_k)$.
+\end{proof}
+
+The rank bound concerns one colour. The other adjacency matrix
+plus the identity has rank at most $\rk A+1$. Its adjacency
+matrix itself has rank at least $n-1-\rk A$.
+
+\paragraph{Context.}
+The leading order $kL_k$ is due to Spencer \cite{spencer}.
+For unrestricted diagonal Ramsey numbers see Lu \cite{lu}
+and the companion \cite{loglog} for larger lower bounds.
+The question of Erd\H{o}s \cite{erdos} asks whether
+$R(k,k)/(k2^{k/2})$ tends to infinity. We retain a bounded
+leading constant here. We study which algebraic constraints
+are compatible with this scale. This concerns the full binary
+adjacency matrix. The companion papers \cite{blocks,shared}
+treat ranks of individual crossing blocks and common labels
+with row and column shifts. Our first rule has just one
+shift per block. Our second uses shifts on one side at a time
+and also prescribes the interior edges.
+
+Related themes include the use of binary forms in multicolour
+Ramsey constructions \cite{cf}, the real rank question of
+Beniamini, Linial and Shraibman \cite{bls} with a clique
+constraint, and robust real rank phenomena for Ramsey graphs
+\cite{ksss}. Field, diagonal convention and the two homogeneous
+set constraints all matter here.
+
+\paragraph{A comparison at small rank.}
+Taking independent labels alone already gives a useful endpoint.
+For
+\[
+ n=\left\lfloor e^{-1}2^{k/2}(k-\tfrac12\log k-5)\right\rfloor
+\]
+there is a valid graph of rank at most $6k$. Indeed the probability
+of a fixed monochromatic $K_k$ is at most $(1+o(1))q$ by
+Lemma~\ref{density} below. Events on disjoint vertex sets are
+independent in the variable model, giving dependency degree at
+most $k\binom{n-1}{k-1}$. Stirling's formula gives
+$qk\binom{n-1}{k-1}\sim2e^{-4}/\sqrt{2\pi}<1/e$, so the symmetric
+local lemma applies \cite{lll}. In particular the interest of the
+power bound in Corollary~\ref{scales} is the increase of the
+leading constant with $\theta$.
+
+\section{A counting criterion with coincident supports}
+
+Use $V$ independent fair bits. Ordinary prohibitions are indexed
+by $i$ and use $m$-element supports $F_i$, which may coincide.
+Each forbids a binary pattern and its complement. For $i\ne j$
+let $d_{ij}$ be the least Hamming distance between a pattern
+of $i$ and a pattern of $j$, restricted to $F_i\cap F_j$.
+Let $D$ and $D_2$ be the maximum numbers of ordinary indices
+through one bit and two distinct bits respectively. Write
+$\mu_0$ for the number of ordinary indices times $q$.
+An additional prohibition forbids a single pattern on a support
+of size $1\le l\le m$ with mass $2^{-l}$. Incident mass sums
+masses at one bit.
+
+\begin{lemma}\label{criterion}
+Fix $0<\rho\le1$, $\epsilon\in(0,1)$, $\gamma>0$.
+Put $w=\lfloor m^{\rho/2}\rfloor$ and $p=w/m$. Assume
+$V\le m2^m\mu_0$ and
+\begin{align}
+ qD&\le(1-\epsilon)(\rho/2)\log m,\qquad
+ qD_2\le e^{-\gamma m^\rho},\label{inc}\\
+ J_i&=\sum_{\substack{j\ne i\\ |F_j\cap F_i|\ge2}}
+ 2^{-|F_j\setminus F_i|}(2p)^{d_{ij}}\le e^{-\gamma m^\rho}
+ \quad\text{for every }i. \label{cost}
+\end{align}
+Suppose the total additional mass is at most
+$\mu_0 e^{-\gamma m^\rho}$, and the maximum additional
+incident mass is at most $e^{-\gamma m^\rho}$. Then the number
+of assignments avoiding all prohibitions is at least
+$2^V\exp(-(1+o(1))\mu_0)$.
+\end{lemma}
+
+\begin{proof}
+We detail the changes to the proof of \cite[Theorem 1,
+Sections 2--6]{sparse}. The extra prohibitions are handled
+at the restriction step as in \cite[Lemma 2]{dispersed}.
+The bound on $qD$ gives the required bound on the average
+load on each support. The independent inputs at this step
+leave each bit free with probability at most $p$ and assign
+an independent fair value otherwise. A bit in no ordinary
+support can be fixed. An ordinary index is dangerous when
+its fixed bits agree with one of its two patterns.
+
+In Section 2 of \cite{sparse}, exclude simultaneous danger
+for any two different indices sharing at least two bits.
+For a given pair of patterns, each disagreement requires a
+free input. Each other bit in the union has probability at most
+$(1+p)/2$ of passing the test. The cost for all four pairs is
+at most
+\[
+ 4\cdot 2^{-|F_i\cup F_j|}(1+p)^{2m}(2p)^{d_{ij}}
+ \le 2q e^{2w}2^{-|F_j\setminus F_i|}(2p)^{d_{ij}}.
+\]
+Thus the cost at a given ordinary index is at most
+$2q e^{2w}J_i$. For loose cycles of length $t$ in edges,
+the last index is chosen through two different bits. The
+bound $(mD)^{t-2}m^2D_2$ per starting index still holds.
+Use \eqref{inc} directly for $D_2$, since the unweighted
+intersection sum need no longer be small. These changes cover
+both uses of the unweighted sum. The length tests remain the
+same. On the cap violation event at a free bit, all positive
+terms in the exponential moment still use disjoint sets of
+other inputs. In particular two indices with the same support
+cannot both contribute. The argument excluding shortest cycles
+is also unchanged once dangerous pairs are excluded.
+
+For each additional pattern exclude agreement on all of its
+fixed positions. Its probability is at most $2^{-l}e^w$.
+In the local conditioning argument of \cite[Section 2]{sparse}
+assign it twice this bound. Both each such parameter and
+the increment to the parameter sum per input are at most
+$2e^{w-\gamma m^\rho}$ by nonemptiness and the incident bound.
+Thus the total per input is still at most some $\tau=e^{-\Omega(w)}$.
+The conditional inflation bound $e^{2m\tau}<2$ pays for each
+new test, and the large cap events still use $e^{2mj\tau}$
+for products on $j$ disjoint sets of at most $m$ inputs each.
+The increment to the total parameter sum is at most
+$2\mu_0 e^{w-\gamma m^\rho}$.
+
+Consequently the restriction succeeds with probability at least
+$\exp(-\mu_0 e^{-\Omega(w)})$. The expected sum of residual
+clause probabilities conditional on success is at most
+$(1+e^{-\Omega(w)})\mu_0$ by applying the same conditioning
+estimate on each ordinary support. Every completion satisfies
+the additional tests. For the residual ordinary clauses, sizes,
+incidence girth and both sign caps are exactly as required in
+Sections 3--6 of \cite{sparse}. The restriction event is
+determined by the free set and fixed bits in either direction of
+the path argument. Those sections now apply verbatim, with
+$V\le m2^m\mu_0$ for the entropy cost of the repair and
+$m\mu_0\le VqD$ for its size relative to $V$. They give final
+entropy at least $V\log 2-(1+o(1))\mu_0$.
+\end{proof}
+
+\section{Random labels and transversals}
+
+\begin{lemma}\label{density}
+Take $s\le2k$ different vertices with independent uniform labels
+in $\bits^{6k}$. The probability of any given assignment to
+their $\binom s2$ brackets is at most
+$(1+2^{-\Omega(k)})2^{-\binom s2}$. The same estimate holds
+when the first $s_0\le4$ labels are fixed linearly independent
+vectors and we omit the $\binom{s_0}2$ mutual brackets from the
+assignment and exponent.
+\end{lemma}
+\begin{proof}
+Reveal the remaining labels in order. Call row $j$ dependent if
+its label belongs to the span of earlier labels. Given the earlier
+labels, if there have been $b$ dependencies so far, the chance
+of meeting the $j-1$ prescribed brackets is at most
+$2^{-(j-1)+b}$ by nondegeneracy. For a dependent row we can use
+instead the upper bound $2^{j-1-6k}$, ignoring its prescribed
+brackets. For any specified dependency set these sequential
+bounds multiply, since they are uniform in the allowed histories.
+Relative to the product of $2^{-(j-1)}$ for $j>s_0$, the cost
+of a dependency at $j$ is at most $2^{2(j-1)-6k}$ and a further
+factor at most two at each later row. Summing over the sets
+gives a ratio at most
+$\prod_{j=s_0+1}^s(1+2^{j+s-2-6k})=1+2^{-\Omega(k)}$.
+\end{proof}
+
+Before choosing the labels, start with slightly more parts
+and vertices,
+\[
+ M'=M+\lceil M^{3/4}\rceil,\qquad
+ a'=a+\lfloor a M^{-1/4}\rfloor,\qquad n'=M'a'.
+\]
+Number the parts and orient from smaller to larger index.
+All the counting arguments work for any fixed orientation.
+We use this order for the lower bound on typical rank.
+Throughout use independent uniform labels, with independent
+fair shifts when measuring the mass conditional on the labels.
+The hypotheses imply $\lgx a\le k/2+O(\log k)$ and
+$n'=\Theta(k2^{k/2})$. Put
+\[
+ V'=(a')^h\binom{M'}2,\quad
+ \mu'=q(a')^k\binom{M'}k,\quad
+ \lambda'=q(a')^{k-h}\binom{M'-2}{k-2}.
+\]
+Thus $m\mu'=V'\lambda'$. We have
+\begin{equation}\label{load}
+ \lambda'\sim q(a')^{2-h}\frac{(n')^{k-2}}{(k-2)!}
+          \sim e^{-\delta}\frac{\alpha}2\log k .
+\end{equation}
+Indeed, $k^2/M'=o(1)$ and the relative errors from the
+roundings and enlargement are $O(M^{-1/4})=o(1/k)$.
+The powers of $a$ cancel by \eqref{order}. By Stirling's formula
+\[
+ q(L_k B_k)^{k-2}/(k-2)!\sim e^{2+B_k-k}/\sqrt{2\pi k}.
+\]
+In particular $\mu'\sim\mu$ and
+$q\binom{n'-2}{k-2}=O(\log k)$.
+
+Call a $k$-set $X$ meeting $k$ parts a transversal. The shifts
+on its $m$ pairs are distinct. Its two possible monochromatic
+colours forbid complementary patterns on the support $F_X$,
+the bracket vector and its complement. At every bit the
+transversal mass is $\lambda'$. Two different bits through
+which there is a transversal must be on different pairs of
+parts. Conditional on going through the first bit, a uniform
+such transversal must therefore include at least one further
+specified part to use the second. Hence
+\begin{equation}\label{codeg}
+ qD_2\le\lambda'(k-2)/(M'-2)
+\end{equation}
+for the entire transversal family.
+
+\begin{lemma}\label{bad}
+Use $\rho=\alpha/2$ and $p$ from Lemma~\ref{criterion}.
+For some constant $\zeta>0$, with probability tending to
+one, the transversals $X$ for which $J_X$ in \eqref{cost}
+exceeds $e^{-\zeta k^\alpha}$ have total incident mass at
+each bit at most $\lambda'e^{-\zeta k^\alpha}$. Compute
+$J_X$ using all transversals.
+\end{lemma}
+\begin{proof}
+Fix a bit and fix the labels of its two parts, assuming every
+set of at most four distinct vertices of these parts has linearly
+independent labels. For a transversal $X$ through the bit and
+any other transversal $Y$, write $z=|F_X\cap F_Y|$ and
+$y=|X\cap Y|$ for the number of common bits and actual vertices,
+respectively. Exactly $\binom y2$ common bits correspond
+to identical actual edges. On the other $b=z-\binom y2$
+common bits the differences between the two bracket readings
+are sums of pairs of distinct bracket entries. The entry
+pairs are disjoint, since each actual edge has a unique shift.
+
+Under independent fair bracket entries these $b$ differences
+are independent fair bits. At most four labels of $X\cup Y$
+are in the two fixed parts. By Lemma~\ref{density} and the cost
+of conditioning up to six fair bracket entries on prescribed
+values, the expectation of any nonnegative function of the
+entries is at most $2^6(1+o(1))$ times that in the independent
+fair model. If $U$ is the number of differences on those $b$
+bits, then
+$(2p)^{d_{XY}}\le(2p)^U+(2p)^{b-U}$ since the identical
+edges agree. Consequently
+\begin{equation}\label{hamming}
+ \EE\left[2^{z-m}(2p)^{d_{XY}}\right]
+ \le 2^8 e^{2w}2^{\binom y2-m}.
+\end{equation}
+
+For $y\le2$ and $z\ge2$ there are at most $\binom m2 D_2$
+choices of $Y$. By \eqref{codeg} their expected contribution
+is $e^{-\Omega(k^\alpha)}$. For $3\le y<k$ we have
+\[
+ \sum_{y=3}^{k-1}\binom ky\binom{n'-y}{k-y}2^{\binom y2-m}
+ \le 2^{-\Omega(k)}.
+\]
+Indeed for $y\le k/2$ bound each summand by
+\[
+ q\binom{n'-2}{k-2} k^2
+       \left(k^2 2^{(y+1)/2}/n'\right)^{y-2}
+\]
+using ratios of binomial coefficients. For $y>k/2$ use
+$(kn'2^{-(k+y-1)/2})^{k-y}$. Since $w=O(k^{\alpha/2})$,
+the conditional expectation of $J_X$ is at most
+$e^{-4\zeta k^\alpha}$ for a sufficiently small fixed $\zeta>0$.
+Markov's inequality bounds the conditional expected fraction
+of exceptional transversals through the bit by
+$e^{-3\zeta k^\alpha}$.
+
+Crucially $J_X$ depends only on the labels in the parts of $X$.
+Every common bit arises from a pair of those parts, so all
+brackets used to compute $d_{XY}$ are in them. Multiplicities
+of completions are deterministic. Hence changing the labels
+of one of the $M'-2$ remaining parts changes the fraction
+by at most $(k-2)/(M'-2)$. The bounded differences inequality
+bounds the probability of exceeding $e^{-\zeta k^\alpha}$
+by
+\[
+ \exp\left(-\Omega\left(M'e^{-2\zeta k^\alpha}/k^2\right)\right).
+\]
+Choose $\zeta<c(\log2)/4$ as well, so this is negligible even
+summed over the $V'=2^{O(k)}$ bits. The hypothesis on the
+two fixed parts fails somewhere with probability at most
+$O((n')^4 2^{4-6k})=o(1)$ by a union bound over the whole
+graph. This proves the assertion.
+\end{proof}
+
+\section{Sets with repeated parts}
+
+For any $k$-set $S$ let $P_S$ be the probability over the shifts,
+with labels fixed, that $S$ is monochromatic. For a specified
+colour, consistency forces every shift used by the set, so a
+nonempty support gives at most two forbidden patterns, of total
+mass $P_S$. For an empty support $P_S$ is zero or one.
+Write $d(S)$ for $k$ minus the number of occupied parts. By
+Lemma~\ref{density} applied with the shifts fixed,
+$\EE P_S\le(1+o(1))q$ for every $S$.
+
+\begin{lemma}\label{repeats}
+With probability tending to one the following bounds hold.
+\begin{enumerate}
+\item $\sum_{S:\,d(S)\ge2}P_S\le k^7(a')^h$.
+\item At every shift the sum of $P_S$ over incident sets with
+$d(S)=1$ is $O(k^4\log k/M')$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The number with $d(S)=d$ is at most
+\[
+ \frac{(n')^k}{k!}\binom kd (k/M')^d.
+\]
+Order the vertices and specify which positions repeat a part,
+paying at most $ka'$ choices in each such position. Since
+$q(n')^k/k!\sim\mu'=O((a')^h (M')^2\log k/k^2)$,
+summing the expected mass from $d=2$ on gives
+$O((a')^h k^2\log k)$. Apply Markov's inequality.
+
+For the second assertion, fix a doubled part $i$ and vertices
+$u,v$ in it. Put $b=x_u+x_v$.
+For any vertex $w$ in another part $l$ define
+\[
+ f_{i,b}(w)=
+ \begin{cases}
+  2\ind_{\{[b,x_w]=0\}} & h=0\text{ or }l\to i,\\
+  1 & h=1\text{ and }i\to l .
+ \end{cases}
+\]
+For a set with this double and $k-2$ singleton parts,
+\begin{equation}\label{weight}
+ P_S=q\prod_{w\in S\setminus\{u,v\}} f_{i,b}(w).
+\end{equation}
+The interior edge fixes the only possible colour. Where the
+two edges to a singleton use a common bit, agreement requires
+$[b,x_w]=0$. If this holds at all $t$ such singletons there
+are $m-1-t$ independent bits with prescribed values. Otherwise
+the probability is zero. This proves \eqref{weight}.
+For each part $i$ and fixed nonzero $b$ the summands in
+$\sum_{w:\,i(w)\ne i} f_{i,b}(w)$ are independent in $[0,2]$
+with mean one. Hoeffding's inequality and a union bound over
+$M'2^{6k}$ possibilities give, simultaneously,
+\[
+ \sum_{w:\,i(w)\ne i} f_{i,b}(w)\le W:=(1+k^{-2})n'
+\]
+with probability tending to one. Here we used the original
+independent labels. Intersect this event with the event that
+all labels are distinct, also of probability tending to one,
+so $x_u+x_v\ne0$ for every double.
+
+Fix a shift between parts $I\to J$. If $h=1$ its specified
+source vertex must occur. If $i$ is $I$ or $J$, the double
+and the other mandatory singleton have at most
+$2(a')^{3-h}$ choices in all. If $i$ is elsewhere the double
+and two mandatory singletons have at most $M'(a')^{4-h}$
+choices. Bound each mandatory singleton weight by two.
+The remaining unordered choices with $l$ singletons have
+total weight at most $W^l/l!$. Thus the incident mass is at most
+\[
+ 4q\left((a')^{3-h}\frac{W^{k-3}}{(k-3)!}
+    + M'(a')^{4-h}\frac{W^{k-4}}{(k-4)!}\right)
+   =O\left(\frac{k^4\mu'}{(a')^h(M')^3}\right).
+\]
+This gives the claimed bound.
+\end{proof}
+
+\section{Trimming, counting and rank}
+
+Fix labels satisfying Lemmas~\ref{bad} and \ref{repeats}.
+At most $m k^7(a')^h M^{1/8}$ shifts have incident mass
+from $d(S)\ge2$ exceeding $M^{-1/8}$. For $h=0$ mark a
+whole endpoint part of each such shift. For $h=1$ mark
+its individual source vertex. For each empty-support $S$
+with $P_S=1$ also mark its part if $h=0$ or one of its
+vertices if $h=1$. These sets have $d(S)=k-1$, so there are at
+most $k^7(a')^h$ of them. When $h=0$ this marks
+$O(k^9 M^{1/8})$ parts. When $h=1$ the number of parts with
+more than $a'-a$ marks is at most
+\[
+ O(k^9 a'M^{1/8})/(1+\lfloor a M^{-1/4}\rfloor)
+             = O(k^9 M^{3/8}).
+\]
+In either case we can retain exactly $M$ parts and exactly
+$a$ unmarked vertices per retained part, avoiding all marks.
+Keep the induced orientation, numbering the parts in order.
+
+Remaining sets use the very same shifts as before trimming,
+so their masses and their pairwise costs do not change.
+Use the remaining nonexceptional transversals as ordinary
+indices. Use the exceptional transversals and sets with repeats
+as additional prohibitions, with each possible pattern listed
+separately. Drop empty-support sets, now all harmless.
+At each retained bit the mass of additional prohibitions is
+at most
+\[
+ \lambda'e^{-\zeta k^\alpha}+O(k^4\log k/M')+M^{-1/8}
+                 = e^{-\Omega(k^\alpha)}
+\]
+as an upper bound. Summing over bits gives total at most
+$\mu e^{-\Omega(k^\alpha)}$ since $V/\mu=O(k^2)$.
+The total mass of all retained transversals before the
+exceptional ones are set aside is exactly $\mu$, so the ordinary
+mass is $\mu_0=(1-o(1))\mu$.
+
+Now $V\le m2^m\mu_0$. With $\rho=\alpha/2$ and fixed
+$0<\epsilon<1-e^{-\delta}$, \eqref{load} verifies the
+first inequality of \eqref{inc} since
+$(\rho/2)\log m\sim(\alpha/2)\log k$.
+Equation \eqref{codeg}, Lemma~\ref{bad} and the preceding
+bounds verify the other hypotheses of Lemma~\ref{criterion}
+for sufficiently small fixed $\gamma>0$. This proves \eqref{count}.
+
+Write $X$ for the label matrix and $P$ for the $n$ by $M$
+matrix indicating part membership. When $h=0$,
+\[
+ A=XJX^{\mathsf T}+P\Xi P^{\mathsf T},
+\]
+where $\Xi$ is the alternating matrix of shifts. When $h=1$ put
+$Z_{v,j}=\xi_{v,j}$ for $i(v)\to j$ and zero otherwise. Then
+\[
+ A=XJX^{\mathsf T}+ ZP^{\mathsf T}+PZ^{\mathsf T}.
+\]
+This proves \eqref{rank}.
+
+It remains to check typical rank among the valid choices.
+In each case \eqref{count} gives a fraction at least
+$\exp(-O(V\log k/k^2))$ of all shift assignments. For uniform
+independent shifts when $h=0$, the probability of nullity
+at least $s$ for $\Xi$ is at most
+\[
+ 4\cdot 2^{s(M-s)} 2^{\binom{M-s}2-\binom M2}
+       =4\cdot 2^{-\binom s2}.
+\]
+Indeed the first factor bounds the number of $s$-spaces by
+counting ordered bases, using
+$\prod_{j\ge1}(1-2^{-j})>1/4$. For each such space count
+alternating forms on the quotient. Since $P$ has full column
+rank, $\rk(P\Xi P^{\mathsf T})=\rk\Xi$. Take
+$s=\lceil M/\sqrt k\rceil$. This exceptional fraction is
+$o(1)$ even after conditioning on validity, and adding the
+label term changes rank by at most $6k$.
+
+When $h=1$ and $a=1$ the shift system is identical to that
+for $h=0$. Now take $h=1$ and $a\ge2$. Let $K=\ker P^{\mathsf T}$ and
+$r=\rk(Z^{\mathsf T}|_K)$. The shift matrix
+$H=ZP^{\mathsf T}+PZ^{\mathsf T}$ has rank at least $2r$.
+Indeed $H(K)$ has dimension $r$ in $K^\perp$ for the standard
+dot product, and the map $x\mapsto Hx\bmod K^\perp$ has rank
+$r$ by transposition. In the basis of $K$ given by differences
+from one representative within each part, the $j$th row of
+$Z^{\mathsf T}|_K$ is uniform on the coordinate subspace of
+dimension $(a-1)(j-1)$ for parts directed into $j$, the
+parts being numbered $1,\ldots,M$. Indeed the $a-1$ differences
+from a representative are uniform independent bits. Rows are
+independent, since the shifts are separate for each target.
+
+Expose rows in order. If at least $l-1$ earlier rows were
+dependent on their predecessors, the previous span has dimension
+at most $j-l$. Thus at row $j$ the probability of dependence
+on that span is at most
+\[
+ 2^{j-l-(a-1)(j-1)}\le 2^{-(a-1)(l-1)}.
+\]
+For any specified $s$ rows to be dependent on their respective
+predecessors, multiply these bounds for $l=1,\ldots,s$.
+The probability that $r\le M-s$ is at most
+$\binom Ms 2^{-(a-1)\binom s2}$. With the same $s$ this is
+$\exp(-\Omega(aM^2/k))$ as an upper bound and stays $o(1)$
+after conditioning on validity. This finishes the proof of
+Theorem~\ref{main}.
+
+\section{Label dimension with one bit per pair of parts}
+
+Here we record a distinction between the two rules. Allow
+arbitrary interior colours and any fixed symmetric bilinear
+form $B$ on $\bits^D$ in place of the bracket. Use $h=0$.
+The shift between two parts must be the same for all their
+edges.
+
+\begin{proposition}\label{lower}
+Suppose $\lgx M\ge(1/2-o(1))k$ and $a\ge k^{22}$.
+Validity forces $D>k/200$ for all sufficiently large $k$,
+even allowing repeated labels. If the interiors are prescribed
+by $B$ itself, the assumption on size can be reduced to
+$a\ge k^{11}$.
+\end{proposition}
+\begin{proof}
+Suppose $D\le k/200$. In each part choose at least $a/2$
+vertices with the same diagonal value $B(x_v,x_v)=e_i$.
+Give an internal pair of these vertices a third colour if
+$B(x_v,x_w)\ne e_i$, and its actual colour otherwise.
+A third-colour clique of size $D+3$ is impossible. Its Gram
+matrix would be the identity plus a constant matrix, of
+rank at least $D+2$. The multicolour Ramsey recurrence gives
+\[
+ R(12,12,D+3)\le\binom{D+24}{11,11,D+2}
+ \le (D+24)^{22}<a/2
+\]
+for large $k$. The multinomial estimate follows by induction
+on the sum of the targets, partitioning the neighbours of
+one vertex by colour, with target one as a base case.
+Thus there is an ordered list of twelve vertices with common
+interior colour and all Gram entries equal, including the
+diagonal. When interiors are prescribed by $B$, it suffices to
+use $R(12,D+3)\le\binom{D+13}{11}\le(D+13)^{11}<a/2$ on the
+two Gram values.
+
+By pigeonholing the ordered labels and the actual interior
+colour we have the very same list and colour in at least
+$M/2^{12D+1}\ge 2^{(0.44-o(1))k}$ parts. Between each two such
+lists the actual colour is uniform, since their entire Gram
+rectangle is constant. On the parts, seek a clique of size
+$k$ in the opposite colour or $\lceil k/12\rceil$ in the
+interior colour. The ordinary estimate \cite{es35} gives
+\[
+ R(k,\lceil k/12\rceil)\le
+ \binom{k+\lceil k/12\rceil-2}{\lceil k/12\rceil-1}
+ \le (13e+o(1))^{k/12}<2^{0.43k}.
+\]
+In the first case take one vertex from each list, in the
+second take whole lists. Either case contradicts validity.
+\end{proof}
+
+In particular the order of the necessary label dimension is
+linear in $k$ for the first rule in Theorem~\ref{main} when
+$k^{22}\le a=2^{o(k)}$. This proposition does not give a rank
+lower bound for arbitrary Ramsey graphs. It uses uniformity
+of the shift on the whole rectangle.
+
+\paragraph{Verification and scope.}
+The accompanying program tests small instances of the bracket
+estimate, Hamming comparison, repeated-part bounds, shift
+enumeration and rank calculations. These finite checks are
+separate from the asymptotic proof. Lidia L\'opez Sanz directed
+the project. OpenAI Codex (GPT-6) developed and wrote the
+mathematics and code. No formal certification, human peer review
+or priority determination is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{lll}
+N. Alon and J. H. Spencer,
+\emph{The Probabilistic Method}, third edition,
+Wiley, 2008, Chapter~5.
+\bibitem{bls}
+G. Beniamini, N. Linial and A. Shraibman,
+\href{https://arxiv.org/abs/2405.07337}{The Rank-Ramsey Problem
+and the Log-Rank Conjecture}, arXiv:2405.07337, v2.
+\bibitem{cf}
+D. Conlon and A. Ferber,
+\href{https://arxiv.org/abs/2009.10458}{Lower bounds for multicolor
+Ramsey numbers}, arXiv:2009.10458, pp.~3--4.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{es35}
+P. Erd\H{o}s and G. Szekeres, A combinatorial problem in geometry,
+\emph{Compositio Math.} \textbf{2} (1935), 463--470.
+\bibitem{ksss}
+M. Kwan, A. Sah, L. Sauermann and M. Sawhney,
+\emph{Anticoncentration in Ramsey graphs and a proof of the Erd\H{o}s--McKay
+conjecture}, \href{https://doi.org/10.1017/fmp.2023.17}{Forum Math. Pi
+\textbf{11} (2023), e21},
+Theorem~4.1 and Lemma~10.1.
+\bibitem{blocks}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/de4feeeaee9c409d698d89e3c879ffec09be56d9/blocks.pdf}{Block ranks near the diagonal Ramsey bound},
+research manuscript (2026).
+\bibitem{shared}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/de4feeeaee9c409d698d89e3c879ffec09be56d9/shared.pdf}{Shared binary vectors in Ramsey colourings},
+research manuscript (2026).
+\bibitem{sparse}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/de4feeeaee9c409d698d89e3c879ffec09be56d9/sparse.pdf}{Counting colourings with sparse intersections},
+research manuscript (2026).
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/de4feeeaee9c409d698d89e3c879ffec09be56d9/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+research manuscript (2026).
+\bibitem{dispersed}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/b93d14ebb0721e5885fc0df66f4bfa1f1462bd88/dispersed.pdf}{Dispersed cliques in the signed norm construction for diagonal Ramsey numbers},
+research manuscript (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, second edition (2026),
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688}, Part I.
+\bibitem{spencer}
+J. Spencer, Ramsey's theorem---a new lower bound,
+\emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 108--115.
+\end{thebibliography}
+\end{document}

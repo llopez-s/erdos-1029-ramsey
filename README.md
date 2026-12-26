@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Eleven manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Twelve manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -23,6 +23,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Repeated norms | Unrestricted mixtures of order $kr$ with one order per fibre, using elliptic curves | [PDF](elliptic.pdf) · [TeX](elliptic.tex) |
 | Product distances | Quadratic threshold for finite ambiguity of nonzero tables after normalisation | [PDF](fibres.pdf) · [TeX](fibres.tex) |
 | Dispersed cliques | An improved logarithmic term with simultaneous exclusion in two ranges of occupied parts | [PDF](dispersed.pdf) · [TeX](dispersed.tex) |
+| Full binary rank | Sublinear rank at Spencer's leading term and a tradeoff between rank and order | [PDF](globalrank.pdf) · [TeX](globalrank.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -353,6 +354,37 @@ Run `python -I -B check_dispersed.py` from the repository root. The [code](check
 | Few parts | 2,625 pairwise intersection systems and 55,986 arrival orders |
 | Sampling in two fields | 16 and 4,096 masks with detection probabilities $3/4$ and $3367/4096$ |
 
+## 12. Rank of the whole graph over the binary field
+
+The [twelfth paper](globalrank.pdf) studies the adjacency matrix $A$ of the red graph with diagonal zero. For $n_0=\lfloor (\sqrt 2/e) k2^{k/2}\rfloor$, we can exclude every monochromatic copy of $K_k$ on $n_0$ vertices and achieve
+
+$$
+ \operatorname{rank}_{\mathbb F_2} A
+ \le \left(\frac{4e^2}{\sqrt{2\pi}}+o(1)\right)\frac{n_0}{\sqrt k\log k}.
+$$
+
+For any fixed $0<\theta<1$ we can also achieve rank $O(n^\theta)$ at order
+
+$$
+ n \ge \frac{2^{\theta/2}}{e}2^{k/2}
+ \left(k+(\theta-\tfrac12)\log k+\log\log k-O_\theta(1)\right).
+$$
+
+The rank claim is for one colour. Adding the two adjacency matrices gives the matrix with every entry one off the diagonal and zero on it, of rank at least $n-1$. The order $n_0$ is Spencer's leading term. The unconstrained lower bound in Section 7 is larger.
+
+A single label in $\mathbb F_2^{6k}$ is used for each vertex. Edges read an alternating form on the two labels, with a binary shift for crossing edges. A shift may belong to a whole pair of parts, or to a vertex and a later part in a fixed order. With just one shift per pair of parts, the dimension of the labels must be at least linear in $k$ at Spencer's leading term once the parts have size at least $k^{22}$ and their number is at least $2^{(1/2-o(1))k}$. This holds even allowing arbitrary interior colours and any symmetric bilinear form.
+
+### Checking the twelfth paper
+
+Run `python -I -B check_globalrank.py` from the repository root. The [code](check_globalrank.py) uses the Python standard library. Build with `tectonic globalrank.tex`.
+
+| Check | Expected output |
+| --- | --- |
+| Label tuples and simultaneous danger | 336,210 tuples and 18 comparisons |
+| Transversals in five parts of size three | 81,810 and 30,780 pairs sharing at least two bits, including 16,200 and 405 pairs with coincident supports |
+| Direct search for monochromatic sets of size four on eight vertices | 20 valid assignments out of 64, then 824 out of 4,096, and 48 sets with one doubled part per rule |
+| Rank tails | 33,867 alternating matrices and 40,960 systems of triangular rows |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The eleven papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twelve papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
