@@ -4,6 +4,18 @@
 
 [Problem 1029](https://www.erdosproblemaday.com/problem/1029) asks whether $R(k)/(k2^{k/2})\to\infty$ for ordinary two-colour Ramsey numbers. [Bloom's entry](https://www.erdosproblems.com/1029) gives the source as Erdős (1993), page 337. We consulted the [community catalogue](https://github.com/teorth/erdosproblems) and the [Problem a Day board](https://www.erdosproblemaday.com/). The public problem page showed a skipped report from July and no published reader submissions at selection. Private submissions cannot be ruled out.
 
+### Two norms with one order per fibre
+
+The [eighth paper](mixtures.pdf) studies the suggested modification at the end of Appendix A of [Lu](https://zenodo.org/records/25605688). Counting pairs using the expected number of complete configurations alone overlooks the requirement that the moving packets form a monochromatic clique on their own. Imposing that requirement separately changes the extremum at equal field sizes. The leading term is then exactly $k$, and keeping the next term gives $k-k/r+o(k/r)$ in the families of Theorem 1.
+
+There are two further difficulties. Discarding the signs in a containment estimate for a successful witness can give the wrong required bit. The optimisation keeps exact readings. Also, a bound on the number of neighbours need not reflect how many distinct anchors one earlier orbit supplies. Exposing by total weight gives the larger parameter range of the present text.
+
+Three independent AI reviews examined both proofs. We clarified that the probability bounds apply to each family fixed in advance. Simultaneity for all families would be false because one could select a singleton family after observing a realisation. We also restricted a statement about differences to compatible mixtures. The proof of the bound on repeated uses of one orbit now uses sums of two exponents. The revised TeX has SHA-256 `43EC04DB4282C2D313BC6716C7EB022F92E49892A49E833377937F6D8F301AC2`.
+
+In the finite optimisation test, the first implementation omitted $v\ge2a$. For $r=5$ it admitted a spurious candidate of size 634 in place of the maximum 560. The corrected [test](check_mixtures.py) compares the search with complete enumeration for $r=5,7$. A second-moment example independently checks the weighting against all assignments. No finite example proves the asymptotic statements.
+
+Next, one could try to exclude dense families of step coincidences on distinct long orbits. This is a question about actual field elements. Distinct formal polynomials alone are insufficient to establish the required uniform bound.
+
 ### A further term tending to infinity
 
 The [second version of the seventh paper](loglog.pdf) gives a lower bound with $+\tfrac13\log\log k$ in addition to the $\tfrac56\log k$ term, up to an absolute constant inside the parentheses. It includes the earlier arguments so that readers can work from one text. The local inputs from Lu and the sparse intersection result are still needed.

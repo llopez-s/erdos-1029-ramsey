@@ -1,0 +1,744 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Mixed cliques in two norm factors},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Mixed cliques in two norm factors}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\Set}{\mathcal X}
+\newcommand{\Read}{\mathcal R}
+\newcommand{\np}{N_F}
+\newcommand{\nq}{N_E}
+\newcommand{\pp}{\lgx p}
+\newcommand{\res}{\mathfrak c}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\cost}{\mathcal D}
+\title{\color{navy}\bfseries Mixed cliques in two norm factors}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+In Lu's product construction a monochromatic clique can mix long
+Frobenius orbits with fixed points. We study the modification with
+one order per fibre. Put $k=2\log_2(|F|\,|E|)$, where $r$ is the
+prime degree of $F$, and put $\beta=2\log_2|E|/k$. Under growth
+conditions given below, the largest monochromatic mixture
+with distinct unsigned first readings at different steps
+on each moving pair has order
+$(1/2+\beta)(k-k/r)+o(k/r)$ with high probability. The same
+formula holds with repeated readings unless a specified weighted
+graph has a subgraph of large minimum degree.
+For any prescribed family, allowing all repetitions, we give a
+deterministic optimisation whose threshold in $\log_2|E|$ has an
+error $o(k/r)$. Its constraints concern subsets of the readings
+in the first field only.
+\end{abstract}
+
+\section{Motivation and model}
+For ordinary two-colour Ramsey numbers, Erd\H{o}s \cite{erdos}
+asked whether $R(t,t)/(t2^{t/2})\to\infty$.
+One approach uses symmetries to reduce the number of different
+events in a local lemma argument. Lu \cite[Part I]{lu} uses
+a norm on a finite extension and the action of Frobenius.
+The extension degree enters as a factor in the saving.
+See also \cite{loglog}. Using two norms offers a larger stabiliser
+but introduces an obstruction. Lu \cite[Appendix A]{lu} mixes
+orbits moving in one coordinate with singletons fixed in that
+coordinate. For fixed limiting proportions, independent internal
+edges and $\max(r,d)^2\lgx k=o(k)$, his Proposition A.1
+gives cliques of order at least $(1+\beta-o(1))k$ with
+high probability.
+
+We use the single order suggested in \cite[Section A.1]{lu}.
+Lu gives a restriction using transitivity and a difference set
+inequality, and points out the issue of repeated readings.
+Our version uses fresh random signs per fibre and unsigned
+class, and a particular crossing rule including at zero.
+We make no claim for arbitrary predetermined tournaments
+or all correlations allowed by Lu. Our conclusions
+describe these mixtures. They do not bound the largest clique
+among arbitrary configurations of vertices.
+
+\paragraph{Scales.}
+Let $F=\F_{p^r}$ and $E=\F_{q^d}$ with $p,q$ odd primes,
+$r$ an odd prime and $d\ge1$. Use binary logarithms throughout
+and set
+\begin{gather}
+ k=2\lgx(|F|\,|E|),\quad Q=k/r,\quad
+ L=\lgx|E|=\beta k/2,\quad P=\pp=(1-\beta)Q/2,\label{parameters}\\
+ 1/3\le\beta\le2/3,\quad r\to\infty,\quad
+ M\ge2k,\quad \lgx M=o(Q),\nonumber\\
+ A:=rd+(r+d)\lgx k=o(Q).\label{growth}
+\end{gather}
+Here $k$ need not be integral. In particular $r\lgx k=o(Q)$.
+The graph has $M$ ordered parts of size
+$|F|\,|E|$. We use norms $\np,\nq$ to the prime fields.
+Write $[a]=\{a,-a\}$, also when $a=0$. Fix representatives
+of these classes and let $\sgn(a)$ be $1$ on representatives,
+including zero, and $-1$ otherwise.
+
+\paragraph{Colours.}
+For a pair of different parts $i<j$ and vertices
+$(x,y),(x',y')$ in these parts respectively use readings
+$u=\np(x-x')$, $v=\nq(y-y')$. Take one independent fair
+sign per $(i,j,[u],[v])$ and multiply it by $\sgn(u)\sgn(v)$
+for the edge colour. The two signs are the two colours.
+
+In each part, for each fixed $y$, choose a uniform total order on
+the copy of $F$. Independently choose a fair sign for each nonzero
+class $[u]$ in this fibre. For a pair in the fibre read
+$u=\np(x-x')$ from the earlier to the later point in the order
+and multiply the corresponding sign by $\sgn(u)$.
+Thus the pairs of a given colour are those on which the order
+agrees with a tournament or, for the other colour, its reversal.
+Use independent randomness across fibres and independently
+of crossing edges. Edges inside a part between different fibres
+are unused. For example, one can apply the corresponding rule
+to fibres with $x$ fixed and colour the rest independently.
+
+\paragraph{Mixtures.}
+Choose a common affine map $z\mapsto az+b$ on $F$, $a\ne0$.
+In the coordinates before this map the packets are as follows.
+Each occupies one part and one value of $y$. Different packets
+use different parts. The $y$ values may repeat.
+\begin{itemize}
+\item A moving packet is a subset of size at least two of
+$\{x^{p^h}:h\in\mathbb Z/r\mathbb Z\}$ with $x\notin\F_p$.
+\item A fixed packet is a singleton with first coordinate in $\F_p$.
+\end{itemize}
+Use the affine map on the first coordinate in every packet.
+Either kind may be absent. A mixture is the union of the packets.
+A family of packets in the first field is called compatible if
+each packet can be monochromatic internally for some order and
+choice of signs, and if, on every pair of packets, the first
+readings from one to the other never include two opposite nonzero
+values. These conditions are invariant under the common affine
+map. They are necessary for monochromaticity, since the second
+reading on a pair of packets is constant. They are also sufficient
+for positive probability in either colour for any given placement
+and second coordinates.
+
+\paragraph{Losses.}
+For moving packets $i,j$ of sizes $s_i,s_j$ write
+$c_{ij}$ for the number of distinct unsigned first readings
+between them, and put
+\[
+  \ell_{ij}=(s_i+s_j-1-c_{ij})_+ .
+\]
+An orbit pair with representatives $x_i,x_j$ uses some of the
+$r$ readings $[\np(x_i-x_j^{p^h})]$, indexed by step $h$.
+Call a mixture separated if for each moving pair these $r$
+classes are distinct. Among compatible mixtures we also consider
+the larger class in which
+every nonempty subset of moving packets has a member with
+\begin{equation}\label{peel}
+ \sum_{j\ne i\ \text{in the subset}}\ell_{ij}
+ \ \le\ \lfloor r/2\rfloor P .
+\end{equation}
+
+\begin{theorem}\label{threshold}
+With probability tending to one the following holds for both
+colours. In the chosen colour the largest size of a monochromatic
+separated mixture and the largest size of a monochromatic
+mixture subject to \eqref{peel} are both
+\begin{equation}\label{answer}
+ (\tfrac12+\beta)(k-Q)+o(Q).
+\end{equation}
+In particular when $\beta=1/2$ each monochromatic mixture of
+size at least $k$ must, with high probability, contain more than
+$1+Q/8$ moving packets with minimum weighted degree
+greater than $\lfloor r/2\rfloor P=(1/8+o(1))k$ in their
+induced graph with weights $\ell_{ij}$.
+\end{theorem}
+
+If $\beta=1/2+c/r+o(1/r)$ for a fixed $c$, the two maxima are
+$k+(c-1)Q+o(Q)$. Thus for $c>1$ or for $\liminf\beta>1/2$
+the obstruction survives, even with no
+step coincidences. If both fibre directions use the same rule
+and both degrees are odd primes satisfying \eqref{growth}
+in both directions, a fixed
+imbalance in either direction therefore suffices.
+At $\beta=1/2$ the term of order $Q$ is essential. For example,
+the leading expression alone does not distinguish a mixture
+of size $k$ from one of size $k-k/r$.
+No assertion that \eqref{peel} holds automatically is needed.
+
+\section{An optimisation allowing all coincidences}
+
+Let $\Set$ be any nonempty family of compatible ordered lists
+of $m\le2k$ packets in the first field, in the coordinates before
+the affine map. The packet sizes and types can vary within this
+family. In realising such a list, map its slots to an increasing
+sequence of parts. Arbitrary permutations can be included in the
+family if desired. Define
+\[
+ \Read(X)=\{(i,j,\np(x-x')):i<j,\ x\in X_i,\ x'\in X_j\}.
+\]
+These readings keep their signs. Each pair contributes at most $r$ readings. For a nonempty
+subset $D$ of the possible readings let $t(D)$ count the slots
+it touches. Set
+\begin{equation}\label{defcost}
+ \res(\Set)=
+ \min_{\mu}\ \max\left(0,\max_{D\ne\varnothing}
+ \frac{|D|+\lgx\mu\{X:D\subseteq\Read(X)\}}{t(D)}\right),
+\end{equation}
+using $\lgx0=-\infty$ and all probability measures on $\Set$.
+If there are no readings set $\res=0$.
+One can test $\res\le z$ for $z\ge0$ by linear inequalities
+in the weights of the lists. This is a finite criterion, possibly
+very large. The use of measures controlling containments is
+related to the fractional expectation threshold and spread
+measures \cite{fknp}. Here a reading costs one bit while a
+slot contributes $L$ bits of freedom. The events also prescribe
+colours that can conflict.
+
+\begin{theorem}\label{price}
+There is an absolute constant $C$ for which the following
+statements hold under \eqref{growth} for each family $\Set$
+fixed before the colouring is drawn. The probability errors are
+uniform in that choice, without claiming simultaneous conclusions
+for all families.
+\begin{enumerate}
+\item If $\res(\Set)\ge L+\lgx M+2$,
+then with high probability there is no monochromatic realisation,
+even allowing the common affine map.
+\item If $\res(\Set)\le L-CA$, then with high probability
+both colours have realisations, even using just the first $m$
+parts, the identity affine map and distinct second coordinates.
+\end{enumerate}
+\end{theorem}
+The gap between these two tests is $o(Q)$. In particular the
+criterion applies without \eqref{peel}, and the same family
+may include mixtures with and without repeated readings.
+It tests existence in the random model. It does not assert
+that a rare colouring avoiding all the mixtures is impossible.
+
+\subsection{The upper test}
+Fix a colour. If the event of a successful realisation has
+probability $\pi>0$, choose a witness by a fixed rule and use
+the conditional distribution of its list for $\mu$.
+For any $D$ with $t=t(D)$ we have
+\[
+  \pi\mu\{X:D\subseteq\Read(X)\}
+    \le (p-1) M^t |E|^t 2^{-|D|}.
+\]
+Indeed, choose the multiplier $\np(a)$, the touched parts
+and their second coordinates. Translation cancels and each
+reading is multiplied by $\np(a)$, so the exact required bit is now
+known. If $D$ is contained in some compatible support it gives
+$|D|$ different bits. Otherwise the left side vanishes.
+For $t\le k/(3r)$ the expression in \eqref{defcost} is at most
+$r(t-1)/2\le L$. Thus under the first hypothesis a maximising
+$D$ for this measure touches $t>Q/3$ slots. It gives
+$\lgx\pi\le P-2t<-Q/3$. This proves part 1 by a union
+bound over colours. The use of exact readings in \eqref{defcost}
+is important here.
+
+\subsection{Two counting facts}
+
+\begin{lemma}\label{fibre}
+Let $y_1,\ldots,y_d$ be distinct anchors in $E$. Prescribing
+$t\le d$ norm values $\nq(Y-y_i)$ at the first $t$ anchors
+leaves at most $d^t q^{d-t}$ choices of $Y$. The same assertion
+holds with $F,p,r$ in place of $E,q,d$.
+\end{lemma}
+\begin{proof}
+This is the finite fibre argument of \cite[Lemma 4.1]{lu}.
+Prescribe the other $d-t$ values arbitrarily. In split
+coordinates the equations on $d$ independent variables are
+$\prod_{j=0}^{d-1}(Y_j-y_i^{q^j})=b_i$.
+In $(\mathbb P^1)^d$ a point on the boundary would have
+to use a finite coordinate to hit each anchor, since each
+homogenised right side vanishes. No coordinate can hit two.
+The projective fibre therefore lies in the affine chart
+and is finite. The ordinary degree bound gives at most $d^d$
+points. Before completing
+the prescriptions, the map to the other $d-t$ values thus has
+finite fibres, so the dimension is at most $d-t$.
+The sum of degrees of the components is at most $d^t$ by
+successive cuts. In basis coordinates for $E$ the split tuple
+is an invertible linear change of variables over the algebraic
+closure, by separability. A variety of dimension $b$ and degree
+$D$ with a single component has at most $Dq^b$ points in
+$\F_q^d$. Slice by a nonconstant coordinate and induct on
+dimension, summing degrees on each slice. This proves the
+bound.
+\end{proof}
+
+\begin{lemma}\label{zeros}
+Fix a set of $t$ slots and, on each slot pair, a list of at
+most $r$ proposed exact first readings. As the packets vary,
+the subset of these proposals realised has at most
+$2^{O(tr\lgx k)}$ possibilities.
+\end{lemma}
+\begin{proof}
+Specify the exponent sets for the packets at cost $O(tr)$
+bits, allowing singletons. Give each slot $r$ split variables.
+A Frobenius power permutes the corresponding tuple cyclically.
+Test each proposal by the vanishing of the product over
+packet pairs of positions of the split norm difference minus
+the proposed value, with one factor per pair of positions.
+There are at most $rt^2$ tests of degrees at most $r^3$.
+
+For $h$ polynomials of degree at most $b$ in $v$ variables the
+number of patterns of vanishing is at most $\binom{v+hb}v$.
+For every realised set of nonzero indices choose a witnessing
+point and multiply the polynomials of that set. Evaluation of
+these products on the points is triangular with nonzero
+diagonal when ordered by size of the set. They are linearly
+independent in degree at most $hb$. This proves the claimed
+estimate, also over finite fields.
+\end{proof}
+
+\subsection{The lower test}
+
+Use a measure as in \eqref{defcost} satisfying the hypothesis
+of part 2, obtainable by compactness or the linear inequalities.
+Independently draw $X$ with this measure and an ordered
+uniform tuple $Y$ of distinct elements of $E$. For the chosen
+colour let $I(X,Y)$ indicate success in the random colouring
+and let $\pi(X,Y)>0$ be its probability with the candidate fixed.
+Define the random variable on colourings
+\[
+  Z=\EE_{X,Y}\frac{I(X,Y)}{\pi(X,Y)} .
+\]
+Thus $\EE Z=1$. The weighting allows different internal
+probabilities and different support sizes.
+
+Fix the first candidate and draw $X',Y'$ afresh. Call $i$ a
+loop if $Y'_i=Y_i$, and join $i,j$ in a graph $H$ if
+\[
+  [\nq(Y'_i-Y'_j)]=[\nq(Y_i-Y_j)].
+\]
+Only loops can share an internal fibre.
+At each loop the ratio of the joint internal probability to
+the product of the two marginal probabilities is at most
+$2^{C_0 r\lgx k}$ for an absolute $C_0$. Indeed either individual
+event can be imposed by one relative order of at most $r$ points
+and at most $r$ sign choices, since internal differences too use
+at most $r$ steps. Outside loops the ratio is one.
+
+Only edges of $H$ can share crossing bits. A shared bit with
+inconsistent requirements makes the joint probability zero.
+Otherwise each shared bit contributes a ratio two.
+For fixed $Y'$ and edge $ij$ of $H$, each reading in the first
+candidate has exactly one possible signed partner in the second
+candidate giving a consistent shared bit, if one exists at all.
+For a nonzero first reading this follows by comparing the two
+signs in the second field. For zero the only possible partner
+is zero. Ignore impossible proposals. The remaining proposals
+are distinct on each pair.
+In particular, on a specified subset of $t$ slots, if $J$ is
+the number of matched consistent proposals on edges of $H$
+inside it, then
+\begin{equation}\label{match}
+ \EE_{X'}2^J\le 2^{\,t(L-CA)+O(tr\lgx k)} .
+\end{equation}
+For each possible set $D$ of matched proposals, its probability
+is at most $\mu\{X':D\subseteq\Read(X')\}$.
+Use \eqref{defcost}, $t(D)\le t$, and Lemma~\ref{zeros},
+including the empty set separately. The exponent before the
+error is nonnegative by the hypothesis. This is the only
+step of the moment bound using the optimisation.
+
+\paragraph{Low degrees.}
+Peel vertices of current degree below
+$B=\lfloor L/(4r)\rfloor$ from $H$ until none remain.
+Ignore loops in the degree. Record each removed vertex with a
+loop or a positive remaining degree. If there are $s$ recorded
+vertices, it suffices to give their ordered indices, loop flags
+and degrees $w$, and, when there is no loop, $\min(w,d)$
+neighbours surviving at removal. These choices cost
+$O((1+\min(w,d))\lgx k)$ bits per record, including the
+indices in order. Vertices removed without a record have
+no edge to a vertex then present. We count the surviving set
+of $t$ vertices separately.
+
+Expose $Y'$ in reverse removal order after exposing the
+survivors. We may work with independent draws and restrict to
+distinct values, dividing by the probability of distinctness
+once at the end. In upper bounds we retain distinctness of the
+already exposed anchors. At a loop the proportion of choices
+is at most $2^{-L}$. Otherwise Lemma~\ref{fibre} gives the bound
+$2^{O(\min(w,d)\lgx k)}q^{-\min(w,d)}$, allowing either sign.
+The ratio to be paid for edges at removal is at most $2^{rw}$.
+For loops and for $w\ge d$ this costs at most $2^{L/4}$, and
+the internal factor at a loop is $2^{o(L)}$.
+For $1\le w<d$ without a loop we have
+$\lgx q=L/d\gg r+\lgx k$ with ratio tending to infinity.
+Thus after paying for choices and ratios, the recorded vertices
+give a factor $2^{-\Omega(sL/d)}$. More explicitly, sum over
+degrees and loop flags at each record, at cost $O(\lgx k)$
+in the exponent, using the bound for that degree to pay for
+its anchor indices. In reverse exposure each specified anchor
+has already been reached, since the later neighbour at removal
+is either recorded itself or survives, or is an unrecorded
+vertex whose value can be exposed at the outset.
+All unrecorded vertices can be exposed after the survivors
+and before the recorded vertices, at no cost.
+
+\paragraph{The surviving graph.}
+When $t>0$ its minimum degree is at least $B$. In a uniform
+ordering, a vertex has fewer than $d$ earlier neighbours with
+probability at most $d/(B+1)$. Choose an order with at most
+$td/(B+1)$ such vertices and specify $d$ earlier neighbours
+for each other vertex. The surviving indices, order, exceptions
+and witnesses cost $O(t(d+1)\lgx k)$ bits.
+Expose the corresponding $Y'$ coordinates first in that order.
+By Lemma~\ref{fibre} the probability cost including the choices
+is at most
+\[
+  2^{-Lt+O(tdr+td\lgx k)} .
+\]
+Here the cost of the exceptions is at most $Ltd/(B+1)$.
+The graph of shared second readings on these slots is now
+known. Apply \eqref{match} and bound all internal ratios
+there by $2^{O(tr\lgx k)}$. The resulting factor, including
+the probability cost, is at most $2^{-tA}$ for $C$ sufficiently
+large. In particular we did not specify the entire graph
+of shared second readings. The estimates for removed vertices
+were uniform in the surviving values and in $X'$.
+
+Summing over $s,t$ with $s+t>0$ gives $o(1)$.
+For $s=t=0$ the joint ratio is one. Conditioning the second
+tuple on distinctness costs at most $1+O(k^2/|E|)$.
+The bound was uniform in the first candidate. Thus
+$\EE Z^2\le1+o(1)$ and the second moment inequality gives
+part 2 of Theorem~\ref{price} for each colour and hence for
+both simultaneously.
+
+\section{Building the large mixtures}
+
+We prove the lower bound in Theorem~\ref{threshold}.
+Choose $D_*>0$ with
+\[
+  A=o(D_*),\qquad D_*=o(Q).
+\]
+Use the following numbers of moving and fixed slots.
+\[
+ a=\left\lfloor(k-D_*)/r\right\rfloor,\qquad
+ b=\left\lfloor 2L+2P-2a-D_*\right\rfloor .
+\]
+In each moving slot take the interval of $s=(r+1)/2$
+consecutive Frobenius powers starting at a uniform element
+of $F$. Independently choose uniform elements of $\F_p$
+in the fixed slots.
+
+Restrict to the following event. The moving orbits have length
+$r$ and are disjoint, and the fixed elements are distinct.
+For each moving pair the $r$ classes of first readings are
+distinct. Within any one moving orbit with base $x$, the classes
+$[\np(x-x^{p^h})]$, $1\le h\le (r-1)/2$, are distinct.
+This event has probability $1-o(1)$. For the inter-orbit
+comparisons the polynomials in split coordinates of the two
+bases have different sets of linear factors at different steps.
+For the internal comparisons the factors correspond to different
+sets of undirected edges $\{j,j+h\}$ on the cyclic index set.
+Thus no tested products are identically equal up to sign.
+Use the polynomial zero bound $r/p$ in basis coordinates for
+either sign, and a union bound, using $\pp\gg\lgx k$ with
+ratio tending to infinity. The disjointness and length
+conditions follow by direct counting.
+
+Every retained list is compatible. Internally take the order
+of increasing exponent. A positive step within the interval
+then gives the same directed norm wherever it occurs, and
+different positive steps have different unsigned readings.
+On moving pairs each of the $r$ steps occurs and has a
+single directed reading. A pair involving a fixed slot
+uses just one first reading. Denote the conditional law of
+the lists by $\mu$, and its support by $\Set$.
+
+\begin{lemma}\label{highread}
+For this law, for any nonempty $D$ touching $t$ slots,
+\[
+  |D|+\lgx \mu\{X:D\subseteq\Read(X)\}
+     \le t\left(L-D_*/2+O(r\lgx k)\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Assume the probability is positive.
+Weight each slot pair by the number of its readings in $D$.
+Peel vertices of remaining weighted degree below $L/2$.
+Each such vertex accounts for at most $L/2$ readings and can
+be drawn freely. If $a',b'$ moving and fixed slots remain,
+the weight still to be counted is at most
+\[
+ r\binom{a'}2+a'b'+\binom{b'}2
+ \le a'(k-D_*)/2+b'(L+P-D_*/2).
+\]
+In the remaining graph every slot has weighted degree
+at least $L/2$. Choose an order in which at most
+$O((a'+b')r/k)$ slots have preceding weight below $r$.
+Indeed give the slots independent uniform priorities in $[0,1]$.
+Conditional on one priority $z$, let $W$ count its preceding
+weight. With incident weights $0\le w_j\le r$ we have
+\[
+ \PP(W<r\mid z)\le e\prod_j(1-z(1-e^{-w_j/r}))
+    \le e\exp\left(-z(1-e^{-1}) L/(2r)\right).
+\]
+Integrate over $z$ and use the mean. This order and the
+weights are determined from $D$ alone after fixing a tie rule.
+
+Use the original independent sampling, enforcing the orbit
+and distinctness conditions on every prefix. At each slot
+outside the exceptional set choose $r$ different required
+readings to preceding neighbours. For a moving slot each
+reading prescribes a norm at an anchor chosen from the
+corresponding earlier orbit or singleton, up to reversing the
+sign for slot order. Apply Frobenius to move the unknown
+base to exponent zero. These anchors are distinct between
+neighbours. For the same neighbour two prescribed readings
+also require distinct anchors, since at a given anchor there
+is only one value. Lemma~\ref{fibre} leaves at most
+$r^{2r}$ possibilities, including the anchor choices.
+For a fixed slot just one neighbour suffices. The polynomial
+of its unknown prime-field coordinate is of degree $r$
+with nonzero leading coefficient. Allowing the choice of
+anchor gives at most $r^2$ possibilities.
+Thus the binary log probability is at most
+\[
+  -a'\lgx|F|-b'P+O(tr\lgx k),
+\]
+including the factor $1+o(1)$ to condition on the retained
+event. Using $\lgx|F|=k/2-L$ proves the lemma.
+\end{proof}
+
+Theorem~\ref{price} now gives mixtures in both colours.
+Their order is
+\[
+ as+b=(1/2+\beta)k+(1-\beta)Q-\tfrac32 a+o(Q)
+       =(1/2+\beta)(k-Q)+o(Q).
+\]
+This construction uses just separated mixtures.
+
+\section{Counting mixtures with losses}
+We give the upper bound in Theorem~\ref{threshold}.
+
+\paragraph{Sizes and steps.}
+For a moving packet let $S\subseteq\mathbb Z/r\mathbb Z$
+be its exponent set. In a monochromatic packet take the
+first point of the order. The differences to the other
+points cannot include a step and its negative, since those
+give opposite nonzero norms. This uses invariance under
+Frobenius and oddness of $r$. Hence
+\begin{equation}\label{sizes}
+  2\le s_i\le(r+1)/2.
+\end{equation}
+By Cauchy--Davenport \cite{cd} two such sets use at least
+$s_i+s_j-1$ distinct steps between them. In particular
+compatible separated mixtures satisfy \eqref{peel}. We pay for any
+deficit below this many readings by restricting the choice
+of first coordinates.
+
+\begin{lemma}\label{encode}
+Fix $a$ ordered moving slots with total size at most $2k$.
+Among compatible choices satisfying \eqref{peel}, the sum
+of $2^{\sum_{i<j}\ell_{ij}}$ over the first-coordinate
+packets, before applying the common affine map, is at most
+\[
+  |F|^a 2^{O(ar\lgx k)} .
+\]
+\end{lemma}
+
+\begin{proof}
+A length-$r$ orbit can occur in at most $r$ packets.
+Use a common base for it and choose two different exponents
+$u,v$ in each of these packets. The sums $u+v$ modulo $r$
+are distinct. Otherwise order the second pair $u',v'$ so that
+$u\ne u'$. Then $u-u'$ and $v-v'$ are opposite nonzero
+steps. The corresponding readings between the two packets
+are opposite nonzero norms, contrary to compatibility.
+This argument also allows zero readings between packets.
+
+Remove slots as in \eqref{peel} and expose in reverse order.
+For a new slot $i$ let $l$ be its total loss to earlier
+slots, so $l\le\lfloor r/2\rfloor P$. Fix the earlier data
+and the value of $l$. If the new orbit has appeared earlier,
+there are at most $ar$ choices of the base. This case already
+saves at least $l$ bits up to $O(r\lgx k)$, since $rP=\lgx|F|$.
+Otherwise, at each earlier neighbour $j$, the steps in the
+difference set specify distinct anchors in its orbit for
+the norms of the new base. By \eqref{sizes} and Cauchy--Davenport
+the equal unsigned readings give a forest of at least
+$\ell_{ij}$ signed equalities on those anchors. Indeed take
+a tree in each class of equal unsigned values and record the
+sign on each tree edge.
+For each distinct earlier orbit keep a neighbour of maximum
+loss. The forests kept on these disjoint orbits have at least
+$l/r$ edges in total.
+
+Keep
+\[
+  h=\min\left(\lfloor r/2\rfloor,
+          \left\lceil l/r\right\rceil\right)
+\]
+edges of that forest, and supplement their at most $2h$ anchors
+to $r$ distinct anchors deterministically. By \eqref{growth},
+$P\ge r$ for all large $k$, so $hP\ge l$.
+There are at most $p^{r-h}$ possible lists of the $r$ readings,
+by the forest. Each list gives at most $r^r$ bases by
+Lemma~\ref{fibre}. Specifying the forest by orbit and
+exponent indices, its signs and the exponent set of the
+new packet costs $O(r\lgx k)$ bits.
+Thus even after multiplication by $2^l$ the choices at this
+step cost at most $|F|2^{O(r\lgx k)}$.
+Sum over the polynomially many values of $l$ at every step
+and allow all orders of the slots. Each loss has been paid
+once, proving the bound.
+\end{proof}
+
+\paragraph{Three restrictions.}
+It suffices to consider mixtures of order at most $2k$.
+Indeed a larger counterexample can be truncated by whole
+packets to an order above the proposed bound and at most
+$2k$, by \eqref{sizes} and heredity of \eqref{peel}.
+Write $a,b$ for the numbers of moving and fixed slots,
+$v$ for the sum of the moving sizes and $w=v+b$.
+For any one compatible list the crossing probability in
+one colour is at most
+\[
+ 2^{-(a-1)(v-a/2)+\sum_{i<j\ \mathrm{moving}}\ell_{ij}
+           -ab-\binom b2}.
+\]
+Each pair involving a fixed slot uses just one bit, even at
+a repeated second coordinate. The lower bound on the number
+of other bits follows from summing $s_i+s_j-1-\ell_{ij}$.
+All internal probabilities may be bounded above by one.
+
+Use Lemma~\ref{encode}, at most $p^b$ fixed first-coordinate
+choices, $|E|^{a+b}$ second-coordinate choices,
+$(2M)^{a+b}$ placements and types, and at most $|F|^2$
+common maps. For any specified $a,b,v$, the binary log of
+the expected number is at most
+\begin{align*}
+ &ak/2+b(L+P)-(a-1)(v-a/2)-ab-\tbinom b2\\
+ &\hspace{35mm} +O\big(k+(a+b)(\lgx M+r\lgx k)\big).
+\end{align*}
+Exclude all triples for which this bound is less than
+$-10\lgx k$, with an absolute constant in the error term.
+Their total probability in both colours is $o(1)$.
+Apply the remaining inequality also to the sublists of
+just the moving or just the fixed slots.
+
+Suppose along a subsequence that a surviving list has
+$w\ge(1/2+\beta)(k-Q)+\epsilon Q$ for some fixed
+$\epsilon>0$. The fixed slots alone give
+\begin{equation}\label{bonly}
+ b\le \beta k+(1-\beta)Q+o(Q).
+\end{equation}
+For $b\ge k/4$ divide the bound by $b$ and for smaller
+$b$ this is automatic. Thus $v\ge k/2-O(Q)$, and
+\eqref{sizes} implies $a\ge(1-o(1))Q$. The moving
+slots alone and the full list now give respectively
+\begin{align}
+ 2v&\le k+a+o(Q),\label{aonly}\\
+ a(2w-a-k)+b\big(b-\beta k-(1-\beta)Q\big)&\le o(kQ).
+ \label{ab}
+\end{align}
+In the first inequality $k/a=O(r)=o(Q)$ pays for the
+common map and the correction in $a-1$.
+
+By $2a\le v$ we have $a\le k/3+o(k)$.
+Also $b\ge\beta k-a/2-O(Q)$. Substituting these estimates
+and \eqref{bonly} into the left of \eqref{ab} bounds it
+below by
+\[
+ a\big(3\beta k/2-a\big)-O(kQ).
+\]
+Since $\beta\ge1/3$ we obtain $a=O(Q)$.
+Now $b=\beta k+O(Q)$ and $w=(1/2+\beta)k+O(Q)$ by
+\eqref{aonly} and \eqref{bonly}. Divide \eqref{ab} by
+$b$ to obtain $b\le\beta k+(1-\beta)Q-2a+o(Q)$.
+Therefore
+\[
+ w\le(1/2+\beta)k+(1-\beta)Q-\tfrac32a+o(Q)
+    \le(1/2+\beta)(k-Q)+o(Q),
+\]
+a contradiction. The minimum-degree assertion follows
+since each loss is at most $r-1$ and for $\beta=1/2$
+we have $\lfloor r/2\rfloor P=(r-1)Q/8$. This proves
+Theorem~\ref{threshold}.
+
+\section{What remains}
+
+When $|F|=|E|$, with high probability every monochromatic
+mixture reaching size $k$ has a subfamily of moving packets
+with large total loss at each member, as in Theorem~\ref{threshold}.
+The optimisation in Theorem~\ref{price} is available in this
+case too, but we have not evaluated it on all such families.
+Even excluding these families would still leave arbitrary
+sets that use several fibres per part or do not follow a common
+affine conjugate of Frobenius. The conclusions are about
+typical behaviour in the specified distribution. Problem 1029
+remains open.
+
+The accompanying Python program checks finite examples of
+the counting and moment arguments. No computation is an
+input to the proofs. Lidia L\'opez Sanz directed the project.
+OpenAI Codex (GPT-6) developed and wrote the mathematics
+and code. Human peer review, formal verification and priority
+certification are not claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{cd}
+H. Davenport, On the addition of residue classes,
+\emph{J. London Math. Soc.} \textbf{10} (1935), 30--32.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems
+in graph theory, \emph{Quaestiones Mathematicae}
+\textbf{16} (1993), 333--350, p.~337.
+See \href{https://www.erdosproblems.com/1029}{Erd\H{o}s problem 1029}.
+\bibitem{fknp}
+K. Frankston, J. Kahn, B. Narayanan and J. Park,
+Thresholds versus fractional expectation-thresholds,
+\emph{Ann. of Math.} \textbf{194} (2021), 475--495,
+\href{https://arxiv.org/abs/1910.13433}{arXiv:1910.13433}.
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex, \emph{A
+$\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/fed3723945395538eb0e154b74689aacb762e6e1/loglog.pdf}{second version} (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, \href{https://zenodo.org/records/25605688}{second edition}
+(2026), especially Appendix~A.
+\end{thebibliography}
+\end{document}

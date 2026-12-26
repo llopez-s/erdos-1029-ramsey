@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Seven manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Eight manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -19,6 +19,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Prime cyclic groups | A parity-dependent random threshold, a count of cyclic Ramsey colourings and sharp general constants for the preceding paper | [PDF](cyclic.pdf) · [TeX](cyclic.tex) |
 | Shared binary vectors | Optimal leading dimension for a common vector across all blocks in a range of part sizes and a bound for few parts | [PDF](shared.pdf) · [TeX](shared.tex) |
 | Logarithmic term | A further $\frac13\log\log k$ in the ordinary diagonal Ramsey lower bound | [PDF](loglog.pdf) · [TeX](loglog.tex) |
+| Two norm factors | Second-order threshold for mixtures of orbits and fixed points, and a criterion allowing repeated readings | [PDF](mixtures.pdf) · [TeX](mixtures.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -242,6 +243,30 @@ The remaining checks apply to both versions. Run `python -I -B check_endpoint.py
 | Exterior cost and short parts | 13,515 and 13,260 tests |
 | Prime sieve | 587 trials, 370 accepted |
 
+## 8. Mixed cliques in two norm factors
+
+The [eighth paper](mixtures.pdf) analyses the obstruction in Appendix A of [Lu's second edition](https://zenodo.org/records/25605688) with a single order per fibre and the random signs specified in Section 1. Set $k=2\log_2(|F|\,|E|)$, $r=[F:\mathbb F_p]$, $Q=k/r$ and $\beta=2\log_2|E|/k$. Theorem 1 gives the largest monochromatic mixture with distinct unsigned first readings at different steps of each moving pair, under the stated growth hypotheses. With high probability the maximum in each colour is
+
+$$
+ (1/2+\beta)(k-Q)+o(Q).
+$$
+
+The result extends to repeated readings under condition (3). For equal field sizes a monochromatic mixture reaching $k$ must then contain a subfamily of more than $1+Q/8$ moving packets with large losses at every packet. Theorem 2 gives a finite optimisation for prescribed families allowing arbitrary repetitions, with an uncertainty of $o(Q)$ bits per slot. We have not evaluated that optimisation in all cases. These results concern a specific random model and class of configurations.
+
+### Checking the eighth paper
+
+Run `python -B check_mixtures.py` from the repository root. The [checks](check_mixtures.py) import [the cubic field arithmetic](check_endpoint.py). Build with `tectonic mixtures.tex`.
+
+| Check | Expected output |
+| --- | --- |
+| Cyclic tournaments | 46 tournaments, 2,826 transitive sets and 127,218 pairs |
+| Moving pairs over the field of order 343 | 112,896 pairs, 50,400 incompatible, 24,192 with zero loss, 36,288 with loss one and 2,016 with loss two |
+| Containment probabilities | 1,054 tests, value 4/3 for signed readings and 5/3 if signs are discarded |
+| Direct and pairwise second moments | 1,048,576 assignments, 302,548 successes, 90 ordered conflicting pairs, second moment 104/9 |
+| Forests | 8,847 loss sums, 5,247 signed forests, 3,837 at the cap |
+| Size optimisation | 83,796 checks, including a comparison with exhaustive search for the two smallest degrees tested |
+| Exponent sums and weighted exposure | 6,239 reused sums and 4,341 exposure laws |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The seven papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The eight papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
