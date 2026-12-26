@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Thirty manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Thirty-one manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -42,6 +42,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Largest symplectic cliques | A sharp profile for the maximum size at a given number of parts, with stability | [PDF](maximum.pdf) · [TeX](maximum.tex) |
 | Deleting vertices | A transition from quadratic to linear clique size at the square root of the part size | [PDF](deletions.pdf) · [TeX](deletions.tex) |
 | Three regimes for random restrictions | Sharp constants with sparse retained sets and a sharp boundary result for many parts | [PDF](phases.pdf) · [TeX](phases.tex) |
+| Zero crossing products | Sharp clique sizes near square root retention in a common Lagrangian and with arbitrary orthogonal spans | [PDF](lagrangian.pdf) · [TeX](lagrangian.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -767,6 +768,24 @@ Build with `tectonic phases.tex`. Run `python -I -B check_phases.py`. The [check
 | Cases above the optimum, including the third regime | 41,156,093 in all, of which 41,133,884 in the third regime |
 | Two-level profiles and hit counts | 444 and 28 |
 
+## 31. Zero crossing products near square root retention
+
+The [thirty-first paper](lagrangian.pdf) asks for the largest monochromatic clique in which the symplectic product between any two labels from distinct parts vanishes. It gives the asymptotic answer in a range about square root retention. To leading order one can use the better of a clique in a single part and a clique in a common Lagrangian subspace, optimising over all such subspaces.
+
+At the parameters of [symplectic.pdf](symplectic.pdf), retain $\sqrt V$ random labels in each part of original size $V$, with $L=\log_2 p$ and $\ell=\log_2 M$ for field size $p$ and number $M$ of parts. Then the largest clique of this type has size $(\sqrt{\ell/(8L)}+o(1))k$ with high probability. Here $99\le\ell/L\le101$. Thus these products alone give a strong obstruction even at this retention level.
+
+### Checking the thirty-first paper
+
+Build with `tectonic lagrangian.tex`. Run `python -I -B check_lagrangian.py`. The [checks](check_lagrangian.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Lagrangians in dimension four at field order 2, then 3 | 15 and 40 |
+| Ordered pairs by intersection dimension | 120, 90, 15 and 1,080, 480, 40 |
+| Overlap checks | 27 per field |
+| Orthogonal triples in the binary case, including nonzero ranks | 2,494 in all, of which 843 with nonzero rank |
+| Integer optimisation iterations (including six repeated parameter choices) | 16,440 |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The thirty papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The thirty-one papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

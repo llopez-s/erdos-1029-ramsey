@@ -8,6 +8,14 @@
 
 By the afternoon of 26 December the public page also listed two reader submissions dated 25 December, both reviewed on the 26th. [Txena](https://www.erdosproblemaday.com/submission/czf7zs) studies the limit of criteria using a dependency graph with independent equally biased edges and separate events for each colour and vertex set. [David Balsa](https://www.erdosproblemaday.com/submission/gqj5wm) computes three classical sufficient bounds through $k=200$. Neither submission claims the divergence assertion or the bound of [our seventh paper](loglog.pdf). We checked the second edition of Lu against the file in [Zenodo 25605688](https://zenodo.org/records/25605688). These checks cannot establish priority.
 
+### The choice of a Lagrangian at square root retention
+
+The [thirty-first paper](lagrangian.pdf) treats arbitrary spans with zero products between parts. A fixed subspace can badly underestimate the clique size. Counting all Lagrangians gives an entropy term in the upper bound. For the lower bound a second moment has to pay for pairs of Lagrangians with large intersection. In the general upper bound we pass to the quotient by the radical of the total span. Its nondegenerate summands constrain how much can be gained by leaving a common Lagrangian.
+
+Three independent AI sessions tried to refute the theorem, including its optimisation, the overlap estimates and the exceptional summands in the quotient. The reviews led to an explicit monochromaticity condition and a clarification that any family used in the prescription bound is fixed before sampling. The [finite checks](check_lagrangian.py) compare overlap formulae with enumeration, test 2,494 orthogonal triples and carry out 16,440 optimisation iterations at square root retention. Additional independent tests during review included full moments for ten small models, triples over the field of order four and estimates at both signs of the logarithmic shift.
+
+The reviewers rechecked SHA-256 `EB451E6AF905460B83FF13BDA2DCBF36402AB92FE21F00195F31311ECC7982E8` for the text and `180DD44C0E9BE73B5CB15C747B2B39AFF4EAB08493313CDC286CE208B0D8B869` for the code without an outstanding objection. They did not evaluate priority. The argument for zero products leaves open the maximum with unrestricted products at these parameters.
+
 ### Three regimes for random restrictions
 
 The [thirtieth paper](phases.pdf) combines the descriptions in [deletions.pdf](deletions.pdf) with a cover of the graph of lost pairs. Several reference positions pay for the cover. In the boundary regime a one-dimensional recurrence for the amount saved suffices. The constructions in the lower bound mix two consecutive list sizes when necessary. The weighted second moment must allow every sublist of the more expensive positions.

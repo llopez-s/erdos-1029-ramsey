@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Crossing products equal to zero},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Crossing products equal to zero}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\moda}{\mathrm{S}}
+\newcommand{\modb}{\mathrm{I}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\nuu}{\operatorname{null}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\mm}[1]{\tbinom{#1}{2}}
+\newcommand{\ap}{A_+}
+\newcommand{\am}{A_-}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries Monochromatic cliques with all crossing\\ symplectic products equal to zero}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let each of $M$ ordered parts retain a uniform random set
+of vectors of a symplectic space of size $V$, with the
+number retained close to $\sqrt V$ on a logarithmic scale.
+Use independent fair colours inside the parts and one
+independent fair colour per part pair for products equal
+to zero. Under growth assumptions we determine asymptotically
+the largest monochromatic clique with all crossing products
+zero. It suffices to optimise over a single part and a common
+Lagrangian subspace. The number of Lagrangian subspaces
+affects the leading term. The lower bound uses a second
+moment over intersecting Lagrangian subspaces. The upper
+bound allows the individual spans in the occupied parts
+to have nonzero alternating rank.
+\end{abstract}
+
+\section{Setting}
+
+Let $E$ be symplectic of dimension $D=2d$ over $\F_p$,
+where $p$ may be a prime power, with form $[\,,\,]$.
+Write $V=p^D$, $H=p^d=\sqrt V$, $L=\lgx p$,
+$K=2DL$ and $\ell=\lgx M$, using binary logarithms.
+Assume
+\[
+  D\to\infty,\qquad
+  \frac{\min\{L,\ell\}}{\lgx K}\to\infty,\qquad
+  \ell=O(K).
+\]
+Put
+\[
+           A=\frac{d(d+1)}2 L,\qquad
+           T_0=\sqrt{\ell+A/\ell}.
+\]
+In each of $M$ parts take a uniform random subset of $E$
+of size $m$, independently across the parts. We require
+\begin{equation}\label{window}
+                 \Delta=\lgx(m/H),\qquad |\Delta|=O(T_0).
+\end{equation}
+In particular $T_0=o(K)$ and $T_0/\lgx K\to\infty$,
+using $A=\Theta(KD)=o(K^2)$ and $T_0\ge(4A)^{1/4}$.
+
+
+Inside each part use independent fair edge colours.
+For each pair of parts all edges whose endpoint labels
+have product zero use one common fair bit. These bits are
+independent over pairs and all random choices above are
+independent. Other edges can be coloured arbitrarily.
+
+A Lagrangian is a totally isotropic subspace of dimension
+$d$. Define $T_{\rm L}$ as the largest size of a
+monochromatic clique whose labels all lie in a common
+Lagrangian, maximising also over that subspace.
+Write $T_{\rm Z}$ for the largest size of a monochromatic
+clique subject only to
+$[v,w]=0$ for every two selected labels in different parts.
+This allows arbitrary products inside a part, and in
+particular includes cliques inside one part.
+Put
+\begin{equation}\label{objective}
+ J=\max_{0<g\le2\ell}g\left(\Delta+
+             \sqrt{\Delta^2+2A/g+2\ell-g}\right)
+\end{equation}
+over real $g$. The expression extends continuously by zero
+at zero.
+
+\begin{theorem}\label{result}
+Under the stated assumptions, with probability tending to one,
+\[
+ T_{\rm L}=(1+o(1))J,\qquad
+ T_{\rm Z}=(1+o(1))\max\{K/2,J\}.
+\]
+Both conclusions hold for either prescribed colour as well.
+\end{theorem}
+
+
+At $m=H$ the maximiser is
+\[
+           g_*=\min\{2\ell,(2\ell+\sqrt{4\ell^2+6A})/3\},
+\]
+by differentiation of the squared objective.
+For $A\ge 2\ell^2$ this gives $J=2\sqrt{A\ell}$.
+In particular at the parameters of \cite{sym}, with
+$D\sim10^{-4}\sqrt k$, $K\sim k$ and $99L\le\ell\le101L$,
+we have $A/\ell^2\to\infty$ and
+\[
+                  J/K=\sqrt{\ell/(8L)}+o(1).
+\]
+Indeed $A/K^2=(1+1/d)/(32L)$.
+Thus even at square root retention the zero readings alone
+typically permit cliques appreciably larger than $K$ at
+those parameters. In contrast, if $A=o(\ell^2)$ and
+$m=H$, \eqref{objective} gives
+$J\sim 2(2\ell)^{3/2}/(3\sqrt3)$, consistent with the
+regime treated in \cite{ph}.
+
+Erd\H{o}s \cite{erdos} asks whether
+$R(k,k)/(k2^{k/2})\to\infty$. This motivates the model.
+For unrestricted cliques with all labels present see
+\cite{max}, and for deletion and random restriction see
+\cite{del,ph}. The present results concern random retention
+and the indicated families of cliques. They do not determine
+the unrestricted maximum in general.
+
+
+\section{The count of Lagrangians}\label{geometry}
+
+A totally isotropic subspace $W$ lies in its perpendicular
+space. Thus $\dim W\le d$ and it extends to a Lagrangian,
+by taking additional vectors from $W^\perp$ until equality.
+The quotient $W^\perp/W$ has a nondegenerate alternating form,
+and Lagrangians containing $W$ correspond bijectively to
+Lagrangians of this quotient. Every nondegenerate alternating
+space of a given dimension has a symplectic basis, by
+splitting off pairs with product one.
+
+Writing $N_d$ for the number of Lagrangians, double counting
+a Lagrangian with a marked nonzero vector gives
+\[
+           (p^d-1)N_d=(p^{2d}-1)N_{d-1},\qquad
+           N_d=\prod_{i=1}^d(p^i+1)=2^{A+O(1)}.
+\]
+For a fixed Lagrangian $P$ and a uniform Lagrangian $P'$,
+\begin{equation}\label{tail}
+           \PP(\dim(P\cap P')\ge r)
+                          \le O(1)p^{-r(r+1)/2}.
+\end{equation}
+Indeed, $P$ has at most $O(1)p^{r(d-r)}$ subspaces of
+dimension $r$, by counting ordered independent lists and
+dividing by the number of ordered bases. The constant
+uses $\prod_{i\ge1}(1-2^{-i})>0$.
+A specified subspace is contained in $P'$ with
+probability $N_{d-r}/N_d$.
+
+
+\section{The variational estimate}
+
+Write
+\[
+  W=A+\ell^2=\ell T_0^2,\qquad
+  B(g,s)=A+g\ell-g^2/2+\Delta s-s^2/(2g).
+\]
+The right endpoint of $B(g,s)\ge0$ for fixed $0<g\le2\ell$
+is the expression maximised in \eqref{objective}. We state
+the useful margins explicitly.
+
+\begin{lemma}\label{margin}
+We have $J=\Theta(\ell T_0)$. A maximiser $g_*$ is
+$\Theta(\ell)$, with $t_*=J/g_*=\Theta(T_0)$.
+For fixed $0<\eta<1/2$ the following estimates hold.
+\begin{enumerate}
+\item For $0<g\le(2+o(1))\ell$ and $s\ge(1+\eta)J$,
+$B(g,s)\le-\Omega_\eta(W)$.
+\item With $g=\lfloor(1-\eta)g_*\rfloor$ and
+$t=\lfloor(1-\eta)t_*\rfloor$,
+\[
+       g(t^2/2-\Delta t+g/2-\ell)
+                       \le A-\Omega_\eta(W).
+\]
+\end{enumerate}
+\end{lemma}
+
+
+\begin{proof}
+Divide $B$ by $W$ and put $x=g/\ell$, $y=s/(\ell T_0)$,
+$\lambda=\ell^2/W$ and $b=\Delta/T_0$. This gives
+\[
+           1-\lambda+\lambda(x-x^2/2)+by-y^2/(2x)
+\]
+with $\lambda\in[0,1]$ and $b$ bounded. On $0<x\le2$
+the larger root in $y$ is continuous in the parameters
+and extends uniformly by zero at $x=0$. At $x=1$ the
+constant term is at least $1/2$, so the maximum of the
+root is bounded above and bounded away from zero.
+This proves the size claims. The first margin follows
+by compactness, since for $y$ above the maximum root by
+a fixed factor the display is strictly negative. It tends
+uniformly to $-\infty$ when $x\to0$ with $y$ bounded
+below by a positive constant, or when $y\to\infty$ with
+$x\le3$.
+
+For the second, $t_*^2/2-\Delta t_*\ge0$ by the endpoint
+formula. Reducing $t_*$ by the factor $1-\eta$ decreases
+$t_*^2/2-\Delta t_*$ by at least
+$\eta(1-\eta)t_*^2/2$. Reducing $g_*$ also decreases
+the $g_*/2$ term inside the parentheses, and the original
+expression including its prefactor equals $A$. The resulting
+saving is at least a constant times $\eta g_*t_*^2$.
+Rounding costs $o(W)$ since $g_*,t_*\to\infty$,
+$g_*=\Theta(\ell)$, $t_*=\Theta(T_0)$ and
+$|\Delta|=O(T_0)$.
+\end{proof}
+
+
+\section{Sampling a common Lagrangian}
+
+Use the integers $g,t$ from Lemma~\ref{margin}.
+Fix a colour. Split the parts into $g$ disjoint lists of
+size $m_0=\lfloor M/g\rfloor$, discarding any extra parts.
+Independently choose a uniform Lagrangian $P$, one uniform
+part in each list and, conditionally on $P$ and these parts,
+a uniform $t$-subset of $P$ in each chosen part, independently.
+Let $Y$ be the fraction of samples retained and monochromatic
+in the fixed colour for the given outcome of the model.
+Write $(a)_b$ for a falling factorial. Then
+\[
+           \EE Y=2^{-\binom g2}
+                 \left(2^{-\binom t2}\frac{(m)_t}{(V)_t}\right)^g .
+\]
+For the ratio $\EE Y^2/(\EE Y)^2$ sample twice independently.
+Let $r=\dim(P\cap P')$ for the two Lagrangians.
+If the part choices agree in $h$ positions, the common
+crossing bits give a factor $2^{\binom h2}$.
+For each common part, two independent $t$-sets from $P,P'$
+intersect in a random number $U$ of labels. Its factor is
+\[
+                 F_r=\EE\left[
+                   2^{\binom U2}
+                   \frac{(m)_{2t-U}/(V)_{2t-U}}
+                        {((m)_t/(V)_t)^2}\right].
+\]
+The expectation here fixes the two spaces. Only their
+intersection size matters. Choices for different parts
+are independent given the spaces.
+
+
+The probability that $U\ge u$ is at most
+$\binom{p^r}u(t/H)^{2u}$ by choosing a common $u$-set.
+The ratio of survival probabilities at $U=u$ is at most
+$(V)_u/(m)_u$ since conditional inclusion probabilities
+for the remaining disjoint sets decrease as labels are
+required. It is at most $2(V/m)^u$ for large $K$, using
+$t^2=o(m)$. Consequently
+\begin{equation}\label{overlap}
+          F_r\le1+2\sum_{u=1}^t
+          2^{\binom u2-u((d-r)L+\Delta)+2u\lgx t}.
+\end{equation}
+The term for $U=0$ uses the upper bound one.
+
+If $(d-r)L\ge 2(t+|\Delta|)$ we have $F_r\le2$ eventually.
+For this range the contribution to the ratio is at most
+\[
+           1+\sum_{h=1}^g\binom gh m_0^{-h}
+                               2^{\binom h2+h}=1+o(1)
+\]
+since $g\le(1-\eta)2\ell$ and $\lgx K=o(\ell)$.
+
+In the remaining range $r=d-o(d)$ uniformly, since
+$t+|\Delta|=O(T_0)=o(K)$. By \eqref{tail} its probability
+is at most $2^{-A+o(A)}$, using the smallest integer $r$
+in the range. By convexity in $u$ in \eqref{overlap},
+\[
+         \lgx F_r\le (t^2/2-\Delta t)_++O(t\lgx K).
+\]
+Thus for each $h$, including the choices of common positions,
+the logarithm of the contribution is at most
+\[
+  -A+o(A)-h\ell+h^2/2+h(t^2/2-\Delta t)_+
+                                      +O(h t\lgx K).
+\]
+Take a fixed upper bound on the implicit coefficient
+in the last error. The resulting convex quadratic in $h$
+is at most the larger of its values at $0$ and $g$.
+At zero it gives $-A+o(A)$. At $g$, if the positive part
+is active, Lemma~\ref{margin} gives $-\Omega_\eta(W)$
+since $g t\lgx K=o(W)$. Otherwise one can use
+$-A+o(A)-\eta g\ell+O(g t\lgx K)=-\Omega_\eta(W)$
+as an upper bound. These estimates absorb the sum over $h$.
+
+We have proved $\EE Y^2/(\EE Y)^2\le 1+o(1)$.
+Thus $Y>0$ with high probability. Letting $\eta$ decrease
+gives $T_{\rm L}\ge(1-o(1))J$.
+
+
+\section{Upper bounds for prescribed subspaces}
+
+The colouring at zero on the parts is an ordinary random
+two-colouring of $K_M$. Its largest monochromatic clique
+has size at most $(2+o(1))\ell$ with high probability by
+the union bound $2^{1-\binom g2+g\ell}$ at
+$g=\lceil 2\ell+\sqrt\ell\rceil$. Thus for $T_{\rm Z}$
+we may restrict to that many parts. We will use first
+moments unconditionally for this range.
+
+Suppose that, before any random choices, for each ordered
+list of $g$ occupied parts we fix at most $2^{A+o(A)}$
+prescriptions of one subspace
+per part, each of dimension at most $d$. For selections from
+these spaces with zero crossing products, with high probability
+no monochromatic clique exceeds $(1+o(1))J$.
+Indeed take $s=\lceil(1+\eta)J\rceil$ and use a first moment
+for this size for all $g$ and all lists of positive part
+sizes $s_i$ summing to $s$. In applying this assertion to
+larger cliques we require that the permitted prescriptions
+are closed under restricting the list of parts, or include
+these restrictions in the count.
+
+For a fixed choice with all crossing products zero, the
+probability of survival and monochromaticity is at most
+\[
+           (m/V)^s 2^{1-\binom g2-\sum_i\binom{s_i}2}.
+\]
+The labels can be chosen in at most $H^s$ ways for each
+prescription. The list of part indices costs at most
+$g\ell$ bits and the size lists cost $O(g\lgx K)$ bits.
+Using $\sum_i s_i^2\ge s^2/g$, the logarithm of the bound is
+at most
+\[
+                    B(g,s)+o(A)+O(g\lgx K+s).
+\]
+The last two terms are $o(W)$, so Lemma~\ref{margin}
+gives the claimed upper bound, including the sum over $g$.
+In particular the $N_d$ common Lagrangians give
+$T_{\rm L}\le (1+o(1))J$.
+
+
+Inside a single part the maximum is at most
+$(1/2+o(1))K$ with high probability simultaneously for all
+parts, by the union bound $M m^h 2^{1-\binom h2}$
+at $h=\lceil(1/2+\eta)K\rceil$ and then taking $\eta$
+to zero. One fixed part gives the matching lower bound
+for either prescribed colour. Indeed for
+$h=\lfloor(1/2-\eta)K\rfloor$ the variance of the number
+of such $h$-sets divided by the squared mean is at most
+\[
+                \sum_{j=2}^h(h^2/m)^j 2^{\binom j2}=o(1),
+\]
+by the intersection size of the two sets and
+$\lgx m=K/4+o(K)$.
+
+We also need a uniform estimate for the largest
+monochromatic clique in any subspace of dimension at
+most $d+b$ inside any one part, $0\le b\le d$.
+With high probability all these sizes are at most
+\begin{equation}\label{one}
+            O(\sqrt A+|\Delta|+bL).
+\end{equation}
+There are at most $p^{D^2}=2^{O(A)}$ subspaces by listing
+spanning vectors, and $M=2^{O(K)}$ part choices.
+For a fixed subspace and part a first moment bound at size
+$u$ is $2^{1+u(\Delta+bL)-\binom u2}$.
+Choosing a sufficiently large constant in \eqref{one}
+absorbs the union over spaces, parts and $b$.
+
+\section{Arbitrary spans with zero crossing products}
+
+Let the occupied parts of a clique counted by $T_{\rm Z}$
+have spans $U_i$, let $U=\sum_i U_i$, and write
+\[
+           P=U\cap U^\perp,\qquad
+           \dim P=d-b,\quad r_i=\dim((U_i+P)/P).
+\]
+Here $0\le b\le d$. The $\left(U_i+P\right)/P$ are
+pairwise orthogonal in $U/P$ and span that nondegenerate
+space. Each is nondegenerate since a vector in its radical
+is orthogonal to the entire span. Their sum is direct, so
+$\sum r_i\le 2b$ by embedding into $P^\perp/P$.
+Thus every $U_i$ is contained in the inverse image of
+a subspace of dimension $r_i$ in that quotient, giving
+an available space of dimension $d-b+r_i$.
+
+
+For fixed $b$ the choices of $P$ number at most
+$N_d p^{db}$ by extending it to a Lagrangian and describing
+it there by $b$ linear forms. For fixed $P$ the choices of
+all quotient subspaces are at most
+\[
+                        (g+1)^{2b}p^{4b^2}.
+\]
+Indeed use at most $2b$ vectors in the $2b$-dimensional
+quotient, assigning each to its part or padding with a
+dummy entry. We may choose coordinates for each $P$ once
+and for all. These counts apply to any sublist of parts
+as well, allowing the same $P$ even if it is no longer
+the radical of the remaining span.
+
+Set $\epsilon=\sqrt{T_0/K}=o(1)$.
+For $b\le\epsilon D$ the above counts give at most
+$2^{A+o(A)}$ prescriptions including the choice of $b$.
+At most one part has $r_i>b$, and its contribution is
+$o(K)$ by \eqref{one}. All remaining spaces have dimension
+at most $d$. Section~5 therefore gives at most
+$(1+o(1))J$ vertices there. Here and below the upper
+bound is automatic if no such parts remain.
+
+For $b>\epsilon D$ at most three parts have $r_i>b/2$.
+Of those at most one has $r_i>b$, contributing at most
+$(1/2+o(1))K$ by the single part bound. The others
+contribute $o(K)$ by \eqref{one} with its parameter zero.
+The rest of the spaces all have dimension at most $d-b/2$.
+For any list of parts there are $2^{O(A)}$ possible
+prescriptions for these spaces. A selection of $s$ retained
+vertices in those spaces, even ignoring colours, has first
+moment at most
+\[
+            2^{O(A+\ell^2)+s(\Delta-bL/2)}
+\]
+after summing over prescriptions and part indices with
+$g\le (2+o(1))\ell$ and over size lists for $s=O(K^2)$.
+Here we used $p^{d-b/2}m/V=2^{\Delta-bL/2}$ and
+$\ell\gg\lgx K$.
+Since $bL/2>\epsilon K/4$ and $|\Delta|=O(T_0)=o(\epsilon K)$,
+with high probability there are at most
+\[
+                   O(W/(\epsilon K))=o(J)
+\]
+such vertices. Indeed take $s$ the ceiling of a sufficiently
+large multiple of $W/(\epsilon K)$ and use closure under
+taking subsets. The indicated order is $o(J)$ since
+$W=\ell T_0^2$ and $J=\Theta(\ell T_0)$.
+
+Combining the two cases gives
+$T_{\rm Z}\le(1+o(1))\max\{K/2,J\}$.
+The lower bounds from a single part and a common Lagrangian
+finish the proof.
+
+
+\paragraph{Finite checks.}
+The accompanying program \texttt{check\_lagrangian.py}
+checks incidences of subspaces, overlap factors, the
+optimisation at $\Delta=0$ and the decomposition of spans
+in finite examples. These do not replace the limit arguments.
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{sym}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/8ad8dcf285f38cf1898f966d862637772e9bb6bd/symplectic.pdf}{Repeated parts in symplectic colourings at the diagonal Ramsey scale},
+research manuscript (2026).
+\bibitem{max}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/df3226cbda7549fc4e0bec496b960fa9f7b84553/maximum.pdf}{The largest monochromatic cliques in symplectic colourings},
+research manuscript (2026).
+\bibitem{del}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/85c1b9bcc394be98ffcac019771dfb0f721c7ef4/deletions.pdf}{Deleting vertices in symplectic colourings and the square root threshold},
+research manuscript (2026).
+\bibitem{ph}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/bac2ccecf1e925eb3031d0d6aa284bb60b315d7b/phases.pdf}{Random restrictions of symplectic colourings and three competing clique constructions},
+research manuscript (2026).
+\end{thebibliography}
+\end{document}
