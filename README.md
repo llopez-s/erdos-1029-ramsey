@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Sixteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Seventeen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -28,6 +28,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Ramsey multiplicity | A factor below 0.75 for all clique sizes at least six and an optimal limit within a quadratic family | [PDF](multiplicity.pdf) · [TeX](multiplicity.tex) |
 | Projective norms | Sharp thresholds for restricted clique avoidance with signed determinants and random internal orders | [PDF](projective.pdf) · [TeX](projective.tex) |
 | Internal orders | Poisson law in the critical window, including repeated directions and readings | [PDF](interiors.pdf) · [TeX](interiors.tex) |
+| Concentration | Maximum occupancy in one part, a deterministic obstruction and the effect of independent bits on zero determinants | [PDF](concentration.pdf) · [TeX](concentration.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -477,6 +478,28 @@ The [integer certificate](check_interiors.py) is part of the proof of Lemma 6. R
 | Logarithms by binary squaring | 425 intervals |
 | Comparison inequalities | 729 oriented graphs, 543 acyclic |
 
+## 17. Concentration in a direction or in a part
+
+The [seventeenth paper](concentration.pdf) studies the construction in Section 15 with $\ell=\log_2 M=4\sqrt{k}+O(1)$ and $MV\asymp k2^{k/2}$. The original rule uses a shared bit on all zero determinants between two parts. It forces a monochromatic $K_k$ for every choice of the colours and orders when $k$ is large.
+
+With high probability the following estimates hold.
+
+* With the shared bit the largest clique of each colour has size $(2+o(1))k^{3/2}$. All but at most $k^{133/90+o(1)}$ vertices of any monochromatic clique lie in one projective direction. Among cliques of size $k$ of each colour, the maximum occupancy of one part is $k-2\ell-4\log_2 k+O(1)$.
+* With independent bits on crossing edges of determinant zero, every monochromatic clique has size at most $k^{7/5+o(1)}$. Every monochromatic $K_k$ has at most $(1-\delta)k$ vertices in any one part for an absolute $\delta>0$.
+
+Theorem 3 gives simultaneous exclusions at the enlarged order of Section 15. In the independent model one dispersion condition requires a restriction on how many parts use each direction. The result still allows monochromatic $K_k$.
+
+### Checking the seventeenth paper
+
+Build with `tectonic concentration.tex`. The proof uses the earlier [integer certificate](check_interiors.py) via Section 16. The [supplementary tests](check_concentration.py) use the standard library and the finite field code in [check_projective.py](check_projective.py). Run `python -I -B check_concentration.py` from the repository root.
+
+| Check | Expected output |
+| --- | --- |
+| Rational maxima of the four exponent problems | 9/20, 13/30, 43/90 and 2/5 |
+| Four-anchor tests over the field of order 125 | 3,000 samples, 426 attain six |
+| Scale reconstruction | 681 seeds, 14,629 further scales |
+| Comparisons and volumes | Star orders up to seven leaves and simplex bounds through dimension 29 |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The sixteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The seventeen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

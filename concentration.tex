@@ -1,0 +1,1490 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Concentration in projective norm colourings},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Concentration in projective norm colourings}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\moda}{\mathrm{S}}
+\newcommand{\modb}{\mathrm{I}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries Concentration of monochromatic cliques\\ in projective norm colourings}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+A multipartite colouring motivated by the diagonal Ramsey problem
+uses one random bit per pair of parts on determinants equal to
+zero. We show that the largest clique of each colour
+has order $(2+o(1))k^{3/2}$ with high probability
+at the parameters of the construction. All but
+$k^{133/90+o(1)}$ vertices of any monochromatic clique lie
+in one projective direction. Among cliques of size $k$, we also
+determine the maximum number of vertices in one part up to
+an additive constant. A change to independent bits on zero
+determinants between parts cuts the upper bound on the largest
+clique to $k^{7/5+o(1)}$ and excludes cliques of size $k$
+with more than $(1-\delta)k$ vertices in one part, for an
+absolute $\delta>0$. We combine the upper bounds with
+restrictions on dispersed cliques. The results concern these
+colourings and leave the general Ramsey problem open.
+\end{abstract}
+
+\section{Two different roles for concentration}
+
+Erd\H{o}s problem 1029 \cite{erdos} asks whether the diagonal
+Ramsey number $R(k,k)$, the least order forcing a monochromatic
+$K_k$ in any two-colouring, satisfies $R(k,k)/(k2^{k/2})\to\infty$.
+In \cite{projective} a symmetry argument permits a leading
+constant larger than Spencer's $\sqrt{2}/e$ \cite{spencer}
+when only certain $k$-sets need be excluded. The unresolved
+sets in that argument are concentrated in relatively few
+parts. The effect of cliques entirely within a single part
+was studied in \cite{interiors}. Here we analyse concentration
+in the entire graph, distinguishing concentration in a
+\emph{part} from concentration in a \emph{direction}. We also
+exhibit a deterministic obstruction in the model of \cite{projective}.
+
+Let $p>3$ be prime, $F=\F_{p^3}$ and $N:F\to\F_p$ the norm.
+A part has label set
+\[
+  \cX=(F^2\setminus\{0\})/\ker N,\qquad
+  V=|\cX|=(p^3+1)(p-1).
+\]
+Here the kernel acts by scalar multiplication. Fix a representative
+vector of each direction $d\in\proj^1(F)$. In direction $d$
+a label is given by the scale $a\in\F_p^\times$, the norm of
+its multiplier. Write
+\[
+  P(x,y)=N(\det(x,y)),\qquad [u]=\{u,-u\}.
+\]
+This is well defined on labels and alternating. In the finite chart
+with representatives $(z,1)$, the reading at $(z,a),(w,b)$
+is $abN(z-w)$. With $(1,0)$ at infinity, the reading from
+infinity to a finite point is the product of the scales.
+
+Use $M$ ordered parts with a copy of $\cX$ in each. Fix
+representatives of the nonzero unsigned classes $[u]$.
+\begin{itemize}
+\item On a crossing edge from an earlier part to a later part
+with nonzero reading use a fair bit per part pair and class
+$[u]$. Give the bit's colour for the representative and the
+opposite colour for its negative.
+\item On a crossing edge with reading zero use a fair bit.
+In model $\moda$ the bit is shared by all such edges for
+that pair of parts. In model $\modb$ each such edge has its
+own independent bit.
+\item Within a part, for each nonzero unsigned class take
+a uniform total order on labels. Direct its edges by the
+representative reading. Give red to forward edges and blue
+to backward edges.
+\item Within each direction of one part, group pairs by
+scale ratio up to inversion. Use one order per group,
+directing edges by a representative ratio and colouring as
+above. For ratio $-1$ use independent fair bits.
+\end{itemize}
+All bits and orders are independent. In particular we may use
+one independent continuous uniform key in $[0,1]$ per label per
+order. Model $\moda$ is the one in \cite{projective}. In both
+models opposite nonzero readings in a crossing table exclude
+monochromaticity.
+
+Take $k\to\infty$ with
+\begin{equation}\label{parameters}
+  \ell=\lgx M=4\sqrt{k}+O(1),\qquad
+  n=MV\asymp k2^{k/2},\qquad L=\lgp .
+\end{equation}
+Thus $8L=k+2\lgx k-2\ell+O(1)$. Logs denoted by $\lgx$
+are binary and $\log$ is natural. Upper estimates
+$k^{a+o(1)}$ with high probability mean an upper bound
+$k^{a+\epsilon}$ for each fixed $\epsilon>0$, with probability
+tending to one. In a statement about one direction, the
+direction may depend on the clique.
+
+\begin{theorem}\label{shared}
+In model $\moda$ the following hold with high probability.
+\begin{enumerate}
+\item Every monochromatic clique has at most $k^{133/90+o(1)}$
+vertices outside a single direction. For each colour, the
+largest clique of that colour has size
+\[
+              (4+o(1))\ell L=(2+o(1))k^{3/2}.
+\]
+\item For each colour the maximum number of vertices in one
+part of a clique of that colour of size $k$ is
+\[
+        8L-6\lgx k+O(1)=k-2\ell-4\lgx k+O(1).
+\]
+\end{enumerate}
+Even with all the bits and orders chosen deterministically,
+there is a monochromatic clique of size $k$ for large $k$.
+\end{theorem}
+
+\begin{theorem}\label{ind}
+In model $\modb$ the following hold with high probability.
+Every monochromatic clique has size at most $k^{7/5+o(1)}$.
+There is an absolute constant $\delta>0$ such that every
+monochromatic clique of size $k$ has at most $(1-\delta)k$
+vertices in any one part.
+\end{theorem}
+
+For a $k$-set write $s_i$ for its occupancy of part $i$ and
+$d_*=k-|\{i:s_i>0\}|$. Say that the set satisfies the
+direction restriction if each direction occurs in fewer
+than $\lceil4\ell\rceil$ parts of the set.
+
+\begin{theorem}\label{exist}
+For either model and all sufficiently large $k$, there are
+choices satisfying \eqref{parameters} and
+\begin{equation}\label{size}
+          n\ge (2^{3/4}/e)2^{k/2}(k-5\sqrt k)
+\end{equation}
+for which all the corresponding upper bounds in
+Theorems~\ref{shared} and~\ref{ind} hold, and every monochromatic
+$K_k$ has $d_*>10^{-6}k$. Moreover every such clique satisfies
+\[
+              \sum_{i:s_i>k^{1/100}}s_i> k^{9/10}
+\]
+in model $\moda$, and in model $\modb$ whenever the set
+satisfies the direction restriction.
+\end{theorem}
+
+The restrictions in this last theorem matter. In particular
+\eqref{size} gives no such lower bound on $R(k,k)$. The proof
+uses the previous dispersed-clique argument \cite{projective}
+and the stability result for one part in \cite{interiors}.
+Sections~\ref{costs}--\ref{finishglobal} address global sizes,
+Sections~\ref{near}--\ref{freshpart} the size in a single part,
+and Section~\ref{combine} the simultaneous exclusions.
+
+\paragraph{Deterministic obstruction for the shared bit.}
+Fix one direction throughout. If some part already has a
+monochromatic $K_k$ we are done. Otherwise each part in
+that direction contains cliques of both colours of size
+$r=\lfloor k/100\rfloor$. Indeed the elementary Ramsey bound
+$\binom{k+r-2}{r-1}$ for $R(k,r)$ is smaller than $p-1$
+for large $k$, by $\binom ab\le(ea/b)^b$ and $L\sim k/8$.
+The shared bits give a graph of two colours on $M$ points.
+It contains 101 parts of the same pairwise colour for
+large $k$. Use that colour for the $r$-cliques in these parts.
+This proves the deterministic assertion.
+
+\section{Costs and directions}\label{costs}
+
+\paragraph{The four-anchor bound.}
+For a moving label, fixing the nonzero readings at four
+given labels in distinct directions leaves at most six labels.
+Fixing the four readings up to a common nonzero factor leaves
+at most six directions. This is \cite[Lemma 2]{interiors}.
+Briefly one may move the first anchor to infinity by a
+linear change of basis over $F$, changing readings by a
+common nonzero factor. That anchor fixes the scale. In split
+coordinates $(z,z^p,z^{p^2})$ the remaining equations prescribe
+three products of three linear factors. In $(\proj^1)^3$ no
+coordinate can be infinite in the closed fibre, since the
+remaining coordinates would need to vanish at three distinct
+anchors. Thus the closed fibre is affine and proper, hence
+finite. The multihomogeneous degree bound gives six. For
+ratios, rescale first. All applications below are to actual
+labels.
+
+For a set $U$ of $u$ labels in one part and a direction $d$
+write $w(d,U)$ for the number of distinct nonzero signed
+readings at a label in direction $d$ against $U$. It is
+independent of the choice of scale. We use a version robust
+under deletions.
+
+\begin{lemma}\label{pin}
+If $1\le v\le u/32$, there are $O(v^3)$ directions $d$
+for which some subset $U'\subset U$ of size at least $u/2$
+has $w(d,U')\le v$.
+\end{lemma}
+\begin{proof}
+At most four directions contain at least $u/4$ of the labels.
+Else there are at least $u/4$ nonzero entries in the subset.
+Throw away signed classes of size below four. At least
+$u/4-3v\ge u/8$ entries remain. By convexity there are
+$\gg u^4/v^3$ ordered quadruples of distinct labels giving
+equal nonzero signed readings. Each uses four distinct
+directions, since a fixed nonzero reading specifies the
+scale within a direction. Each quadruple works in at most
+six centre directions by the four-anchor bound. Counting
+the at most $u^4$ quadruples gives the result.
+\end{proof}
+
+\paragraph{Costs.}
+For a set $S$, write $S_i$ for its labels in part $i$.
+For $U$ in one part put $I(U)$ equal to the number of
+collinear pairs plus the sum of maximum matching sizes in the
+nonzero unsigned classes. Here collinear means having the same
+direction. A monochromaticity event of a specified colour
+for $U$ has probability at most $2^{-I(U)}$. Indeed a
+matching gives independent comparisons. In a ratio class
+different from $-1$, paths of $a$ edges in the directed
+permutation cost $\lgx((a+1)!)\ge a$ bits, while cycles are
+forbidden. Ratio $-1$ gives one bit per edge.
+
+For $i\ne j$ let $c_{ij}$ count the distinct nonzero
+\emph{signed} readings between $S_i$ and $S_j$, plus the number
+of zero bits used. Thus the last count is zero or one in
+$\moda$ and counts all collinear crossing edges in $\modb$.
+Set
+\[
+           C(S)=\sum_i I(S_i)+\sum_{i<j}c_{ij}.
+\]
+The cost is monotone under restriction and
+$\PP(S\text{ is monochromatic})\le2^{1-C(S)}$. We consider
+only compatible crossing tables, since opposite nonzero
+readings make the probability zero. A useful consequence of
+compatibility is this. For distinct directions $d,d'$, the same
+scale ratio of a pair in those directions in one part cannot
+occur in another part of $S$. Indeed for the two pairs with
+scales $(a,b),(a',b')$, we would have $ab'=a'b$, giving
+opposite readings at the two crossed positions.
+
+\begin{lemma}\label{match}
+If $U$ consists of $B$ labels per direction in $N$ directions,
+$T=BN$, then for $N\to\infty$,
+\[
+                     I(U)\gg T\max(B,N^{1/3}).
+\]
+\end{lemma}
+\begin{proof}
+Collinear pairs pay for the first bound if $B\ge2$.
+There are $\gg T^2$ noncollinear pairs. At a centre in $U$
+consider its unsigned classes of size at least $R$, with
+$R\ge 16$. In each such class the larger signed class
+gives $\gg R^3$ ordered equal quadruples per member of the
+unsigned class. A quadruple works for at most $6B$ centres
+in $U$. Thus at most $O(BT^4/R^3)$ incidences have such
+high degree. With $R$ a sufficiently large constant times
+$(BT^2)^{1/3}$, remove edges with any such incidence. At
+least a constant times $T^2$ remain. Greedy matching in
+each class gives $\gg T^2/R=T N^{1/3}$ as asserted.
+\end{proof}
+
+\paragraph{Descriptions and probability.}
+We record the exclusions used in the global size argument.
+It suffices to work on sets with at most $k^3$ vertices.
+All combinatorial choices of bounded lists of indices per
+vertex, including partitions, signs and trees, take
+$O(|S|\log k)$ bits. A label, a direction or a scale takes
+$O(k)$ bits, a part name $\ell+O(1)$. We may send auxiliary
+positions, counting the costs of their data and their indices.
+A four-anchor determination uses the data of the anchors,
+the indices giving its values or ratios and a bounded choice.
+A nonzero comparison
+\[
+                         P(x,y)=P(x,z)
+\]
+determines the ratio of the scales of $y,z$ from the three
+directions. The scale of $x$ cancels. Once all required
+directions are known, such comparisons along a tree determine
+the scales from a single starting scale.
+
+For the fixed finite list of descriptions used below, exclude
+monochromatic sets $S$ having a description of length at most
+$C(S)-k^{1.04}$. The sum of probabilities is $o(1)$, indeed
+at most $2^{-k^{1.04}+O(\log k)}$. Use one event per string
+and colour and sum over the polynomially many possible
+lengths. All decoding operations may use fixed enumerations.
+In particular we can transmit indices of a sample or a choice
+of witnesses without prescribing how to find them. We use
+the same argument for a list of distinct pairs of parts in
+$\moda$ on which the shared zero bits all have one colour,
+with cost the number of pairs and additive error $k^{.9}$
+in place of $k^{1.04}$. For those lists one can transmit
+arbitrary integer names up to $k^3$ for the directions and
+specify which parts carry each name. This determines all pairs
+sharing a name without specifying their field coordinates.
+We call the resulting deterministic requirements on sets and
+lists the description bounds.
+
+We impose also the following conditions, all with probability
+$1-o(1)$.
+\begin{enumerate}
+\item Every monochromatic set in one part has size less
+than $k$. Indeed the mean parameter in
+\cite[Theorem 1]{interiors} is
+$M\binom Vk2^{1-\binom k2}=2^{-\Omega(k\ell)}$.
+\item In $\moda$ a monochromatic set in one direction in a
+single part has size at most $2L+1$. The shared zero bits
+have no monochromatic clique of parts of size
+$\lceil2\ell\rceil$.
+\item In $\modb$ a monochromatic set in a fixed direction,
+allowing all parts, has size at most $2(L+\ell)+1$.
+\end{enumerate}
+The last two items follow by the full collinear cost, including
+the independent zero comparisons for the third item, or the
+usual independent count for the shared bit graph. For example
+for the third item take $a=\lceil 2(L+\ell)\rceil$ and use
+$(p^3+1)\binom{M(p-1)}a 2^{1-\binom a2}=o(1)$, by the
+factorial saving. The first collinear estimate in item 2 uses
+the same calculation with $M$ outside the binomial. The graph
+on parts uses $\binom M{\lceil2\ell\rceil}$ with no other
+multiplicity. Each of the last two items is obtained by
+events of polynomial support with total probability $o(1)$.
+
+\section{Regular selections}\label{selection}
+
+In the next three sections the upper bounds are deterministic
+under these conditions. To avoid losses from small powers,
+we work along sequences and use exponents to base $k$.
+If $A=k^{a+o(1)}$, we say its exponent is $a$. All counts
+whose exponents are used are polynomially bounded positive
+integers. We can pass to subsequences to obtain the exponents.
+A fraction $k^{-o(1)}$ will be called a substantial fraction.
+It need not be bounded below by a positive constant.
+
+Select $G$ parts, $N$ directions per part and $B$ labels
+in each of these direction cells, giving
+\[
+          T=NB,\qquad K=GT.
+\]
+Use exponents $g,a,b,t,1+h$, respectively, for
+$G,N,B,T,K$. Thus
+\begin{equation}\label{scales}
+    t=a+b\le1,\qquad g=1+h-t .
+\end{equation}
+In the proof for $\moda$ we assume $h>43/90$, and in
+$\modb$ we assume $h>2/5$. We always have $K\le k^3$.
+
+Here are two regularisation facts used below. From any set
+we may keep a substantial fraction in the displayed form.
+Group the nonempty direction cells by dyadic ranges of size
+and keep a range of largest total mass, trimming to its
+lower endpoint. Then group the parts by their remaining
+number of cells and do the same. The loss is at most a
+factor $O((\log k)^2)$. Also, from any substantial fraction
+of a regular selection this procedure produces a regular
+selection with the \emph{same} exponents $g,a,b$. Indeed no
+count $G,N,B$ can increase, and their product retains its
+exponent.
+
+We first rule out regular selections in the case $a>0$.
+Suppose there is a sequence of monochromatic examples.
+Let $D$ be the number of distinct directions in the selection,
+and $C=C(S)$ its cost, with exponents $d,c$. Fix the exponents
+$g,a,b$. We may choose $d,c$ so that every further substantial
+subset has the same two exponents. To justify this, minimise
+$d+c$ among attainable pairs, allowing subsequences. The
+set of limiting exponent vectors of examples as $k\to\infty$
+is compact, by boundedness and taking a diagonal sequence.
+Fixing the first three exponents gives a closed slice.
+Both counts are monotone, so a drop in either exponent,
+even on a subsequence of substantial subsets, would
+contradict minimality after regularisation. This also applies
+if the substantial subset itself is irregular.
+
+Put $r=\max(b,a/3)\ge t/4$. We have
+\begin{equation}\label{lower}
+ c\ge \max(1+h+r,2g),\qquad
+ c\ge 2+2h-d\quad\text{in }\modb .
+\end{equation}
+Indeed use Lemma~\ref{match} and one bit per pair of parts.
+For $\modb$ all pairs in each direction pay full cost over
+the entire selection. Their number is at least
+$(K^2/D-K)/2$, which suffices also when $K/D$ has exponent
+zero by the first bound. In particular
+\begin{equation}\label{slack}
+      c>\max(1+h,g+1/2,1.04).
+\end{equation}
+Here $t>0$ and if $g\le1/2$ then $g+1/2\le1$, while for
+$g>1/2$ we may use $2g$. Thus the index costs,
+part names and additive error in the description bound
+are negligible on the scale of $C$.
+
+\section{Describing most of a large clique}\label{packets}
+
+\subsection{High and low numbers of readings}
+
+Use
+\[
+             w=\max(0,1-g)=\max(0,t-h).
+\]
+Choose a sufficiently small fixed $\eta>0$. We may take
+\begin{equation}\label{sampleprice}
+             w+3\eta<t,\qquad 1+w+3\eta<c.
+\end{equation}
+For $w>0$ the second inequality uses
+$c-1-w\ge 2h+r-t\ge 2h-3t/4>0$.
+Let $W=\lceil k^{w+\eta}\rceil$. Consider incidences of a
+row $x$ and a target part $j$ other than its own. Call one
+low if, on dropping at most $k^{-\eta}T$ arbitrary positions
+and at most three entire directions of the target, at
+most $W$ distinct nonzero signed readings at $x$ remain.
+Otherwise call it high. In the low case we have dropped
+only $o(T)$ positions since $a>0$. These definitions are
+relative to the current regular selection.
+
+\begin{lemma}\label{low}
+The fraction of high incidences tends to zero.
+\end{lemma}
+\begin{proof}
+Suppose even a substantial fraction is high. There is a
+target part $j$ with a substantial fraction of all $K$ rows
+high against it and $\sum_{i\ne j}c_{ij}\le k^{o(1)} C/G$.
+Indeed a substantial fraction of targets have the former
+property, and the sum over targets is at most $2C$.
+
+Take a sample of at most $\lceil k^{w+3\eta}\rceil$ rows
+of this target. It can be taken so that at every high row
+there are at least $W$ nonzero readings in the sample
+even on deleting any three directions, counting distinct
+signed values. To see this, fix a row and at most three
+directions. In independent uniform draws from the target,
+until there are $W$ values, the chance of obtaining a new
+nonzero value outside the deleted directions is at least
+$k^{-\eta}$. Otherwise the remaining positions producing
+new values could simply be dropped, making the incidence
+low. A binomial lower tail bound and a union bound over
+polynomially many choices suffice. Repeated draws need
+only be sent once.
+
+Send this sample explicitly. Describe just the high rows
+in their original parts, in some fixed order per part.
+If at four different sample directions a row has a reading
+already seen at an earlier row of its part against the
+sample, recover it by the four-anchor bound. We use only
+nonzero readings. Each of the four values is specified by
+the indices of the earlier row and a sample position.
+Otherwise at least $W$ distinct readings are new. Send
+this row explicitly. The number of explicit rows outside
+the sample is at most $\sum_{i\ne j}c_{ij}/W$.
+
+Besides the negligible costs in \eqref{slack}, the length
+is at most
+\[
+             O(k^{1+w+3\eta})+
+             k^{1+o(1)} C/(GW).
+\]
+This has exponent strictly less than $c$, since $g+w\ge1$.
+But the transmitted high rows form a substantial subset,
+of cost exponent $c$. This violates the description bound.
+\end{proof}
+
+Since each retained direction with $B$ positions gives
+$B$ different readings at a centre in a different direction,
+we have $b\le w+\eta$ from a low incidence, by averaging
+the deletions over target directions. Also $d\ge a>0$.
+In particular $\eta$ can be taken much smaller than $d$.
+
+One preliminary description gives the directions of almost
+all rows. Choose a target with $1-o(1)$ of all rows low
+against it. Each such row has, after the deletions and
+omitting zeros, $(1-o(1))T$ positions in at most $W$
+classes. Some sample of $O(W\log k)$ target positions
+contains four different positions in one of these classes
+for every such row. Indeed a sample without replacement
+of size $\lceil 16W\rceil$ suffices for a fixed row with
+probability at least $1/2$ by Markov's inequality for
+the number missed from the retained set. Repeat independently
+a sufficiently large multiple of $\log k$ times. Four equal
+nonzero readings determine the centre direction up to six
+choices. Thus, for the price of this sample and indices,
+we know the directions on a substantial subset.
+Regularise that subset again, keeping all exponents
+$g,a,b,d,c$. In describing later subsets we can always
+use the preliminary sample and the initial indices as
+auxiliary information. Their cost has exponent strictly
+less than $c$ by \eqref{slack} and \eqref{sampleprice}.
+Use $G,N,B,T,K,D,C$ now for the regularised counts.
+Lemma~\ref{low} applies again to this selection, since
+its exponents and the minimality property have not changed.
+
+\subsection{Recovering scales in a target}
+
+For a uniformly selected row in the new selection and any
+fixed $\eta>0$, the probability of being in any specified
+list of at most $k^{d-\eta}$ directions is $o(1)$, uniformly
+in the list. Otherwise we would have a substantial subset
+with smaller direction exponent.
+
+Fix any target $j$ such that a $1-o(1)$ fraction of the
+other rows are low against it. We may do this for $1-o(1)$
+of the targets with a common error tending to zero, by
+Lemma~\ref{low}. For each low incidence choose witness
+deletions. In the target, join two positions if some row
+in another part gives equal nonzero signed readings on
+them. Call the components packets. Given all directions,
+each packet needs only one scale and the indices of
+a witnessing tree. We show that almost all the target is
+in at most
+\begin{equation}\label{packetprice}
+                   O(W/k^{d/3-\eta})
+\end{equation}
+packets. We take $\eta<d/6$.
+
+For a packet of size $u$, a low row that keeps at least
+half the packet sees at least
+\[
+                  c_0\min(u,k^{d/3-\eta})
+\]
+distinct nonzero readings there, except in $o(1)$ of all
+rows, with $c_0>0$ an absolute constant. Indeed for this
+threshold at least one, use Lemma~\ref{pin} with
+$c_0\le 1/64$. The number of exceptional directions is
+$O(k^{d-3\eta})$, so their relative weight is $o(1)$.
+For a threshold below one, the only failure is when
+a direction contains at least half the packet, giving
+at most two exceptional directions. All these estimates
+are uniform in the packet.
+
+Omitting rows that are not low, the sum of the numbers
+of positions deleted over row and packet, divided by
+the number of rows, is $o(T)$. Consequently packets
+for which less than half of all rows are low and keep
+at least half the packet have total size $o(T)$.
+On each remaining packet the preceding reading estimate
+holds for at least one third of all rows for large $k$.
+At a fixed low row, nonzero readings from different packets
+are disjoint by construction. Thus the sum of
+$\min(u,k^{d/3-\eta})$ over the remaining packets is
+$O(W)$. Since $W=o(T)$, this proves \eqref{packetprice}
+and at least one of the indicated packets exists.
+
+Transmit the positions in the indicated packets of all
+these targets, a substantial subset. In addition to
+the costs already bounded, the length is
+$O(kGW/k^{d/3-\eta})$. The description bound gives
+\[
+               w+\eta\ge d/3-\eta,\qquad
+               c\le 1+g+w-d/3+2\eta.
+\]
+Letting $\eta$ decrease to zero and recalling $d>0$
+gives $w>0$. We have proved
+\begin{equation}\label{core}
+  w=t-h,\qquad b\le w,\qquad
+  d/3\le t-h,\qquad c\le 2-d/3,\qquad
+  h+r+d/3\le1 .
+\end{equation}
+The quantifiers here only require each fixed sufficiently
+small $\eta$. We do not assume any uniform rate of convergence
+as $\eta$ varies.
+
+\section{The global bounds}\label{finishglobal}
+
+\subsection{Independent zero comparisons}
+
+In $\modb$, comparing the last lower bound of
+\eqref{lower} with $c\le2-d/3$ gives $d\ge3h$.
+Then $t\ge2h$ by \eqref{core}, so
+\[
+                  1\ge h+r+d/3\ge 2h+t/4\ge(5/2)h.
+\]
+This contradicts $h>2/5$.
+
+\subsection{Shared zero comparisons}
+
+For $\moda$ we need to use the scale ratios as well.
+Suppose $h>43/90$. First,
+\begin{equation}\label{dsmall}
+                       d-a<\min(h,1/2).
+\end{equation}
+In fact if $d\ge a+h$ then
+$3(1-h-r)\ge t-b+h$ implies $t+2r\le3-4h$ since
+$b\le r$. Thus $t\le2-8h/3$. Also
+$3(t-h)\ge t-b+h$ gives $4h\le2t+r$, whence
+$t\ge4h-1$. These bounds require $h\le9/20$.
+If $d\ge a+1/2$ instead, the two inequalities give
+$t+2r\le5/2-3h$ and $3h\le2t+r-1/2$.
+Thus $3h-1/2\le t\le5/3-2h$, requiring $h\le13/30$.
+This proves \eqref{dsmall}. In particular
+\[
+             2a-d>w-b=a-h\ge0,\qquad
+             g+a-d=1+h-b-d>0 ,
+\]
+where the second strict inequality uses $g\ge h$.
+
+Fix a row $y$ low against $1-o(1)$ of the target parts
+as in Lemma~\ref{low}. At each such part discard the
+witness deletions, the direction of $y$, and any direction
+with fewer than $B/2$ positions left. This retains
+$(1-o(1))N$ directions per part. For two remaining parts
+$i,j$ let $T_{ij}$ be the number of their common retained
+directions. By Cauchy--Schwarz over at most $D$ directions,
+\[
+                 \sum_{i\ne j}T_{ij}\gg G^2 N^2/D ,
+\]
+since $GN/D$ grows as a positive power. Pairs with
+$T_{ij}<k^{2a-d-\eta}$ contribute negligibly.
+Call the others large pairs and let $E$ be their number,
+counting unordered pairs. Use $\eta$ sufficiently small
+in view of $2a-d>w-b$.
+
+For each fixed $j$, the large pairs $i,j$ satisfy
+\begin{equation}\label{intersections}
+            \sum_{i:\,i,j\ {\rm large}} T_{ij}^2
+                         \ll N^2 W/B .
+\end{equation}
+Indeed consider in $i$ the positions remaining on its
+common directions with $j$. There are at least
+$T_{ij}B/2$ and at most $W$ different readings at $y$.
+As $T_{ij}B/W$ tends to infinity, at least
+a constant times $T_{ij}^2 B^2/W$ unordered pairs there
+have equal readings. Such a pair uses two distinct
+directions. For a fixed pair of directions the ratio of
+the two scales is specified by the direction of $y$.
+Thus it works in at most one part $i$ by compatibility,
+and within that part for at most $B$ pairs of positions.
+There are at most $N^2$ choices from $j$. This proves
+\eqref{intersections}.
+
+Summing \eqref{intersections} and using Cauchy--Schwarz
+on the large pairs yields
+\begin{equation}\label{Ebound}
+                       E\gg G^3 N^2 B/(D^2 W).
+\end{equation}
+For an upper bound sample each of the $D$ directions
+independently with probability $k^{-(2a-d)+2\eta}$. With
+probability tending to one every large pair is hit in
+a common direction. We can do so with at most
+$O(GN k^{-(2a-d)+2\eta})$ incidences of sampled directions
+in the parts, by Markov's inequality. Send the part names
+and the lists of these incidences using abstract integer
+names for the directions. Every pair of parts sharing
+a sampled direction must have the given colour in the
+shared zero bits. This describes a list of at least $E$
+such pairs. By the description bound,
+\[
+ E\le O(G\ell+GN k^{-(2a-d)+2\eta}\log k)+k^{.9}.
+\]
+It follows from $g\ge h>43/90$ and $d-a<1/2$ that the upper exponent is
+at most $g+1/2$ on letting $\eta$ decrease to zero.
+By \eqref{Ebound} this gives
+\[
+  2g+2a+b-w-2d\le1/2,\qquad 2d\ge3/2+3h-b-t .
+\]
+
+Combining with the two upper bounds on $d$ from \eqref{core},
+\[
+         9h+6r-b-t\le9/2,\qquad
+         9h\le7t+b-3/2 .
+\]
+Since $b\le r$ and $r\ge t/4$, the first implies
+$t\le18-36h$ and $5r\le9/2+t-9h$. The second now gives
+$t\ge3h/2+1/12$. Consequently $h\le43/90$, a contradiction.
+This finishes the case of a positive direction exponent
+per part.
+
+\subsection{One direction per part}
+
+We give a direct observation that will also handle regular
+selections with $a=0$. Consider two collections of $G$
+parts each, all $2G$ parts distinct. In each part retain
+$T$ positions in just one direction, and suppose that the
+sets of directions on the two sides are disjoint.
+As before $2GT\le k^3$. Such a monochromatic selection is
+impossible along a sequence with
+\begin{equation}\label{twofamilies}
+ G=k^{g+o(1)},\quad T=k^{t+o(1)},\quad
+ g>2/5,\quad g+t>1.35 .
+\end{equation}
+Indeed the cost $C$ of the whole selection is at least
+$G^2T$, since an individual row reads the opposite cell
+injectively. Transmit the part names and their directions
+for $O(kG)$ bits. In each side take a target part whose
+sum of costs against the other side is at most $C/G$.
+Send
+\[
+             W_0=\lceil k^{1-g+\eta}\rceil
+\]
+arbitrary labels of each target for fixed $0<\eta<.1$.
+Since $k^{1-g+\eta}=o(T)$ and $T$ is a positive integer,
+$W_0\le T$ for large $k$, including when $t=0$.
+Describe the rows in each part using the sample on the
+other side. One old reading determines a scale, and
+without such a reading there are $W_0$ new values.
+As in Lemma~\ref{low}, this costs in all
+\[
+       O(kG+kW_0+GT\log k+k C/(GW_0)).
+\]
+This is $o(C)$. Indeed $k/(GW_0)\le k^{-\eta+o(1)}$,
+$kW_0\le k+k^{2-g+\eta}$ and $2g+t>1.75$. Also $k/(GT)=o(1)$
+and $k^{1.04}=o(C)$. This contradicts the description bound.
+
+To conclude in $\modb$, if there are at least
+$k^{7/5+\epsilon}$ vertices of one colour forming a clique,
+for sufficiently small fixed $\epsilon>0$, take a subset
+of that order and regularise. After passing to a subsequence
+we must have $a=0$. Keep one cell per part,
+still retaining the same total exponent. No direction
+has more than $O(k)$ positions, so we may split the
+directions into two disjoint collections each carrying
+at least a quarter of the parts. Trim the two sides
+to equal numbers of parts. Now \eqref{twofamilies}
+applies, a contradiction.
+
+For $\moda$, if more than $k^{133/90+\epsilon}$ positions
+remain outside every direction, we may find two disjoint
+sets of directions each carrying at least
+$k^{133/90+\epsilon}/4$ positions. Indeed take the largest
+against the rest if it has more than half the total,
+and otherwise use greedy accumulation. Use any sufficiently
+small fixed $\epsilon>0$ and trim to the stated order on
+each side. Regularise the selections separately.
+In each selection keep one cell per part as above.
+If no direction carries more than half of those parts,
+we again contradict \eqref{twofamilies}. Thus we have two
+distinct directions each carrying $k^{133/90+\epsilon+o(1)}$
+positions in the respective selections. Each such
+direction occurs in at most $2\ell+1$ parts, by the
+shared zero bits. Each part contains at most $k$ of these
+positions. Consequently on both sides we have a number of
+parts of exponent at least $43/90+\epsilon$ and a cell
+size of exponent at least $133/90+\epsilon-1/2$.
+Pass to disjoint subcollections of the parts of equal size
+at least one third of the smaller number, and trim the
+cell sizes to the smaller of the two. This too contradicts
+\eqref{twofamilies}.
+
+We have proved the global upper bounds. In particular
+in $\moda$ the size is at most
+\[
+       (2\ell+1)(2L+1)+k^{133/90+o(1)}
+                =(4+o(1))\ell L .
+\]
+Our arguments using descriptions give all these bounds
+simultaneously for all monochromatic sets, for any fixed
+positive slack in their exponents.
+
+\subsection{Lower bound from a single direction}\label{lowerglobal}
+
+We record an elementary second moment estimate for later
+use too. Suppose there are $U$ labels and we count red
+cliques of size $v=2\lgx U-2\lgx\lgx U-C_0+O(1)$ where
+the rounding is bounded and $C_0$ is a sufficiently large
+absolute constant. Suppose a $1-o(1)$ fraction of the
+$v$-sets are good. In each good set, every edge uses
+a different order, with a prescribed comparison for red,
+or a fresh independent bit for that edge. The order and
+orientation assigned to an edge are fixed across sets.
+Then the number of good red sets divided by
+\[
+                    \binom Uv 2^{-\binom v2}
+\]
+tends in probability to one. In fact the denominator
+tends to infinity by Stirling's formula. Two good sets
+sharing $j$ vertices have joint probability at most
+\[
+             2^{-2\binom v2} 2^{\binom j2}(4/3)^{j(v-j)} .
+\]
+Different comparisons in one order sharing an endpoint
+have joint probability at most $1/3$. Disjoint comparisons
+are independent. For $1\le j\le.99v$, after multiplication
+by the intersection probability, the excess factor
+$2^{\binom j2}(4/3)^{j(v-j)}$ gives at most
+$2^{-(1/2-\lgx(4/3))j(v-j)+o(vj)}$, using
+$(v^2/(U-v))^j$. For $j=v-u>.99v$ the bound is at most
+\[
+ \frac{v^u U^u 2^{-uv+u(u+1)/2}(4/3)^{u(v-u)}}
+      {\binom Uv2^{-\binom v2}} .
+\]
+The numerator is $2^{-\Omega(vu)}$ for $u\ge1$ and one
+for $u=0$. This proves the estimate by the second moment
+method. The same proof works for blue.
+
+Apply this estimate to the shared zero bits to find a
+clique of $(2-o(1))\ell$ parts of a specified colour.
+Fix the same direction throughout the selected parts.
+Independently of these bits, in each part in that direction
+use $U=p-1$, calling a set good if it has
+no ratio $-1$ and all ratios up to inversion are different.
+The exceptional fraction is $O(v^4/p)$ by specifying the
+two edges and solving for a scale occurring once.
+Thus the desired colour has a clique of size $(2-o(1))L$
+in all but a vanishing fraction of these parts with high
+probability, by Markov's inequality. Their union works.
+This proves part 1 of Theorem~\ref{shared}.
+
+\section{A clique using almost all its vertices in one part}\label{near}
+
+We now study monochromatic sets of size $k$, using the
+one-part result more precisely. We first specify what is
+needed from \cite{interiors}. For a set $D$ in one part
+write $\cost(D)$ for the negative binary logarithm of its
+probability of being red, with infinity allowed. The
+same value works for blue. A test is a collinear pair or
+a wedge of two edges with the same unsigned nonzero reading
+at their common endpoint. Let $\nu(D)$ be the largest
+size of a vertex-disjoint family of tests.
+
+\paragraph{Interior inputs.}
+Exclude in all parts the short descriptions of
+\cite[Section 3]{interiors}, for all sets up to size $k$.
+This has probability cost $o(1)$ and uses only inside
+variables. In the definition of shortness we can use
+$k^{1.04}$ throughout, adding the intended set size to
+the codes when necessary. We will also use this rule for
+the finitely many further descriptions below with auxiliary
+labels. The same union bound works. The argument of
+\cite[Sections 3--7]{interiors} now gives the following
+dichotomy on any sequence of eligible sets in a part
+of size $N_0\sim k$ (here $N_0$ is the number of selected
+vertices). Pass to subsequences if necessary.
+\begin{enumerate}
+\item In the ordinary case, the entire set satisfies
+$\nu=o(k)$.
+\item In the saturated case there is a direction with
+$j\sim k/4$ vertices, denoted by $J$. Put that direction
+at infinity and let $D$ be the other $s=N_0-j$ positions.
+The number $l$ of unsigned scales there is $o(k)$, and
+$\nu(D)=o(k)$. Moreover
+\begin{align}
+  \cost(J\cup D)&\ge \binom j2+\binom s2-o(k^2),
+       \label{saturation}\\
+  \cost(J\cup D)&\ge \binom j2+\cost(D)+(j-o(k))l .
+       \label{levels}
+\end{align}
+At each $y\in D$, all but $o(k)$ comparisons with $J$
+use a key at $y$ unused within $D$, uniformly in $y$.
+\end{enumerate}
+These inputs refer to the structural part of the proof
+through \cite[Section 7]{interiors}. They do not require
+the expected independent count at size $N_0$ to be bounded.
+That argument uses $L\sim N_0/8$, and its smallest margin
+for excluding a short description is of order $N_0^{1.1}$,
+which dominates $k^{1.04}$. The change of chart can be
+specified for $O(k)$ bits. Ratios within a direction are
+preserved, and an overall factor permutes the unsigned
+classes, possibly reversing orders. We may therefore use
+the same random-key law in each fixed chart.
+
+We will use the following moment version of the estimate
+in \cite[Lemma 7]{interiors}. Write $\tau=10^{-6}$.
+If $D$ consists of $s\le k$ independent uniform labels, or
+independent uniform finite coordinates with arbitrary
+prescribed nonzero scales, then
+\begin{equation}\label{nearbound}
+  \EE\left[\ind_{\{\text{distinct},\ \nu(D)\le\tau k\}}\,
+                 4^{\binom s2-\cost(D)}\right]\le1+o(1).
+\end{equation}
+Indeed in that proof for $f$ disjoint tests the exceptional
+positions, with their antipodes, number $z\le6f$. The loss
+inside them now costs $4^{18 f^2}$ against
+$(k^{O(1)}/p)^f$. For the boundary the tail at loss $l'\ge1$
+is at most $3(k^{O(1)}/p)^{\lceil l'/(40z)\rceil}$, and
+$4^{40z}\le2^{480\tau k}$. Both sums still give $o(1)$,
+since $L\sim k/8$. The case $f=0$ costs at most one.
+
+\subsection{A small complement}\label{outside}
+
+We state a useful estimate in both sampling models of
+\eqref{nearbound}. Suppose a set of $s$ rows in one main
+part is supplemented by $z$ rows distributed in other
+parts, with $s+z\le k$ and $z\le10^{-6}k$. Sample all rows
+independently in the same model, with the distinctness
+indicator within parts. Judging just this set, use the
+following cost.
+\begin{itemize}
+\item Keep the full cost of the $s$ rows in the main part.
+\item On crossing tables use one bit per distinct signed
+nonzero reading. Ignore all zeros.
+\item Inside each other part use one bit per distinct
+unsigned nonzero reading, again ignoring zeros.
+\end{itemize}
+Call the sum $C_0$. This is a lower bound for the cost on
+compatible configurations. For $D$ the $s$ main rows,
+\begin{equation}\label{outsidebound}
+  \EE\left[\ind_{\{\text{distinct within parts},\ \nu(D)\le\tau k\}}\,
+                         2^{\binom{s+z}2-C_0}\right]\le1+o(1).
+\end{equation}
+All errors are uniform in the placement and prescribed scales.
+
+For $z=0$ apply Cauchy--Schwarz to \eqref{nearbound}.
+Otherwise condition on the $z$ exterior labels, distinct
+within each part as required by the indicator.
+Let $J_1$ be the loss against $sz$ on the main-to-exterior
+tables. Each zero gives one test. Pair edges in each repeated
+class on a table, giving in total at least $J_1/2$ tests.
+Each main row occurs in at most $z$ tests. Thus if $J_1>0$
+a largest family with disjoint main positions has size
+$f\ge J_1/(4z)$. A test with two main positions costs a
+factor $O(1/p)$, by the distribution of readings at a
+given anchor. A test with just one main position compares
+readings at \emph{distinct} exterior anchors in one part,
+or requires a zero. This also costs $O(1/p)$. Indeed the
+two determinant norms, after removal of the variable scale,
+give different polynomials of degree at most three in
+prime-field coordinates. Distinct finite directions give
+different roots, distinct scales in the same direction
+give different coefficients, and infinity gives a constant.
+In the model with prescribed scales there is no anchor at
+infinity. In the unrestricted model one may condition at a
+single anchor by a change of basis or use that a random
+direction is infinity with probability $O(p^{-3})$.
+Thus the conditional expectation of $4^{J_1}$ is at most
+\[
+           1+\sum_{f\ge1}(k^{O(1)}2^{8z}/p)^f=1+o(1).
+\]
+Cauchy--Schwarz with \eqref{nearbound} gives the required
+estimate on all edges touching the main part.
+
+For the loss $J_2$ inside the exterior, make tests in the
+same way, allowing either sign within a part. A maximal
+family of disjoint tests has size $f\ge J_2/(8z)$, and
+any test costs $O(1/p)$ before conditioning. Indeed in a
+test on two different edges there is always a position
+appearing just once. At fixed finite scales with finite
+anchors its coordinate is still uniform. Thus
+$\EE 2^{J_2}\le1+o(1)$ with the indicated distinctness
+restrictions. This finishes \eqref{outsidebound}.
+
+\paragraph{The ordinary case.}
+If the main part has at least $(1-10^{-6})k$ positions
+and satisfies $\nu\le\tau k$, we may use the unrestricted
+sampling model in \eqref{outsidebound}. The total probability
+sum for such monochromatic $k$-sets is at most
+\[
+    2^{O(k\log k)} M^{1+10^{-6}k}V^k 2^{-\binom k2}
+                      =2^{-\Omega(k\ell)} ,
+\]
+using $\lgx V=k/2-\ell+O(\log k)$. Here and below we can
+overcount the placement by using ordered rows. This works
+in either model.
+
+\section{Maximum occupancy with the shared bit}\label{sharedpart}
+
+\subsection{The upper bound}
+
+It remains to consider a main part in the saturated case.
+It suffices to consider
+\begin{equation}\label{start}
+            8L-6\lgx k\le N_0=j+s\le k .
+\end{equation}
+We use only the variables of that part in the following
+bounds. As $N_0\sim k$, we may apply the dichotomy
+in Section~\ref{near}. More explicitly, on the saturated
+side we may impose, for all sufficiently large $k$,
+\[
+ j/k\in[.24,.26],\quad \nu(D)\le\tau k,\quad
+ \cost(J\cup D)\ge\binom j2+\cost(D)+.20kl ,
+\]
+and at each finite vertex at most $.01k$ keys used for
+comparisons to $J$ are also used internally in $D$, counting
+affected comparisons. Otherwise a contradicting sequence
+would violate the dichotomy after passing to a subsequence.
+The direction bound gives $j\le2L+1$.
+
+For fixed $j,s,l$ the probability sum is at most
+\begin{equation}\label{rough}
+   2^{O(k)}p^{j+3s+l}(2l)^s
+                 2^{-\binom j2-\binom s2-.20kl},
+\end{equation}
+by the first moment and \eqref{nearbound}. Here the leading
+factor covers parts and charts, and we have not yet used
+factorials. With $N_0$ fixed,
+\[
+    jL-j^2/2+3sL-s^2/2
+\]
+has derivative $N_0-2j-2L\gg k$ in $j$, and at $j=2L+1$
+it is at most $O(k\log k)$ by \eqref{start}. Its derivative
+in $N_0$ for fixed $j$ is $3L-s$, at most a negative constant times $k$. Also
+$L-.20k\le-.06k$ for large $k$. Thus outside
+\begin{equation}\label{window}
+      j=2L+O(\log k),\qquad s=6L+O(\log k),\qquad
+      l=O(\log k)
+\end{equation}
+the sum tends to zero, choosing sufficiently large fixed
+constants in these ranges.
+
+We can impose a further condition in \eqref{window}. Fewer
+than $\sqrt{k}$ finite rows $y$ have any comparison to $J$
+whose key at $y$ is used in $D$. Otherwise specify one
+conflict for each of $\lceil\sqrt k\rceil$ affected $y$,
+in the form
+\[
+             P(y,x)=\pm P(y,z)\ne0,\qquad x\in J,\ z\in D.
+\]
+By a random bipartition of $D$ at least one quarter of
+the witnesses can be taken with $y$ on one side and $z$
+on the other. Conditional on $J$, the scale assignments
+and the indicated $z$ coordinates, the tests on the
+chosen distinct $y$ are independent and cost $O(1/p)$ each.
+Specifying the witnesses and the side choices costs
+$O(\sqrt k\log k)$ bits. In the argument giving \eqref{rough}
+apply Cauchy--Schwarz with \eqref{nearbound} to this
+indicator. The gain $2^{-\Omega(k^{3/2})}$ dominates the
+remaining $2^{O(k\log k)}$ in the window. All exceptions
+here are therefore negligible.
+
+\paragraph{The order keys at infinity.}
+Fix a signed scale used by at least $s/(2l)$ finite rows.
+For each $x\in J$ its key in the order comparing it to this
+scale leaves a fraction $1-U_x$ of possible keys at a finite
+row giving red. The $U_x$ are independent uniforms, also
+independent of the comparisons internal to $J$. Put
+\[
+    v=\left\lfloor\sum_{x\in J} U_x\right\rfloor,\quad
+    X=2L-4\lgx k-j,\qquad Y=6L-2\lgx k-s .
+\]
+We give two upper bounds on the probability for fixed
+$j,s,l,v$, writing $B_1,B_2$ for the bounds in binary
+logarithms. Consider first only $J$ and these keys.
+The probability for the keys is at most $(1+v)^j/j!$
+by the volume of a simplex. There are at most
+$2^{O(k)}p^j/j!$ choices including the part, direction
+and signed scale, and $J$ pays for all $\binom j2$
+comparisons. Hence
+\begin{equation}\label{firstbound}
+           B_1=L X+O(k(1+\lgx(1+v))).
+\end{equation}
+Here we expanded $jL-j^2/2-2j\lgx k$ using
+\eqref{window}.
+
+For the second bound count also $D$. Conditional on the
+specified keys, at each row of the frequent signed scale
+without a conflict, the comparisons to $J$ have probability
+at most $\exp(-\sum U_x)$. Indeed two $x$ sharing a key
+at the row must be antipodes, giving opposite orientations.
+The allowed length for the row is then
+$(1-U_x-U_{-x})_+\le\exp(-U_x-U_{-x})$.
+Distinct rows use independent keys here, disjoint from
+the internal comparisons of $D$. At least $s/(2l)-\sqrt k$
+such rows are available, giving a factor at most
+$2^{-c_1 k v/l}$ for some absolute $c_1>0$.
+For each other unsigned scale choose one finite row.
+It gives at least $.20k$ comparisons to $J$ without
+conflicts as above. These use fresh keys at $J$ for each
+new unsigned scale. At a finite row any pair with shared
+key requires a directed path of length two, with
+probability $1/6$, so we can charge one bit per comparison.
+
+The additional factor beyond the first count is therefore
+at most
+\[
+ (1+o(1))\frac{p^{3s+l}(2l)^s}{s!}
+     2^{-\binom s2-.20k(l-1)-c_1 k v/l}.
+\]
+We used \eqref{nearbound} again. Division by $s!$ is
+valid since every ordering of each set is counted with
+its scale assignment. The bound holds with
+the frequent scale fixed, using all of its rows without
+conflicts, regardless of the ordering. Since
+$\lgx(s!)=s\lgx k+O(k)$, this gives
+\begin{equation}\label{secondbound}
+ B_2=L X+3L Y+
+     O(k(1+\lgx(1+v)+\lgx l))-c_2 k(l-1+v/l)
+\end{equation}
+for an absolute $c_2>0$. In particular the cost $lL$
+for sending scales has been absorbed, allowing an $O(k)$
+term for the first scale.
+
+The smaller bound is at most $(2B_1+B_2)/3$, which is
+bounded above by $L(X+Y)+O(k)$ uniformly. Indeed $\lgx(1+v)\le
+\lgx l+\lgx(1+v/l)$, and each log term is absorbed by
+a linear penalty up to a constant. For
+$N_0>8L-6\lgx k+C_*$ with $C_*$ a sufficiently large
+absolute constant (allowing the bounded factors in the
+parameters), the sum over all parameters is $o(1)$.
+Together with the ordinary case this proves the required
+occupancy upper bound.
+
+\subsection{Attaining the occupancy}
+
+We show that this upper bound is attained up to $O(1)$
+in $\moda$ with high probability. Fix the first part, the
+direction at infinity and scale one at all finite rows
+we first select. Take
+\[
+      s=\lfloor 6L-2\lgx k-C_3\rfloor,\qquad
+      j=\lfloor 2L-4\lgx k-C_4\rfloor
+\]
+for sufficiently large fixed constants. Apply
+Section~\ref{lowerglobal} to $p^3$ finite coordinates
+and size $s$. Require that all nonzero readings are
+distinct up to sign and there are no zeros. This fails
+on only an $O(s^4/p)$ fraction, by the uniform
+distribution of a nonzero norm on nonzero differences
+and conditioning on all but one endpoint. The number of
+good red sets $D$ concentrates at its mean.
+
+Fix such a $D$, conditional on its being red. Among
+labels at infinity take one per pair of antipodes and
+discard any whose comparison order with $D$ has been used
+internally by $D$. We have $\gg p$ remaining, and for
+each the probability of all red to $D$ is $1/(s+1)$.
+These tests use independent orders. In particular with
+probability tending to one at least
+$U=\lfloor p/(10k)\rfloor$ of the labels succeed. The
+first $U$ successful labels in a fixed enumeration may
+be used, since their ratio orders are independent of these
+tests. In any subset of $U$ scales a uniformly sampled
+$j$-set has a ratio collision or ratio $-1$ with
+probability $O(j^4/U)$, by solving for an endpoint
+appearing just once. Since
+$j=2\lgx U-2\lgx\lgx U-O(1)$, with the last constant
+as large as needed, Section~\ref{lowerglobal} applies.
+Thus the conditional probability of failure to extend
+a fixed good $D$ tends to zero uniformly. By Markov's
+inequality the number of such failures is with high
+probability less than half the mean count of good red
+sets. Some $J\cup D$ of the indicated size is therefore
+available with high probability.
+
+We need another $k-j-s=2\ell+O(\log k)$ vertices.
+Choose a different part with red shared zero bit to the
+first, possible with high probability. Its vertices at
+infinity are already red to $J$. Against $D$ the reading
+is constant per vertex, and one of every pair of
+antipodes succeeds. With these $\gg p$ scales we can
+use the same collinear estimate, independently of
+the crossing bits, to find more than the required number
+of vertices. The same proof works for blue. This proves
+part 2 of Theorem~\ref{shared}.
+
+\section{Excluding a nearly full part with independent zeros}\label{freshpart}
+
+We give the argument with fixed tolerances to obtain a
+constant gap. In the case $s_{\rm main}/k\to1$ the ordinary
+alternative has already been excluded in Section~\ref{outside}.
+Take a saturated main part, with $J_0$ its selected positions
+at infinity and $D_0$ the rest of that part. Extend $J_0$
+to $J$ by including all positions at infinity in the
+$k$-set, and $D_0$ to $D$ by including the other positions.
+Write $j=|J|$, $s=|D|=k-j$, $z=k-s_{\rm main}$. Count
+unsigned finite scales separately in each part, with
+$l_i$ distinct in part $i$ and $l=\sum_i l_i$.
+
+We justify the following extra payment. In addition to
+all $\binom j2$ collinear bits of cost on $J$, and the
+cost $C_0$ of Section~\ref{outside} for $D$, we may
+charge at least $.18kl$ bits of cost for comparisons
+from $J_0$ to $D$. This statement holds for all sufficiently
+large $k$ whenever $z/k$ is sufficiently small and the
+saturated conclusions used below hold. For the main
+part it follows directly from \eqref{levels}. For another
+part $i$ select one finite row of each of its $l_i$
+unsigned scales. The proposed table has $|J_0|$ rows
+and $l_i$ columns. In a row these readings are distinct
+up to sign. Two types of collision must be considered.
+\begin{enumerate}
+\item Some nonzero signed reading in the row also occurs
+from $D_0$ to the finite positions in part $i$.
+\item Some signed reading also occurs in another row
+of this proposed table.
+\end{enumerate}
+
+We claim only $o(k)$ rows per table are affected, uniformly
+along any saturated sequence with $z/k\to0$. For type 1,
+send all exterior labels and $D_0$ first. The exterior
+costs $o(k^2)$ bits for these labels and their locations.
+Send $D_0$ by specifying its $o(k)$ scales and assignments
+and its three coordinates per row over the prime field,
+costing $3|D_0|L+o(k^2)$. In each affected row the scale
+in $J_0$ is now specified by one equality and its position
+indices. For type 2 an equality between two rows gives
+their scale ratio from the two column scales. In the graph
+of such relations on $J_0$ we can save at least half the
+number of nonisolated vertices in scales by using spanning
+trees. Either type with a positive proportion of affected
+rows would thus save $\Omega(k^2)$ bits from
+\[
+  (|J_0|+3|D_0|)L+o(k^2)
+      =\binom{|J_0|}2+\binom{|D_0|}2+o(k^2).
+\]
+This violates \eqref{saturation} and the short description
+exclusion for the main part. The exterior data are allowed
+auxiliaries in this description. Uniformity follows since a
+single offending part can be specified in any such example.
+
+After deleting the affected rows in a table, the remaining
+readings there require separate bits unused in the count
+on $D$. Opposite readings would already exclude the clique.
+Since $|J_0|/k\to1/4$, this proves the additional payment.
+The full cost on $J$ uses disjoint inputs, in particular on
+crossings at zero. This last assertion is specific to $\modb$.
+
+More precisely, there is some fixed $0<\delta<10^{-6}$
+such that for $s_{\rm main}\ge(1-\delta)k$ and all
+sufficiently large $k$, every compatible candidate with
+eligible main part either has $\nu\le\tau k$ in that part
+or gives the payment above and satisfies
+\[
+        .23k\le j\le .27k,\qquad \nu(D_0)\le\tau k .
+\]
+If not, take a contradicting sequence with $z/k\to0$
+and then apply the dichotomy and the preceding proof.
+For this structural dichotomy $\delta$ may be taken uniformly
+when $\ell/\sqrt k\to4$ and $L/k\to1/8$, as these are the
+only asymptotic parameters used there. For the probability
+bound below we use the more precise relation in
+\eqref{parameters} and $j\le 2(L+\ell)+1$
+by Section~\ref{costs}.
+
+For each choice of $z,j,l$ the probability sum is now at most
+\begin{equation}\label{freshbound}
+  2^{O(k\log k)} M^{1+z} p^{j+3s+l}
+            2^{-\binom j2-\binom s2-.18kl}.
+\end{equation}
+Indeed specify the direction, the positions of all rows
+and a part for each exterior row. Specify the $j$ scales
+at infinity and the $l$ unsigned scales with assignments
+and signs for finite rows. The coordinate choices of the
+latter use \eqref{outsidebound} in the prescribed-scale
+model. This estimate sums over independent finite
+coordinates, retaining all required indicators. We do
+not impose any condition on the exterior coordinates
+when evaluating the upper bound. The cost payment is
+used only on configurations to which it applies.
+
+Here $L<.18k$. With $s=k-j$ the function
+$jL-j^2/2+3sL-s^2/2$ is increasing in the relevant
+range up to $j=2(L+\ell)+1$. At that endpoint
+$s=6L+O(\log k)$ and the value is
+$-2L\ell+O(k\log k)$. Thus \eqref{freshbound} is
+$2^{-\Omega(k\ell)}$, even with the factor $M^{1+z}$.
+This proves the remaining assertion of Theorem~\ref{ind}.
+
+\section{Simultaneous exclusions}\label{combine}
+
+Use the choices of $p,M$ in \cite[Theorem 1, part 3]{projective}.
+They give \eqref{parameters} and \eqref{size}. We detail the
+changes needed in the local lemma argument of that paper.
+Put
+\[
+  m=\binom k2,\quad q=2^{1-m},\quad
+  H=p^3(p^6-1),\quad v_*=\binom M2(p-1)/2,\quad
+  A=\frac{q\binom Mk V^k}{6H}.
+\]
+Thus $H=|\SL_2(F)|$. With these choices
+\begin{equation}\label{load}
+    m^2 A/v_*=\exp(-\Omega(\sqrt k)),\qquad
+                   q n^k/k!\le 2^{(5/4+o(1))k}.
+\end{equation}
+See \cite[Section 1]{projective} or substitute
+$8L=k+2\lgx k-2\ell+O(1)$ and the value of $n$
+there into Stirling's formula. For the principal events
+of \cite[Section 3]{projective}, one per distinct pair
+of complementary patterns on good transversals, the
+probability sum per input is $(1+o(1))mA/v_*$. Only
+nonzero crossing bits occur. Nothing in that argument
+changes in $\modb$.
+
+In $\moda$ retain the other prohibitions of
+\cite[Sections 4, 9 and 10]{projective}. Those using just
+crossing bits have probability sum per input smaller
+than any inverse power of $k$, by the small-$d_*$
+bounds of that paper and \eqref{load}, or have total
+probability $2^{-\Omega(k)}$. The remaining individual
+prohibitions likewise have exponentially small total
+probability. The direction restriction is automatic
+after the shared zero bit exclusions here.
+
+\subsection{The small excess in the independent model}
+
+For $\modb$ and $d_*>10^{-6}k$, keep just the individual
+prohibitions of the preceding argument for sets satisfying
+the direction restriction and the dispersed condition
+$\sum_{s_i>k^{1/100}}s_i\le k^{9/10}$. Their probability
+bounds remain valid. Indeed every distinct signed nonzero
+reading still costs one bit on a compatible table and
+every nonempty collection of zeros in a table costs at
+least the single bit used in the original model. The same
+statement applies with restrictions on which edges are
+counted. No shared-zero-bit graph condition needs to be
+imposed in this step.
+
+For $d_*\le10^{-6}k$ in $\modb$ we do not require any
+direction restriction. The only difficulty in borrowing
+the previous argument is that the new bits at zero need
+not respect the projective action. Here are the details.
+Use independent uniform labels in a fixed ordered placement,
+with distinctness imposed within each part. This costs a
+factor $1+o(1)$ in upper estimates. Let $S$ be the union
+of the nonsingleton parts, with at most $2d_*$ positions.
+We use the loss $J'$ of \cite[Section 4]{projective} on
+edges incident to $S$. We count nonzero signed readings
+on crossing tables, and one comparison per nonzero
+unsigned class inside each part, ignoring all zeros on
+these edges. The loss is the number of these edges minus
+the resulting count. By the moment estimate there,
+\begin{equation}\label{borrowed}
+                 \EE 4^{J'}\le1+o(1).
+\end{equation}
+The proof uses no restriction on directions. Equivalently
+one can use the disjoint test proof of
+Section~\ref{outside}, with the exterior equal to $S$
+and the singleton positions in place of its main rows,
+now counting a separate table per singleton. In that proof
+for $4^{J_2}$ use $2^{16|S|}\ll p$, and use the conditional
+bound on $4^{J_1}$ directly. Thus $|S|\le2\cdot10^{-6}k$
+is still sufficient. Comparisons among the singleton parts
+always use separate bits in $\modb$.
+
+For $2\sqrt k<d_*\le10^{-6}k$, \eqref{borrowed} gives
+a total probability sum for the individual events at most
+\[
+       (1+o(1))\frac{qn^k}{k!}
+                \sum_{d_*>2\sqrt k}(k^2/M)^{d_*}
+                          =2^{-\Omega(k)}.
+\]
+We used that the fraction of part placements with given
+$d_*$ is at most $(k^2/M)^{d_*}$ by specifying the copies
+of earlier part names. For smaller $d_*$ write $r_0$ for
+the number of singleton positions minus the number of
+their distinct directions. The probability of a given
+$r_0$ is at most $(k^2/p^3)^{r_0}$ by the same reasoning.
+If $r_0>10^{-6}k$, use individual events and
+Cauchy--Schwarz in \eqref{borrowed}. This gives total
+probability $2^{-\Omega(k^2)}$.
+
+For the remaining sets with $d_*\le2\sqrt k$ and
+$r_0\le10^{-6}k$, apart from good transversals, forbid
+monochromaticity of just the nonzero crossing edges.
+There are at least three distinct singleton directions.
+The prohibitions are unchanged by $\SL_2(F)$, which acts
+freely on these sets as in \cite[Section 4]{projective}.
+Indeed fixing the singleton positions fixes three directions,
+so the matrix is scalar, and minus the identity does not
+fix a label since $p$ is odd and $N(-1)=-1$. Use one
+event per orbit. We may lose up to $\binom{d_*+1}2$ for
+the internal edges and $\binom{r_0+1}2$ for omitted zeros
+among the singletons. After Cauchy--Schwarz the latter
+loss costs in total at most the factor
+\[
+          \sum_{0\le r_0\le10^{-6}k}
+             2^{\binom{r_0+1}2}(k^2/p^3)^{r_0/2}
+                         \le 1+2^{-\Omega(k)} .
+\]
+For $d_*>0$ the probability sum is thus at most
+\[
+  O(A)\sum_{1\le d_*\le2\sqrt k}(k^2/M)^{d_*}
+                       2^{\binom{d_*+1}2}
+          \le A\,2^{-\Omega(\sqrt k)} .
+\]
+Here $q n^k/(k!H)=(6+o(1))A$. At $d_*=0$ use just
+the terms with $r_0>0$ and the exceptional fraction
+$O(k^{27}/p)$ of transversals from \cite[Section 3]{projective}
+for $r_0=0$.
+
+For these last crossing-only events the probability sum
+at a nonzero bit is at most $m/v_*$ times the total.
+Indeed, with one entry per orbit, the supports with their
+probabilities are symmetric under permuting the parts
+and scaling all readings by a common nonzero factor.
+Permuting parts can change the required patterns, but
+just reverses or preserves a whole table at a time,
+preserving compatibility and probability. Scaling is
+induced by a linear change of basis and permutes the
+orbits since $\SL_2(F)$ is normal in $\GL_2(F)$. No bit
+at zero is used. This completes the required estimates
+in $\modb$.
+
+\subsection{Putting the events together}
+
+We explain the probability bookkeeping since high-probability
+statements alone would not ensure the simultaneous conclusion.
+All the preceding dispersed-clique prohibitions involve
+at most $2m$ independent inputs. Their probability sum
+per input is smaller than any inverse power of $k$.
+Add the exclusions of this paper, as follows.
+\begin{itemize}
+\item The condition on all individual parts having no
+monochromatic $K_k$, and the short interior descriptions
+in Section~\ref{near}, can be imposed as one event of
+probability $o(1)$ to be avoided. Its inputs are internal.
+The only earlier neighbours are among individual events
+of exponentially small total probability.
+\item All global description exclusions, the collinear
+bounds and the shared graph exclusions have total probability
+$o(1)$ and each has polynomial support. All lists of
+pairs in the description argument may be restricted to
+at most $\binom{k^3}{2}$ pairs.
+\item Add the individual events counted for the ordinary
+case of Section~\ref{outside}, and in $\moda$ the main-part
+exceptions of Section~\ref{sharedpart}. For \eqref{firstbound}
+and \eqref{secondbound} take the cheaper of the two event
+families at each parameter choice. In $\modb$ add the
+individual events in \eqref{freshbound}. The eligibility
+conditions and the cost and conflict restrictions on which
+the estimates were made are deterministic restrictions on
+the sets to be counted. Each event uses polynomially many
+inputs and the total probability is $o(1)$.
+\end{itemize}
+Thus for every event the sum of probabilities of neighbours
+by shared inputs is $o(1)$, including for the single event
+with potentially large support. Assign each event twice
+its probability in the product form of the local lemma
+\cite{lll}, omitting null events. The neighbour products
+are $1-o(1)$ uniformly, proving existence. For bounds
+stated with $o(1)$ in an exponent, use the result for
+each fixed positive slack and let it decrease sufficiently
+slowly. This proves Theorem~\ref{exist}.
+
+\section{Scope and checks}
+
+The obstruction from determinants equal to zero is independent
+of the treatment of nonzero comparisons. The change to fresh
+bits removes that particular obstruction. The estimate
+$k^{7/5+o(1)}$ leaves a gap to $k$. In particular the
+colourings of Theorem~\ref{exist} are not proved to avoid
+all monochromatic $K_k$ in the independent model. The analysis
+does not determine an optimal exponent there.
+
+The companion \texttt{check\_concentration.py} tests the
+exponent arithmetic, the sign and direction constraints and
+the local counting estimates on finite examples. These checks
+are separate from the proof. The stability result from
+\cite{interiors} used here does depend on that paper's
+rational certificate \texttt{check\_interiors.py}.
+Lidia L\'opez Sanz directed the project. OpenAI Codex (GPT-6)
+developed and wrote the
+mathematics and code. No formal verification, human peer
+review or priority determination is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems
+in graph theory, \emph{Quaestiones Mathematicae}
+\textbf{16} (1993), 333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{lll}
+P. Erd\H{o}s and L. Lov\'asz, Problems and results in
+3-chromatic hypergraphs and some related questions,
+\emph{Infinite and Finite Sets}, Colloq. Math. Soc. J. Bolyai
+\textbf{10} (1975), 609--627.
+\bibitem{interiors}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/9d13b4377cf61a10eba5e50e8be4527449eaa37e/interiors.pdf}{Clique thresholds for random orders on projective norm classes},
+research manuscript (2026).
+\bibitem{projective}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/9d13b4377cf61a10eba5e50e8be4527449eaa37e/projective.pdf}{Projective norm colourings and Ramsey cliques},
+research manuscript (2026).
+\bibitem{spencer}
+J. Spencer, Ramsey's theorem---a new lower bound,
+\emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 53--57.
+\end{thebibliography}
+\end{document}
