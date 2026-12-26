@@ -1,10 +1,17 @@
-# Counting colourings near the diagonal Ramsey bound
+# Colourings near the diagonal Ramsey bound
 
-[Read the paper (PDF)](counting.pdf) · [LaTeX source](counting.tex) · [Research and review notes](RESEARCH.md)
+Two independent manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). Both give partial results. The question of divergence remains open.
 
-**Partial result for [Erdős problem 1029](https://www.erdosproblems.com/1029).** The divergence of $R(k)/(k2^{k/2})$ remains open. This manuscript concerns the number of colourings, the more general setting of two forbidden complementary patterns per clique, and the distance from a random colouring to a valid one.
+| Manuscript | Main conclusion | Files |
+| --- | --- | --- |
+| Counting colourings | A uniform lower bound for the count and an upper bound on the number of edits needed from a random start | [PDF](counting.pdf) · [TeX](counting.tex) |
+| Block ranks | Matching orders of growth for the least possible maximum binary rank between parts, and a rank-two construction | [PDF](blocks.pdf) · [TeX](blocks.tex) |
 
-## Statements
+[Research history and adversarial reviews](RESEARCH.md)
+
+## 1. Counting colourings near the diagonal Ramsey bound
+
+The first manuscript permits a different pair of complementary forbidden patterns on each clique.
 
 All logs are natural. Put
 
@@ -29,7 +36,7 @@ Here $\mu$ is the expected number of violations under independent fair edge bits
 
 The usual Ramsey case forbids the two constant patterns. For ordinary existence [Lu, second edition, Theorem 1.1](https://zenodo.org/records/25605688) reports a stronger asymptotic lower bound on $R(k)$. This work does not claim a new record for that number. The proof here is independent of Lu's theorem.
 
-## How to check it
+### Checking the counting manuscript
 
 The proof in the paper does not rely on any numerical computation. Section 2 establishes the random restriction. Sections 3 and 4 calculate the update probabilities and track violations. Section 5 excludes clusters of failures and repairs them by Hall's theorem. Sections 6 and 7 prove the counting and distance estimates separately.
 
@@ -50,6 +57,29 @@ python -I -B check_repair.py
 | [Repair](check_repair.py) | 14,336 exhaustive incidence patterns and 500 seeded forests, each with two activation orders. |
 
 The decimal table in the first script illustrates the asymptotic scale. Small enumerations check identities only. None establishes a finite threshold for the theorems. To rebuild the PDF, run `tectonic counting.tex` with Tectonic and access to its TeX bundle.
+
+## 2. Block ranks near the diagonal Ramsey bound
+
+Partition a complete graph into $M$ equal parts of size $2^r$, where $1\le r=o(k)$. Between two distinct parts record red edges as ones and blue edges as zeros in a matrix.
+
+* **Theorem 1.** If $M\ge 2^{ck}$ for a fixed $c>0$, any colouring with no monochromatic $K_k$ has some matrix of rank $\Omega_c(1+r^2/k)$ over every field. The proof also gives a bound for covers by monochromatic rectangles.
+* **Theorem 2.** On $(\sqrt2/e+o(1))k2^{k/2}$ vertices, with the precise order and rounding given in equation (1), one can keep every such rank over $\mathbb F_2$ at most $O(1+r^2/k)$. The paper counts colourings in the construction. Thus the minimum possible maximum binary rank at these parameters has order $1+r^2/k$.
+* **Propositions 7 and 8.** Set $r_*=\sqrt{k}+\tfrac12\log_2 k-\log_2 e$. For fixed $\eta>0$ and $r\le r_*-\eta$, there is a construction with rank at most two over every field. For $r\ge r_*+\eta$, with a typical internal colouring copied to every part, the specified local lemma criterion for independent row and column shifts fails. The latter is a limitation of that test. Existence above the threshold is a separate question.
+
+These are restrictions on colourings attaining the leading constant of Spencer. The proof uses the density theorem of Erdős and Szemerédi. [Kwan, Sah, Sauermann and Sawhney](https://doi.org/10.1017/fmp.2023.17) treat robust approximation with bounded real ranks in another regime.
+
+### Checking the block ranks manuscript
+
+Run `python -I -B check_blocks.py` from the repository root with Python 3.10 or later. To build the PDF, run `tectonic blocks.tex`. The finite checks are independent of the asymptotic proofs.
+
+| Check | Expected output |
+| --- | --- |
+| Orthogonality, probability and multiplicity | 2,772 parameter triples and 535,952 input assignments. There are 19,866 block outputs across the dimensions tested, of which 18,872 have the full prescribed rank after taking four-corner differences. |
+| Three two-vertex parts | 4,096 triples of matrices representing 16,777,216 inputs. The script compares a direct count with the product formula for each occupancy. |
+| Occupancies and input loads | 65,518 ordered occupancies and 1,646 retained sets with a copied asymmetric internal colouring. There are 36 unequal load vectors. |
+| Second moment | Counts of internal red cliques on all 33,866 graphs with 2 to 6 labelled vertices. |
+
+The decimal table illustrates equation (9) before rounding $M$. It does not certify any threshold at a finite $k$.
 
 ## Attribution and status
 

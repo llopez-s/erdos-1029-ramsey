@@ -4,7 +4,26 @@
 
 [Problem 1029](https://www.erdosproblemaday.com/problem/1029) asks whether $R(k)/(k2^{k/2})\to\infty$ for ordinary two-colour Ramsey numbers. [Bloom's entry](https://www.erdosproblems.com/1029) gives the source as Erdős (1993), page 337. We consulted the [community catalogue](https://github.com/teorth/erdosproblems) and the [Problem a Day board](https://www.erdosproblemaday.com/). The public problem page showed a skipped report from July and no published reader submissions at selection. Private submissions cannot be ruled out.
 
-### What changed during the investigation
+### Block ranks and the limits of projection constructions
+
+After the first paper we examined a possible amplification by projecting each vertex into a small alphabet for each other part. Equal projections may repeat all colours into a large part. For instance, with $3k/4$ vertices in one part and pairs in $k/8$ other parts, equality of both projections of each pair towards the first part saves $3k^2/32$ conditions. Counting a set as though all its edges read distinct independent bits can fail badly.
+
+The [second paper](blocks.pdf) gives a general obstruction. In a partition into exponentially many parts of size $2^r$, $r=o(k)$, a projection using $d$ bits at each end forces at most $2^d$ distinct rows per block. Theorem 1 gives $1+d=\Omega_c(1+r^2/k)$. The construction uses binary inner products and independent shifts to match the order of this requirement. The rank over $\mathbb F_2$ and the real rank must be distinguished.
+
+Separate AI readers tried to refute [the manuscript](blocks.tex) without being told a verdict. The first cost identity was wrong. If $t=k-1$ parts are occupied, one part supplies two vertices. The event that the cross edges are all of one colour has probability $2^{2-\binom{k}{2}}$, twice the old upper bound. With $h=k-t$ the correct exponent sum is
+
+$$
+\sum_{i<j}(s_i+s_j-1)=k(t-1)-\binom t2
+=\binom k2-\binom{h+1}2.
+$$
+
+The correction is carried into equations (6) and (7) and the split into large and small $t$. The [script](check_blocks.py) includes the case $h=1$. The interval cited from [Kwan et al., Lemma 10.1](https://doi.org/10.1017/fmp.2023.17) was checked against the published text. The lower endpoint there is $n^\delta/2$.
+
+For the rank-two extension, preserving the factorial in the internal counts and summing over profiles sharpened the sufficient condition. The local lemma calculation first sums over inputs for an ordered pair of parts. The same internal graph in every part ensures symmetry between parts, while vertices within one part can have different loads. A separate second moment argument proves the obstruction for a typical copied internal colouring. The final two propositions and their scope were reread independently. No mathematical objection remains outstanding from those internal reviews. The threshold concerns the specified product criterion and dependency graph.
+
+The block results still have the leading constant $\sqrt2/e$. The next question is whether one can coordinate the shifts between pairs of parts to decrease the mass of monochromatic transversals, while retaining the control of repetitions. These notes and the experiments do not establish priority or external verification.
+
+### Counting colourings
 
 The starting point was [Gu's preprint](https://zenodo.org/records/25225278). Its weighted intersection estimates make the clique hypergraph accessible despite pairs sharing many edges. The constant upper bound on the incident load in its sufficient criterion prevents a growing improvement in the parentheses. Randomly leaving a small set of edges free gives a much sparser incidence structure. We used an auxiliary family of independent coins to control the lower tail of the degree counts after conditioning on the absence of short cycles.
 

@@ -1,0 +1,687 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Block ranks near the diagonal Ramsey bound},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Block ranks in Ramsey graphs}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\lgx}{\log_2}
+\newcommand{\rect}{\operatorname{cov}}
+\newcommand{\e}{\mathrm e}
+\title{\color{navy}\bfseries Block ranks near the\\diagonal Ramsey bound}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+How simple can the matrices between parts of a Ramsey graph be?
+Take $M\ge 2^{ck}$ parts of size $2^r$, where $c>0$ is fixed
+and $1\le r=o(k)$. If a two-colouring has no monochromatic $K_k$,
+at least one matrix between distinct parts has rank
+$\Omega_c(1+r^2/k)$ over every field. We also obtain a bound for
+covers by monochromatic rectangles. Conversely, on
+$(\sqrt2/e+o(1))k2^{k/2}$ vertices we construct such colourings with
+all these ranks over $\bits$ at most $O(1+r^2/k)$. In particular,
+bounded rank is possible for $r=O(\sqrt k)$ and impossible for
+$r/\sqrt k\to\infty$. The construction uses fresh binary vectors and
+bits at each pair of parts. We also count colourings of this form.
+\end{abstract}
+
+\section{Results}
+Colour every edge of a labelled complete graph red or blue,
+encoded by one and zero. We call a colouring \emph{valid} if
+there is no monochromatic $K_k$. Fix a partition into $M$ parts
+$V_i$ of size $a=2^r$ each. Write $A_{ij}$ for the binary matrix
+of colours between $V_i$ and $V_j$. A monochromatic rectangle in
+a binary matrix $A$ is a product of row and column subsets on
+which $A$ is constant. Write $\rect(A)$ for the minimum number of
+such rectangles covering the entire matrix. Overlaps are allowed.
+Put
+\[
+ R_{\mathbb F}=\max_{i<j}\rk_{\mathbb F}(A_{ij}),\qquad
+ B=\max_{i<j}\lgx\rect(A_{ij}).
+\]
+Throughout, $\lgx$ is binary and $\log$ is natural. The rank
+constraints concern distinct parts only.
+
+\begin{theorem}\label{lower}
+Fix $c>0$. Suppose $k\to\infty$, $1\le r=o(k)$ is an integer,
+and $M\ge 2^{ck}$. In every valid colouring,
+\[
+ 1+B=\Omega_c(1+r^2/k),\qquad
+ R_{\mathbb F}=\Omega_c(1+r^2/k)
+\]
+for every field $\mathbb F$.
+\end{theorem}
+
+\begin{theorem}\label{upper}
+Let $1\le r=o(k)$ be integral. Write
+\begin{equation}\label{parameters}
+ a=2^r,\quad
+ M=\left\lfloor \frac{\sqrt2}{e}\,\frac{2^{k/2}}{a}
+ \left(k-r\log 2-\tfrac32\log k-5\right)\right\rfloor,\quad
+ b=\left\lceil\frac{1024r^2}{k}\right\rceil .
+\end{equation}
+For all sufficiently large $k$ there is a valid colouring with
+$R_{\bits}\le b+2$ and $B\le b+2$. In fact each $A_{ij}$ has the form
+\begin{equation}\label{model}
+ A_{ij}(v,w)=\langle x_{v,j},x_{w,i}\rangle
+                    +z_{v,j}+z_{w,i}\quad\text{in }\bits
+\end{equation}
+with $x_{v,j}\in\bits^b$ and $z_{v,j}\in\bits$.
+If $r\to\infty$, the number $L$ of valid labelled colourings
+admitting \eqref{model} for this fixed partition satisfies
+\[
+ \lgx L=(1+o(1))\,2a(b+1)\binom M2.
+\]
+If also $r/\sqrt k\to\infty$, the same asymptotic holds for
+the number of valid colourings with $R_{\bits}\le b+2$.
+\end{theorem}
+
+To see the relation between these quantities, a rank-$d$ binary
+matrix over any field has at most $2^d$ distinct rows. Indeed, one
+may restrict to $d$ independent columns to distinguish the rows.
+Grouping equal rows and separating the two colours gives
+$\rect(A)\le 2^{d+1}$. The pair of row and column terms in
+\eqref{model} adds at most two to the rank of the product term.
+Each row of \eqref{model} is determined by its label $(x,z)$,
+so there are at most $2^{b+1}$ distinct rows and $B\le b+2$.
+For $r=o(k)$ the choice \eqref{parameters} satisfies
+$M=2^{(1/2+o(1))k}$, so Theorem~\ref{lower} applies, for example
+with $c=1/3$. Thus the minimum possible maximum binary rank at
+these parameters has order $1+r^2/k$.
+Section~\ref{shifts} gives a rank-two construction over every
+field for $r\le\sqrt k+\tfrac12\lgx k-\lgx e-\eta$ with any
+fixed $\eta>0$. It also locates the failure of the local lemma
+criterion for typical internal colours in that model.
+
+\paragraph{Context.}
+Erd\H{o}s problem 1029 \cite{erdos} asks whether
+$R(k)/(k2^{k/2})\to\infty$, where $R(k)$ is the smallest order
+on which no valid colouring exists. Spencer \cite{spencer}
+obtained the leading constant $\sqrt2/e$ in a lower bound.
+Gu \cite{gu} and Lu \cite{lu} give finer lower bounds for ordinary
+existence. We consider extra restrictions on the colouring.
+Theorem~\ref{upper} attains Spencer's leading constant with
+a restriction on every pair of parts. It leaves the divergence
+question open.
+
+Kwan, Sah, Sauermann and Sawhney \cite[Lemma 10.1]{ksss}
+proved a robust result on approximation by matrices of bounded
+real rank on each block, when the number of equal parts lies between
+$\tfrac12 n^\delta$ and $2n^\delta$ for fixed $0<\delta<1$ on $n$
+vertices. Their proof includes the use of common refinements of
+partitions by identical rows. Here the number of parts is
+$n^{1-o(1)}$, the ranks are exact and we allow them to grow.
+For the lower bound we count products of rectangles on growing
+sets of parts. The construction uses the distribution of ranks of
+random binary matrices to handle sets that take several vertices in a part.
+
+\section{From rectangular covers to a large clique}
+We first record a standard consequence of the density theorem of
+Erd\H{o}s and Szemer\'edi \cite{es,ksss}.
+
+\begin{lemma}\label{many}
+For each $c>0$ there are $\eta>0$ and $D>0$ such that the
+following holds for all large $k$. In a valid colouring on
+$Q\ge 2^{ck/2}$ vertices, for either prescribed colour and
+$1\le t\le\eta k$, a uniformly random $t$-set is a clique in
+that colour with probability at least $2^{-Dt^2}$.
+\end{lemma}
+\begin{proof}
+Every induced subgraph on $s\ge 2^{ck/4}$ vertices is
+$(4/c)$-Ramsey, since it has no clique or independent set of order
+$k\le(4/c)\lgx s$. The density theorem
+\cite[Theorem 4.1]{ksss} gives density at least $\xi>0$
+in the chosen colour, uniformly for these subsets. Put
+$\rho=\xi/4$. For large $s$, at least $\rho s$ vertices have
+at least $\rho s$ neighbours in the chosen colour, by summing
+the degrees. From the current set choose one of those vertices
+and continue on its neighbours there. Choose $\eta$ so small
+that $\rho^{\eta k}2^{ck/2}\ge 2^{ck/4}$. There are at least
+$Q^t\rho^{t(t+1)/2}$ ordered choices. Dividing by at most $Q^t$
+ordered samples proves the lemma with $D=\lgx(1/\rho)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lower}]
+It suffices first to treat $r$ larger than a suitable constant
+depending on $c$. Let $\ell=\lfloor r/8\rfloor$. For each part
+choose a subset $W_i\subseteq V_i$ with $|W_i|\ge 2^{r/2}$
+and a colour $C_i$ such that
+\begin{equation}\label{robust}
+ U\subseteq W_i,\quad |U|\ge 2^{-r/4}|W_i|
+ \quad\Longrightarrow\quad
+ U\text{ contains a }K_\ell\text{ of colour }C_i.
+\end{equation}
+Indeed, if every subset of $V_i$ of size at least $2^{r/2}$
+contains a red $K_\ell$, take the whole part and red. Otherwise
+take a red-$K_\ell$-free witness as $W_i$, and blue. In the
+latter case $|U|\ge 2^{r/4}\ge 4^\ell$, so the elementary
+Ramsey bound \cite{es35} gives a blue $K_\ell$.
+
+Keep at least half the parts with the same $C_i=C$. Choose one
+uniform independent representative in each retained $W_i$, and
+choose $t=2\lceil k/\ell\rceil$ distinct retained parts uniformly.
+There are at least $2^{ck/2}$ representatives. For $r$ above a
+constant depending on $c$, $t\le\eta k$ and $t\le40k/r$ for large
+$k$. By Lemma~\ref{many}, conditional on all representatives, the
+probability of a $C$-clique on the chosen parts is at least
+$2^{-Dt^2}$.
+
+Now condition instead on the $t$ parts. For each of their pairs
+choose a rectangle of colour $C$ from a fixed minimum cover.
+A choice for every pair restricts the tuple of representatives to
+a product $\prod_i U_i$ by intersecting the resulting restrictions in
+each $W_i$. These products cover all tuples forming $C$-cliques.
+In every nonempty product, all edges between distinct $U_i$ have
+colour $C$. Fewer than $t/2$ coordinates can have
+$|U_i|\ge2^{-r/4}|W_i|$. Otherwise \eqref{robust} gives an
+entire $C$-clique of order at least $(t/2)\ell\ge k$. Consequently
+each product has probability at most $2^{-rt/8}$. Apply the union
+bound and average both conditional estimates over their respective
+choices to get
+\[
+ 2^{-Dt^2}\le 2^{B\binom t2-rt/8},\qquad
+ B+2D\ge \frac{r}{4t}\ge\frac{r^2}{160k}.
+\]
+This proves the claim on $1+B$, also for smaller $r$ by the
+trivial bound $1+B\ge1$. A block attaining $B>0$ has rank at
+least $\max(1,B-1)$ over every field. If $B=0$, take any nonzero
+block, which exists because otherwise a transversal of size $k$
+is all blue. This proves the rank assertion.
+\end{proof}
+
+\paragraph{A restriction on projection constructions.}
+Suppose for each pair of parts the colour depends only on one label
+at either end, with at most $2^d$ possible labels per end. Labellings
+may depend on the pair of parts. Each matrix then has at most $2^d$
+distinct rows, so $1+d=\Omega_c(1+r^2/k)$. This applies in particular
+to constructions that first project a vertex to $d$ bits depending
+on the other part and then combine the two projections by any rule.
+
+\paragraph{Real rank.}
+In fact $R_{\mathbb R}=\Omega_c((1+r^2/k)^2)$. A deterministic
+two-party protocol using $D$ bits partitions its matrix into at
+most $2^D$ monochromatic rectangles, one per terminal transcript.
+Indeed, each bit restricts just the possible rows or just the
+possible columns given the preceding bits. Sudakov and Tomon
+\cite{st} give such a protocol with $D=O(\sqrt{d})$ for a binary
+matrix of real rank $d\ge1$ (passing to signs increases rank
+by at most one). Thus $B=O(\sqrt{R_{\mathbb R}})$,
+which gives the claim. If one uses the recent preprint of Song
+and Zhang \cite{sz}, with $D\le d^{o(1)}$, the same argument
+implies $R_{\mathbb R}>(r^2/k)^A$ for every fixed $A>0$ once
+$r^2/k\to\infty$ and $k$ is sufficiently large. None of the other
+bounds uses either communication theorem.
+
+\section{The cost of vertices in repeated parts}
+We use independent uniform pairs $(x_{v,j},z_{v,j})$ for each
+vertex $v$ and each part $j$ other than its own. All entries
+between distinct parts are defined by \eqref{model}. The vectors
+used for different unordered pairs of parts are independent. The
+entries within a matrix can be highly dependent.
+
+\begin{lemma}\label{ortho}
+Let $X,Y$ have respectively $u,v$ rows of length $b$, independently
+uniform in $\bits^b$, with $0\le u\le v$ and $b\ge1$. Then
+\begin{equation}\label{orthbound}
+ \PP(XY^{\mathsf T}=0)=\EE\,2^{-v\rk_{\bits} X}
+ \le 2^{-u\min(v,b)/40}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Conditioning on $X$ gives the identity by orthogonality. For
+$0\le d\le\min(u,b)$,
+\[
+ \PP(\rk_{\bits}X\le d)\le 4\cdot 2^{-(b-d)(u-d)}.
+\]
+Indeed there are at most $4\cdot 2^{d(b-d)}$ subspaces of
+dimension $d$ by counting ordered bases. The factor 4 follows from
+$\prod_{i=1}^d(1-2^{-i})\ge 1/4$, by separating the first factor
+and using $\prod_{i=2}^d(1-2^{-i})\ge 1-\sum_{i=2}^d2^{-i}$.
+All rows must lie in one such subspace.
+
+If $u=0$ the assertion is immediate. Otherwise put
+$H=\min(u,b)$ and $W=u\min(v,b)$. If the rank is at least $H/4$,
+the integrand is at most $2^{-W/4}$, since $vH\ge W$. The
+probability of smaller rank is at most $4\cdot2^{-9bu/16}$ by
+the subspace estimate with $d=\lfloor H/4\rfloor$. For $W\ge16$
+the sum is at most $5\cdot 2^{-W/4}\le2^{-W/40}$. For
+$1\le W<16$ the first pair of rows must be orthogonal, of
+probability $(1+2^{-b})/2\le3/4\le 2^{-W/40}$.
+\end{proof}
+
+\begin{lemma}\label{cost}
+Fix a set of $s$ rows and $t$ columns of a block in \eqref{model},
+with $1\le s\le t$. Its probability of being constant in a
+specified colour is exactly
+\begin{equation}\label{oneblock}
+ 2^{-(s+t-1)}\PP(XY^{\mathsf T}=0),
+\end{equation}
+where $X,Y$ are as in Lemma~\ref{ortho} with $u=s-1,v=t-1$.
+\end{lemma}
+\begin{proof}
+Condition on all the vectors. On adding the four entries with
+indices $(i,j)$, $(i,1)$, $(1,j)$ and $(1,1)$, both sets of scalar shifts
+cancel. The result is the inner product of the $i$th row vector
+minus the first row vector with the $j$th column vector minus
+the first column vector. The differences with indices greater
+than one have the joint distribution of the rows of $X,Y$,
+as seen by conditioning on the two first vectors. All those sums
+must vanish. If they do, imposing the specified colour on the
+first row and first column suffices. There are exactly two choices
+of the $s+t$ scalar shifts that do this, obtained by first choosing
+the first row shift. This proves \eqref{oneblock}.
+\end{proof}
+
+Inside each part place any fixed colouring with no monochromatic
+$K_{2r+2}$. Such a colouring exists by the first moment bound
+\[
+ 2^{1-\binom{2r+2}{2}}\binom{2^r}{2r+2}
+ \le \frac{2^{-r}}{(2r+2)!}<1.
+\]
+It will therefore suffice to consider $k$-sets that use at most
+$2r+1$ vertices in any part. Let $E_S$ be the event for such a
+$k$-set $S$ that its edges \emph{between distinct parts} all have
+one colour. We ignore its internal edges. Write
+\[
+ m=\binom k2,\quad n=Ma,\quad
+ W_t=\sum_{S\text{ using }t\text{ parts}}\PP(E_S),\quad
+ W=\sum_{t=1}^k W_t,\qquad
+ W_0^*=\frac{n^k}{k!}\,2^{1-m}.
+\]
+The sums here and below include only sets obeying the occupancy
+limit. They use at least two parts for large $k$.
+
+\begin{lemma}\label{mass}
+At the parameters in \eqref{parameters}, $W\le(1+o(1))W_0^*$.
+\end{lemma}
+\begin{proof}
+For large $k$ we have $b\le 2r$ since $r=o(k)$. Let an eligible
+set use $t$ parts with positive sizes $s_i=1+u_i$, and write
+$h=\sum_i u_i=k-t$. Then $u_i\le 2r$. On a pair $i,j$,
+\[
+ \min(u_i,u_j)\min\big(\max(u_i,u_j),b\big)
+       \ge\frac{b}{2r}u_i u_j .
+\]
+Summing the exponents $s_i+s_j-1$ in \eqref{oneblock} over
+pairs gives $k(t-1)-\binom t2=m-\binom{h+1}2$.
+By independence between pairs, Lemmas~\ref{ortho} and \ref{cost}
+give
+\begin{equation}\label{setprob}
+ \PP(E_S)\le 2^{1-m+\binom{h+1}2-J},\qquad
+ J=\frac{b}{80r}\sum_{i<j}u_i u_j.
+\end{equation}
+For $t=k$ this immediately gives $W_k\le W_0^*$.
+
+For $1\le h\le k-1$ we can choose the occupied parts in at most
+$M^t/t!$ ways, their sizes in at most $\binom{k-1}{h}$ ways,
+and the vertices in at most $a^k$ ways. Thus for any common
+lower bound $J_0$ on $J$ at that $t$,
+\[
+ \frac{W_t}{W_0^*}\le
+ M^{-h}\frac{k!}{t!}\binom{k-1}{h}\,2^{\binom{h+1}2-J_0}.
+\]
+Using $\lgx M\ge k/2+\lgx k-r-3$ and $k!/t!\le k^h$ gives,
+whenever $W_t>0$,
+\begin{equation}\label{ratio}
+ \lgx(W_t/W_0^*)\le
+ h\big(r+3-(t-1)/2\big)+\lgx\binom{k-1}h-J_0 .
+\end{equation}
+
+If $t\ge 4(r+\lgx k+4)$ use $J_0=0$ and
+$\binom{k-1}h\le k^h$. The right hand side is at most $-ht/4$,
+so the sum of these ratios over $h\ge1$ is $o(1)$ by a
+geometric series. In the remaining range $t=o(k)$, $h=(1-o(1))k$.
+Feasibility requires $k\le(2r+1)t$, so $r\to\infty$ along any
+such sequence. Uniformly there,
+\[
+ \sum_{i<j}u_i u_j
+ =\tfrac12\left(h^2-\sum_i u_i^2\right)
+ \ge\tfrac12(h^2-2rh)\ge k^2/4 .
+\]
+We may take $J_0=bk^2/(320r)\ge 3rk$. By
+$\lgx\binom{k-1}h\le k$, the right hand side of \eqref{ratio} is
+at most $-rk$ for large $k$. Summing proves the lemma.
+\end{proof}
+
+\section{Avoidance and the number of colourings}
+\begin{proof}[Proof of Theorem~\ref{upper}]
+The independent inputs are the $M(M-1)a$ pairs $(x_{v,j},z_{v,j})$.
+Give $E_S$ the support consisting of one input for each vertex of
+$S$ and each other occupied part. Its size is $k(t-1)\le k^2$.
+All inputs have equal incident probability sum by symmetry,
+since the internal colourings play no role in the events. Thus
+the common sum $\gamma$ satisfies
+\[
+ \gamma\le \frac{k^2 W}{M(M-1)a}
+ \le(1+o(1))\,\frac{ak^2 W_0^*}{n^2}.
+\]
+Writing $d=r\log 2+\tfrac32\log k+5$, we have
+$n\le(\sqrt2/e)2^{k/2}(k-d)$. By Stirling's formula and
+$(1-d/k)^{k-2}\le\exp(-d+2d/k)$,
+\[
+ \frac{k^2 W_0^*}{n^2}
+ =\frac{k^2 n^{k-2}2^{1-m}}{k!}
+ \le (1+o(1))\frac{e^{2-d}}{\sqrt{2\pi k}}
+ = (1+o(1))\frac{e^{-3}}{\sqrt{2\pi}\,a k^2}.
+\]
+In particular $\gamma\le 1/(25k^2)$ for large $k$.
+
+Connect events whose supports intersect. Give each event the
+local lemma weight $2\PP(E_S)$, at most $2\gamma$. The product
+of one minus the weights over its neighbours is at least
+$\exp(-4k^2\gamma)>1/2$, using $\log(1-x)\ge-2x$ for $0\le x\le1/2$.
+The asymmetric Lov\'asz local lemma \cite{lll} therefore gives
+\begin{equation}\label{success}
+ \PP(\text{avoid every }E_S)\ge
+ \prod_S(1-2\PP(E_S))\ge \exp(-4W).
+\end{equation}
+Every resulting colouring is valid, by the internal occupancy
+bound. This proves existence and the rank and cover bounds follow
+from the observation after Theorem~\ref{upper}.
+
+For counting assume $r\to\infty$. Write $P=\binom M2$. We have
+$W=O(Pa/k^4)$ from the preceding Stirling estimate and
+Lemma~\ref{mass}. The number of input bits is
+\[
+ H=2a(b+1)P .
+\]
+The input distribution is uniform. To pass to distinct colourings
+we control the number of representations of each output.
+
+For any $a\times a$ binary block $A$ define the matrix
+$D(A)$ by $D(A)_{ij}=A_{ij}+A_{i1}+A_{1j}+A_{11}$ for $2\le i,j\le a$,
+with the indices here local to the block. Under \eqref{model},
+$D(A)=XY^{\mathsf T}$ with independent uniform $(a-1)\times b$
+binary matrices $X,Y$. It has rank $b$ if both factors have
+column rank $b$. By a union bound over nonzero vectors in
+$\bits^b$, the probability of smaller rank is at most
+$2^{1+b-(a-1)}\le2^{-a/2}$ for large $k$.
+The blocks are independent before avoidance. With
+$\tau=a^{-1/2}+k^{-1}$, the probability of more than $\tau P$
+blocks of smaller rank is at most
+\[
+ 2^{P-a\tau P/2}=o(\exp(-4W)).
+\]
+Indeed $a\tau\to\infty$ and $\tau k^4\to\infty$.
+
+For a prescribed output block with $\rk_{\bits}D(A)=b$, the
+columns of $X$ must form a basis for its column space, at most
+$2^{b^2}$ choices. Then $Y$ is determined. Choosing the first
+row and first column vectors of the original model costs $2b$
+bits, and the scalar shifts are determined by one more bit as in
+Lemma~\ref{cost}. Thus that output has at most $2^{(b+1)^2}$
+representations. In all other blocks use the trivial bound
+$2^{2a(b+1)}$. Among the inputs with at most $\tau P$ exceptions,
+the log base two of the multiplicity of any colouring is at most
+\[
+ P(b+1)^2+\tau H=o(H),
+\]
+since $b\le 2r$ and $a=2^r$. There is no need to specify the
+exceptional blocks separately, since they are determined by the
+output. By \eqref{success} at least $2^H\exp(-4W)/2$ inputs
+both succeed and meet the exception bound. Thus
+$\lgx L\ge(1-o(1))H$. The upper bound follows from the $H$
+input bits and at most $M\binom a2=o(H)$ additional internal bits.
+
+Finally any matrix of rank at most $b+2$ over $\bits$ admits a
+factorisation into an $a\times(b+2)$ and a $(b+2)\times a$ matrix.
+The resulting upper bound for the logarithm of the number of
+colourings with this rank restriction is
+$2a(b+2)P+M\binom a2=(1+o(1))H$ when $b\to\infty$.
+This proves the final assertion.
+\end{proof}
+
+\section{A rank-two construction}\label{shifts}
+One can dispense with the vector term on part of the range by
+taking account of the internal colours in the mass estimate.
+Define
+\[
+ u=\sqrt k,\quad r_* = u+\lgx u-\lgx e,\quad
+ \Delta=r-r_*.
+\]
+
+\begin{proposition}\label{shiftthm}
+Fix $\eta>0$. Suppose $1\le r\le r_*-\eta$ and keep $a,M$ from
+\eqref{parameters}. For all sufficiently large $k$ there is a
+valid colouring in which every matrix between distinct parts is
+of the form $z_{v,j}+z_{w,i}$ in $\bits$. In particular each
+such matrix has rank at most two over every field.
+\end{proposition}
+
+We record an estimate that will also describe a limitation of
+the method. For $1\le r=o(k)$, $t=O(u)$ and $h=k-t$, put
+\[
+ F(t)=-h\lgx M+\binom{h+1}2+k\lgx t-\frac{k^2}{2t}+\frac{k}{2}.
+\]
+Since $\lgx M=k/2-u+\lgx u+1/2-\Delta+o(1)$,
+direct substitution, absorbing $t\lgx u=o(k)$, gives
+\begin{equation}\label{compare}
+ F(t)=h\Delta-\frac{h(t-u)^2}{2t}+k\lgx(t/u)+o(k)
+ \le h\Delta+o(k).
+\end{equation}
+Indeed, use $\lgx(t/u)\le (t-u)(\lgx e)/u$ and complete
+the square. The possible gain is at most
+$kt(\lgx e)^2/(2h)=O(u)$. When $t=u+O(1)$ we have
+$F(t)=h\Delta+o(k)$.
+
+\begin{proof}[Proof of Proposition~\ref{shiftthm}]
+Choose one internal colouring on $a$ vertices, copied identically
+on all parts. Require that it have no monochromatic $K_{2r+2}$
+and that for every $1\le s\le 2r+1$ it have at most
+\[
+ 16r^2\,\frac{a^s}{s!}\,2^{-\binom s2}
+\]
+monochromatic $s$-sets, counting singletons as monochromatic.
+This is possible. In the independent model the expectation is
+at most $2(a^s/s!)2^{-\binom s2}$, so Markov's inequality and a
+union bound give failure probability at most $(2r+1)/(8r^2)$
+for these counts. The earlier first moment estimate for $2r+2$
+keeps the combined failure probability below one. It tends to
+zero if $r\to\infty$.
+
+Take only the independent bits $z_{v,j}$ in \eqref{model}.
+Use $E_S$ as before, now omitting any $S$ that fails to be
+monochromatic within some occupied part. The colours within
+different parts need not agree for retention. Every actual
+monochromatic $K_k$ still triggers a retained event.
+For a rectangle of size $s\times s'$ the probability of one
+prescribed colour is exactly $2^{-(s+s'-1)}$, as all row shifts
+must agree and all column shifts must agree with the resulting
+requirement. Thus \eqref{setprob} holds with $J=0$.
+
+For $t\ge 4(r+\lgx k+4)$, the bound in the proof of
+Lemma~\ref{mass} gives $W_t/W_0^*\le 2^{-ht/4}$ for $t<k$.
+Since $ht\ge k-1$ these ratios sum to $2^{-\Omega(k)}$.
+For $t<4(r+\lgx k+4)$ we have $t=O(u)$. On fixed occupied
+parts sum the internal bounds over all eligible size profiles.
+By $\sum_i\binom{s_i}2\ge k^2/(2t)-k/2$ and the multinomial
+theorem, the total number of choices is at most
+\[
+ (16r^2)^t a^k 2^{-k^2/(2t)+k/2}
+ \sum_{s_1+\cdots+s_t=k}\frac1{\prod_i s_i!}
+ \le (16r^2)^t a^k 2^{-k^2/(2t)+k/2}\frac{t^k}{k!}.
+\]
+There are at most $M^t$ choices of parts. Hence for $W_t>0$,
+\[
+ \lgx(W_t/W_0^*)\le F(t)+t\lgx(16r^2)\le-\eta k+o(k)
+\]
+by \eqref{compare}. In particular
+$\sum_{t<k}W_t/W_0^*\le 2^{-\Omega_\eta(k)}$.
+
+For the local lemma, transversals have the original input
+symmetry and contribute at most $k^2 W_0^*/(M(M-1)a)$ per
+input. The other sets need not have symmetry in the vertices
+within one part. They are symmetric under permuting the parts,
+because of the identical internal colourings. For a fixed ordered
+pair of parts the sum of input loads over its $a$ inputs is
+therefore at most $k^2 \sum_{t<k}W_t/(M(M-1))$. Even charging all
+of this to one input costs a relative factor of at most
+$a2^{-\Omega_\eta(k)}=o(1)$ compared with the transversal bound.
+The local lemma argument of Theorem~\ref{upper} applies unchanged.
+There are at most two distinct rows in every resulting block,
+proving the rank assertion over any field.
+\end{proof}
+
+\subsection{The opposite side of the mass comparison}
+The scale $r_*$ is sharp for this test with a typical internal
+colouring. We give the obstruction even if the events require
+a common colour on \emph{all} edges.
+
+\begin{proposition}\label{obstruct}
+Keep $a,M$ as in \eqref{parameters} and let $r_*+\eta\le r=o(k)$
+for fixed $\eta>0$. Choose a uniform random internal colouring
+on $a$ vertices and copy it on every part. With probability tending
+to one over this choice, the following holds for independent
+uniform shifts. For $t=\lfloor\sqrt k\rfloor$ the expected number
+$W_t^{\rm red}$ of red $K_k$ using exactly $t$ parts obeys
+\[
+ \lgx(W_t^{\rm red}/W_0^*)\ge (k-t)\Delta-o(k).
+\]
+In particular, for the events of individual red $K_k$ the
+asymmetric local lemma criterion used above cannot hold on the
+graph joining events with a common shift input.
+\end{proposition}
+\begin{proof}
+Fix balanced positive sizes $s_i$ summing to $k$, each either
+$\lfloor k/t\rfloor$ or $\lceil k/t\rceil$. Both sizes are $u+O(1)$.
+For each such $s$, with probability tending to one the internal graph
+has at least
+\[
+ \frac14\,\frac{a^s}{s!}\,2^{-\binom s2}
+\]
+red $s$-cliques. Indeed the expectation is asymptotic to four times
+this number. The variance divided by the squared expectation is
+bounded by
+\[
+ \sum_{j=2}^s (s^2/a)^j 2^{\binom j2}=o(1).
+\]
+For this estimate fix one $s$-set and sample another uniformly.
+The probability of intersection at least $j$ is at most
+$\binom sj(s/a)^j$, and exact intersection $j$ gives joint
+probability $2^{\binom j2}$ times the independent product.
+Terms with $j\le1$ have zero covariance. The sum tends to zero
+since $r\ge u+\lgx u-O(1)$ and $s=u+O(1)$. Chebyshev's
+inequality proves the internal claim for both sizes simultaneously.
+
+On these internal outcomes choose $t$ parts in increasing order
+and take a red clique of the prescribed size in each, with no
+restriction on reusing vertex indices in different parts. Given the
+internal graph, all such choices have probability
+$2^{-m+\binom{h+1}2}$ of all red cross edges. Therefore
+\[
+ W_t^{\rm red}\ge
+ \binom Mt\,4^{-t}\,\frac{a^k}{\prod_i s_i!}
+ 2^{-\sum_i\binom{s_i}2-m+\binom{h+1}2}.
+\]
+Here $\lgx\binom Mt=t\lgx M-O(t\lgx k)$,
+$\sum_i\binom{s_i}2=k^2/(2t)-k/2+O(t)$ and
+$\lgx(k!/\prod_i s_i!)=k\lgx t-O(t\lgx k)$. For the last estimate,
+the balanced profile maximises the multinomial coefficient by a
+one-unit exchange, and there are at most $(k+1)^t$ profiles.
+Thus the logarithmic ratio is at least $F(t)-o(k)$, giving the
+first assertion by \eqref{compare}.
+
+Finally $\lgx W_0^*=k+o(k)$ by Stirling's formula, and there
+are $M(M-1)a=2^{k+o(k)}$ shift inputs. Each of these red events
+uses an input, so some input has incident probability sum greater
+than one. Those events form a clique of the dependency graph.
+For local lemma weights $x_i\in[0,1)$, the bounds
+$x_i\prod_{j\sim i}(1-x_j)$ sum to at most one on any clique.
+Indeed keep only factors from the clique and sum probabilities of
+exactly one success in independent trials of parameters $x_i$.
+The criterion is impossible. This does not preclude the existence
+of a valid choice of shifts.
+\end{proof}
+
+\section{Scope and checks}
+The order of growth in Theorems~\ref{lower} and \ref{upper} is
+sharp over $\bits$. The transition constant for rank two and
+the growth of the optimum real rank beyond $r=O(\sqrt{k})$
+are left open.
+
+The accompanying Python script checks the rectangle probability,
+orthogonality estimate and multiplicities in small dimensions and
+tests the sum over occupancies. The proof does not depend on these
+calculations. Lidia L\'opez Sanz directed the project. OpenAI Codex
+(GPT-6) developed and wrote the mathematics and code. This manuscript
+is offered for external scrutiny. No formal verification, human
+peer review or certification of priority is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{lll}
+N. Alon and J. H. Spencer,
+\emph{The Probabilistic Method}, third edition,
+Wiley, 2008, Chapter~5.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{es35}
+P. Erd\H{o}s and G. Szekeres, A combinatorial problem in geometry,
+\emph{Compositio Math.} \textbf{2} (1935), 463--470.
+\bibitem{es}
+P. Erd\H{o}s and E. Szemer\'edi, On a Ramsey type theorem,
+\emph{Period. Math. Hungar.} \textbf{2} (1972), 295--299.
+\bibitem{gu}
+Q. (Alex) Gu, \emph{Upper and lower bounds for diagonal Ramsey numbers},
+preprint (2026), \href{https://zenodo.org/records/25225278}{Zenodo 25225278},
+Theorem~1.1.
+\bibitem{ksss}
+M. Kwan, A. Sah, L. Sauermann and M. Sawhney,
+\emph{Anticoncentration in Ramsey graphs and a proof of the Erd\H{o}s--McKay
+conjecture}, \href{https://doi.org/10.1017/fmp.2023.17}{Forum Math. Pi
+\textbf{11} (2023), e21},
+Theorem~4.1 and Lemma~10.1.
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, second edition (2026),
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688}, Part I.
+\bibitem{spencer}
+J. Spencer, Ramsey's theorem---a new lower bound,
+\emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 108--115.
+\bibitem{sz}
+Z. Song and X. Zhang,
+\href{https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/log_rank_o_1_bound_2026.pdf}{\emph{Communication is bounded by $r^{o(1)}$}},
+preprint (2026), Theorem~1.1.
+\bibitem{st}
+B. Sudakov and I. Tomon,
+\href{https://doi.org/10.1007/s10107-024-02117-9}{Matrix discrepancy and the log-rank conjecture},
+\emph{Math. Program.} \textbf{212} (2025), 567--579.
+\end{thebibliography}
+\end{document}
