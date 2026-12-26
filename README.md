@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Nineteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Twenty manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -31,6 +31,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Concentration | Maximum occupancy in one part, a deterministic obstruction and the effect of independent bits on zero determinants | [PDF](concentration.pdf) · [TeX](concentration.tex) |
 | Symplectic graphs | Thresholds in dimension and order, Poisson law and joint distribution of successful shifts | [PDF](dimension.pdf) · [TeX](dimension.tex) |
 | Equal norm readings | A linear upper bound and examples of linear size for disjoint lists in Lu's gradient test | [PDF](ranklemma.pdf) · [TeX](ranklemma.tex) |
+| Multipartite distances | Finite ambiguity from block ratios, with independent row and column factors in every block | [PDF](multipartite.pdf) · [TeX](multipartite.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -548,6 +549,26 @@ Build with `tectonic ranklemma.tex`. Run `python -I -B check_ranklemma.py` from 
 | Block determinants | 225 tests |
 | Examples with independent gradients | 51 cases in eight binary extensions, including 20 with $q>a$ |
 
+## 20. Recovering a configuration from ratios between parts
+
+In [the twentieth paper](multipartite.pdf) points have $r$ coordinates over an algebraically closed field, distinct in each column. Retain the products of coordinate differences only between distinct parts. Each crossing block may have its own unknown multipliers on all its rows and columns. If there are at least $200r$ parts of size at least $200r$, the configurations on these parts lie in finitely many orbits under separate projective transformations in the columns. With only one unknown multiplier per block the conclusion holds for affine transformations. Examples with $r-1$ parts of size $r-1$ show the order of the simultaneous threshold over all fields.
+
+For the signed norm construction this bounds transversals admitting a common array of anchors with rank one matrices of squared readings on all crossing blocks. When $\log U=\Theta(k)$ and $\log M=o(h)$, the probability sum for this class at $h=\lceil k/(r\log k)\rceil$ is at most $2^{-(1/2-o(1))h^2}$ for $r=o(k^{2/5}/(\log k)^{3/5})$. The exact anchor condition appears just before Corollary 5. There is no general reduction to such arrays.
+
+### Checking the twentieth paper
+
+Build with `tectonic multipartite.tex`. Run `python -I -B check_multipartite.py` from the repository root. The [checks](check_multipartite.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Bounds on the crossing entries | 250 examples with 31,500 pair comparisons |
+| Cancellation between two families | $[320000,0]$ against $[160000,160000]$, scaled discrepancy $50688960000$ |
+| Projection and complementation | 300 and 8,100 identities |
+| Partition examples | Ten affine planes and five examples at the upper threshold |
+| Integer inequalities | 250,499 pairs |
+| Rank one after squaring | 11,928 signed splittings and a six-point example with ratios 4, 9 and 4 |
+| Binary forms | 3,984 evaluations |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The nineteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

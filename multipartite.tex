@@ -1,0 +1,584 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Rigidity of multipartite product distances},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Rigidity of multipartite product distances}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries Rigidity of multipartite product distances\\ with unknown scales}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a table of products of $r$ coordinate differences, discard
+all entries within parts. In each remaining block independently
+allow unknown multipliers on all its rows and columns. If at least
+$200r$ parts each contain at least $200r$ points and the coordinates
+in each column are distinct, we prove finiteness up to projective
+transformations in the columns of the point configuration
+on these parts. With just one multiplier per block affine
+normalisation suffices. Examples over algebraic closures of finite
+fields show that both size thresholds cannot simultaneously be
+sublinear in $r$. We also bound the number of small monochromatic
+transversals with witnesses in signed norm colourings.
+\end{abstract}
+
+\section{Product distances with missing entries}
+
+Fix $r\ge1$ and an algebraically closed field $K$. Partition
+$N$ labelled points into $g$ nonempty parts. Give point $u$
+a row $(x_{u1},\ldots,x_{ur})$ in $K^r$. We require that all
+$N$ entries in each column are distinct. For each pair of
+points in different parts, orient it according to a fixed order
+of the parts and form
+\[
+ P_{uv}=\prod_{\ell=1}^r(x_{u\ell}-x_{v\ell}) .
+\]
+For points $u$ in part $i$ and $v$ in part $j>i$, let $c_{uv}$
+be arbitrary fixed nonzero elements of $K$. We study
+\begin{equation}\label{general}
+ P_{uv}=c_{uv}\lambda_{ij}z_{u,j} z_{v,i},
+ \qquad \lambda_{ij},z_{u,j},z_{v,i}\in K^\times.
+\end{equation}
+All multipliers may vary with the solution. In particular
+$z_{u,j}$ can be different for every target part $j$.
+Thus the matrix of ratios $P_{uv}/c_{uv}$ need only have
+rank one in each crossing block. There are no product
+equations within a part.
+
+\begin{theorem}\label{main}
+Suppose $g\ge200r$ and each part has at least $200r$ points.
+\begin{enumerate}
+\item In \eqref{general} the possible tuples of rows lie in
+finitely many orbits under separate projective transformations
+of the columns, viewing the entries as points of $\proj^1(K)$.
+\item In \eqref{general} with $z_{u,j}=1$ for every $u,j$, the
+possible tuples lie in finitely many orbits under separate
+invertible affine transformations of the columns.
+\end{enumerate}
+Both conclusions concern the coordinates of the points.
+\end{theorem}
+
+For example, we may retain just the ratios of all products
+in each crossing block. This is the second assertion, which
+holds also for ratios of squares, by taking a finite union.
+Previously \cite{fibres} we treated completely prescribed
+products on all pairs, using a quadratic threshold for the
+number of points. That proof also applies when a sufficient
+initial clique of prescribed pairs is present. Here there
+can be just $200r$ parts, and there is no need to know
+\emph{any} individual product. Even for a fixed representative
+in each block the other products need only be known relative
+to it.
+
+Our proof uses orders of rational functions as in
+\cite{fibres}. The new combinatorial estimate concerns weights
+which are sums of a row and a column term in each crossing block.
+It compares the mean within parts with the mean on all pairs.
+For each coordinate we order the points on a circle and
+subtract the mean separately in each part before making a
+quadratic comparison. The unknown row and column terms then drop
+out of the comparison. The sign of the resulting discrepancy
+can be used over all places at once.
+
+Section~\ref{application} concerns Erd\H{o}s problem 1029
+\cite{erdos}. The result gives a shorter description of some
+witnesses in the signed norm model of Lu \cite{lu}.
+It leaves the general divergence question open.
+
+\section{A strict inequality for laminar families}
+
+Here all parts have size $s$, so $N=gs$. A family of sets
+is laminar if any two are disjoint or one contains the other.
+Let $\cS$ be the union, with multiplicity, of $r$ laminar
+families on the $N$ labels. Each member $S$ has weight
+$w_S>0$ and size $2\le t_S\le N/2$. Put
+\[
+ m_{uv}=\sum_{S\ni u,v}w_S\quad(u\ne v).
+\]
+Suppose there are real $b_{u,j}$ and $H_{ij}=H_{ji}$ such that
+\begin{equation}\label{cross}
+ m_{uv}=H_{ij}+b_{u,j}+b_{v,i}\quad(u\in i,\ v\in j,\ i\ne j).
+\end{equation}
+The entries within parts are unrestricted. Write $k_i(S)$ for
+the size of $S$ in part $i$. Use the sums
+\[
+ L=\sum_S w_St_S^2,\qquad T=\sum_S w_St_S,\qquad
+ B=\sum_S w_S\sum_i k_i(S)(k_i(S)-1).
+\]
+In particular $B$ sums the $m_{uv}$ over ordered pairs within
+parts and $L-T$ sums them over all ordered distinct pairs.
+
+\begin{theorem}\label{laminar}
+If $g,s\ge200r$ and the collection is nonempty, then
+\begin{equation}\label{positive}
+ B>\frac{s-1}{N-1}(L-T).
+\end{equation}
+\end{theorem}
+
+Assume to the contrary throughout this section that
+\begin{equation}\label{no}
+ B\le\frac{s-1}{N-1}(L-T)\le L/g .
+\end{equation}
+We first bound the cost of the sets that contain only one
+label from each of many parts. Bounds in terms of $B$ alone
+would give no control over such sets.
+
+\subsection{The cost of single occurrences}
+
+We need one nonnegative number per label controlling all
+its crossing entries, despite the separate multipliers for
+different target parts.
+
+\begin{lemma}\label{max}
+There are $D_u\ge0$ such that
+\[
+ m_{uv}\le D_u+D_v\quad(u,v\text{ in different parts}),\qquad
+ \sum_u D_u\le 2(B+T)/s .
+\]
+\end{lemma}
+
+\begin{proof}
+Use real vectors $a_u$ indexed by members of $\cS$, with
+entries $\sqrt{w_S}\one_S(u)$. Write $A_i$ for the mean
+of $a_u$ in part $i$, and $e_u=a_u-A_i$ for $u\in i$.
+Then $m_{uv}=\langle a_u,a_v\rangle$ for $u\ne v$ and
+\[
+ \sum_i\norm{A_i}^2=(B+T)/s^2 .
+\]
+The spaces $V_i$ spanned by the $e_u$ in the respective parts
+are pairwise orthogonal, since subtracting the row and
+column means and adding the block mean in \eqref{cross}
+gives zero. Denote orthogonal projection onto $V_i$ by $\Pi_i$.
+
+Adjoin $A_0=0$ and take $h_u=\max_{0\le j\le g}
+\langle e_u,A_j\rangle$. Put
+$D_u=\norm{A_i}^2/2+h_u$ on part $i$. For a crossing pair,
+expand $\langle A_i+e_u,A_j+e_v\rangle$, using orthogonality
+of $V_i,V_j$ and
+$2\langle A_i,A_j\rangle\le\norm{A_i}^2+\norm{A_j}^2$.
+This gives the first assertion.
+
+In each part partition the labels according to one maximising
+$j$ for $h_u$, giving sets $I_{ij}$ for $0\le j\le g$.
+Let $E_{ij}=\sum_{u\in I_{ij}} e_u$. By Cauchy--Schwarz,
+\[
+ \sum_u h_u=\sum_{i,j}\langle E_{ij},\Pi_i A_j\rangle
+ \le\left(\sum_{i,j}\norm{E_{ij}}^2\right)^{1/2}
+    \left(\sum_{j}\norm{A_j}^2\right)^{1/2}.
+\]
+In the second factor we used $\sum_i\norm{\Pi_i A_j}^2
+\le\norm{A_j}^2$. For a fixed $S,i$ the $S$-entries of the
+$E_{ij}$, divided by $\sqrt{w_S}$, are
+\[
+ |S\cap I_{ij}|-|I_{ij}|k_i(S)/s.
+\]
+Both lists of nonnegative terms sum to $k_i(S)$ over $j$,
+so the sum of squares of their differences is at most
+$2k_i(S)^2$. Hence $\sum_{i,j}\norm{E_{ij}}^2\le2(B+T)$ and
+$\sum_u D_u\le(\tfrac12+\sqrt2)(B+T)/s$, as required.
+\end{proof}
+
+For each set $S$, choose $v\in S$ minimising $D_v$. Mark all
+members $u$ of $S$ outside the part of $v$. Then
+$m_{uv}\le D_u+D_v\le 2D_u$ by Lemma~\ref{max}.
+For any fixed $u$ the total weight of sets marking it is at
+most $2rD_u$. In each family take the smallest set marking
+$u$ and use its chosen $v$. All other sets marking $u$ in
+this family also contain this particular $v$, even if their
+own choices differ.
+
+Call $S$ balanced if every $k_i(S)\le t_S/2$. We use subscripts
+$0$ and $1$ for contributions from balanced and other sets.
+In a balanced set at least half the members are marked.
+In an unbalanced set some $k_i>t_S/2$ is at least two, so that
+$t_S\le2k_i-1$, $t_S^2\le5k_i(k_i-1)$ and
+$t_S\le(3/2)k_i(k_i-1)$. Consequently
+\[
+ L_1\le 5B,\qquad T_1\le3B/2,\qquad
+ T_0\le4r\sum_u D_u\le8r(B+T_0+T_1)/s .
+\]
+Using $s\ge200r$, $B\le L/g$ and $g\ge200r$ gives
+\begin{equation}\label{small}
+ L_0\ge.975L,\qquad T_0\le5B/48,\qquad B+T\le125B/48 .
+\end{equation}
+
+\subsection{The circular orders}
+
+For each of the $r$ families choose an order in which every
+member is an interval. This is possible by ordering the
+maximal members and uncovered singletons recursively inside
+each set. Assign the $N$th roots of unity to the labels in
+this order around the unit circle. Write $f_\ell$ for the
+resulting vector in $\mathbb C^N$ for family $\ell$ and $P$
+for the orthogonal projection which subtracts the mean on
+each part. Consider
+\[
+ E=\sum_{\ell=1}^r\sum_{S\in\cS}
+ w_S|\langle f_\ell,P\one_S\rangle|^2.
+\]
+Every family is tested against every order.
+
+For an upper bound, replace $f_\ell$ by $P f_\ell$ and
+expand the square against $\one_S$. The cross terms vanish
+after summing with weights, by \eqref{cross} and zero sum
+of $P f_\ell$ on every part. The entries of $P f_\ell$
+have modulus at most two. Therefore
+\begin{equation}\label{top}
+ E\le4r\sum_S w_S\sum_i k_i(S)^2
+    =4r(B+T)\le\frac{125r}{12g}L<.053 L
+\end{equation}
+by \eqref{small}.
+
+For a lower bound take just the balanced sets in their own
+orders. The sum of the $t=t_S$ consecutive roots of unity
+has modulus
+\[
+ \frac{\sin(\pi t/N)}{\sin(\pi/N)}\ge\frac{2t}{\pi}.
+\]
+The entire vector $f_\ell$ has sum zero. Thus in passing to
+$P\one_S$ it suffices to subtract the part averages centred
+at the global mean. Denote the vector of these centred
+averages by $a_S$, with entries $k_i(S)/s-t/N$ on part $i$.
+The total squared error in these sums is at most
+\begin{align*}
+ \sum_{S\ {\rm balanced}} w_S N\norm{a_S}^2
+ &=N(B_0+T_0)/s-L_0\\
+ &\le L-L_0+5L/48\\
+ &\le(.025+5/48)L<.13 L .
+\end{align*}
+Here we used Cauchy--Schwarz on the roots of unity,
+$B\le L/g$, and \eqref{small}. By the triangle inequality
+in the weighted Euclidean norm,
+\[
+ \sqrt E\ge\frac2\pi\sqrt{L_0}-\sqrt{.13 L}
+ \ge \left(\frac2\pi\sqrt{.975}-\sqrt{.13}\right)\sqrt L
+ >.26\sqrt L .
+\]
+This contradicts \eqref{top} and proves Theorem~\ref{laminar}.
+
+\section{Reconstructing the columns}
+
+\subsection{Projective normalisation}
+
+We prove the first assertion of Theorem~\ref{main}. Initially
+use $g$ parts of equal size $s$. We claim that every cross
+ratio of four distinct entries in any one column takes only
+finitely many values. If some cross ratio has infinite image,
+take an irreducible component of the solution space on which
+the cross ratio is nonconstant. All our equations and nonzero
+conditions define a space of finite type. Regarding the cross
+ratio as a parameter $t$, its generic fibre over $K(t)$ is
+nonempty. A closed point there gives a solution over a finite
+extension of $K(t)$ with this cross ratio equal to $t$.
+We may therefore work in the function field of a smooth
+projective curve over $K$. Write $\nu$ for the order at a
+point of the curve. The sum of the orders of any nonzero
+function over its points is zero.
+
+In each column $\ell$ and at each place put
+\[
+ h^\ell_{uv}=\nu(x_{u\ell}-x_{v\ell})-
+       \min_{w\ne y}\nu(x_{w\ell}-x_{y\ell}),\qquad u\ne v.
+\]
+At a positive level $b$, the relation $h^\ell_{uv}\ge b$
+with the diagonal included is an equivalence relation by the
+valuation inequality. List the distinct positive levels, and at
+each such level assign every nonsingleton class the weight of
+the increase from the preceding level, starting at zero.
+These classes are laminar. No class contains all $N$ labels.
+The sum of the pair indicators with these weights equals
+$h^\ell_{uv}$. This use of valuations and trees is related
+to \cite{ss}.
+
+Replace each class of size greater than $N/2$ by its complement,
+discarding the complement if it is a singleton. Laminarity
+persists. Indeed the large classes form a chain, and each
+smaller class is contained in or disjoint from each larger one.
+On distinct pairs the change in indicator on complementing
+a class $S$ is
+\[
+ 1-\one_S(u)-\one_S(v).
+\]
+Thus the $r$ families at this place have total pair weights
+of the form
+\begin{equation}\label{decomp}
+ m_{uv}=\nu(P_{uv})+a_u+a_v
+\end{equation}
+for real $a_u$. Use the same product expression on pairs
+within a part in \eqref{decomp}. The valuation is independent
+of the order chosen for the pair. By \eqref{general} the
+hypothesis \eqref{cross} holds, since the prescribed $c_{uv}$
+are constants.
+
+For each place let
+\[
+ \mathcal D(m)=
+ \sum_{i}\sum_{\substack{u,v\in i\\u\ne v}}m_{uv}
+    -\frac{s-1}{N-1}\sum_{u\ne v}m_{uv}.
+\]
+It vanishes on all arrays $a_u+a_v$. Only finitely many places
+have nonzero orders of differences. Consequently
+\[
+ \sum_\nu\mathcal D(m)=\sum_\nu\mathcal D\big((\nu(P_{uv}))_{u\ne v}\big)=0 .
+\]
+Each summand on the left is nonnegative, and Theorem~\ref{laminar}
+makes it strictly positive at every place with any surviving
+class. Hence no such class occurs. In every single column
+at every place the pair orders must be additive in the
+endpoints, since the only classes removed altogether were
+complements of singletons. Therefore every cross ratio has
+order zero everywhere. This contradicts the choice of $t$.
+
+For arbitrary part sizes as in Theorem~\ref{main} we may
+restrict to $200r$ parts of size $200r$ containing the four
+specified rows, taking subsets of the original parts.
+This proves finiteness of every cross ratio. Sending three
+fixed rows in each column to $0,1,\infty$ determines the
+other entries by such ratios. This proves projective finiteness.
+
+\subsection{Affine normalisation}
+
+Now take all $z_{u,j}=1$. Fix one affine tuple $x$ solving the
+equations in each of the finitely many projective orbits
+that meets the solution set. For any other such solution
+in that orbit write
+\[
+ x'_{u\ell}=\frac{a_\ell x_{u\ell}+b_\ell}
+                   {c_\ell x_{u\ell}+d_\ell},
+ \qquad f_u=\prod_{\ell=1}^r(c_\ell x_{u\ell}+d_\ell)\ne0,
+\]
+with each transformation invertible. Every product $P_{uv}$
+is multiplied by a common nonzero factor divided by $f_uf_v$.
+Comparing \eqref{general} at the two solutions and fixing a
+row in a different part shows that $f_u$ is constant within
+each part.
+
+Choose $r+1$ rows in one part. The corresponding products
+$f_u$ are sections of $\mathcal O(1,\ldots,1)$ on the
+$(\proj^1)^r$ with coordinates $[c_\ell:d_\ell]$. There is
+no common zero, since each factor position can vanish for at
+most one chosen row. The morphism given by these $r+1$
+sections has finite fibres. Indeed on a fibre a section with
+nonzero image coordinate never vanishes, and its Segre
+hyperplane would meet every positive-dimensional projective
+component. In particular only finitely many denominator
+tuples give the required equality of the $f_u$. Two projective
+transformations with proportional denominator rows differ by
+postcomposition with an affine transformation. This proves
+the second assertion of Theorem~\ref{main}.
+
+\subsection{A family of examples}
+
+Even when all products are prescribed one cannot replace
+both size bounds by $o(r)$. We recall the construction in
+\cite[Section 4]{fibres} and check the projective qualification.
+Take a prime power $q\ge3$, $r=q+1$ and
+$K=\overline{\mathbb F}_q$. Choose a homogeneous form
+$B(X,Y)$ of degree $r$ monic in $X$ and nonzero on
+$\mathbb F_q^2\setminus\{(0,0)\}$, for instance a product of
+factors $X+zY$ with $z\notin\mathbb F_q$. Factor
+\[
+ B(X,Y)+t(X^qY-XY^q)=\prod_{\ell=1}^r(X+z_\ell Y),
+ \qquad t\in K.
+\]
+Use the rows $(u+vz_\ell)_{\ell=1}^r$ for $(u,v)\in\mathbb F_q^2$
+and split them into $q$ parts of size $q$. Every difference
+product is fixed and nonzero. Three distinct rows with $v=0$
+fix the projective transformation in each column, whereas the
+row for $(0,1)$ determines the list of roots and hence $t$.
+Thus there are infinitely many projective orbits even with
+$g=s=r-1$. This gives the order for the simultaneous bound
+over all fields. It does not impose a threshold on either
+parameter separately or in large characteristic.
+
+\section{Witnesses in signed norm colourings}\label{application}
+
+Here $F=\mathbb F_{p^r}$, $p$ is an odd prime, $U=|F|$ and
+$N_F$ denotes the norm to $\mathbb F_p$. Use the signed norm
+model of \cite{lu,loglog}. There are $M$ ordered parts with
+one vertex per field element in each part. Each edge from
+an earlier part to a later part reads $N_F(x-y)$ on its
+labels. For each part pair, give zero a fair bit and give
+each opposite pair of nonzero readings a fair bit with the
+two readings receiving opposite colours. All these bits
+are independent. Internal colours can be arbitrary.
+
+Call an ordered array of $n_0=(200r)^2$ distinct elements
+of $F$, laid out in $200r$ rows of size $200r$, a witness if
+in each rectangle between two different rows the matrix of
+squared norms of differences has rank one over $\mathbb F_p$.
+This includes the case of one squared reading per rectangle.
+
+\begin{lemma}\label{count}
+There are at most
+\[
+             W_*=U(U-1)(U-2)(4r)^{r(n_0-3)}
+\]
+witnesses. If all the rectangles are constant one can replace
+this by $U(U-1)(2r)^{r(n_0-2)}$.
+Given a witness, the number of $x\in F$ with the
+same squared reading at some $r+1$ of its entries is at most
+$\binom{n_0}{r+1}(2r)^r$.
+\end{lemma}
+
+\begin{proof}
+First consider constant rectangles. Specify the first two
+entries and apply a common affine transformation to make
+them $0,1$. This preserves the equalities of squared readings.
+Embed each entry $z$ as the point $(z,z^p,\ldots,z^{p^{r-1}})$.
+Each squared norm becomes a squared product distance.
+The equations equating them in
+a rectangle have degree at most $2r$. On the open locus of
+distinct entries in every column, the possible normalised
+tuples are finite by Theorem~\ref{main}(2), applied to the
+$200r$ rows as parts. Indeed take one product per rectangle
+as the multiplier, and use the finite choices of signs for
+the $c_{uv}$. With the first two entries fixed in every
+column there is at most one tuple in each affine orbit.
+Consequently these are isolated solutions even though the
+equations may have other components outside the open locus.
+The affine B\'ezout bound gives at most $(2r)^{r(n_0-2)}$
+such solutions. One can successively cut the components
+meeting the open locus by generic linear combinations of
+the equations, keeping isolated points. At each step the
+sum of degrees increases by a factor at most $2r$.
+
+For arbitrary witnesses specify the first three distinct entries
+and hold their split coordinates fixed. On each crossing block
+impose vanishing of the two by two minors of the matrix
+$(P_{uv}^2)$, of degree at most $4r$. On the open locus as
+above, the squared products in a block are an outer product
+of two nonzero lists. Taking square roots in the algebraic
+closure gives \eqref{general} with $c_{uv}$ signs, independently
+in each block. Thus Theorem~\ref{main}(1) gives finiteness,
+since in every column the images of three distinct points
+determine a projective transformation. Applying the same
+isolated point count to the $r(n_0-3)$ remaining variables
+gives the bound $W_*$.
+
+For a fixed choice of $r+1$ anchors, the equalities of
+squared products are again equations of degree at most
+$2r$, in $r$ variables. They give a finite set by the
+same base point free argument as for the denominators,
+now using squares of sections in the bundle
+$\mathcal O(2,\ldots,2)$. Equivalently take a finite union
+over the signs. The projective products of differences
+have no common zero even at infinity, since each factor can
+hit only one of the chosen anchors. Apply the same degree
+bound. This last finite fibre argument is also used in
+\cite[Part I, Lemma 4.1]{lu}.
+\end{proof}
+
+Consider a transversal of $h$ parts, one vertex per part.
+Require that a single witness exist for which each of these
+$h$ labels has a squared reading repeated at least $r+1$
+times on the witness. The repeated value and the positions
+can depend on the label. The witness need not be a subset
+of the transversal.
+
+\begin{corollary}\label{mass}
+The sum of the probabilities of monochromaticity over such
+transversals, with each counted only once, is at most
+\[
+ 2^{1-\binom h2}\binom Mh W_*
+       \left[\binom{n_0}{r+1}(2r)^r\right]^h .
+\]
+In particular it is $2^{-(1/2-o(1))h^2}$ or smaller when
+$h\to\infty$ and
+\begin{equation}\label{range}
+ \log M=o(h),\qquad \log U+r^3\log(2r)=o(h^2),\qquad
+ r\log(2r)=o(h).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+A fixed transversal uses independent fair bits on its
+different part pairs. Combine this with Lemma~\ref{count}
+and take logarithms, using $\log\binom{n_0}{r+1}=O(r\log(2r))$.
+\end{proof}
+
+Take $k$ large, $\log U=\Theta(k)$ and
+$h=\lceil k/(r\log k)\rceil$ with $\log M=o(h)$. For instance,
+\eqref{range} holds whenever
+\[
+ r=o\big(k^{2/5}/(\log k)^{3/5}\big).
+\]
+Indeed $r^5(\log k)^3=o(k^2)$ and $r^2(\log k)^2=o(k)$.
+A description starting by giving $r$ field elements
+explicitly, as in the small transversal estimate in
+\cite[Section 8]{loglog}, would need $r\log U=o(h^2)$
+to make that cost negligible at the present $h$, or
+$r^3(\log k)^2=o(k)$. There the actual size is the smaller
+$\lceil k/(\sqrt{\varkappa}\,r\log k)\rceil$ and the witness
+uses just one exterior part. That argument does not provide
+the array required here. For example, a
+monochromatic set meeting $h\ge200r$ parts each at least
+$200r$ times, with distinct labels, rank one squared reading
+matrices and fewer than $200$ different squared readings per
+crossing block, gives a transversal covered by
+Corollary~\ref{mass}. Select the witness from $200r$ of the
+parts. For any transversal label use anchors in another
+selected part. Some value occurs more than $r$ times there.
+General blocks need not admit such a witness, and a set
+may have too few large parts. Thus this
+estimate does not raise the bound for ordinary diagonal
+Ramsey numbers in \cite{loglog}. The question whether
+$R(k,k)/(k2^{k/2})\to\infty$ remains open.
+
+\paragraph{Finite checks.}
+The accompanying program \texttt{check\_multipartite.py}
+tests the estimate on the $D_u$, the discrepancy on complete
+examples, the projection identity and the numerical inequalities.
+It also checks examples from binary forms. These are separate
+controls on parts of the proof.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+T. F. Bloom, \href{https://www.erdosproblems.com/1029}{Erd\H{o}s problem 1029}.
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/dba1f6e974b179b91ffd7e379f607f2bf0877494/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+second version (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, \href{https://zenodo.org/records/25605688}{second edition} (2026).
+\bibitem{ss}
+D. Speyer and B. Sturmfels,
+\href{https://arxiv.org/abs/math/0304218}{The tropical Grassmannian},
+\emph{Adv. Geom.} \textbf{4} (2004), 389--411.
+\bibitem{fibres}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/5a23f3d1dac2ba8ebf0a161b77e938cd9a3ed28a/fibres.pdf}{A quadratic threshold for
+finite fibres of product distances}, research manuscript (2026).
+\end{thebibliography}
+\end{document}
