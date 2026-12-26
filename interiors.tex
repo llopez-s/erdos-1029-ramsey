@@ -1,0 +1,1438 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Clique thresholds for projective norm orders},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Clique thresholds for projective norm orders}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\lgx}{\log_2}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OC}{\overline{\mathbb F}_p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EP}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\jp}{\varkappa}
+\newcommand{\vtx}{\mathcal V}
+\newcommand{\src}[1]{\cite[#1]{lu}}
+\newcommand{\ov}{\overline}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\gl}{\mathfrak g}
+\newcommand{\ssum}{\textstyle\sum}
+\newcommand{\zetaA}{\delta}
+\newcommand{\dis}{\mathcal D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\Seg}{\mathcal S}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\BBb}{\mathbb B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\al}{\alpha}
+\newcommand{\Tens}{\mathcal T}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\mE}{\mathcal M}
+\newcommand{\capx}{\mathcal B}
+\newcommand{\OO}{\mathcal O}
+\title{\color{navy}\bfseries Clique thresholds for random orders\\ on projective norm classes}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+We analyse the internal colouring in a construction motivated by
+Erd\H{o}s problem 1029. On $(p^3+1)(p-1)$ vertices an edge reads the
+norm of a determinant, and its colour depends on its orientation in
+a random order shared by its whole class. A further rule covers
+determinant zero. Despite the forbidden cycles, the probability of
+avoiding monochromatic cliques in the critical window agrees up to
+$o(1)$ with the independent-edge answer, including for polynomially
+many independent copies. This removes a family of concentrated
+cliques in the multipartite construction. It leaves the general
+Ramsey problem open.
+
+The main issue is ruling out exceptional configurations. We use a
+small sample to recover projective directions, group scalar
+multipliers using repeated comparisons, and bound a quadratic form
+in the distribution of group sizes. The proof includes a finite
+integer certificate. For the remaining positions we describe a
+point by equations from earlier points and use a product inequality
+on stars of comparisons.
+\end{abstract}
+
+\section{Model and result}
+
+The question in \cite{erdos} is whether $R(k,k)/(k2^{k/2})\to\infty$.
+Here $R(k,k)$ is the least order forcing a monochromatic $K_k$
+in a red-blue colouring of a complete graph. The projective model
+of \cite{projmodel} gives a restricted avoidance result at
+$(2^{3/4}/e-o(1))k2^{k/2}$. Its analysis leaves open the role of
+cliques concentrated in large parts. We study the entire internal
+colouring of a part. The use of orders to exclude cycles is inspired
+by the signed norm construction of Lu \cite{lu}.
+
+Let $p>3$ be prime, $F=\F_{p^3}$ and $N:F\to\F_p$ the norm.
+Use the vertex set
+\[
+  \mathcal X=(F^2\setminus\{0\})/\ker N,\qquad
+  V=|\mathcal X|=(p^3+1)(p-1).
+\]
+The kernel acts by scalar multiplication. A direction is a point
+of $\proj^1(F)$. In each direction choose a nonzero vector as
+representative, so a label there is given by the norm of the
+multiplier, called its scale. Write
+\[
+             P(x,y)=N(\det(x,y)),\qquad [u]=\{u,-u\}.
+\]
+Thus $P$ is alternating. In a finite chart with representatives
+$(z,1)$ its value at $(z,a),(w,b)$ is $abN(z-w)$.
+
+\begin{itemize}
+\item For each nonzero unsigned class $[u]$ choose a representative.
+Orient all its edges by the representative reading. Take an
+independent uniform order of the labels for each class. Colour the
+edge red if forward in that order, blue otherwise.
+\item Within a direction, group pairs by the ratio of their scales
+up to inversion. For each such class other than $-1$, orient by
+one representative ratio and use a separate independent uniform
+order as above. At ratio $-1$ use independent fair bits.
+\end{itemize}
+All the random choices are independent. In the second rule it
+makes no difference whether the order is shared across directions,
+since restrictions to disjoint sets are independent. Use $M$
+independent copies and consider only cliques in individual copies.
+
+In the following theorem logs denoted by $\lgx$ are binary and
+$\log$ is natural. Probabilities refer to $p\to\infty$.
+\begin{theorem}\label{main}
+Let $1\le M\le p^{O(1)}$, $k\sim 8\lgp$, and put
+\[
+  m=\binom{k}{2},\qquad
+  \mu=M\binom Vk 2^{1-m}.
+\]
+The probability that no copy contains a monochromatic $K_k$ is
+$\exp(-\mu)+o(1)$. If $\mu$ is bounded, the number of such
+cliques has total variation distance $o(1)$ from
+$\operatorname{Poisson}(\mu)$. In addition, for bounded $\mu$,
+with probability $1-o(1)$ every monochromatic $K_k$ has all
+readings nonzero and distinct up to sign.
+\end{theorem}
+The assertion about the number is distributional. We do not
+need an estimate on the expectation contributed by very rare
+configurations with many cliques. For a single specified colour
+the same statements hold with $\mu/2$ and with the last assertion
+restricted to that colour.
+
+A consequence for the model with edges between parts is given in
+Section~\ref{application}. Throughout, comparisons between
+different parts play no role in the proof of Theorem~\ref{main}.
+
+\section{Tools}
+
+\subsection{Fibres and descriptions}
+
+We recall the split coordinates of \cite{projmodel}.
+They are especially useful for arguments at exceptional points.
+Work over $K=\OC$. The projective coordinates of a finite label
+are $(z,z^p,z^{p^2})$ and its scale is in $\F_p^\times$. As
+variables use three independent coordinates in $(\proj^1)^3$
+and a scale. Two different actual directions differ in every
+column. A linear change of coordinates over $F$ can put any
+specified actual direction at infinity. On the split space use
+the conjugate changes in the three columns. The product of
+the determinant forms, with the two scales, gives the reading.
+In particular the change affects the readings by one overall
+factor. Use affine charts with a fixed factor vector in each
+projective coordinate, absorbing normalisations into the scale.
+
+\begin{lemma}\label{fibre}
+Prescribing nonzero readings at four actual anchors in distinct
+directions leaves at most six split labels. Prescribing their
+ratios leaves at most six projective tuples. Prescribing $t\le4$
+such nonzero readings on any irreducible family of labels
+bounds its dimension by $4-t$.
+\end{lemma}
+\begin{proof}
+Put the first anchor at infinity. A nonzero reading there fixes
+the scale in the finite chart. The other three equations prescribe
+nonzero values of $\prod_{i=1}^3(x_i-z_i)$ for three triples of
+anchors. In the multihomogeneous closure no coordinate can be
+infinite, since then the three homogenised products must all
+vanish, and each remaining coordinate can serve just one of the
+anchors. Thus the closed fibre is both affine and proper, hence
+finite. The multihomogeneous B\'ezout bound is the coefficient of
+$X_1X_2X_3$ in $(X_1+X_2+X_3)^3$, namely six. For ratios, rescale
+the label first. For the last assertion add $4-t$ actual anchors in
+different directions with generically nonzero readings. The map
+to these additional readings has finite generic fibres by the
+same proof, over field extensions as well.
+\end{proof}
+
+All estimates by descriptions of actual labels can be read as
+cardinality bounds. We specify some details here. When making
+local cuts use a finite chart for the moving row or use the
+direction at infinity with its scale. One can instead choose a
+common finite chart for a whole set, transmitting the change
+at cost $O(k)$ bits. In coordinates of $F$ in a prime-field
+basis the map to the three conjugate coordinates is an invertible
+linear change over $K$, since the extension is separable. An
+irreducible variety of dimension $a$ and degree $D$ in the
+chart therefore has at most $Dp^a$ actual points. This follows
+by slicing by a nonconstant coordinate in the prime-field
+coordinates and applying induction and B\'ezout, summing over
+the components of a slice.
+
+Suppose a list of equations of bounded degree holds on one actual
+row, with coefficients obtained from known labels. Cut the chart
+by any equation that does not hold identically and choose an
+irreducible component through the actual point. Continue until all
+equations hold identically. There are at most four proper cuts.
+The component choices and degrees are bounded by absolute
+constants by B\'ezout. Each equation we use can be specified by
+a bounded number of position indices and signs. Thus a final
+component of dimension $a$ allows a description in
+$a\lgp+O(\log k)$ bits by sending the cuts, component choices and
+rank of the actual point. We fix enumerations of all finite
+choices. As usual one may impose a nonzero scale by working in an
+open chart. The point bounds follow also on its closure.
+
+\subsection{The cost of comparisons}\label{order}
+
+Fix red as the requested colour. For a set $S$ in one copy write
+$\cost(S)=-\lgx\PP(S\text{ is red})$. We need only consider
+sets of finite cost. All estimates are unchanged for blue.
+Write $I(S)$ for the number of collinear pairs plus the sum of
+maximum matching sizes for all nonzero unsigned classes.
+Then
+\[
+                         \cost(S)\ge I(S).
+\]
+For collinear pairs, in a given ratio order the components
+are paths or cycles of a directed permutation. A cycle is
+impossible and a path with $l$ edges costs $\lgx((l+1)!)\ge l$.
+Ratio $-1$ costs one per edge. For a matching the comparisons
+are independent. Also, two different directions cannot both
+contain an antipodal pair $x,-x$ in $S$. Together with
+$y,-y$ in the other direction they would give a directed
+four-cycle with constant nonzero reading.
+
+We use the following sharper bounds.
+\begin{lemma}\label{entropy}
+Consider some edges of one unsigned nonzero class. At an edge
+$xy$, let $r$ be the number of retained neighbours of $x$ with
+the same \emph{signed} reading at $x$ as $y$, and define $s$
+at $y$ in the same way. Their contributions
+\[
+     f(r,s)=\frac{\lgx\binom{r+s}{r}}{rs}
+\]
+sum to a lower bound for the cost. In particular with $r,s\le3$
+the cost is at least $0.48$ per edge, and with $r,s\le2$
+it is at least $0.64$ per edge.
+
+There is also a bound using stars. Assign to each vertex some
+of the edges incident with it, allowing both endpoints to make
+an assignment of the same edge. Suppose each vertex is a leaf of
+at most one assigned star. A vertex assigned $d$ edges contributes
+$\tfrac12\lgx(1+d)$ to a lower bound for the cost.
+\end{lemma}
+\begin{proof}
+Use independent uniform keys in $[0,1]$ for the order. Replacing
+a key by separate independent copies for its incoming and outgoing
+edges can only increase the probability. Condition on all other
+keys. If the requirements are to exceed $a$ and be below $b$,
+then $(b-a)_+\le (1-a)b$. Split all keys this way. In the resulting
+bipartite graph the required homomorphism integral uses the kernel
+$\ind_{\{x<y\}}$ from the source side to the target side.
+The graphical product inequality of Sah, Sawhney, Stoner and Zhao
+\cite[Theorem 1.12]{sssz} bounds this integral by the product
+over edges of the corresponding complete bipartite integrals
+at the two degrees, raised to the reciprocal of their product.
+The integral for $K_{r,s}$ equals $1/\binom{r+s}r$, since all
+source keys must precede all target keys. The two degrees are
+the stated signed counts. Monotonicity of $f$ is recalled below.
+Here $\lgx(20)/9>0.48$ and $\lgx(6)/4>0.64$.
+
+For the second assertion each key occurs in at most two star
+events, as a centre and as a leaf. The product inequality of
+Finner \cite{finner}, or successive Cauchy--Schwarz on the
+independent variables, gives the product of the square roots
+of the probabilities as an upper bound. Each star of $d$ edges
+has probability at most $1/(d+1)$.
+\end{proof}
+
+For real $x,y>0$ define $B(x,y)$ by the continuous log-binomial
+formula in base two and extend $f(x,y)=B(x,y)/(xy)$. We will use
+\begin{align}
+ (\log 2) B(x,y)
+ &=\int_0^x\int_0^y\sum_{n\ge1}\frac{1}{(n+u+v)^2}\,\dd v\,\dd u
+ \label{gamma}\\
+ &=\int_0^\infty\frac{(1-e^{-xt})(1-e^{-yt})}{t(e^t-1)}\,\dd t .
+ \notag
+\end{align}
+The first identity follows by integrating the second derivative
+of $\log\Gamma(1+u+v)$, the second by the exponential integral
+for the inverse square. This also follows directly by telescoping
+for integers. Scaling the rectangle to the unit square shows that
+$f$ is decreasing in each argument and jointly convex, and the
+last integral shows that $f$ is a positive semidefinite kernel.
+
+\section{Excluding short descriptions}\label{short}
+
+Here and through Section~\ref{near} suppose that $\mu$ is bounded.
+In particular $\lgp\sim k/8$. We can work outside an event of
+probability $o(1)$ as follows. For each of the description schemes
+below, exclude a red set of at most $k$ labels in any copy if it
+has a description of length at most
+\[
+                        \cost(S)- k^{1.04}.
+\]
+Indeed for strings of length $l$ their total contribution is at
+most $2^l2^{-l-k^{1.04}}$. Costs of feasible sets are $O(k^2\log k)$
+by specifying orders on the vertices used in every comparison,
+and $M=2^{O(k)}$. This argument works for a fixed finite collection
+of schemes. Equivalently, one can prefix a type index and use a
+single decoder. We call a set eligible if it has finite cost and
+neither it nor any of its subsets has such a short description.
+
+For clarity, the following are sufficient conventions for the
+decoder. One can give $O(k)$ ordered positions, subsets, partitions,
+trees, signs, permutations and bounded lists of indices per
+position in $O(k\log k)$ bits in each scheme. An explicitly
+given label costs $O(k)$ bits. A direction obtained from a
+four-anchor ratio test, or a label from an absolute test of
+Lemma~\ref{fibre}, needs only the indices, relative signs and
+a bounded choice. Relative scales determined along a tree need
+only one starting scale and the equations indexed along its edges.
+In particular a relation $P(x,y)=\pm P(x,z)\ne0$ determines
+the ratio of the scales of $y,z$ once the three directions are
+known. The scale of $x$ cancels. Local cuts use the conventions
+of Section 2. Auxiliary positions need not be returned as part
+of the decoded set. These are all the operations needed below.
+
+\begin{lemma}\label{matching}
+For every set of size $s$, $I(S)\gg s^{1.1}$ for large $s$.
+The same lower bound holds between two disjoint sets of sizes
+in $[s,2s]$ if both have maximum directional multiplicity
+at most $(2s)^{.7}$, or if both have some direction of
+multiplicity at least $s^{.7}$. Between sets we use only edges
+with an endpoint in each set in defining $I$.
+\end{lemma}
+\begin{proof}
+Two high multiplicities give at least a constant times $s^{1.4}$
+in collinear edges if the directions coincide. Otherwise between
+the two chosen direction groups the maximum degree in each
+unsigned class is at most two, giving the same order of magnitude
+by matching. For a single set one high multiplicity suffices.
+
+In the other cases there are $\Omega(s^2)$ noncollinear pairs.
+At an endpoint discard incidences of degree at least $s^{.9}$ in
+their unsigned class. Each vertex is such a centre in $O(s^{.1})$
+classes. If a positive fraction of the $s^2$ incidences were
+discarded, $\Omega(s)$ leaves would each see $\Omega(s)$
+centres in this way, and hence $\Omega(s^4)$ quadruples of
+centres in distinct directions. This uses the multiplicity
+bound $O(s^{.7})$. Specifying four centres with their classes
+allows at most $16\cdot 6$ common leaves by Lemma~\ref{fibre}.
+Thus $s^5\ll(s^{1.1})^4$, a contradiction. After all edges with
+a discarded incidence are removed, greedy matching in each
+class gives the bound.
+\end{proof}
+
+\begin{lemma}\label{positive}
+For any sequence of eligible sets and subsets $S$ of size
+$s\asymp k$ in them, $I(S)=\Omega(k^2)$. In particular no
+such subsets can be recovered using $o(k)$ explicit labels and
+$O(k\log k)$ other bits under the above conventions.
+\end{lemma}
+\begin{proof}
+Suppose along a subsequence that $I=o(s^2)$. Write
+$R=I/s$ and $\eta=(R/s)^{1/1000}$. In particular
+$R\gg s^{.1}$. We first give a procedure keeping all but
+$O(\eta s)$ positions and describing the kept positions in
+$o(kR)$ bits. The estimates are uniform as $s\asymp k$ and
+$R/s\to0$.
+
+For each nonzero unsigned class take the endpoints of a
+maximal matching as a vertex cover. Assign each edge to one
+covering endpoint. Assign collinear edges arbitrarily to an
+endpoint for the moment. This gives a tournament of assignments.
+All but $2\eta s+1$ vertices have at least $\eta s$ edges
+assigned to them, by counting edges within the exceptional set.
+No direction has multiplicity more than $1+\sqrt{2I}=o(\eta s)$.
+Discard vertices of low assignment count, and also those in more
+than $2R/\eta$ covers. The second deletion costs at most $\eta s$
+vertices. Call the remaining set $X$.
+
+For $x\in X$, at least $\eta s/2$ of the original positions
+are assigned neighbours in at most $4R/\eta$ signed classes.
+One sample of
+\[
+              O(\eta^{-3}R^{3/4}\log s)=o(R)
+\]
+positions of $S$ suffices to hit four neighbours of the same
+signed class at each such centre. Here are details of the
+occupancy estimate. Draw a Poisson number of uniform positions
+with mean $L=C\eta^{-3}R^{3/4}$. The counts of distinct hits
+are needed, so first use counts with replacement. These are
+independent Poisson variables for the classes of a fixed centre.
+If any mean is at least one, there is a constant chance of four
+hits. Otherwise the sum of fourth powers of the means is
+at least $(L\eta/2)^4/(4R/\eta)^3$, bounded below by a
+positive constant. The same conclusion follows from independence
+and the probability of exactly four. To avoid a birthday loss
+when $L^2/s$ is large, ignore classes of size below eight first.
+They contain $O(R/\eta)=o(\eta s)$ positions, so one may replace
+$\eta/2$ by $\eta/3$. In each remaining class conditionally
+on its number of hits being at least four, its first four
+are distinct with probability bounded below. These tests are
+again independent for a fixed centre. Take $C'\log s$ independent
+trials and use a union bound and Markov's inequality for the
+total sample size. Four equal nonzero signed readings necessarily
+use four distinct directions. Thus the sample determines the
+directions in $X$ with the bounded choices of Lemma~\ref{fibre}.
+
+Join $y,z$ in $X$ if some $x\in X$ satisfies
+$P(x,y)=\pm P(x,z)\ne0$. All scales in each component are
+determined from one scale and a spanning tree with witnesses.
+Moreover matching lower bounds between distinct pairs of
+components can be added. If two comparisons shared a vertex in
+the same unsigned class, their opposite endpoints would be in
+the same component. Collinear edges are always counted directly.
+
+Put $B_*=(s/R)^{1.02}$. Consider components of sizes in $[t,2t)$
+for one dyadic $t\le B_*$. Split them according to whether the
+maximum directional multiplicity is at least $t^{.7}$. By
+Lemma~\ref{matching}, if their total size is $s_t$,
+\[
+                 s_t\ll \sqrt I\, t^{.45}+t.
+\]
+Indeed within either type with at least two components we get
+$\gg t^{1.1}$ per component pair. A singleton component type
+costs $O(t)$. The estimate also holds for bounded $t$, using one
+edge per pair. Summing the geometric bounds gives
+\[
+ \sum_{t\le B_*} s_t
+   \ll s(R/s)^{.041}+B_*=o(\eta s),
+\]
+since $B_*=O(s^{.918})$. The larger components require at most
+$s/B_*=o(R)$ scales. Send their labels using the sample,
+all directions of $X$ and the trees. A witness $x$ outside
+the retained components needs only its direction, since
+its scale cancels. The overhead $O(k\log k)$ is $o(kR)$.
+This gives the asserted procedure.
+
+If the kept subset has $I$ at least half the previous one, its
+description contradicts eligibility, since $k^{1.04}=o(kR)$.
+Otherwise repeat the procedure on it. As long as at least half
+of the starting vertices remain, $I$ has dropped by at least
+a factor of two at each step, so the sum of the relative
+deletions is $O(\eta_{\rm initial})$ by a geometric series.
+Thus at least half always remain for large $k$, and halving
+cannot continue indefinitely. This proves the lemma.
+\end{proof}
+
+\section{Separating the directions}\label{separate}
+
+We analyse any sequence of eligible $k$-sets, taking subsequences
+as necessary. Sort the directions in order of decreasing
+multiplicity and take limits of the multiplicities divided by
+$k$, denoted by $h_1,h_2,\ldots$. By slow diagonal truncation
+we can take a set $H$ consisting of $o(k)$ whole directions with
+\[
+  |H|/k\to h=\sum_i h_i,\qquad
+  |A|/k\to b=1-h,\qquad
+  \max_d |A\cap d|=o(k),
+\]
+where $A$ consists of the other rows. Indeed one can let the
+cutoff tend to infinity slowly enough for the accumulated error
+on that prefix to tend to zero. Include also in $H$ the
+direction with an antipodal pair if present. This changes the
+limit by zero if it was outside. Use $h_i$ also for the finite
+proportions in estimates before taking limits, distinguishing
+the two by context. We call $A$ the diffuse rows. All directions
+of $H$ can be sent in $o(k^2)$ bits.
+
+We collect four consequences of Lemma~\ref{positive}. In these
+arguments a useful observation is the following. For each of a
+positive fraction of rows suppose there are arbitrarily many
+disjoint tests involving boundedly many other positions, with
+any successful test determining the row up to bounded choices.
+Here arbitrarily many means a number tending to infinity
+uniformly on the indicated rows. A sample of $o(k)$ positions
+then permits recovery of a positive fraction of the rows.
+Indeed sample independently at a rate tending to zero slowly
+enough, so with probability tending to one some test for each
+given row is covered. Apply Markov's inequality to the sample
+size and the missed fraction and send the indices of witnesses.
+The same proof works when four successful tests are needed,
+provided we can use disjoint groups of four. This contradicts
+Lemma~\ref{positive}.
+
+\begin{enumerate}
+\item\label{many}
+Apart from $o(k^2)$ incidences at centres $x\in A$ with leaves
+$y\in A$, no nonzero unsigned class at the centre has more
+than three leaves in $A$. To see this, if there were many such
+incidences, a positive fraction of $y$ would each see a positive
+fraction of centres with this property. Use tests $(x,z)$
+where $z$ is another leaf in the same class. We can choose
+arbitrarily many tests with disjoint positions and centres in
+different directions. Otherwise a bounded maximal selection
+would force, outside $o(k)$ centres, all possible partners $z$
+to be among boundedly many selected positions. But $y$ together
+with three of those partners fixes the centre direction up to
+bounded choices by Lemma~\ref{fibre}. In $A$ there are no
+antipodal pairs, so four leaves give four distinct directions.
+This would leave only $o(k)$ centres. Four disjoint tests with
+distinct centre directions determine $y$ by the absolute
+fibre bound. This proves the assertion. The divergence of the
+selection sizes here is uniform, since any fixed bound fails
+for all large $k$.
+
+\item\label{mixed}
+Only $o(k^2)$ pairs $x\in H,y\in A$ have a partner $z\in A$
+such that $P(y,x)=\pm P(y,z)\ne0$. Suppose otherwise.
+We can restrict $x$ to a single direction $d$ supporting
+$\Omega(k^2)$ such pairs, by the summable limiting proportions.
+Since $x$ is determined up to sign by $d,y,z$, for a positive
+fraction of the $x$ with $\Omega(k)$ partners $y$, a maximal
+disjoint family of tests $(y,z)$ must have bounded size,
+by the sampling observation. Here and below, if no fixed
+bound works on a positive fraction one can pass to slowly
+diverging sizes on a positive fraction. Thus for each such $x$
+one $z=z_x$ works with $\Omega(k)$ different $y$.
+A fixed $z$ can serve only boundedly many $x$, since for a
+fixed $y,z$ at most two labels $x$ in $d$ work.
+Consequently these $z$ have maximum directional multiplicity
+$o(k)$ even counted with their choices of $x$.
+There are $\Omega(k^4)$ incidences consisting of a common
+$y$ and a triple of choices of $x$ with $z_x$ in distinct
+directions. This follows by counting triples at the
+$\Omega(k)$ rows $y$ with $\Omega(k)$ incidences.
+But such a triple fixes the direction of $y$ up to bounded
+choices by the ratio test at $d$ and the three other directions.
+Each triple therefore has only $o(k)$ common $y$, a contradiction.
+
+\item\label{packets}
+Partition $H$ into groups by the following rule. Join $x,z$
+if $P(y,x)=\pm P(y,z)\ne0$ for some centre $y$ in $H$ or in
+a specified sample of $o(k)$ diffuse rows. Take connected
+components, called packets. We can choose the sample so that
+only $o(k^2)$ incidences $(x,y)\in H\times A$ have a partner
+$z\in H$ in a different packet with that equality.
+Here are details. For each $x$ use the bipartite graph on
+centres $y\in A$ and partners $z\in H$. Any such pair
+determines $x$ up to sign given its direction. Thus, for each
+$\epsilon>0$, all but $\epsilon k$ of the $x$ have a matching
+number bounded by a constant depending on $\epsilon$, by the
+sampling observation with the directions of $H$ given.
+For these $x$, take the endpoints of maximal matchings.
+Apart from a bounded number of centres per $x$, all edges
+go to a bounded list of partners. A sample of $\lceil\sqrt k\rceil$
+centres made independently of these lists, or all centres if
+fewer, meets the neighbours of every listed partner with
+at least $k^{3/4}$ neighbours with probability $1-o(1)$,
+by the union bound. Partners of smaller degree account for
+$o(k^2)$ incidences for fixed $\epsilon$. Choose a sample
+minimising the number of uncovered incidences and let
+$\epsilon$ decrease to zero.
+
+After taking a subsequence the mass of these packet sizes
+is tight. In detail let $n_s$ be the limiting number of
+packets of size $s$ divided by $k$. Then
+\[
+                       \sum_{s\ge1}s n_s=h.
+\]
+If there were missing mass, a union of $o(k)$ packets would
+have size $\Omega(k)$, by taking a slowly growing lower
+cutoff on packet sizes. Its labels can be sent with all
+directions of $H$, the sample and one scale per packet
+using the witnessing trees. Again witnesses in other packets
+need only their direction. This contradicts
+Lemma~\ref{positive}. Write $q=\sum_s n_s$.
+
+\item\label{aterm}
+At centres $y\in A$, only $o(k^2)$ incidences with $H$ belong
+to nonzero \emph{signed} classes of size at least four in $H$.
+Indeed ignore incidences having a partner in a different
+packet as just bounded. Discarding packets of size greater
+than a fixed large cutoff costs an arbitrarily small
+proportion. Each remaining quadruple fixes the direction
+of $y$ up to bounded choices, using distinct directions
+because the class is signed. There are $O(k)$ quadruples
+within the bounded packets and each works for $o(k)$ diffuse
+centres. Let the cutoff grow. This proves the assertion.
+\end{enumerate}
+
+Throughout, contributions can be omitted one edge at a time
+when making a lower bound on cost, by relaxing the event.
+A statement discarding $o(k^2)$ edges in a degree bound
+will always count the affected incidences, not just the
+number of classes.
+
+\section{Bounding the mass in the selected directions}\label{atomic}
+
+We prove the bounds
+\begin{equation}\label{Hbound}
+  h\le .81,\qquad
+  q^2\le q/4,\qquad
+  \sum_i h_i^2\le q/4,\qquad
+  h_i\le1/4,\qquad
+  \sum_{i=1}^3 h_i \le 1/3 .
+\end{equation}
+In the last bound take the three largest directions.
+We give details of the first estimate, which is the only one
+requiring a numerical inequality.
+
+For any union of packets a description uses one scale per
+packet and $o(k^2)$ further bits, by the construction above.
+Its cost divided by $k^2/2$ is thus at most the packet count
+divided by $4k$, up to $o(1)$. In lower bounds for this cost,
+nonzero comparisons between different unordered pairs of packets
+can be counted separately, since sharing a key would join the two
+other endpoints. In particular one representative per packet
+gives independent nonzero comparisons. For collinear pairs the
+ratio orders can share keys across packet pairs. Count all such
+comparisons together by the path argument of Section~\ref{order},
+assigning one unit per edge. This proves the bounds involving $q$ by
+using these two estimates separately. Applying the same
+description argument with one scale per vertex on one
+direction gives $h_i\le1/4$. On three directions, with total
+mass $h'$, each nonzero signed degree is at most two, and
+collinear pairs give a full unit. Lemma~\ref{entropy} gives
+\[
+           .64 (h')^2+.36 (h')^2/3 \le h'/4.
+\]
+Thus $h'\le 1/(4\cdot .76)<1/3$. These computations, and
+all uses of limiting costs below, can be obtained by passing
+to a further subsequence or taking the indicated one-sided
+limits.
+
+\subsection{Two packets}
+
+Let two distinct packets have sizes $u,v$ and set $s=\min(u,v)$.
+By Lemma~\ref{entropy} their comparison cost, including
+collinear pairs, is at least $uv f(u,v)$. We claim that
+there is a division into two types such that for packets of
+the same type we have the stronger lower bound
+\begin{equation}\label{two}
+ uv f(u,v)\left(1+\tfrac14 (s^{1/4}/3-1)_+\right).
+\end{equation}
+In a packet of size $u$ call a row light if the number of
+rows of its direction in the packet is at most
+$(3/4)u^{1/4}$. Use type one if at least half the rows are
+light, and type two otherwise.
+
+Suppose $s\ge81$. In each packet keep for the estimate the
+specified half or more of its rows, light for type one and
+not light for type two. For a uniform pair $x,y$ of these
+selected rows in the first and second packets, let $d_x$ be
+the signed degree at $x$ for $y$ in the \emph{full} comparison
+between packets. Use $d_x=d_y=1$ on a collinear pair.
+With $c=(11/4)s^{-1/4}$, we show
+\begin{equation}\label{degrees}
+                     \EE d_x\le c v,\qquad \EE d_y\le c u.
+\end{equation}
+In type one, for each fixed $y$,
+$\sum_x(d_x-3)_+^3$ over selected $x$ is at most
+$6(3/4)u^{1/4}v^3$. Indeed count ordered triples of
+additional neighbours in the signed class of $y$.
+The four directions are distinct, and the centre has
+at most six possible directions by Lemma~\ref{fibre}.
+Consequently
+\[
+  \EE d_x\le 3+ 9^{1/3}v/u^{1/4}\le c v.
+\]
+In type two, for every fixed $x$, a class has at most one
+neighbour per direction. If $m_y$ denotes the multiplicity
+in the second packet then
+$\sum_{y\ {\rm selected}} d_x m_y\le v^2$, since each class
+contributes at most $v$ times its size, including collinear
+edges counted individually. Hence
+\[
+            \EE d_x\le (8/3)v^{3/4}\le c v.
+\]
+The bounds at $y$ follow in the same way.
+
+By joint convexity and monotonicity of $f$, the mean cost
+per selected pair in the bound of Lemma~\ref{entropy}
+is at least $f(cu,cv)$. Write
+\[
+ J(x,y)=(x+y)\lgx(x+y)-x\lgx x-y\lgx y.
+\]
+For $a=\min(x,y)$ we have
+\begin{equation}\label{sandwich}
+       J(x,y)-(1+\log(1+a))/\log 2\ \le B(x,y)\le J(x,y).
+\end{equation}
+Indeed in \eqref{gamma} the series is between
+$1/(1+u+v)$ and $1/(u+v)$ by integral comparison.
+The upper integral gives $J\log 2$. For the difference
+extend the longer side to infinity and integrate
+$\log(1+1/u)$ on $[0,a]$, obtaining at most $1+\log(1+a)$.
+For $a\ge74$, this yields $B\ge(11/12)J$ since $J\ge 2a$.
+Now $cs\ge74$, so by homogeneity of $J$,
+\[
+               f(cu,cv)\ge \frac{11}{12c} f(u,v)
+                    =\frac{s^{1/4}}{3}f(u,v).
+\]
+At least a quarter of the edges are selected. All the
+others retain the basic bound, giving \eqref{two}.
+
+\subsection{A positive semidefinite kernel}
+
+For any finite collection of sizes take the packets of those
+sizes and apply the upper cost bound to each subcollection
+of packets of size at least $j$, $j=1,2,\ldots$, within it.
+Sum the resulting inequalities. A pair of packets is counted
+$\min(u,v)$ times. Put $p_s=s n_s$ on the chosen sizes and
+zero elsewhere. Then
+\begin{equation}\label{kernel}
+ \sum_{u,v}p_u p_v\,\mathcal K(u,v)\ \le\ \tfrac14\sum_s p_s,
+ \qquad
+ \mathcal K(u,v)=
+ \frac{B(u,v)}{\max(u,v)}
+ \left(1+\tfrac18(\min(u,v)^{1/4}/3-1)_+\right).
+\end{equation}
+To verify the factor $1/8$, first keep the two types separately
+in the excess term of \eqref{two}. The kernel $f$ is positive
+semidefinite by \eqref{gamma}, as is its product with any
+nonnegative nondecreasing function of $\min(u,v)$. Such a
+function is a sum of nonnegative multiples of products of
+upper interval indicators. Thus the sum of the two quadratic
+forms in the excess, one for each type, is at least half
+the quadratic form on their sum. The cost normalisation
+$k^2/2$ gives the ordered double sum, since the finite sizes
+in this argument allow the diagonal error from identical
+packets to be dropped. This proves \eqref{kernel}, and also
+shows $\mathcal K$ is positive semidefinite.
+
+\begin{lemma}\label{integer}
+There is a positive vector $z$ supported on
+$1,2,\ldots,2^{100}$ at the powers of two such that
+\[
+   z^{\mathsf T}\mathcal K z\le2.95,\qquad
+   (\mathcal K z)_s\ge .96\quad (1\le s\le 2^{100}).
+\]
+\end{lemma}
+The finite verification and the bounds on integer rounding
+are given in Section~\ref{cert}. Apply Cauchy--Schwarz to
+the kernel with $p$ restricted to sizes at most $2^{100}$.
+Their mass is at most $2.95/(4\cdot .96^2)<.801$ by
+\eqref{kernel}. On an interval $[2^j,2^{j+1})$, $j\ge100$,
+$\mathcal K(u,v)\ge 2^{j/4}/48$ since
+$B(u,v)\ge\min(u,v)$ for integer arguments.
+The mass there is at most $12\cdot 2^{-j/4}$ by a separate
+application of \eqref{kernel}. The tail is below $10^{-5}$.
+By tightness this proves \eqref{Hbound}.
+
+\section{Coding the diffuse rows}\label{diffuse}
+
+Here are the quantities measuring how often the diffuse
+rows use new comparisons with $H$. For a direction $i$ of
+$H$, fix its representative $v_i$. Write $R_i k$ for the
+number of distinct unsigned nonzero values $[P(v_i,x)]$,
+$x\in A$, that do not occur at any position in $H$. Put
+$R_i=0$ at any finite stage where the direction is absent.
+We always use the growing prefix of Section~\ref{separate}.
+In particular each fixed index is eventually present since
+$b\ge.19$ and the diffuse multiplicities are $o(k)$.
+Use limits of the $R_i$ by subsequence extraction. Let $u_i k$
+count the positions
+in direction $i$ in singleton packets, and use the same
+convention about limits. Thus $u_i\le h_i$, and
+\begin{equation}\label{singleton}
+                   \sum_i u_i\ge 2q-h .
+\end{equation}
+All sums weighted by the direction proportions can be passed
+to the limit by the summable tail property of $H$.
+
+\subsection{The order and its dimensions}
+
+Choose a uniform random ordering of $A$ for purposes of
+description, independently of everything else. Transmit $H$
+first as in Section~\ref{atomic}. For $x\in A$, with earlier
+diffuse positions $B_x$, impose the following true equations
+on a variable $X$ in place of $x$.
+\begin{enumerate}
+\item For $y,z\in B_x$ use all signed or opposite equalities
+\[
+ P(X,y)=\pm P(z,y),\qquad P(X,y)=\pm P(X,z)
+\]
+of nonzero readings, with $y\ne z$.
+\item Use $P(v_i,X)=\pm P(v_i,z)$ for every such equality
+with $z\in B_x\cup H$ and $i$ a direction of $H$, again
+for nonzero readings.
+\end{enumerate}
+Let $a_x$ be the dimension at the end of the local cuts of
+Section 2, using any deterministic choice of a valid path.
+Call $x$ active if $a_x>0$. Let $T_x$ consist of the directions
+of $H$ with an equation of the second kind (item 2). Then
+for active rows
+\[
+             |T_x|\le3,\qquad a_x\le4-|T_x|
+\]
+by Lemma~\ref{fibre}. In every ordering, for each direction
+$i$ present in $H$, at most $R_i k$ rows omit $i$ from $T_x$,
+since these rows must be the first occurrences of new classes there.
+
+Give an active row weight
+\[
+ e_x=\frac{a_x}{4-\min(2,|T_x|)}
+\]
+and give other rows weight zero. These weights are at most
+one. We claim an ordering can be taken so that, writing
+$E$ for a subsequential limit of $\sum e_x/k$,
+\begin{equation}\label{diffbudget}
+       \frac{2\cost(A)}{k^2}\ge b E-o(1),\qquad
+       \frac{2\cost(A)}{k^2}\ge .48 b^2-o(1).
+\end{equation}
+We will use the estimates also on omitting $o(k^2)$
+arbitrary comparisons from $A$. The second is immediate
+from Lemma~\ref{entropy} and item~\ref{many} of
+Section~\ref{separate}, deleting every edge at a class
+of degree greater than three. Collinear incidences within
+$A$ total $o(k^2)$ and can be dropped.
+
+For the first, at each unsigned class mark an incidence
+from active $x$ to $y\in A$ if $x$ is the earliest neighbour
+of $y$ in that class. We verify the following assertions for
+some choice of ordering.
+\begin{enumerate}
+\item All but $o(k^2)$ ordered pairs from active rows to $A$
+are marked.
+\item All but $o(k^2)$ incidences at rows with $a_x\ge3$,
+or with $a_x=2$ and $T_x\ne\varnothing$, are in classes
+of degree one at the row, considering only $A$.
+\end{enumerate}
+
+For details, generate the ordering by independent uniform
+priorities. For each fixed row, consider every possible
+final component from the local cuts. There are $k^{O(1)}$
+possibilities, since the actual labels are fixed, including
+the coefficients on all candidate equations. Conditional
+on the row's exact priority $t\ge k^{-1/10}$, the other
+rows are sampled independently as predecessors with
+probability $t$. All bounds below are uniform in this range
+and can be integrated over $t$.
+
+For the first assertion, for a given positive-dimensional
+component consider the graph of tests on pairs $y,z$ in
+$A\setminus\{x\}$. Draw a directed edge from $y$ to $z$
+if $P(x,y)=\pm P(z,y)\ne0$ but the corresponding equation
+does not hold identically on the component.
+If there is a matching of size $\lceil k^{.3}\rceil$,
+some edge has both ends sampled except with probability
+at most $\exp(-k^{.1})$. Such an edge rules out the
+component. Otherwise fix a vertex cover of size at most
+$2\lceil k^{.3}\rceil$ from a maximal matching.
+Any $z$ with at least $\lceil k^{.3}\rceil$ incoming
+neighbours has a sampled one except with probability
+at most $\exp(-k^{.2})$. Hence if the component is used,
+the number of $y$ pointing to any sampled $z$ is
+$O(k^{.6})$, by counting $y$ in the cover or pointing
+to a sampled cover vertex of small incoming degree.
+For equations holding identically, the directions of $y$
+number at most three in total by Lemma~\ref{fibre}, hence
+there are $o(k)$ such $y$ uniformly. This gives the first
+assertion by the union bound. There are $o(k)$ rows of
+priority below the cutoff with probability tending to one.
+The argument also allows the initial omission of the
+$o(k^2)$ collinear incidences.
+
+For the second assertion the projective image has dimension
+at least two. For $a_x\ge3$ this follows by dropping the
+scale, and if $T_x$ is nonempty the scale is determined
+by one nonzero prescribed reading. A repeat at two
+predecessors in different directions confines this image
+to a single surface. Indeed, after sending the anchors to
+zero and infinity in the three columns, the equation is
+$\prod_{i=1}^3 z_i=c\ne0$. Its multihomogeneous closure
+is irreducible, with no additional component on the boundary.
+All such equations holding identically must therefore be
+proportional, since they have multidegree $(1,1,1)$.
+A difference or sum of two nonzero pure tensors differing
+in every column determines their two projective triples.
+To see this, contract in the first factor. In bases given by
+the summands the resulting two-dimensional matrix space has
+just two rank-one lines, identifying the remaining factors.
+The original tensor then determines the first factors as well.
+Apply this to the coefficient tensors of the equations.
+Consequently any repeats holding identically involve the
+same two directions and cost $o(k)$ positions per row.
+In $A$ a repeat at a single direction would need an antipodal
+pair, already removed. For actual repeats failing as identities
+use the same matching argument on the pairs of anchors.
+Except with negligible probability there is a cover of size
+$O(k^{.3})$ for each component used. Work after ignoring
+the $o(k^2)$ incidences in classes of size greater than three
+at the centre under consideration. The remaining graph
+of repeats has maximum degree two, so such a cover costs
+only $O(k^{.3})$ further positions per row. This proves
+both assertions simultaneously.
+
+Discard the exceptional incidences and any others needed to
+have degree at most three, without adding any marks.
+Each vertex is a leaf of at most one marked star per class.
+When $d$ leaves are charged at row $x$, we have
+$\lgx(1+d)\ge e_x d$. Indeed for the rows in the second
+assertion $d\le1$, and otherwise $e_x\le1/2$ for active
+rows. Summing the star bounds from Lemma~\ref{entropy}
+gives the first part of \eqref{diffbudget}.
+
+There is useful strictness in this proof. If a positive
+fraction of rows have $a_x>0$ and $e_x<1$, their incidences
+give a fixed positive surplus on the $k^2$ scale. The
+weights belong to a finite set and the inequalities are
+strict for these rows at every positive $d$ allowed above.
+
+\subsection{Costs in the selected directions and at the boundary}
+
+Let $W$ denote the limiting value of $\sum_{x\in A}a_x/(4k)$.
+If $0\le c_i\le1/4$, with $c_i=0$ when $h_i=0$, and the
+sum of any three $c_i$ is at most $1/2$, we have
+\begin{equation}\label{lossdir}
+                  W\le E-\sum_i c_i(E-R_i)_+ .
+\end{equation}
+Indeed, for each active $x$,
+$a_x/4\le e_x(1-\sum_{i\in T_x} c_i)$, and
+$\sum_{x:i\in T_x}e_x/k\ge \sum_x e_x/k-R_i$ before
+taking limits. It suffices to do this for finite lists
+of $i$ and then pass to the supremum of the partial sums.
+
+We next show
+\begin{equation}\label{budgetmain}
+ \max\{bE,.48b^2\}+
+ \max\{q^2,\sum_i h_i^2\}
+       +\sum_i \left(\tfrac43 h_i+\tfrac23 u_i\right) R_i
+                    \le W+q/4.
+\end{equation}
+The right side comes from the description of $H$ and the
+diffuse rows and the eligibility assumption, again normalising
+the cost by $k^2/2$. For the lower bound on cost, retain
+all comparisons within $H$. At each $z$ of direction $i$
+there, select one $y\in A$ for each of the $R_i k$ new
+classes, so these comparisons use distinct keys at $z$,
+disjoint from the internal comparisons of $H$. Discard
+those with a key at $y$ also used within $A$, losing
+$o(k^2)$ by item~\ref{mixed} of Section~\ref{separate}.
+At the diffuse ends group the remaining comparisons into
+stars according to centre and unsigned class. They are
+independent since each key on the $H$ side is used only
+once. Drop the $o(k^2)$ incidences involving partners
+in distinct packets at the diffuse centre. In particular
+singleton packets then have cost one per selected edge.
+By item~\ref{aterm}, with $o(k^2)$ more deletions
+each signed degree at the diffuse centre is at most three.
+Splitting incoming and outgoing keys as in Lemma~\ref{entropy},
+each star of one sign costs $\lgx(1+d)\ge 2d/3$.
+This proves the last term on the left. The two other
+terms follow from \eqref{diffbudget} and the representative
+and collinear counts of Section~\ref{atomic}. The three
+groups of comparisons (internal to $A$, internal to $H$,
+and across the boundary) use disjoint keys. Within $H$
+we count the collinear comparisons together as above.
+
+\section{Stability}\label{stabsec}
+
+We first restrict the possible values of $h$. Suppose $h>0$. Choose $c_i$ as in
+\eqref{lossdir}, with $h_i\le c_i\le \frac43 h_i+\frac23 u_i$.
+Put $\delta=\sum_i(c_i-h_i)$. Using
+$c_i (E-R_i)_++(\tfrac43 h_i+\tfrac23 u_i)R_i\ge c_i E$
+in \eqref{budgetmain} gives
+\[
+  q/4-\max\{q^2,\sum_i h_i^2\}
+       \ge \max\{0,.48 b^2-bE\}+\delta E
+       \ge .48 b\min(b,\delta).
+\]
+The last bound follows by minimising over $E\ge0$. Since
+$b\ge.19$, the alternative $.48 b^2$ exceeds $1/64$,
+an upper bound for the left side.
+
+If $0<h\le1/8$ take $c_i=\tfrac43 h_i+\tfrac23 u_i$.
+Their sum is at most $1/4$. By \eqref{singleton},
+$\delta\ge2q/3$, using $\sum u_i\ge\max(0,2q-h)$.
+This contradicts the preceding inequality since
+$.48(7/8)(2/3)>1/4$ and $q>0$.
+
+For $1/8\le h\le .81$ take $c_i=\min(1/4,4h_i/3)$.
+By \eqref{Hbound} the sum of any three is less than $1/2$.
+If all $h_i\le3/16$, we have $\delta=h/3$ and
+$.48(1-h)h/3>1/64$ by checking the endpoints. Otherwise
+write $a=\max_i h_i>3/16$. There is only one such term
+since $\sum_i h_i^2\le1/16$, and
+$\delta=1/4-a+(h-a)/3$. The left side above is at most
+$a(1/4-a)$ by maximising over $q$, splitting at $q=a$.
+For $a\le h\le.81$ the function
+\[
+             .48(1-h)(1/4-a+(h-a)/3)
+\]
+is concave in $h$. At $h=.81$ it is at least
+$.48\cdot .19\cdot .56/3> (3/16)(1/16)$.
+At $h=a$ it exceeds $a(1/4-a)$ if $a<1/4$.
+This leaves just $a=h=1/4$, $q=1/4$, in which the
+calculation can give equality. We examine this endpoint
+separately below.
+
+\subsection{The two extremal cases}
+
+We have either $h=0$ or $h=h_1=q=1/4$. In the second
+case $R_1=0$, since the coefficient of $R_1$ on the left
+of \eqref{budgetmain} is strictly greater than $c_1=1/4$
+and equality is necessary throughout. In both cases the
+bound $bE$ for the diffuse cost must be attained up to $o(1)$
+in \eqref{budgetmain}. In particular $E\ge .48 b>0$.
+There are only $o(k)$ active rows with $e_x<1$ by strictness
+in the star calculation. The active rows with $e_x=1$
+have degree one on all but $o(k^2)$ incidences in $A$ by
+the second assertion of Section~\ref{diffuse}.
+If a positive fraction of $A$ were inactive, there would
+be $\Omega(k^2)$ marked edges from these active rows of
+degree one to inactive rows. Each is isolated in the graph
+of marked comparisons of its unsigned class. Indeed its
+head has no assigned star and is a leaf only once, and
+its tail has just the one edge in the class. We may
+therefore charge one unit instead of one half to it.
+This contradicts equality. Thus $E=b$, and all but $o(k^2)$
+ordered pairs in $A$ are nonzero and of degree one at the
+first endpoint within $A$.
+
+Use $D$ for a set of positions as follows.
+\begin{itemize}
+\item In the case $h=0$, let $D$ be the entire set of $k$ rows.
+\item In the case $h=1/4$, let $J$ be the positions of the
+largest direction, $j=|J|$, and put $D$ equal to its complement,
+$s=k-j$. In the chart with $J$ at infinity, the number $l$
+of unsigned scales of $D$ is $o(k)$ by $R_1=0$ and $|H\setminus
+J|=o(k)$. An overall factor in the readings does not change
+this count.
+\end{itemize}
+In both cases
+\begin{equation}\label{almost}
+        \cost(D)\ge \binom{|D|}{2}-o(k^2).
+\end{equation}
+Indeed use just the degree-one comparisons at both ends within
+$A$, which form matchings in their classes. Adding the few
+remaining labels to $A$ only increases cost.
+
+Call a test in $D$ either a collinear pair or a wedge of
+two different edges at a common centre with the same nonzero
+unsigned reading. In both cases a maximum position-disjoint
+family of tests has size $o(k)$. For $h=0$ a positive fraction
+of disjoint tests would save $\Omega(k^2)$ bits from the
+$4k\lgp+O(k\log k)$ description, contradicting \eqref{almost}
+and eligibility. Each test on unrestricted independent labels
+has probability $O(1/p)$, by the distribution of readings at
+one centre, or by the nonzero polynomial bound in a finite
+chart. Send the test indices and use a rank among choices
+satisfying them. For $h=1/4$ first send $J$ at cost
+$j\lgp+O(k)$, then the $l$ scales with signs and assignments
+at cost $o(k^2)$, then the finite coordinates of $D$ at cost
+$3s\lgp$. The sum equals
+\[
+           \binom j2+\binom s2+o(k^2).
+\]
+The cost of the whole set is at least this sum up to $o(k^2)$
+by \eqref{almost} and the collinear cost within $J$, which
+is independent of the comparisons within $D$. A test with
+prescribed nonzero scales still costs
+a factor $O(1/p)$ on the independent finite coordinates, by
+the norm distribution. Thus the same saving is impossible.
+
+In the second case we will also use this fact. At each
+$y\in D$, all but $o(k)$ of its comparisons with $J$
+have a key at $y$ unused within $D$, uniformly in $y$.
+Otherwise $\Omega(k)$ distinct rows $z\in D\setminus\{y\}$
+satisfy $P(y,z)=\pm P(y,x)$ for some $x\in J$, since each
+$z$ serves at most two such $x$. Given $J$, the scales and
+$y$, each such test costs a factor $O(1/p)$, independently
+on the remaining coordinates, giving the same contradiction.
+Select one $y$ per unsigned scale. At each $x\in J$ the selected
+comparisons use different orders. At a selected $y$ a repeated
+comparison to $J$ can only come from an antipodal pair and then
+has opposite orientations, costing $\lgx 6$ for the two edges
+together. Thus, retaining only comparisons with unused keys
+at $y$ as above,
+\begin{equation}\label{layers}
+          \cost(J\cup D)\ge \binom j2+\cost(D)+(j-o(k))l .
+\end{equation}
+
+All conclusions from subsequence arguments in this section
+apply in the following sense. For any fixed positive tolerances
+on the stated $o(k)$ and $o(k^2)$ errors, every eligible $k$-set
+for all sufficiently large $p$ satisfies one of the two sets of
+conclusions with those tolerances. Otherwise extract a sequence
+violating both and then the subsequences used above.
+
+\section{An estimate near the ordinary cost}\label{near}
+
+We give a uniform estimate for the small test families, including
+the case of prescribed scales. Sample $s\le k$ independent labels,
+either uniformly in $\mathcal X$, or with arbitrary prescribed
+nonzero scales in the finite chart and uniform independent
+coordinates there. Impose by an indicator that the labels are
+distinct. Write $\nu$ for the maximum number of position-disjoint
+tests, and $m_s=\binom s2$.
+\begin{lemma}\label{nearlemma}
+With $\tau=10^{-6}$ we have
+\[
+ \EE\left[\ind_{\{\text{distinct},\ 1\le\nu\le \tau k\}}\,
+                2^{m_s-\cost(D)}\right]=o(1).
+\]
+In fact the bound is exponentially small in $k$. With $\nu=0$
+the expectation is at most one.
+\end{lemma}
+\begin{proof}
+Fix a maximum family of $f\ge1$ tests and let $S_0$ be its
+positions. Adjoin to $S_0$ all opposite labels present, obtaining
+$S$ of size $z\le6f$. Specify these positions. No labels across
+the boundary are antipodal, and the outside has no tests.
+The probability of the indicated disjoint tests on $S_0$
+is at most $(C/p)^f$. We work conditionally on the labels
+of $S$, applying unrestricted independent sampling outside
+and retaining all needed indicators.
+
+Ignore all edges internal to $S$ at a loss at most $\binom z2$.
+Keep all outside edges. From the boundary delete noncollinear
+edges affected by any of these conflicts.
+\begin{enumerate}
+\item The endpoint in $S$ has another boundary edge in
+the same unsigned class.
+\item The outside endpoint has two boundary edges in the
+class to non-antipodal labels of $S$, one being the given
+edge.
+\item At the outside endpoint a wholly outside edge is in
+the same class.
+\end{enumerate}
+Write $L$ for the number of deleted edges. Of the retained
+nonzero comparisons, only a pair from one outside vertex
+to two antipodes in $S$ can now share a key. Such a path
+has cost at least two as above. Collinear edges have their
+full cost, so $m_s-\cost(D)\le \binom z2+L$ on the required
+event.
+
+For any positive integer $l$ the conditional probability of
+the required indicators and $L\ge l$ is bounded by
+\begin{equation}\label{tests}
+            3(k^{O(1)}/p)^{\lceil l/(40z)\rceil}.
+\end{equation}
+We justify the selection of witnesses. Some type affects at
+least $l/3$ edges. In type 1, pair edges within each class
+at each centre of $S$, getting at least $l/9$ tests with
+outside endpoints each occurring at most $z$ times. Greedy
+selection gives at least $l/(18z)$ disjoint outside pairs.
+In type 2 take one witness at each affected outside endpoint,
+giving at least $l/(3z)$ different endpoints. In type 3
+choose one witness per affected boundary edge and split the
+outside positions into two classes so at least a quarter of
+the witnesses have the outside centre in the first class
+and the other outside position in the second. Take one per
+remaining centre and expose the specified other positions
+first. This gives at least $l/(12z)$ distinct centres.
+Only witness indices need be specified.
+
+Each selected test costs $O(1/p)$ conditionally. For type 1
+this follows by the nonzero reading distribution at an anchor.
+For a fixed anchor at infinity in the prescribed-scale model
+this distribution would be constant, but all labels of $D$,
+including $S$, are finite in that model. For types 2 and 3
+the two fixed anchors are distinct and not antipodal by the
+indicators. Equality up to sign on a random centre is a
+nontrivial polynomial condition of bounded degree. In a finite
+chart the factors of the two split products determine the
+directions, and for coinciding directions the coefficients
+differ up to sign. An anchor at infinity gives a constant
+after removal of the variable scale. In the unrestricted
+model the centre at infinity itself costs $O(p^{-3})$.
+The conditional tests use independent positions. This proves
+\eqref{tests} by specifying a subfamily of the indicated size.
+
+Since $z\le6\tau k$ and $\lgp\sim k/8$, summing \eqref{tests}
+in blocks of length $40z$ against $2^l$ bounds the conditional
+expectation of $2^L$ with the indicators by $1+o(1)$.
+There are $k^{O(f)}$ choices of the original tests and
+positions of $S$. The remaining sum is bounded by
+\[
+          (1+o(1))\sum_{1\le f\le\tau k}
+                 (k^{O(1)}/p)^f 2^{18 f^2},
+\]
+as required. With no tests all comparisons use distinct keys
+at every vertex.
+\end{proof}
+
+\subsection{Ruling out the saturated case}
+
+We can exclude, with probability $1-o(1)$, a red clique
+of size $\lceil2\lgp\rceil$ in any one direction in any
+copy, by the full collinear cost and the factorial in
+$\binom{p-1}{\lceil2\lgp\rceil}$. The factor for choices
+of copies and directions is $p^{O(1)}$. Thus for the
+second case in Section~\ref{stabsec} it suffices to take
+$j\le 2\lgp+1$. Work with $j/k$ close enough to $1/4$
+and the estimate in \eqref{layers} with $j-o(k)$ replaced
+by $.20 k$. We can impose $\nu\le\tau k$ in $D$.
+
+Set $L=\lgp$. For given $j,l$ a union bound, using
+Lemma~\ref{nearlemma} at each assignment of scales, is
+\begin{equation}\label{saturbound}
+ p^{O(1)} \frac{p^j}{j!}\frac{p^{3s}}{s!}\,
+          p^l (2l)^s\, 2^{-\binom j2-\binom s2-.20kl}.
+\end{equation}
+Ordered labels divided by $s!$ are valid since all orderings
+of each set are included. Bounded $\mu$ implies
+$k\ge 8L-2\lgx k-O(1)$ by Stirling's formula. For fixed $k$
+the function
+\[
+       jL-j^2/2+3(k-j)L-(k-j)^2/2
+\]
+is increasing on the relevant range up to $2L+1$, since
+its derivative is $k-2j-2L$. At that endpoint it is at
+most $6L\lgx k+O(k)$. Also
+$\lgx(j!s!)\ge k\lgx k-O(k)$, and
+$lL+s\lgx(2l)-.20kl\le O(k)$ uniformly since $L\sim k/8$.
+Thus \eqref{saturbound} is at most $2^{-(1/4-o(1))k\lgx k}$.
+Summing gives $o(1)$. This excludes the second case.
+
+\section{Ordinary tuples and the probability law}
+
+Call a $k$-set good if all its unsigned readings are nonzero and
+pairwise distinct. An independent uniform tuple of labels fails
+this test or has a repeated label with probability $O(k^4/p)$
+by the individual tests used earlier and independence for
+disjoint edges. For bounded $\mu$ the preceding sections rule
+out a red $k$-set that is not good with probability $1-o(1)$.
+Indeed in the case $h=0$ we can impose $\nu\le\tau k$ on all
+of $D$. With $\nu>0$ the expectation restricted to these sets
+is $o(1)$ by Lemma~\ref{nearlemma}, multiplying by
+$M V^k 2^{-m}/k!=(1+o(1))\mu/2$. With $\nu=0$ the comparisons
+are independent, so the exceptional fraction contributes
+$O(\mu k^4/p)$. The other cases were covered by the short
+descriptions and the saturated-direction estimate.
+
+For good sets take the indicators of monochromaticity, with
+mean $2^{1-m}$ each. Their sum has mean
+$\mu'=(1+o(1))\mu$. Use adjacency for intersection in vertices
+in a common copy. This is a dependency graph since orders
+are realised by independent keys at the labels.
+For two distinct sets meeting in $j\ge1$ labels the joint
+probability divided by the product of the probabilities is
+at most
+\begin{equation}\label{overlap}
+                 2^{\binom j2}(4/3)^{j(k-j)}.
+\end{equation}
+In an order there is at most one comparison in each set.
+A shared comparison costs a factor of at most two, and
+different comparisons with a common endpoint have joint
+probability at most $1/3$ for prescribed colours.
+There are at most $j(k-j)$ of the latter matches, since
+comparisons within the intersection are already matched.
+Disjoint comparisons are independent. This proves \eqref{overlap}
+by summing over colour choices and works also for one colour.
+
+For completeness let $\rho=\lgx(4/3)<1/2$. The sum of joint
+probabilities over ordered adjacent distinct pairs, divided
+by $(\mu')^2$, is bounded up to $1+o(1)$ by
+\[
+ \frac1M\sum_{j=1}^{k-1}
+ \frac{\binom kj\binom{V-k}{k-j}}{\binom Vk}
+      2^{\binom j2+\rho j(k-j)} .
+\]
+For $j\le .99 k$ each summand is at most
+$2^{-(1/2-\rho)j(k-j)+o(kj)}$ using
+$(k^2/(V-k))^j$ for the hypergeometric probability and
+$\lgx V\sim k/2$. For $j=k-l>.99k$ it is at most
+\[
+  \frac{2}{\mu}\, k^l V^l
+     2^{-lk+l(l+1)/2+\rho l(k-l)}
+       \le \frac{2}{\mu}\,2^{-\Omega(kl)}.
+\]
+Thus the unnormalised sum is $o(1)$ for bounded $\mu$.
+The sum of products on intersecting pairs, including each
+indicator with itself, is $O(\mu^2 k^2/(MV))$.
+The Poisson estimate follows from the dependency graph
+bound of Arratia, Goldstein and Gordon \cite[Theorem 1]{agg}.
+With probability $1-o(1)$ there are no other cliques to add.
+For $\mu\to\infty$ the same overlap bounds give variance
+$o((\mu')^2)$ including the diagonal contribution, so a good
+clique exists with probability tending to one. The one-colour
+proof just changes the mean by a factor of two. This completes
+the proof of Theorem~\ref{main}.
+
+\section{An application to the multipartite construction}\label{application}
+
+We now combine the interior law with the earlier result on
+crossing constraints. In the model of \cite{projmodel} put
+$\ell=\lgx M=4\sqrt k+O(1)$ and $MV\asymp k2^{k/2}$.
+Between two ordered parts the colours are independent fair
+bits indexed by unsigned readings, with the opposite colour
+used on the negative of a representative and a separate bit
+at zero. Different part pairs use independent choices.
+Let $s_i$ be the sizes in the occupied parts of a $k$-set.
+
+\begin{corollary}\label{applicationcor}
+Fix any $C>5/2$. For every sufficiently large $k$ one can attain
+\[
+           MV\ge (2^{3/4}/e)2^{k/2}(k-5\sqrt k)
+\]
+in this model so that each monochromatic $K_k$ satisfies
+all three inequalities
+\[
+ \sum_{i:s_i>k^{1/100}}s_i> k^{9/10},\qquad
+ k-\#\{i:s_i>0\}>10^{-6}k,\qquad
+ \max_i s_i < \left\lceil k-2\ell+C\right\rceil
+\]
+with $\ell=4\sqrt k+O(1)$.
+\end{corollary}
+\begin{proof}
+Use the choices of $p,M$ in \cite[Theorem 1, part 3]{projmodel},
+where $MV=(2^{3/4}/e+o(1))k2^{k/2}$.
+For $k'=\lceil k-2\ell+C\rceil$ Stirling's formula gives
+\[
+ \lgx\left(M\binom V{k'}2^{1-\binom{k'}2}\right)
+ \le (5/4-C/2+o(1))k ,
+\]
+using $\lgx(Ve/k')=k/2-\ell+3/4+o(1)$.
+Thus the probability of a monochromatic $K_{k'}$ anywhere within parts is $o(1)$
+by Theorem~\ref{main}. Add this as one event to the local
+lemma proof of \cite[Section 10]{projmodel}. It uses only
+internal variables. The events there using any internal
+variables have total local lemma weight $o(1)$ by the
+individual-event estimates in Sections 4, 9 and 10 of that paper.
+Thus giving the new event twice its probability satisfies its
+inequality for large $k$, omitting a null event. For its old
+neighbours the product inequalities had a fixed multiplicative
+slack, from the weight $e^3$ times their probabilities and a
+sum of neighbour weights at most $2+o(1)$. Multiplication by
+$1-o(1)$ preserves that slack. The principal events and
+other crossing-only events are unaffected.
+\end{proof}
+The conclusion still leaves cliques spread across several
+large parts, among other possibilities. In particular it
+does not give the displayed order for ordinary diagonal
+Ramsey numbers.
+
+\section{Integer certificate for the kernel bound}\label{cert}
+
+The file \texttt{check\_interiors.py} is part of the proof.
+It contains 101 positive numerators, in order of increasing
+powers $2^0,\ldots,2^{100}$, with common denominator $10^{14}$.
+Their choice was guided by solving a real linear system.
+Only the supplied integers and the ensuing inequalities are used.
+Run \texttt{python -I -B check\_interiors.py} with assertions enabled.
+Here are details permitting an independent implementation.
+
+For a grid, use each integer up to 128, then subdivide each
+dyadic interval into 128 equal pieces through $2^{100}$.
+The program verifies by integer bounds
+\[
+ z^{\mathsf T}\mathcal K z\le 2.95,\qquad
+             \min_{\text{grid }s}(\mathcal K z)_s\ge .970 .
+\]
+There are 12,032 grid points. The respective one-sided
+bounds rounded out to eight decimal places are $2.94515538$
+and $0.97335431$. For adjacent grid points $x<y$ with an
+integer strictly between, $y/x\le129/128$. For $x\le s\le y$
+and every $t$, $\mathcal K(s,t)\ge (x/y)\mathcal K(x,t)$
+by monotonicity of the numerator and the explicit denominator.
+Since $.970(128/129)>.96$ this gives the lemma.
+
+The kernel bounds are in units of $2^{-60}$. For the multiplier
+in \eqref{kernel}, take the floor of $2^{60}\min(x,y)^{1/4}$
+by two integer square roots and bound above with one more unit
+before the affine operations and maximum. To bound $B(x,y)$
+use log factorial sums if $\max(x,y)\le 2^{14}$. Otherwise
+use $J$ as an upper bound and $J-2-\lgx\min(x,y)$ as a lower
+bound, which may be replaced by zero when negative. Indeed the
+integral difference in \eqref{sandwich} before its last
+simplification is at most
+\[
+   \log a+(a+1)\log(1+1/a)\le\log a+2\log 2\qquad(a\ge1).
+\]
+Products of nonnegative bounds are rounded outwards.
+
+Finally, write a positive integer $n=2^e v$, $1\le v<2$.
+Compute $\log v$ and $\log 2$ from the first 40 terms of
+$2\sum_{j\ge0}z^{2j+1}/(2j+1)$ for $z=(v-1)/(v+1)$
+or $1/3$, using integer division down with scale $T=2^{96}$.
+The floor of $Tz$ has error below one. Its squared value
+rescaled and rounded down has error below two, and successive
+odd powers, obtained by multiplying by the approximate square
+and flooring, have errors below two by induction, since
+$2/9+2/3+1<2$. Thus the doubled sum has error at most
+$2\cdot40\cdot3$ units from rounding, and its tail is below
+one unit. Adding 256 units gives a valid upper bound.
+Divide opposite ends of the intervals to bound $\lgx v$,
+add $e$, and round out. No floating-point operation enters
+the certificate. The optional consistency tests at the end of
+the script check 425 log-binomial intervals by binary squaring
+and both comparison inequalities on all 729 simple oriented graphs
+on four labelled vertices. They play no role in the proof.
+
+\paragraph{Provenance.}
+Lidia L\'opez Sanz directed the project. OpenAI Codex (GPT-6)
+developed and wrote the mathematics and code. No formal
+verification, human peer review or priority determination
+is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{agg}
+R. Arratia, L. Goldstein and L. Gordon, Two moments suffice
+for Poisson approximations: the Chen--Stein method,
+\emph{Ann. Probab.} \textbf{17} (1989), 9--25.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{finner}
+H. Finner, A generalization of H\"older's inequality and some
+probability inequalities, \emph{Ann. Probab.} \textbf{20} (1992),
+1893--1901.
+\bibitem{projmodel}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/9726a301bf4e833d88c413e201ef244e680f0267/projective.pdf}{Projective norm colourings and Ramsey cliques},
+research manuscript (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal
+Ramsey numbers}, second edition, 24 December 2026,
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688}.
+\bibitem{sssz}
+A. Sah, M. Sawhney, D. Stoner and Y. Zhao,
+A reverse Sidorenko inequality,
+\href{https://arxiv.org/abs/1809.09462}{arXiv:1809.09462}.
+\end{thebibliography}
+\end{document}

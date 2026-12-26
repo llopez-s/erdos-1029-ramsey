@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Fifteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Sixteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -27,6 +27,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Alternating and symmetric groups | A grid obstruction with arbitrary interiors and sharp bounds on two product criteria after merging events | [PDF](alternating.pdf) · [TeX](alternating.tex) |
 | Ramsey multiplicity | A factor below 0.75 for all clique sizes at least six and an optimal limit within a quadratic family | [PDF](multiplicity.pdf) · [TeX](multiplicity.tex) |
 | Projective norms | Sharp thresholds for restricted clique avoidance with signed determinants and random internal orders | [PDF](projective.pdf) · [TeX](projective.tex) |
+| Internal orders | Poisson law in the critical window, including repeated directions and readings | [PDF](interiors.pdf) · [TeX](interiors.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -455,6 +456,27 @@ Run `python -I -B check_projective.py` from the repository root. The [code](chec
 | Pairings and subspaces | 3,844 comparisons of different pencils, 32 refinements and 257 exceptions |
 | Charges and thresholds | Joint payments and mixture parameters checked exactly |
 
+## 16. Cliques within a part
+
+The [sixteenth paper](interiors.pdf) studies all monochromatic $K_k$ within individual parts of the preceding construction. Let $p>3$ be prime, $V=(p^3+1)(p-1)$, $M$ the number of independent parts, and $\mu=M\binom Vk2^{1-\binom k2}$. For $1\le M\le p^{O(1)}$ and $k\sim8\log_2 p$, the probability of avoiding every such clique is
+
+$$
+ \exp(-\mu)+o(1).
+$$
+
+For bounded $\mu$ the law of the count is within $o(1)$ in total variation of a Poisson law with mean $\mu$. This includes all repeated readings and arbitrary concentrations on projective directions. At the order in Section 15 the exclusions there can be required simultaneously with the condition that each monochromatic $K_k$ has fewer than $\lceil k-2\log_2 M+C\rceil$ vertices in any one part, for any fixed $C>5/2$. This still allows cliques spread across several large parts.
+
+### Checking the sixteenth paper
+
+The [integer certificate](check_interiors.py) is part of the proof of Lemma 6. Run `python -I -B check_interiors.py` with assertions enabled. It requires only the Python standard library. The separate consistency tests at the end of the script are supplementary. Build the paper with `tectonic interiors.tex`.
+
+| Check | Expected output |
+| --- | --- |
+| Energy of the supplied vector | Upper bound 2.94515538 |
+| Potential on the grid | Lower bound 0.97335431 on 12,032 points |
+| Logarithms by binary squaring | 425 intervals |
+| Comparison inequalities | 729 oriented graphs, 543 acyclic |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The fifteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The sixteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
