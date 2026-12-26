@@ -1,0 +1,557 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Finite fibres of product distances},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Finite fibres of product distances}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\lgx}{\log_2}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OC}{\overline{\mathbb F}_p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EP}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\jp}{\varkappa}
+\newcommand{\vtx}{\mathcal V}
+\newcommand{\src}[1]{\cite[#1]{lu}}
+\newcommand{\ov}{\overline}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\gl}{\mathfrak g}
+\newcommand{\ssum}{\textstyle\sum}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\title{\color{navy}\bfseries A quadratic threshold for\\
+finite fibres of product distances}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n$ labelled rows have $r$ entries each, over an algebraically
+closed field of arbitrary characteristic. Prescribe a nonzero
+product of the $r$ coordinate differences on every pair. How many
+rows can still admit infinitely many realisations after independent
+affine normalisation in each column? Maximising over fields and
+data, we get lower and upper bounds of $(1-o(1))r^2$ and
+$1.2r^2$ for large $r$. The upper bound follows from a
+weighted statement about $r$ laminar families whose total pair
+weights are additive in the two endpoints. The lower bound uses
+binary forms on a finite projective line. We give consequences for
+the signed norm tables in the study of diagonal Ramsey numbers.
+\end{abstract}
+
+\section{The threshold}
+
+Let $K$ be an algebraically closed field and write
+\[
+ P_{ij}(x)=\prod_{a=1}^r(x_{ia}-x_{ja}),\qquad 1\le i<j\le n.
+\]
+We call these products distances, with no ordering or metric
+assumed on the field. Consider the normalised equations
+\begin{equation}\label{normal}
+ x_{1a}=0,\qquad x_{2a}=1,\qquad
+ P_{ij}(x)=c_{ij}\in K^\times .
+\end{equation}
+Dividing each column by its difference between rows $2$ and $1$
+after translation to make the first row zero imposes this
+normalisation, scaling all the products by a common scalar.
+There is no loss for the finiteness question modulo those changes
+of coordinates. Put $f(r)$ equal to the supremum of $n\ge2$ for
+which some choice of $K,c$ gives infinitely many solutions,
+with value zero for an empty set.
+
+\begin{theorem}\label{threshold}
+Put
+\[
+ J=\int_1^\infty \frac{\{x\}(1-\{x\})}{x^{5/2}}\,\dd x,\qquad
+ \gamma=\frac9{32}(4-J),
+\]
+where $\{x\}$ is the fractional part. For every $r$ the
+quantity $f(r)$ is finite and
+\[
+ 1\le\liminf_{r\to\infty}\frac{f(r)}{r^2}
+ \le\limsup_{r\to\infty}\frac{f(r)}{r^2}
+ \le \gamma^2<\frac65.
+\]
+For each prime power $q<r$, there are examples on $q^2$
+rows with dimension at least $r-q$.
+\end{theorem}
+
+The upper bound is uniform over fields. The lower bound allows
+the characteristic to vary. It gives no claim of sharpness in
+characteristic zero or for primes much larger than $r$.
+The same upper bound holds if any prescribed product is replaced
+by its square with a nonzero prescribed value, by taking a finite
+union. Zero products really are different. For $r\ge3$, give
+all rows from the third onwards first two entries $0,1$.
+All their other entries are then free if all products except
+$P_{12}$ are prescribed to be zero.
+
+\paragraph{Relation to norm tables.}
+In Lu's signed norm construction for the diagonal Ramsey problem
+\cite{lu}, used also in \cite{loglog}, vertices in distinct parts
+have coordinates in $\F_{p^r}$ and read the norm of their difference
+up to a sign. On passing to split coordinates the norm is $P_{ij}$.
+Lu's rectangular rigidity lemma gives uniqueness up to the
+specified symmetries for typical tuples at his parameters.
+Our conclusion concerns \emph{every} complete nonzero table,
+including exceptional tuples, and gives finite ambiguity.
+Section~\ref{application} includes an extension to partially
+observed tables. We do not obtain a new ordinary Ramsey bound
+from this theorem alone.
+
+\section{An additive sum of laminar families}
+
+A family of subsets is laminar if any two are nested or disjoint.
+On $N$ labels, take $r$ such families $\mathcal L_j$ with positive
+weights $w_S$, using the family index as part of the name of a set.
+Empty families are allowed. Assume at least one set occurs and
+\begin{equation}\label{weight}
+ 2\le |S|\le N/2,\qquad
+ \sum_{j=1}^r\,\sum_{S\in\mathcal L_j:\, u,v\in S}w_S
+       = d_u+d_v\quad(u\ne v)
+\end{equation}
+for real $d_v$.
+We allow real weights of arbitrary size, several nested levels
+per family and the endpoint terms on the right.
+
+\begin{theorem}\label{laminar}
+Under \eqref{weight},
+$N\le(\gamma^2+o(1))r^2$ as $r\to\infty$, and $N$ is bounded
+for each fixed $r$.
+\end{theorem}
+
+For example, the parallel classes of lines in an affine plane
+of order $q$ give $q+1$ families on $q^2$ points with unit
+weights and $d_v=1/2$. For ordinary partitions with unit weights
+and a constant right side, the related set system has one set
+of $r$ block labels per point and constant pairwise intersection
+size. This connects the bound to the sunflower theorem of
+Deza for constant intersections \cite{deza}. In our setting
+one point can be in arbitrarily many sets in the same family.
+
+\subsection{Counting pairs in circular windows}
+
+In each family choose a circular order of all $N$ labels in
+which every member is an interval. This is obtained recursively
+by concatenating the maximal proper members and the uncovered
+singletons inside each set, starting with the entire ground set.
+For the moment fix just one of these orders. For $2\le d\le N/2$
+let $\mathcal B$ be the $N$ windows of $d$ consecutive labels.
+For any $S$ of size $s$ write $i_B=|S\cap B|$ and put
+\[
+ W_d(S)=\frac{1}{d}\sum_{B\in\mathcal B}i_B(i_B-1)
+            -\frac{d-1}{N-1}s(s-1).
+\]
+This is the sum over ordered distinct pairs of $S$ of a matrix
+with zero row and column sums and zero diagonal. Indeed each
+label belongs to $d$ windows. Thus \eqref{weight} implies
+\begin{equation}\label{zero}
+   \sum_S w_SW_d(S)=0,
+\end{equation}
+summing over the members of \emph{all} families for this one
+order.
+
+There are two estimates. First, for any $S$ write $z=ds/N$.
+The mean of $i_B$ is $z$ and the variance is at least
+$\{z\}(1-\{z\})$. This follows by averaging
+$(i_B-\lfloor z\rfloor)(i_B-\lfloor z\rfloor-1)\ge0$. Hence
+\begin{equation}\label{lower}
+ W_d(S)\ge -D_d(s),\qquad
+ D_d(s)=\frac{N-d}{N-1}s(1-s/N)
+                 -\frac Nd\{z\}(1-\{z\}).
+\end{equation}
+Also $D_d(s)\ge0$, by averaging the left side over uniform
+$s$-subsets, and $D_d(s)=(d-1)s(s-1)/(N-1)$ for $z\le1$.
+
+Second, if $S$ is an interval then $W_d(S)=A_d(s)$, where,
+for $a=\min(s,d)$ and $b=\max(s,d)$,
+\begin{equation}\label{interval}
+ A_d(s)=\frac{a(a-1)}d\left(b-\frac{a+1}3\right)
+                 -\frac{d-1}{N-1}s(s-1).
+\end{equation}
+Indeed, two positions at separation $l$ inside the interval
+are together in $(d-l)_+$ windows since $s+d\le N$.
+Sum $2(s-l)(d-l)$ for $1\le l<a$.
+
+We will use positive combinations of these tests.
+For any such combination, denote its values on $A_d,D_d$ by
+$A,D$. If $A(s)>0$ and $A(s)\ge c_0\sqrt N D(s)$ for all
+$2\le s\le N/2$, we must have
+\begin{equation}\label{test}
+           r-1\ge c_0\sqrt N.
+\end{equation}
+In fact, sum \eqref{zero} over the $r$ orders. Each member
+contributes its positive weight times at least
+$A(s)-(r-1)D(s)$. At least one member occurs.
+
+\subsection{A choice of window lengths}
+
+We give all logarithms in this section to base $e$. Define
+\begin{align*}
+ F(t)&=e^{-|t|/2}-\tfrac13e^{-3|t|/2},\\
+ G(t)&=e^{-|t|/2}-
+  \ind_{\{t\ge0\}}e^{-3t/2}\{e^t\}(1-\{e^t\}).
+\end{align*}
+Then $\int_{\mathbb R}F=32/9$, $\int_{\mathbb R}G=4-J$
+and $G(t)\ge\tfrac34 e^{-|t|/2}$. Put
+\[
+ c=1/\gamma,\qquad b_0=\frac{\int_{\mathbb R}tG(t)\,\dd t}
+                                 {2\int_{\mathbb R}G(t)\,\dd t}.
+\]
+We have $c\le64/69$ and $-1/69\le b_0\le0$, since
+$J\le1/6$ and the absolute first moment of the subtracted
+term is at most $1/9$.
+
+\begin{lemma}\label{filter}
+For any sufficiently small $\tau>0$ put
+$w(t)=\cos(\tau t)$ on $|t|\le\pi/(2\tau)$ and zero elsewhere.
+Uniformly in $u\in\mathbb R$,
+\[
+ \int F(u-v)w(v-b_0)\,\dd v\ \ge\
+ (c-O(\tau^2))\int G(u+v)w(v-b_0)\,\dd v.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $h(t)=F(t-b_0)-cG(t+b_0)$. Its integral and first moment
+vanish by the definitions. Consequently
+\[
+ H(t)=\int_t^\infty(z-t)h(z)\,\dd z
+     =\int_{-\infty}^t(t-z)h(z)\,\dd z .
+\]
+We claim $0\le H(t)\ll e^{-|t|/2}$. The upper estimate follows
+from the two tail expressions. For the lower estimate use
+\[
+ F(y)\ge e^{-y/2}-\tfrac13e^{-3y/2},
+ \qquad G(y)\le e^{-y/2}
+\]
+and the same bounds with $y$ replaced by $-y$ on the right.
+For $F$ this follows from $\sinh(3x)\ge3\sinh x$ for $x\ge0$.
+Using the first expression for $t\ge0$ and the second for
+$t\le0$ gives, with $a=|b_0|$,
+\[
+ H(t)\ge 4 e^{-|t|/2}
+ \left(e^{-a/2}-c e^{a/2}-\frac1{27}e^{3a/2}\right)>0,
+\]
+since the expression in parentheses is at least
+$137/138-128/137-46/1215>0$, using
+$1-x\le e^{-x}$ and $e^x\le1/(1-x)$ for $0\le x<1$.
+
+Since $w$ is even, the difference between the two integrals
+in the assertion with coefficient $c$ is $(h*w)(u)$, using
+ordinary convolution. Integrate by parts twice using $H''=h$.
+Each endpoint of the support of $w$ contributes a nonnegative
+term, since $w'$ jumps up by $\tau$. The remaining term is
+$-\tau^2(H*w)(u)$. As $H(t)\ll G(t+b_0)$, this gives the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{laminar}]
+Fix $\tau$ as in Lemma~\ref{filter}. Integrate the tests
+for $d=\lfloor\sqrt N e^v\rfloor$ with respect to the weight
+$e^{-v/2}w(v-b_0)\,\dd v$. This is a finite nonnegative
+combination of admissible tests once $N$ is large, since
+$v$ runs over a fixed compact interval. We show that
+\begin{equation}\label{weighted}
+ A(s)>0,\qquad
+ A(s)\ge(c-O(\tau^2)-o(1))\sqrt N D(s)
+\end{equation}
+uniformly for the required $s$ as $N\to\infty$.
+
+Take any sequence and pass to a subsequence so
+$s/\sqrt N\to x\in[0,\infty]$. First suppose $0<x<\infty$,
+and put $u=\log x$. Formulas \eqref{interval} and
+\eqref{lower} give, uniformly in the integration range,
+\begin{align*}
+ \frac{A_d(s)}{s\sqrt N}
+   &\longrightarrow e^{(u+v)/2}F(u-v),\\
+ \frac{D_d(s)}s
+   &\longrightarrow e^{(u+v)/2}G(u+v).
+\end{align*}
+Indeed the first limit is the smaller of $x,e^v$ times
+one minus the ratio of the smaller to three times the larger.
+In the second limit $z\to e^{u+v}$ and
+$\{z\}(1-\{z\})$ is continuous, also at integers.
+Both limits are positive. After multiplying by the weight
+the common factor outside $F,G$ is $e^{u/2}w(v-b_0)$,
+so \eqref{weighted} follows from Lemma~\ref{filter}.
+
+If $x=0$, eventually $s\le d$ and $z\le1$ throughout the
+integration range. Then $A_d(s)/(s(s-1))\to1$ and
+$\sqrt N D_d(s)/(s(s-1))\to e^v$ uniformly.
+If $x=\infty$, eventually $s\ge d$ throughout and
+\[
+ A_d(s)=(d-1)\left(\frac{s(N-s)}{N-1}-\frac{d+1}3\right).
+\]
+Thus $A_d(s)/(\sqrt N s(1-s/N))\to e^v$ and
+$D_d(s)/(s(1-s/N))\to1$, using $s\le N/2$.
+The limiting ratios $A(s)/(\sqrt N D(s))$ in these two cases
+are respectively $e^{-b_0}$ and $e^{b_0}$ by evenness of $w$.
+Both exceed $c$. This proves \eqref{weighted} by the subsequence
+criterion. Now use \eqref{test}, first letting $N$ grow, and
+then letting $\tau$ decrease to zero. This also precludes
+unbounded $N$ at a fixed $r$.
+\end{proof}
+
+We include a short numerical comparison without relying on
+a computer calculation. Integrating from $1$ to $4$ in $J$
+gives $-10/3+4\sqrt2/3+8\sqrt3/9$. On each interval
+$[m,m+1]$ use the primitive
+\[
+ -2\sqrt{x}-2(2m+1)x^{-1/2}+\tfrac23m(m+1)x^{-3/2}.
+\]
+Put $g(x)=x^{-5/2}$. Jensen's inequality for the density
+$6t(1-t)$ on $[0,1]$ gives a tail from $4$ onwards of at least
+\[
+ \frac16\sum_{m\ge4}g(m+1/2)
+ \ge \frac16\left(\int_{9/2}^\infty g(x)\,\dd x+
+                          \frac12g(9/2)\right)=\frac{7\sqrt2}{729},
+\]
+using the trapezoid bound for a convex function. Thus
+$J\ge-10/3+979\sqrt2/729+8\sqrt3/9>0.1054$ using
+$\sqrt2>1.41421$ and $\sqrt3>1.73205$. This gives
+$\gamma^2<6/5$.
+
+\section{From valuations to a finite fibre}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{threshold}]
+Suppose \eqref{normal} has infinitely many solutions. Take a
+positive-dimensional irreducible component and work in its
+function field. Some $x_{ia}$ is nonconstant. Choose a real
+valuation $\nu$ trivial on $K$ with $\nu(x_{ia})>0$.
+For example extend this coordinate to a transcendence basis
+over $K$ and take its order at zero in the rational function
+field, extending to the finite extension. Such an extension
+exists by the valuation extension theorem \cite{stacks}.
+Its value group embeds in $\mathbb Q$ after the indicated
+normalisation, since elements from distinct value cosets
+are linearly independent over the rational function field.
+
+For each column form
+\[
+ h^a_{ij}=\nu(x_{ia}-x_{ja})-\min_{u<v}\nu(x_{ua}-x_{va}).
+\]
+All differences are nonzero. These arrays are nonnegative,
+each has a zero and at least one array is nonconstant, since
+the differences to row 1 include both a positive valuation
+and the value zero. Their sum over columns is constant on
+distinct pairs by \eqref{normal}.
+
+For each column, at each distinct positive level $t$ of the
+array, the relation $h^a_{ij}\ge t$, including the diagonal,
+is an equivalence relation by the valuation inequality. Give
+each nonsingleton class the weight of the increment from the
+preceding level, starting with zero. These classes are laminar,
+and the sum of weights containing a given pair is $h^a_{ij}$.
+None of the classes contains all $n$ labels. This elementary
+use of valuations is related to the description of trees
+by tropical coordinates \cite{ss}.
+
+Adjoin an extra label $\infty$ in none of the classes.
+The total pair weight is additive in the endpoints, with
+each original endpoint assigned half the original constant
+and the new one assigned its negative. Each class and its
+complement in these $N=n+1$ labels have size at least two.
+Replace classes larger than $N/2$ by their complements.
+Laminarity persists within each family, as the replaced
+classes form a chain, and each other class was contained
+in or disjoint from each replaced one. Additivity persists,
+since the change in pair indicators upon complementing $S$
+is $1-\ind_S(u)-\ind_S(v)$. Combine identical sets within
+a family by adding weights.
+We now have \eqref{weight} with a nonempty collection.
+Theorem~\ref{laminar} gives the required bound.
+\end{proof}
+
+\section{Families from a projective line}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{threshold}]
+Let $q<r$ be a prime power and work over
+$K=\overline{\F}_q$. Take a homogeneous binary form $B(X,Y)$
+of degree $r$, monic in $X$, nonvanishing at every point
+of $\mathbb P^1(\F_q)$. A product of factors $X+zY$ with
+$z\notin\F_q$ suffices. For arbitrary homogeneous $H$ of
+degree $r-q-1$ write
+\[
+ B(X,Y)+(X^qY-XY^q)H(X,Y)
+               =\prod_{a=1}^r(X+z_aY).
+\]
+The product has the same evaluations on $\F_q^2$ for every
+$H$. Use the $q^2$ rows
+\[
+  (u+vz_a)_{1\le a\le r},\qquad (u,v)\in\F_q^2 ,
+\]
+starting with $(0,0)$ and $(1,0)$. Every difference product
+is the evaluation of $B$ at the corresponding nonzero
+difference of label pairs. The parameters of $H$ are recovered
+from the row for $(0,1)$, by multiplying the factors and
+dividing the difference of forms by $X^qY-XY^q$.
+Thus the solution space has dimension at least $r-q$.
+Taking a prime $q<r$ with $q\sim r$ by the prime number
+theorem finishes the proof.
+\end{proof}
+
+\section{A bound for signed norm tables}\label{application}
+
+Work over $F=\F_{p^r}$ and put $N_F(x)=x^{(p^r-1)/(p-1)}$.
+For a graph $G$ on $n$ labelled vertices prescribe nonzero
+values of $N_F(x_i-x_j)^2$ for the edges $ij$.
+The square corresponds to knowing an unsigned reading
+$\{a,-a\}$ in the prime field. Here we count tuples of
+\emph{distinct} field elements.
+
+\begin{corollary}\label{tables}
+Suppose $G$ contains a clique of size $t\ge2$ with $t>f(r)$.
+Suppose the remaining vertices can be ordered after that clique
+so that each has at least $r$ earlier neighbours. The number of
+ordered realisations is at most
+\[
+ |F|(|F|-1)(2r)^{r(n-2)}.
+\]
+If one prescribes the directed norms themselves instead of
+their squares, the factor $2r$ may be replaced by $r$.
+\end{corollary}
+
+\begin{proof}
+Order the clique first, and choose $x_1,x_2$ freely, subject
+to distinctness. Translate and rescale to make them $0,1$,
+adjusting the table by the known common multiplier. Embed
+$z\mapsto(z,z^p,\ldots,z^{p^{r-1}})$. In the split coordinates
+of the clique, the remaining $r(t-2)$ variables satisfy
+polynomial equations of degree at most $2r$. Their geometric
+solution set is finite by the definition of $f(r)$ and the
+finite choice of square roots. The affine B\'ezout bound gives
+at most $(2r)^{r(t-2)}$ solutions. For clarity, one can cut
+the current positive-dimensional components simultaneously
+by a generic linear combination of the equations, retaining
+isolated points. No positive-dimensional component is contained
+in the final zero set. Thus the sum of degrees grows by at
+most the stated degree factor per cut.
+
+For each further vertex take $r$ earlier neighbours. Their
+split coordinates are distinct in each column. The $r$
+prescribed squared products have a finite common fibre, as in
+\cite[Lemma 4.1]{lu}. Indeed, in $(\mathbb P^1)^r$ a point
+with an infinite coordinate would require a match to each
+of $r$ anchors in fewer than $r$ finite coordinates. The
+closed fibre is therefore both affine and proper, so finite.
+Apply the same degree bound. All these estimates use degree
+$r$ for directed readings.
+\end{proof}
+
+For instance, take any $\epsilon>0$ and let $r$ be sufficiently
+large. If the graph of missing pairs has maximum degree $h$
+and
+\[
+ \frac{n}{h+1}\ \ge\ \max\{(\gamma^2+\epsilon)r^2,\,h+r\},
+\]
+a greedy independent set in the missing graph supplies the
+initial clique, with enough neighbours there for every further
+vertex. This applies to dense subgraphs of the shared readings
+in the overlap analysis of \cite[Section 3]{loglog}.
+Specifically, with $o(n^2)$ missing pairs, a subgraph on at
+least half the vertices has missing degree at most four times
+the number of missing pairs divided by $n$. In the range there
+with $n=k$, $r^3(\log k)^2=o(k)$ and fewer than
+$kr(\log k)^{3/2}$ missing pairs, this subgraph meets the
+displayed condition. Thus even a table from a tuple outside
+the generic class has at most $2^{O(kr\log r)}$ possible
+normalised realisations on this subgraph for growing $r$.
+Indeed, divide every squared entry by the prescribed squared
+entry on the first two clique vertices. The normalised table
+is fixed, so the factor $|F|(|F|-1)$ is absent.
+This conclusion need not align the realisations by a single
+semilinear map, which is why the generic result remains useful.
+
+There is also a finite field version of the ambiguity in the
+lower construction. Let $p<r$ be prime. Use labels
+$(u,v)\in\F_p^2$ and coordinates $u+vz$ with
+$z\in F\setminus\F_p$. These are distinct, and the first two
+are fixed as before. By homogeneity, all directed norm data
+are determined by the $p$ values $N_F(a+z)$ for $a\in\F_p$.
+The differences with second coordinate zero are independent
+of $z$. Consequently some fixed table has at least
+\[
+ \frac{p^r-p}{(p-1)^p}
+\]
+distinct normalised tuples. Even quotienting by Frobenius
+loses a factor at most $r$. This observation concerns small
+characteristics relative to $r$.
+
+\section{Scope and checks}
+The lower and upper limits of $f(r)/r^2$ both lie in
+$[1,\gamma^2]$. We do not know that they coincide.
+The circular estimates need no field structure.
+A converse lifting arbitrary weighted examples to algebraic
+families is not asserted. The contribution to Erd\H{o}s problem
+1029 \cite{erdos} is a uniform bound on the ambiguity of
+certain tables in a proposed construction. The question
+$R(k,k)/(k2^{k/2})\to\infty$ remains open.
+
+The accompanying Python file checks the numerical bound,
+the finite window identities and finite field examples.
+It also gives an independent rational check on the comparison
+with $6/5$.
+Lidia L\'opez Sanz directed the project. OpenAI Codex (GPT-6)
+developed and wrote the mathematics and code. No formal
+certification, human peer review or priority determination
+is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{deza}
+M. Deza, \href{https://www.sciencedirect.com/science/article/pii/0095895674900598}{Solution d'un probl\`eme de Erd\H{o}s--Lov\'asz},
+\emph{J. Combin. Theory Ser. B} \textbf{16} (1974).
+\bibitem{erdos}
+T. F. Bloom, \href{https://www.erdosproblems.com/1029}{Erd\H{o}s problem 1029}.
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/dba1f6e974b179b91ffd7e379f607f2bf0877494/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+second version (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, \href{https://zenodo.org/records/25605688}{second edition} (2026).
+\bibitem{ss}
+D. Speyer and B. Sturmfels,
+\href{https://arxiv.org/abs/math/0304218}{The tropical Grassmannian},
+\emph{Adv. Geom.} \textbf{4} (2004), 389--411.
+\bibitem{stacks}
+The Stacks Project, \href{https://stacks.math.columbia.edu/tag/00I8}{Valuation rings},
+Section 10.50.
+\end{thebibliography}
+\end{document}

@@ -4,6 +4,14 @@
 
 [Problem 1029](https://www.erdosproblemaday.com/problem/1029) asks whether $R(k)/(k2^{k/2})\to\infty$ for ordinary two-colour Ramsey numbers. [Bloom's entry](https://www.erdosproblems.com/1029) gives the source as Erdős (1993), page 337. We consulted the [community catalogue](https://github.com/teorth/erdosproblems) and the [Problem a Day board](https://www.erdosproblemaday.com/). The public problem page showed a skipped report from July and no published reader submissions at selection. Private submissions cannot be ruled out.
 
+### Product distances and the ambiguity of prescribed norms
+
+The [tenth paper](fibres.pdf) asks how large a complete nonzero table can remain ambiguous in positive dimension after normalisation. A direct spectral projection estimate lost information when a family had many nested levels. In particular, a lower bound for a single set in its own order has to hold against the *sum* of the negative contributions from the other orders. The proof uses all window sizes in a bounded interval on the logarithmic scale, with a shifted cosine weight and a correction for the integrality of the window counts. Passing to the limit gives a constant below 1.2 in the quadratic upper bound.
+
+Three independent AI reviews considered the valuation and algebraic constructions, finite counts in circular orders and the analytic comparison. We added an example with zero products, a clarification of normalisation for squared entries and a calculation by convexity for the bound on the integral. The [companion program](check_fibres.py) supplies an independent rational comparison. The revised TeX has SHA-256 `30C22E309673B2BEA5FC5C3A0643047B25B65DF9B8C588617BBA5520315D3AD9`.
+
+The exact limiting constant and a matching lower construction in large characteristic remain open here. A bound on the number of realisations alone need not suffice for nearly complete overlaps, where even a single extra table can matter.
+
 ### Elliptic curves force repeated readings
 
 The [ninth paper](elliptic.pdf) gives a negative answer to the proposed exclusion of dense families of step coincidences below. They can occur even for primes with $p\not\equiv\pm1\bmod r$. A pointed elliptic curve gives $(r-1)/2$ types. A comparison of divisors, followed by simultaneous negation of the two arguments, forces equality of the products for different types. The nodal specialisation shows how to choose the curve so that within each orbit all steps through half the cycle remain distinct up to sign.

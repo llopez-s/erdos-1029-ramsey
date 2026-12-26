@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Nine manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Ten manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -21,6 +21,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Logarithmic term | A further $\frac13\log\log k$ in the ordinary diagonal Ramsey lower bound | [PDF](loglog.pdf) · [TeX](loglog.tex) |
 | Two norm factors | Second-order threshold for mixtures of orbits and fixed points, and a criterion allowing repeated readings | [PDF](mixtures.pdf) · [TeX](mixtures.tex) |
 | Repeated norms | Unrestricted mixtures of order $kr$ with one order per fibre, using elliptic curves | [PDF](elliptic.pdf) · [TeX](elliptic.tex) |
+| Product distances | Quadratic threshold for finite ambiguity of nonzero tables after normalisation | [PDF](fibres.pdf) · [TeX](fibres.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -292,6 +293,29 @@ Run `python -I -B check_elliptic.py` from the repository root. The [code](check_
 | Exact second moment | 241/6 in each of two examples with 16,384 table assignments each |
 | Nodal specialisation and allocation | 16 coefficients and 75,918 weighted allocations |
 
+## 10. A quadratic threshold for product distances
+
+The [tenth paper](fibres.pdf) studies configurations of $n$ labelled rows over an algebraically closed field with every product of the $r$ coordinate differences on a pair prescribed and nonzero. After fixing the first two rows to be the all-zero and all-one vectors, let $f(r)$ be the largest $n$ with an infinite fibre for some field and prescribed data, or zero if none exists. Theorem 1 proves
+
+$$
+ 1\le\liminf_{r\to\infty}f(r)/r^2\le\limsup_{r\to\infty}f(r)/r^2\le\gamma^2<6/5.
+$$
+
+A valuation gives $r$ weighted laminar families with additive pair weights. Counting pairs in windows of several lengths in circular orders proves the upper bound. Binary forms vanishing on a finite projective line give the lower construction after addition to a form nonzero there. The lower examples use small characteristic relative to $r$. Corollary 4 treats prescribed entries of a signed norm table, including exceptional configurations. It bounds ambiguity in a part of the overlap analysis of Section 7 above. It does not show alignment by a single field symmetry.
+
+### Checking the tenth paper
+
+Run `python -I -B check_fibres.py` from the repository root. The [code](check_fibres.py) uses the Python standard library. Build with `tectonic fibres.tex`.
+
+| Check | Expected output |
+| --- | --- |
+| Integral up to 65 | Strictly between 0.105509 and 0.105510 |
+| Windows | 198,415 subset tests, 182 sharp minima and 182 zero sums |
+| Two lengths | Lower bounds 7, 13, 25 and 49 when $N$ is 64, 256, 1,024 and 4,096 |
+| Affine planes | 8,778 pairs |
+| Norm examples | 240 parameters and eight distinct tables over the field with 243 elements |
+| Binary forms | 126 forms, 100 tables, 30 pairs of different forms giving equal data |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The nine papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The ten papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
