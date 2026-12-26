@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Twenty-two manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Twenty-three manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -34,6 +34,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Multipartite distances | Finite ambiguity from block ratios, with independent row and column factors in every block | [PDF](multipartite.pdf) · [TeX](multipartite.tex) |
 | Incomplete product distances | Finite ambiguity after deletions and with multiple unknown readings per block | [PDF](robust.pdf) · [TeX](robust.tex) |
 | One direction in each part | Two sharp regimes for concentrated cliques and a bound on the largest direction cells in the restricted construction | [PDF](cells.pdf) · [TeX](cells.tex) |
+| Two directions in each part | A bound on concentration across a small fraction of the parts, including very unequal occupancies | [PDF](twocells.pdf) · [TeX](twocells.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -615,6 +616,22 @@ Build with `tectonic cells.tex`. Run `python -I -B check_cells.py`. The [checks]
 | Four anchors | 60,024 evaluations over the field of order 125, largest fibre of size six |
 | Bonferroni truncations | 10,976 comparisons |
 
+## 23. Two directions in a small number of parts
+
+In [the twenty-third paper](twocells.pdf), take the model with independent bits on crossing edges of determinant zero, choosing primes with no odd divisor of $p-1$ up to $k^2$ other than one. For some constant $\delta>0$, any choice of two directions per part in at most $\delta k$ parts covers fewer than $(1-\delta)k$ vertices of any monochromatic clique, with probability tending to one. The directions can differ in every part. The upper bound even holds if we ignore the edges between different directions inside each part.
+
+Corollary 3 imposes this restriction along with Theorem 3 of [concentration.pdf](concentration.pdf) for that model and Corollary 5 of [cells.pdf](cells.pdf). It leaves open the case of two directions in many parts and the general question of avoiding $K_k$.
+
+### Checking the twenty-third paper
+
+Build with `tectonic twocells.tex`. Run `python -I -B check_twocells.py`. The [checks](check_twocells.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Rectangles of readings | 12,388 compatible and 17,612 incompatible examples, with 6,957 compatible cases containing a zero |
+| Pair estimates | 65,536 comparisons and one algebraic example of negative surplus with four times the surplus equal to −34 |
+| Sums with unequal sizes | 5,000 tests of the finite identities and lower bounds |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-two papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-three papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
