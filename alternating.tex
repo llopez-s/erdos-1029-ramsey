@@ -1,0 +1,904 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Alternating groups and Ramsey colourings},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Alternating groups and Ramsey colourings}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\lgx}{\log_2}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OC}{\overline{\mathbb F}_p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EP}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\jp}{\varkappa}
+\newcommand{\vtx}{\mathcal V}
+\newcommand{\src}[1]{\cite[#1]{lu}}
+\newcommand{\ov}{\overline}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\gl}{\mathfrak g}
+\newcommand{\ssum}{\textstyle\sum}
+\newcommand{\zetaA}{\delta}
+\newcommand{\dis}{\mathcal D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\gtwo}{\mathfrak b}
+\newcommand{\gr}{\Gamma}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\title{\color{navy}\bfseries Alternating groups and Ramsey colourings\\ with arbitrary interiors}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let each of at least $2^{\epsilon k}$ parts contain an $N$ by
+$N$ grid. Between two parts let the colour of an edge depend
+only on whether the rows agree and whether the columns agree,
+by a rule specific to this pair of parts. We show that
+$N\ge k^{1-\delta(\epsilon)}$ forces a monochromatic $K_k$
+for some $\delta(\epsilon)>0$, even with arbitrary interior
+colours. Conversely, for every fixed $0<\delta<1$ and some
+$\epsilon>0$ the conclusion fails at $N=\lfloor k^{1-\delta}\rfloor$.
+We apply the obstruction to arbitrary actions of the alternating
+and symmetric groups. At the diagonal Ramsey scale a sufficiently
+large degree forces very few orbits other than those fixed or
+natural under the alternating group. For two local lemma criteria
+using one independent bit per crossing orbit, we obtain the sharp
+threshold of the independent-edge model even after merging events.
+\end{abstract}
+
+\section{Introduction}
+
+A two-colouring of the edges of a complete graph is \emph{valid}
+if it has no monochromatic $K_k$. Write $R(k,k)$ for the least
+order for which no such colouring exists. Erd\H{o}s \cite{erdos}
+asks whether $R(k,k)/(k2^{k/2})\to\infty$.
+Spencer \cite{spencer} reached leading constant $\sqrt2/e$.
+The construction of Lu \cite{lu} uses field symmetries to
+merge many constraints. For a further improvement in the
+lower order terms see \cite{loglog}. A motivation here is to
+understand what happens with much larger groups. A stabiliser
+of order exponential in $k$ at an edge, if its full size could
+be exploited, could affect the leading constant. Large groups
+can also impose strong coincidences on other configurations.
+
+Let $[N]=\{1,\ldots,N\}$. In each of $M$ parts put one vertex
+per cell of $[N]^2$. The interior colours are unrestricted.
+Between two parts specify four colours
+\[
+  (p_0,p_R,p_C,p_2)
+\]
+for the cases of different rows and different columns, same
+row only, same column only, and the same cell respectively.
+The four colours, called a \emph{profile}, are chosen separately
+for each unordered pair of parts. All logarithms denoted by
+$\lgx$ are binary.
+
+\begin{theorem}\label{grid}
+For every fixed $\epsilon>0$ there is a constant $\delta>0$
+such that $M\ge2^{\epsilon k}$ and $N\ge k^{1-\delta}$ preclude
+validity for all sufficiently large $k$.
+Conversely for every fixed $0<\delta<1$ there is an
+$\epsilon>0$ such that valid colourings exist on
+$M=\lceil2^{\epsilon k}\rceil$ parts of side
+$N=\lfloor k^{1-\delta}\rfloor$ for all large $k$.
+\end{theorem}
+
+The same pair of assertions holds if the cells in a part are
+replaced by the two-element subsets of $[N]$ and crossing colours
+depend only on the intersection size and the pair of parts.
+Indeed splitting $[N]$ in two gives grids of side
+$\lfloor N/2\rfloor$ for the obstruction, decreasing $\delta$
+if necessary. The construction below works in both settings.
+
+Here is a group consequence. Take $G=\Alt(d)$ or $\Sym(d)$
+acting on $n$ vertices and let its orbits be the parts. Between
+distinct parts require invariance under the simultaneous action
+of $G$ on both endpoints. Put $A=\Alt(d)$. Each part is a union
+of at most two $A$-orbits, equivalent up to conjugation by $G$.
+Call a part \emph{fixed} if $A$ fixes each of its vertices,
+and \emph{natural} if its $A$-orbits are copies of the action on
+$[d]$. All other parts are called \emph{exceptional}.
+
+\begin{theorem}\label{group}
+Fix $\epsilon>0$. There is $C_\epsilon$ such that, if
+$n\le2^k$ and $d\ge C_\epsilon k/\lgx k$, every valid
+colouring invariant between parts as above has fewer than
+$2^{\epsilon k}$ exceptional parts for sufficiently large $k$.
+Interior colours are unrestricted.
+If they too are invariant, every part has size at most $2d^4$,
+and a nontrivial $A$-action requires $d\le k+3$.
+\end{theorem}
+
+For example, for fully invariant colourings with $n\le2^k$
+and $d\lgx k/k\to\infty$, at most $2^{o(k)}$ vertices are in
+exceptional parts. Arbitrarily large acting degree can also
+occur with trivial action of $A$.
+
+Finally consider a random model as in \cite{abelian}. Use a
+separate independent fair bit on each $G$-orbit of crossing
+edges. In each part choose either independent bits on all
+interior edges or a separate bit on each $G$-orbit of interior
+edges. Make these choices of rule in advance, with all bits
+mutually independent. Every edge reads its bit directly.
+Write
+\[
+ m=\binom k2,\quad q=2^{1-m},\qquad \lambda=q\binom{n-2}{k-2}.
+\]
+Each $k$-set uses a support $D$ of distinct bits.
+Count each support only once, regardless of how many $k$-sets
+produce it. Write
+\[
+ W_z=\sum_{D\ni z}2^{1-|D|}
+\]
+for the sum of monochromatic probabilities incident to bit $z$.
+When a valid assignment exists, each support has at least two
+bits and distinct supports give different events.
+
+We consider two product criteria, in the notation of
+\cite{abelian}. For $\sigma=1$ take the events that all bits
+in a support agree and join events whose supports meet. For
+$\sigma=2$ split each into its two constant assignments and
+join events of opposite colours whose supports meet, including
+the two on the same support. Write $P_i$ for the probability
+of event $i$. The inequalities ask for $0\le x_i<1$ with
+\begin{equation}\label{lll}
+ P_i\le x_i\prod_{j\sim i}(1-x_j)
+ \quad\text{for every }i .
+\end{equation}
+These are sufficient for validity by the local lemma and its
+lopsided version \cite{lll,lopsided,abelian}.
+
+\begin{theorem}\label{products}
+There is an absolute $C$ such that if $\lgx n=k/2+o(k)$ and
+$d\ge C k/\lgx k$, existence of a valid assignment in this
+model implies
+\[
+ \max_z W_z\ge(1-o(1))\lambda.
+\]
+If \eqref{lll} holds, necessarily $m\lambda\le\sigma/e+o(1)$.
+Both constants are sharp within the class of actions allowed.
+\end{theorem}
+
+In particular this use of large alternating or symmetric groups
+does not improve Spencer's leading constant, or even the usual
+logarithmic correction of the independent-edge product criterion.
+We allow arbitrary actions, including trivial actions. No bound
+on other forms of the local lemma follows. Signed readings
+such as those of \cite{lu} are outside the model.
+
+\section{Finding a clique on few rows and columns}
+
+For a set $S$ of cells let $u(S)$ denote the number of its
+occupied rows plus its number of occupied columns.
+
+\begin{lemma}\label{extraction}
+Fix an integer $a\ge 3$. For some $\eta>0$ and all sufficiently
+large $N$, let $D$ be at least $N^2/4$ cells of $[N]^2$.
+If a graph on $D$ has no clique of size $a$, it has a nonempty
+independent set $S$ with
+\[
+                   |S|\ge N^\eta u(S).
+\]
+\end{lemma}
+
+\begin{proof}
+We thin the graph three times, reserving different powers of
+$N$ for the three estimates. Set
+\[
+ b=2^{-a-6},\qquad f=b/(20a),\qquad
+ h=f/(4a),\qquad s=h/4 .
+\]
+
+First, while the current set of $m'$ vertices has a vertex with
+more than $N^{-b}(m')^2/N^2$ neighbours in the set, replace
+the set by these neighbours. The chosen vertices form a clique,
+so there are fewer than $a$ steps. Starting with
+$m'\ge N^{2-b}$ for large $N$, a bound $m'\ge N^{2-v}$ becomes
+$m'\ge N^{2-2v-b}$. The final size $m_0$ is at least
+$N^{2-1/8}$, since $2^{a+1}b<1/8$. The total number of edges
+there is at most $N^{-b}m_0^3/N^2$.
+
+In each nonempty row do the same procedure with the degree
+threshold $N^{-f}$ times the current size in that row. This
+retains a fraction at least $N^{-af}$ in each row and gives a
+total $m_1\ge m_0N^{-af}$. If row $i$ now has size $d_i$,
+its maximum internal degree is at most $N^{-f}d_i$.
+Next do this in each nonempty column with threshold $N^{-h}$
+times its current size. The resulting total satisfies
+$m_2\ge m_1N^{-ah}$. If column $j$ now has size $e_j$, its
+maximum internal degree is at most $N^{-h}e_j$.
+
+Group the $m_2$ surviving cells $(i,j)$ by
+$\lfloor\lgx d_i\rfloor,\lfloor\lgx e_j\rfloor$ and keep
+a largest class. It has $z\ge m_2/(1+\lgx N)^2\ge N^{3/2}$
+cells for large $N$. Let $R,C$ be the numbers of rows and
+columns it uses. A used row has $d_i\le 2m_1/R$, and a used
+column has $e_j\le 2m_2/C$. Hence on these $z$ cells the
+numbers of edges with endpoints in the same row, the same
+column, and different in both indices are bounded respectively by
+\begin{equation}\label{three}
+ N^{-2s}\frac{z^2}R,\qquad
+ N^{-2s}\frac{z^2}C,\qquad
+ N^{-b/2}\frac{z^3}{RC}.
+\end{equation}
+Indeed, for the first use $2zN^{-f}m_1/R$ and
+$m_1/z\le N^{ah+o(1)}$. For the second use
+$2zN^{-h}m_2/C$. For the third use the first thinning and
+$m_0/z\le N^{a(f+h)+o(1)}$, with $3a(f+h)<b/2$ and $RC\le N^2$.
+
+Put $U=N^s RC/z$. Independently keep each used row with
+probability $U/R$ and each used column with probability $U/C$.
+These probabilities are at most $N^{s+1}/z<1$.
+Keep a cell if both its indices survive. The expected number
+of cells is $zU^2/(RC)=N^s U$. The three multipliers for
+\eqref{three} are $U^3/(RC^2)$, $U^3/(R^2C)$ and $U^4/(R^2C^2)$.
+Thus the expected number of edges is at most
+\[
+ (2N^{-s}+N^{-b/2+2s})N^s U=o(N^s U).
+\]
+The expected number of retained indices is $2U$.
+Consequently the number of surviving cells minus the number
+of surviving edges minus $N^{s/2}$ times the number of
+retained indices is positive for some outcome. Delete one
+endpoint of each surviving edge. This gives the lemma with
+$\eta=s/2$.
+\end{proof}
+
+\section{Combining cliques from different parts}
+
+We prove the first assertion of Theorem~\ref{grid}.
+Decrease $\epsilon$ to at most one if necessary.
+Fix $0<\tau<1/16$ so that $16\tau<\epsilon/16$, and
+choose a fixed integer $t\ge3$ so large that
+\[
+               (8/t)\lgx(8/\tau)<\epsilon/16 .
+\]
+Use Lemma~\ref{extraction} with $a=2t^2$. Fix
+$0<\nu<\min(\eta/2,1/(3t))$ and $0<\delta<\nu/4$.
+By restricting each grid, take $N=\lfloor k^{1-\delta}\rfloor$.
+In particular $k=o(N^2)$ and $k/N^\nu=o(N)$.
+
+\paragraph{Classifying a single part.}
+Call a nonempty monochromatic set of cells economical if
+$|S|\ge N^\nu u(S)$. Call a set of $t$ cells a matching if
+their rows are all different and their columns are all different.
+A row set or column set is a set of $t$ cells in a single row
+or a single column.
+
+If, after every deletion of at most $\lfloor N/8\rfloor$ rows
+and that many columns, there is an economical red clique, give
+the part preferred colour red and record this property.
+Otherwise make such a deletion destroying all economical red
+cliques, and test blue on the remainder with the same allowance.
+If blue passes, give the part preferred colour blue and record
+the property on this remainder. These two types of parts will
+use economical sets avoiding indices used at earlier steps.
+
+If both tests fail, make the second deletion too. The rectangle
+left has at least $3N/4$ rows and that many columns, and neither
+colour has an economical clique there. We claim the following.
+\begin{enumerate}
+\item[(i)] Even after deleting any further $k$ individual cells,
+there are cliques of size $2t^2$ of each colour in the remainder.
+\item[(ii)] We may select a preferred colour $c$ with a
+monochromatic matching in colour $c$, such that the opposite
+colour $\bar c$ has a row set or a column set.
+\end{enumerate}
+For (i), failure for one colour lets us apply
+Lemma~\ref{extraction} to that colour on the remaining
+$\ge N^2/4$ cells, giving an economical clique of the other colour.
+For (ii), some row has a monochromatic row set by Ramsey's
+theorem. Call its colour $\bar c$ provisionally. If there is a
+matching of colour $c$, we are done. Otherwise a clique of
+colour $c$ and size $2t^2$ from (i) contains a row or column
+set of colour $c$. Indeed the endpoints of a maximal matching
+cover all its cells, using fewer than $2t$ indices. A long
+diagonal of the rectangle has a monochromatic matching by
+Ramsey's theorem, now necessarily of colour $\bar c$. Exchange
+the roles of the colours. This proves (ii).
+
+For this third type, record the preferred colour and one
+matching of colour $c$. For each of rows and columns, record
+one set of colour $\bar c$ if it exists, and absence otherwise.
+Only these records have to agree between parts. In particular
+the deleted indices need not be the same. There are at most
+$O_t(N^{6t})$ records over all three types. Retain parts sharing
+one record, so there are at least $2^{\epsilon k-O_t(\log k)}$
+parts left, all of the same preferred colour $c$.
+
+\begin{lemma}\label{join}
+Suppose $\lceil k/t\rceil$ of these parts have a common profile
+on all pairs between them, with $p_0=c$. Then one can obtain
+a monochromatic $K_k$.
+\end{lemma}
+\begin{proof}
+For either of the first two types take economical cliques
+successively avoiding all previously used rows and columns.
+Before $k$ vertices are reached the total number of indices
+used is at most $k/N^\nu=o(N)$, within the allowance.
+Each clique has at least $t$ vertices for large $k$.
+
+For the third type, if $p_2=c$, use the recorded matching
+in every part. The only required entries are $p_2$ and $p_0$.
+Now take $p_2=\bar c$. If $p_R=p_C=c$, take $t$ vertices in
+each part using (i), avoiding the cells already used. Fewer
+than $k$ cells need to be avoided before the last step.
+If some $p_J=\bar c$ with $J\in\{R,C\}$ and the recorded
+set of that kind in colour $\bar c$ exists, the same set in
+every part gives a clique of colour $\bar c$ using $p_J,p_2$.
+
+In the remaining case exactly one of $p_R,p_C$ is $\bar c$,
+by (ii). Suppose it is $p_R$, so there is no row set in
+colour $\bar c$ in any of the retained rectangles.
+Each of their rows contains a clique of colour $c$ of size
+$L_0=\lceil N^\nu\rceil$, since
+$R(t,L_0)\le\binom{t+L_0-2}{t-1}=o(N)$ by
+\cite{es35}. Take one such clique per part using a different
+row each time. This uses only $p_0,p_C$ between parts and
+takes at most $\lceil k/L_0\rceil=o(N)$ rows. The column case
+is identical with the coordinates exchanged.
+\end{proof}
+
+\paragraph{Choosing parts.}
+Maintain a pool of unused parts, initially those with the
+chosen record. Stop as soon as a monochromatic $K_k$ is
+obtained. We describe steps for a pool of size
+$P\ge2^{\epsilon k/2}$ and check this size condition below.
+
+If some part has at least $\tau P$ neighbours with $p_0=c$,
+one particular such profile occurs at least $\tau P/8$ times.
+Record the part and this profile, and keep only those
+neighbours. After $\lceil k/t\rceil$ steps recorded with
+the same profile, their parts have exactly this profile
+between every pair, so Lemma~\ref{join} applies.
+
+Otherwise let $H$ be the graph of pairs of parts with
+$p_0=\bar c$. Its average degree is at least $(1-2\tau)P$
+for large $k$. We use dependent random choice \cite{fs}.
+Set $l=\lceil k^{1/4}\rceil$ and
+$b_0=\lfloor(\lgx P)/(8\tau)\rfloor$. The common neighbourhood
+of $b_0$ independent uniform random parts, with replacement,
+has expected size at least
+\[
+ P(1-2\tau)^{b_0}\ge P^{1/2}
+\]
+by convexity and $1-2\tau\ge2^{-4\tau}$. The expected number
+of $l$-sets in it with fewer than $2^{-16\tau l}P$ common
+neighbours in $H$ is at most
+$P^l2^{-16\tau l b_0}\le P^{-l}2^{16\tau l}=o(1)$.
+Subtract this number of sets from the size and delete one
+member of each offending set. This gives a subfamily of at
+least $P^{1/2}-1$ parts all of whose $l$-sets meet the bound.
+
+Use the full grids again, including all cells set aside during
+classification. Choose a cell different in both indices from
+those of all previous steps of this second kind, and take that
+same cell in every part of this subfamily. Since
+$\binom{k+l-2}{l-1}=2^{o(k)}$, we find either a clique of
+size $k$ in colour $c$ or one of size $l$ in colour $\bar c$.
+In the latter case record that clique of size $l$ and restrict
+the pool to the common neighbours in $H$ of its parts.
+All cliques recorded at steps of this second kind combine
+in colour $\bar c$, as they use distinct rows and columns
+across steps. There are enough indices since
+$\lceil k/l\rceil=o(N)$.
+
+Up to termination the total loss in the binary logarithm of
+the pool size is at most
+\[
+ 8\lceil k/t\rceil\lgx(8/\tau)+16\tau l\lceil k/l\rceil
+ <\epsilon k/3 .
+\]
+This maintains the size condition. One of the stopping
+conditions must be reached, proving the first assertion.
+
+\section{A construction below exponent one}
+
+We give the converse of Theorem~\ref{grid}. Represent the
+cells by their incidence vectors in $\mathbb R^{2N}$ with
+one entry one in each of two blocks and the rest zero.
+For the variant with two-element subsets use their ordinary
+incidence vectors in $\mathbb R^N$. In both cases each
+scalar product between labels is $0,1$ or $2$.
+
+Fix $0<\delta<1$, put $N=\lfloor k^{1-\delta}\rfloor$,
+$T=\lceil 20/\delta\rceil$, $\epsilon=1/(10T)$ and
+$M=\lceil 2^{\epsilon k}\rceil$. Use one fixed interior
+colouring on the labels with no blue $K_T$ and no red
+$K_{\lceil k^{\delta/2}\rceil}$. This exists by taking
+independent edges blue with probability $k^{-\delta/4}$.
+Indeed the expected number of blue sets is at most
+$k^{2T-\delta\binom T2/4}=o(1)$. For red, putting
+$l=\lceil k^{\delta/2}\rceil$, the expected number is at most
+$k^{2l}\exp(-k^{-\delta/4}\binom l2)=o(1)$.
+
+For each pair of parts independently choose one of $0,1,2$
+uniformly. Colour a crossing edge red precisely when its
+scalar product is the chosen number. If a red clique meets
+some parts at least twice, subtract two distinct label vectors
+in each such part. The nonzero differences from different
+parts are pairwise orthogonal, since all four scalar products
+between the two pairs are equal. Hence at most $2N$ parts
+are repeated. They contain at most
+$2N\lceil k^{\delta/2}\rceil=o(k)$ vertices altogether.
+Thus a possible red $K_k$ must meet $k-o(k)$ parts, and a
+blue $K_k$ at least $k/T$ parts.
+
+For either colour the probability for a given $k$-set
+meeting $g$ parts is at most $(2/3)^{\binom g2}$ by testing
+one edge per pair of parts. There are at most
+$M^g(k+1)^g N^{2k}$ such sets, by specifying the occupied
+parts, sizes and labels. For $g\ge k/T$ the binary logarithm
+of this count times the probability bound is at most
+\[
+      (1/10)g^2-\tfrac12\lgx(3/2)g^2+O(k\log k).
+\]
+Summing over $g$ and colours gives $o(1)$, completing
+the proof.
+
+\section{Extracting a grid from an action}
+
+For $B\subseteq[d]$ write $\Alt(B)$ for the alternating group
+on $B$, fixing its complement pointwise. Given a subgroup
+$H\le\Sym(d)$, join the three points in the support of each
+3-cycle in $H$ to form a hypergraph on $[d]$. Here a 3-cycle
+moves exactly three points. Call its nonsingleton connected
+components the blocks of $H$ for this section.
+
+\begin{lemma}\label{large}
+Let $0<\beta<1/20$ be fixed. For sufficiently large $d$, if
+$|H|>d^{(1-\beta)d}$, there is a block $B$ of size at least
+$d^{1-2\beta}$. Each block satisfies $\Alt(B)\le H$.
+\end{lemma}
+\begin{proof}
+The assertion on generation follows by adding triples one
+at a time along a connected component. Given $\Alt(U)$ with
+$|U|\ge3$, a triple with two points in $U$ and one outside
+adjoins that point, by conjugating the cycle and taking its
+inverse to obtain every pair in $U$ with that point. With one
+point in $U$ and two new ones, conjugate to get two cycles
+$(a\,x\,y),(b\,x\,y)$ with $a,b\in U$ distinct. The product
+of one and the inverse of the other is a 3-cycle on $a,b,x$,
+so both new points can be adjoined successively.
+
+We need a crude estimate for a permutation group $L$ on $r$
+points with no 3-cycle. For all sufficiently large $r$,
+\begin{equation}\label{cycle}
+                  |L|\le r^{4r/5}.
+\end{equation}
+Otherwise, for every $U$ of size $u=\lceil r/2\rceil$ the
+subgroup fixing the complement pointwise has size at least
+$|L|/r^{r-u}>r^{u-r/5}$. Hence more than $u/2$ points in
+$U$ are moved by some element of this subgroup, since a
+permutation group moving only $v$ points has size at most $r^v$.
+Choose a uniform ordered pair of $u$-subsets $U,V$ with exactly
+one common point. Conditional on either set that point is
+uniform in it. There is positive probability it is moved by
+an element supported on $U$ and by one supported on $V$.
+Two permutations with supports meeting at just one point
+have a 3-cycle as commutator. Indeed for $\pi,\sigma$ and
+common point $x$, the product $\pi\sigma\pi^{-1}\sigma^{-1}$
+cycles $x,\pi x,\sigma x$ and fixes everything else.
+This proves \eqref{cycle}.
+
+The group $H$ permutes its $j$ blocks, of sizes $b_i\ge3$.
+The kernel fixing their union pointwise acts on the $r$
+remaining points without a 3-cycle. Hence
+\[
+ |H|\le j!\prod_{i=1}^j b_i!\ \cdot O(1)d^{4r/5}.
+\]
+Suppose every $b_i<d^{1-2\beta}$. Pay $j!\le d^j$ with one
+factor $d$ per block. A block then costs at most
+$b_i\lgx d\,(\log_d b_i+1/b_i)$ bits. If $b_i\le d^{1/2}$ the
+parentheses are at most $5/6$. Otherwise they are at most
+$1-2\beta+d^{-1/2}$. The resulting bound is strictly below
+$d^{(1-\beta)d}$ for all sufficiently large $d$, a contradiction.
+\end{proof}
+
+For a vertex $v$ let $H=A_v$ be its stabiliser in $A=\Alt(d)$.
+We have $|H|\ge d!/(2n)$. Given $\beta$ as in
+Lemma~\ref{large}, when $n\le2^k$ and $d\ge C_\beta k/\lgx k$
+for a sufficiently large constant $C_\beta$, this is greater
+than $d^{(1-\beta)d}$. This follows from
+$\lgx(d!)\ge d\lgx d-O(d)$ and $\lgx d\ge(\lgx k)/2$.
+Fix a largest block $B$ for $v$, of size $b$. The blocks
+at $gv$ for $g\in G$ are the images under $g$ of those at $v$,
+by normality of $A$.
+
+If $b=d$, the part is fixed. If $b=d-1$, the subgroup $H$
+preserves the unique largest block and contains $\Alt(B)$,
+so it is exactly the stabiliser of the omitted point in $A$.
+Thus the $A$-orbit of $v$ is natural, as is any conjugate.
+Conversely a natural orbit has this form.
+
+Suppose $b\le d-2$. Choose distinct markers $x,y$ outside $B$.
+For $i,j$ distinct in $B$, write
+\[
+                   v_{ij}=(i\,x)(j\,y)v .
+\]
+The changed block at this vertex has intersection
+$B\setminus\{i,j\}$ with $B$. Every other block has at most
+two points in $B$. Thus different unordered pairs of positions
+give different vertices. In particular every exceptional part
+has at least $\binom b2$ vertices, and the construction can
+be made inside either $A$-orbit in the part.
+
+\begin{proof}[Proof of Theorem~\ref{group}]
+Choose a sufficiently small fixed $\beta$ so that
+$2\beta<\delta$ from Theorem~\ref{grid} for the given $\epsilon$.
+By translating the representative vertex separately in each
+exceptional part, we may assume that $B$ contains the same
+two disjoint lists of $N=\lfloor d^{1-2\beta}/3\rfloor$
+positions, and that the markers can be taken to be the same
+two positions outside the lists. Any parity adjustment is
+available on unused positions in a list or its complement.
+Take $i$ from the first list and $j$ from the second in each part.
+
+For a pair of parts the two vertices are taken to any other
+two with the same row and column equalities by an even
+permutation within each list, acting simultaneously on both
+parts. Indeed such permutations fix both representative
+vertices and act on the two transpositions by conjugation.
+Therefore all the grids have the required crossing profiles.
+Since $N\ge k^{1-\delta}$ for large $k$, Theorem~\ref{grid}
+bounds the number of exceptional parts.
+
+For the last assertion of Theorem~\ref{group}, assume interior
+invariance in the part in question. If at least five positions
+are outside $B$, take five different markers there. Split
+positions in $B$ into five disjoint lists of length
+$D=\lfloor b/5\rfloor$. For a choice of one position in
+each list exchange it with the corresponding marker.
+To use an even permutation for each choice, multiply this
+product on the \emph{right} by the same transposition of two
+spare positions of $B$. Shorten each list by one if necessary
+to reserve these positions, writing $D$ for the resulting length.
+The image block meets $B$ in the complement of the five
+chosen positions, and other blocks meet $B$ in at most five
+positions. Thus the resulting vertices are distinct.
+Even permutations within the lists show that the colour of
+a pair depends only on the nonempty set of slots in which
+the choices differ.
+
+Colour the pairs $0\le i<j\le5$ by the colour of the difference
+set $\{i+1,\ldots,j\}$. A monochromatic triangle, by $R(3,3)=6$,
+gives disjoint nonempty sets $I,J$ for which $I,J,I\cup J$
+have a common colour. Vary one list index simultaneously in
+all slots of $I$ and a second one in all slots of $J$, fixing
+the other slots. This gives a monochromatic clique of size
+$D^2\ge k$ for large $k$, impossible. It follows that
+$b\ge d-4$. The $G$-orbit size is at most
+$|G|/|\Alt(B)|\le 2d^4$.
+
+If this part has a nontrivial $A$-action, one marker outside
+$B$ and one variable position in $B$ give a monochromatic
+clique of size $b$. Here use the same right multiplication
+by a fixed transposition within $B$ for parity. For the
+colour argument this time, the right transposition can be
+replaced by any transposition within $B$, since the quotient
+of any two lies in $\Alt(B)$ and fixes $v$. Thus the whole
+$\Alt(B)$ acts naturally on the $b$ choices. Validity forces
+$d-4\le b\le k-1$.
+\end{proof}
+
+We give one further observation to cover very large $d$.
+For the largest block of any vertex, as $v$ ranges over its
+$A$-orbit the block ranges over all $b$-subsets, and a single
+vertex accounts for at most $d/b$ blocks of this size. Hence
+\begin{equation}\label{orbit}
+                    \binom db\le nd/b.
+\end{equation}
+For $d>k^2$ this implies $b>d/2$. Otherwise
+$2^b\le\binom db$ contradicts $b\ge d^{1-2\beta}$ and
+$\lgx n\le k$. Now the largest block is unique,
+$\binom db\le n$ and $d-b\le k$. In particular in this range
+an exceptional orbit requires $n\ge\binom d2$.
+
+\section{Probability sums at large degree}
+
+Fix $\epsilon_0=1/100$ and use a constant $C$ large enough
+for Theorem~\ref{group}, including its proof, with this
+$\epsilon_0$. Assume the action admits a valid assignment,
+so the theorem applies. We shall prove the following dichotomy.
+Either at least $n-2n/k^2$ vertices belong to a single part
+with independent interiors or to the union of fixed parts,
+or
+\begin{equation}\label{huge}
+             \max_z W_z\ \ge\ 2^{\Omega(k^2/\lgx k)}\lambda .
+\end{equation}
+In the first alternative we mean that one of those two
+sets alone has the claimed size.
+
+Write $F,L,E$ for the total numbers of vertices in fixed,
+natural and exceptional parts. We repeatedly use
+$\lambda=2^{o(k^2)}$ in the sense $\lgx\lambda=o(k^2)$.
+To show \eqref{huge} by a family of $k$-sets, we ensure their
+supports are distinct and use a common bit. Bits from distinct
+part pairs are always distinct. In an independent interior
+the bits of a set of at least two vertices determine the set
+from the union of their endpoints.
+
+\subsection{Many vertices in natural parts}
+
+Suppose $L\ge n/k^2$. There are $M\ge L/(2d)$ natural parts.
+Choose one natural $A$-orbit in each and use its natural
+labelling by $[d]$. Crossing edges have a common reading
+on all pairs with distinct labels, and one on all pairs
+with equal labels, for each fixed pair of parts. This uses
+two-transitivity. The two readings could coincide without
+hurting the bounds below.
+
+If $d<k$, take $t=\min(\lfloor d/2\rfloor,\lfloor k/4\rfloor)$
+vertices of distinct labels $1,\ldots,t$ in one prescribed part,
+then one vertex with label $t+1$ in each of $k-t$ further
+parts. Every pair of occupied parts uses just one crossing
+bit. The $\binom{M-1}{k-t}$ supports from choosing the other
+parts are distinct since the occupied parts can be read off.
+They all use a fixed interior bit of the first part and
+have size at most $m-(t-1)(k-t)$. Thus for that bit $z$,
+\[
+ \lgx(W_z/\lambda)
+ \ge \lgx\binom{M-1}{k-t}-\lgx\binom{n-2}{k-2}
+                       +(t-1)(k-t)
+ \ge t(k-\lgx n-t)-O(k\log k).
+\]
+Here $M\ge n/(2k^3)$ and $t=\Omega(k/\lgx k)$. This proves
+\eqref{huge}.
+
+For $d\ge k$ and $M\ge2^{k/100}$, take
+$g=\lceil k/256\rceil$ parts including one prescribed part, and
+distribute the $k$ vertices among these parts in fixed sizes
+at most 256, filling the first part to 256. Give all $k$
+vertices different labels, with the first part's labels fixed.
+The supports through a fixed first interior bit are distinct
+for different choices of parts. Their size is at most
+$\binom g2+256k$. Consequently
+\[
+ \lgx W_z\ge (g-1)k/100-\binom g2-O(k\log k)=\Omega(k^2)
+\]
+as a lower bound.
+
+In the remaining case $d\ge k$ and $M<2^{k/100}$, we have
+$\lgx d\ge(0.49-o(1))k$. All natural parts must have independent
+interiors, since an invariant interior on a natural $A$-orbit
+would be monochromatic. There is no exceptional part by
+\eqref{orbit} and the observation following it. If $M\ge2$,
+take $\lfloor k/2\rfloor$ and $\lceil k/2\rceil$ vertices from
+the first halves and last halves of the label sets respectively
+in two prescribed natural parts. Require two specified vertices
+in the first set. The choices give at least
+$2^{(0.49-o(1))k^2}$ different supports through a common bit.
+Only one crossing bit is used, so each support has size
+at most $k^2/4+O(k)$. This proves \eqref{huge}.
+If $M=1$ and $F<n/k^2$, the single natural part suffices
+for the first alternative. When $M=1$ and $F\ge n/k^2$
+we use the next observation.
+
+\subsection{One large orbit and another source of vertices}
+
+Suppose there is a part $Y$ with independent interiors containing
+an $A$-orbit $Y_0$ of size at least $2^{(0.49-o(1))k}$. Put
+$t=\lfloor k/4\rfloor$. We need $t$ prescribed vertices outside
+$Y$ and a subset $Y'\subset Y_0$, still of size at least
+$2^{(0.49-o(1))k}$, such that the crossings from the $t$
+vertices to any $k-t$ in $Y'$ use at most $k$ distinct bits.
+Indeed then varying the latter set gives at least
+\[
+  \binom{|Y'|}{k-t}\ge 2^{(0.49\cdot 3/4-o(1))k^2}
+\]
+distinct supports through a fixed bit among the $t$ vertices.
+The supports have size at most
+$\binom t2+\binom{k-t}2+k=(5/16+o(1))k^2$.
+This proves \eqref{huge} since $0.49\cdot 3/4>5/16$.
+
+If $F\ge n/k^2$ simply take $t$ vertices in fixed parts
+outside $Y$ and put $Y'=Y_0$. The $A$-action on $Y_0$ is
+transitive and fixes each of these $t$ vertices, so there
+are at most $t$ crossing bits. This covers the remaining case
+with $M=1$ above.
+
+We also have such sets if there is another exceptional part
+$X\ne Y$. Put $u=\lceil 2\sqrt k\rceil$.
+For each element of $Y_0$ select a largest block of its
+$A$-stabiliser. There is a common $u$-set $U\subseteq[d]$
+contained in the selected blocks of at least
+\[
+ |Y_0|\binom bu/\binom du\ge 2^{-o(k)}|Y_0|
+\]
+vertices, with $b$ the common largest size. For $d\le k^2$
+use $b\ge u$ and $\lgx\binom du=O(\sqrt k\log k)$. For
+$d>k^2$ use $d-b\le k$, so a uniform $u$-set misses the
+complement with probability at least $1-uk/d=1-o(1)$.
+Take these vertices as $Y'$. The subgroup $\Alt(U)$ fixes
+$Y'$ pointwise.
+
+In $X$ translate a representative to have two markers in
+$U$ outside its large block and $u-2$ positions in $U$
+inside that block. This is possible by transitivity of $A$
+on subsets of size $u$, starting with a set so positioned.
+As in Section 5 the double exchanges give at least
+$\binom{u-2}2\ge t$ different vertices in a single $\Alt(U)$-orbit.
+Take $t$ of them. At each vertex of $Y'$ the edges to the
+$t$ vertices use just one bit. This gives at most $k-t$
+crossing bits as required.
+
+\subsection{Completion of the dichotomy}
+
+It remains to consider $L<n/k^2$. If $E<n/k^2$ then
+$F>n-2n/k^2$. Otherwise there is an exceptional part $Y$
+of size at least $n/(k^2 2^{k/100})$ by Theorem~\ref{group}.
+One of its $A$-orbits has size at least half of this.
+Its interior must be independent. Indeed the proof of
+Theorem~\ref{group} applied to this part alone would give
+$d\le k+3$ and $|Y|\le2d^4$ under invariance. Apply the
+preceding observation if $F\ge n/k^2$ or there is another
+exceptional part. In the only case left, $Y$ alone has
+size at least $n-2n/k^2$. This proves the dichotomy.
+
+\subsection{The constants in the product criteria}
+
+For $\sigma=1$ the inequalities \eqref{lll} give $W_z\le1$,
+by summing over the clique of events using $z$. The upper sum
+$\sum_i x_i\prod_{j\ne i}(1-x_j)$ on this clique is the
+probability of exactly one success for independent Bernoulli
+variables. For $\sigma=2$ let $S_0,S_1$ be the sums of
+parameters at $z$ of each colour. The inequalities give
+\[
+ W_z/2\le\min\{S_0e^{-S_1}, S_1e^{-S_0}\}\le 1/e
+\]
+by considering the smaller of the two sums. Consequently
+in the case \eqref{huge}, feasibility implies $m\lambda=o(1)$.
+
+In the other case we could apply the independent-interiors
+assertion of \cite[Theorem 1]{abelian} to the indicated set.
+We give the short direct argument here. A single part with
+independent interiors can be treated as a collection of singleton
+parts on restriction. On the union of fixed parts the action
+factors through $G/A$, of order at most two. The parts there are
+singletons and pairs. When there are pairs they are simultaneously
+swapped by the nonidentity element of the quotient.
+
+If there are at least $n/k^2$ vertices of each size in this
+union, write $P,S$ for the numbers of pairs and singletons,
+take $a=\lfloor k/4\rfloor$ whole pairs including one
+prescribed pair, and $b=k-2a$ singletons. This gives
+$\binom{P-1}{a-1}\binom Sb$ distinct supports incident to one
+bit, each using at most $a+2\binom a2+ab+\binom b2$ bits.
+The logarithm to base two of the count is
+$(3/8+o(1))k^2$ and the bit bound is $(5/16+o(1))k^2$.
+Thus \eqref{huge} holds here as well.
+
+Otherwise we can keep $P$ parts all of the same size $h=1$
+or $2$, with $hP\ge n-3n/k^2$. Look just at transversals
+on $k$ of these parts. Their supports have size $m$ and
+determine the occupied parts. For $h=2$ the support also
+determines the choice of vertices up to simultaneous swap,
+since each crossing bit determines the relative choice.
+Fix one such support. For each of its $m$ bits choose a
+representative edge and extend its endpoints to a transversal
+using only new parts for the remaining vertices. This gives
+\[
+  T=h^{k-2}\binom{P-k}{k-2}\sim\binom{n-2}{k-2}
+\]
+distinct supports per bit, all meeting the original in exactly
+that bit. The equivalence follows from $k^2/P=o(1)$ and
+$k(1-hP/n)=o(1)$. In particular $W_z\ge qT$ for these bits.
+The graph of events restricted to transversals has minimum
+degree at least $mT$ for either criterion. For the least
+parameter $x$ on this subfamily,
+\[
+ q/\sigma\le x(1-x)^{mT}\le xe^{-mTx}\le 1/(emT).
+\]
+This proves the two claims of Theorem~\ref{products}.
+
+For sharpness take the trivial action at any allowed degree.
+Then $W_z=\lambda$ at every bit. Both event graphs have
+maximum degree at most $m\binom{n-2}{k-2}$ and event probability
+$q/\sigma$. Taking all parameters equal to the reciprocal
+of one plus that degree bound works with any fixed slack
+below $\sigma/e$ for $m\lambda$. Such scales exist, since
+for $n=\lfloor(\sqrt2/e)2^{k/2}(k+b)\rfloor$ with
+$b=O(\log k)$ one has
+$\lambda\sim e^{2+b}/\sqrt{2\pi k}$ by Stirling's formula.
+This completes the proof.
+
+\section{Scope and checks}
+
+The grid obstruction only needs independent permutations of
+the two coordinate lists to preserve colours between parts.
+Even the interiors need not have this invariance. The converse
+uses random interiors fixed identically on all parts. It is
+an existence statement at a smaller exponential rate depending
+on $\delta$. We have not determined the optimal relation
+between the two exponents. The group bound concerns actions
+of the alternating or symmetric group itself. It gives no
+conclusion about general groups merely having an alternating
+composition factor.
+
+The program accompanying this paper checks finite identities
+and cases of the profile argument, the construction, the
+3-cycle estimate and the support counts. It is independent of
+the asymptotic proof. The diagonal Ramsey growth question
+remains open. Lidia L\'opez Sanz directed the project.
+OpenAI Codex (GPT-6) developed and wrote the mathematics and
+code. No formal certification, human peer review or priority
+determination is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{lll}
+P. Erd\H{o}s and L. Lov\'asz,
+\href{https://users.renyi.hu/~p_erdos/1975-34.pdf}{Problems and results
+on 3-chromatic hypergraphs and some related questions},
+\emph{Infinite and Finite Sets}, Colloq. Math. Soc. J. Bolyai
+\textbf{10} (1975), 609--627.
+\bibitem{lopsided}
+P. Erd\H{o}s and J. Spencer, Lopsided Lov\'asz Local Lemma and Latin
+transversals, \emph{Discrete Appl. Math.} \textbf{30} (1991), 151--154.
+\bibitem{es35}
+P. Erd\H{o}s and G. Szekeres, A combinatorial problem in geometry,
+\emph{Compositio Math.} \textbf{2} (1935), 463--470.
+\bibitem{fs}
+J. Fox and B. Sudakov,
+\href{https://arxiv.org/abs/0909.3271}{Dependent random choice},
+arXiv:0909.3271.
+\bibitem{abelian}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/ada7c725fc4645b002272a6b9f2c14078a415459/abelian.pdf}{Abelian symmetries and the local lemma for diagonal Ramsey numbers},
+research manuscript (2026).
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/ada7c725fc4645b002272a6b9f2c14078a415459/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+second version (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, second edition (2026),
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688},
+Part I and Appendix A.
+\bibitem{spencer}
+J. Spencer, Ramsey's theorem---a new lower bound,
+\emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 108--115.
+\end{thebibliography}
+\end{document}

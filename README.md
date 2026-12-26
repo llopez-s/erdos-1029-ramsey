@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Twelve manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Thirteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -24,6 +24,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Product distances | Quadratic threshold for finite ambiguity of nonzero tables after normalisation | [PDF](fibres.pdf) · [TeX](fibres.tex) |
 | Dispersed cliques | An improved logarithmic term with simultaneous exclusion in two ranges of occupied parts | [PDF](dispersed.pdf) · [TeX](dispersed.tex) |
 | Full binary rank | Sublinear rank at Spencer's leading term and a tradeoff between rank and order | [PDF](globalrank.pdf) · [TeX](globalrank.tex) |
+| Alternating and symmetric groups | A grid obstruction with arbitrary interiors and sharp bounds on two product criteria after merging events | [PDF](alternating.pdf) · [TeX](alternating.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -385,6 +386,25 @@ Run `python -I -B check_globalrank.py` from the repository root. The [code](chec
 | Direct search for monochromatic sets of size four on eight vertices | 20 valid assignments out of 64, then 824 out of 4,096, and 48 sets with one doubled part per rule |
 | Rank tails | 33,867 alternating matrices and 40,960 systems of triangular rows |
 
+## 13. Alternating and symmetric groups
+
+The [thirteenth paper](alternating.pdf) treats parts indexed internally by a square grid. The colour of each crossing edge may depend on the pair of parts, on whether the rows agree, and on whether the columns agree. The colours within each part are arbitrary.
+
+* For any fixed $\epsilon>0$, at least $2^{\epsilon k}$ parts and side length at least $k^{1-\delta}$ force a monochromatic $K_k$ for a suitable $\delta=\delta(\epsilon)>0$ when $k$ is large. Conversely for each fixed $0<\delta<1$ we can avoid one on grids of side $\lfloor k^{1-\delta}\rfloor$ at some positive exponential rate. The same holds for two-element subsets with crossing colours depending on the intersection size and pair of parts.
+* For an arbitrary action of the alternating or symmetric group of degree $d$ on $n\le 2^k$ vertices, let its orbits be the parts and require invariance between parts. If $d\ge C_\epsilon k/\log_2 k$ and the colouring is valid, fewer than $2^{\epsilon k}$ parts are exceptional. Here the exceptions are the parts on which the alternating group acts neither trivially nor as copies of the natural action.
+* At $\log_2 n=k/2+o(k)$ and $d\ge C k/\log_2 k$, the two product criteria of the [fourth paper](abelian.pdf), with direct readings of independent bits on crossing orbits, have the same sharp asymptotic thresholds as on independent edges, even after merging identical events. This leaves other criteria, and constructions using signed readings, open.
+
+### Checking the thirteenth paper
+
+Run `python -I -B check_alternating.py` from the repository root. The [code](check_alternating.py) uses the Python standard library. Build with `tectonic alternating.tex`.
+
+| Check | Expected output |
+| --- | --- |
+| Grid thinning, profiles, common neighbours | 36 edges, 24 profiles with template records, 128,000 ordered samples |
+| Constant scalar products on two pairs of vertices | 28,790 out of 232,884 tests |
+| Commutators, triples, intervals, grid exchanges | 9,378 commutators, 1,024 systems of triples, 32,768 colourings, 256 ordered pairs |
+| Natural and quotient actions | 128 prescribed supports, 112,112 supports counted over 32 rules, 315 transversal checks and 45 mixed supports |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twelve papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The thirteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
