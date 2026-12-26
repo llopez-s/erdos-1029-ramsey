@@ -1,0 +1,1451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Projective norm colourings and Ramsey cliques},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Projective norm colourings and Ramsey cliques}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\lgx}{\log_2}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OC}{\overline{\mathbb F}_p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EP}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\jp}{\varkappa}
+\newcommand{\vtx}{\mathcal V}
+\newcommand{\src}[1]{\cite[#1]{lu}}
+\newcommand{\ov}{\overline}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\gl}{\mathfrak g}
+\newcommand{\ssum}{\textstyle\sum}
+\newcommand{\zetaA}{\delta}
+\newcommand{\dis}{\mathcal D}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\Seg}{\mathcal S}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\BBb}{\mathbb B}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\al}{\alpha}
+\newcommand{\Tens}{\mathcal T}
+\title{\color{navy}\bfseries Projective norm colourings\\ and Ramsey cliques}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study an edge colouring on parts of size $(p^3+1)(p-1)$,
+using the norm of a determinant and complementary colours at
+opposite readings. At order $(2^{3/4}/e-o(1))k2^{k/2}$ there
+are colourings in this model in which every monochromatic $K_k$
+has more than $k^{9/10}$ vertices in parts containing more than
+$k^{1/100}$ of its vertices each. We give a sharp local lemma
+criterion and a probability law for this avoidance property.
+The threshold in the independent random experiment has leading
+constant $2^{5/8}/e$.
+
+Inside parts we use random orders to exclude directed cycles.
+Replacing them by independent fair colours gives monochromatic
+cliques of order at least $1.02k-O(1)$ meeting each part at most
+three times with high probability. The positive result rests
+on the action of $\SL_2(\F_{p^3})$ and a count of configurations
+with repeated readings. The latter uses low-dimensional linear
+spaces to obtain identities between independent varieties, and
+an analysis of cubic covers with Galois group $S_3$.
+The conclusion leaves a family of cliques uncontrolled.
+\end{abstract}
+
+\section{Model and statements}
+
+Erd\H{o}s \cite{erdos} asks whether $R(k,k)/(k2^{k/2})\to\infty$.
+Spencer's lower bound \cite{spencer} has leading constant
+$\sqrt2/e$. The logarithmic refinements in \cite{lu,loglog}
+retain that constant. We study a restricted avoidance property
+with a larger constant in a new model. All the positive results
+refer to this property. They give no increase in the leading
+constant for ordinary Ramsey numbers.
+
+Take a prime $p>3$, $F=\F_{p^3}$ and the norm $N:F\to\F_p$.
+The vertex labels are
+\[
+ \mathcal X=(F^2\setminus\{0\})/\ker N,\qquad
+ V=|\mathcal X|=(p^3+1)(p-1).
+\]
+Here the kernel acts by scalar multiplication. A direction in
+$\proj^1(F)$ has $p-1$ labels. Fixing a vector in that direction
+identifies the labels with the norms of its nonzero multipliers.
+Our reading is the alternating function
+\[
+ P(v,w)=N(\det(v,w)).
+\]
+In the chart $(x,1)$, with labels $(x,a),(y,b)$, the reading is
+$abN(x-y)$. This is related to projective norm graphs
+\cite{projective}. A change of coordinates by a matrix over $F$
+multiplies all readings by the norm of its determinant.
+
+Take $M$ ordered parts, each a copy of $\mathcal X$. Write
+$[u]=\{u,-u\}$ for nonzero $u\in\F_p$. Fix one representative
+of each $[u]$.
+
+\begin{itemize}
+\item Between parts $i<j$, take independent fair bits, one for
+zero and one for each $[u]$, separately per part pair.
+Read $P(v,w)$ from $i$ to $j$. At zero use the zero bit.
+At a nonzero representative use its bit and at its negative
+use the opposite colour.
+\item Within each part, for each $[u]$ take a separate independent
+uniform order on the labels. Orient an edge of that class by
+the representative reading. Give it red if forward in that order
+and blue otherwise.
+\item Within each direction of a single part, group pairs of
+multipliers by their ratio in $\F_p^\times$ up to inversion.
+For each ratio class other than $\{-1\}$, orient by a
+representative ratio and use a separate uniform order as above.
+Use independent fair colours at ratio $-1$.
+\end{itemize}
+All choices are independent. An order can be realised by one
+independent continuous uniform key per label for that order.
+In the last rule the same direction is used throughout a ratio
+comparison, so the ratio is independent of the chosen vector.
+This model adapts signed norms and the order device of Lu
+\cite[Part I and Appendix A]{lu}. Two features of a monochromatic
+set will be used repeatedly.
+\begin{enumerate}
+\item Two parts cannot give opposite nonzero readings between
+them.
+\item Within a part there is no directed cycle with constant
+nonzero reading around it. The analogous assertion holds
+for a constant multiplier ratio other than $-1$ within a direction.
+Either choice of representative gives the same exclusions.
+\end{enumerate}
+
+Write $\log$ for natural logs and $\lgx$ for binary logs. Let
+$k\to\infty$ and consider
+\begin{equation}\label{regime}
+ n=MV=C_k k2^{k/2},\qquad \ell=\lgx M=4\sqrt{k}+O(1),
+ \qquad 0<c\le C_k\le c'<\infty .
+\end{equation}
+In particular $\lgp=k/8-\ell/4+O(\log k)$. Put
+\[
+ m=\binom{k}{2},\quad q=2^{1-m},\quad
+ L=p^3(p^6-1),\quad v_*=\binom M2 (p-1)/2,\quad
+ A=\frac{q\binom Mk V^k}{6L}.
+\]
+For a set of $k$ vertices let $s_i$ be its sizes in occupied parts.
+Let $\mathcal E$ be the event of having \emph{no} monochromatic
+$k$-set with
+\begin{equation}\label{disp}
+ \sum_{i:s_i>k^{1/100}}s_i\le k^{9/10}.
+\end{equation}
+We also impose avoidance whenever $d=k-\#\{i:s_i>0\}\le\eps_0 k$
+in the event $\mathcal E$, whether or not \eqref{disp} holds.
+Here $\eps_0=10^{-6}$.
+
+\begin{theorem}\label{thm}
+In the model and regime above the following hold.
+\begin{enumerate}
+\item $\PP(\mathcal E)=\exp(-A)+o(1)$.
+\item If $m^2 A/v_*\le 1/e-\epsilon$ for a fixed $\epsilon>0$,
+then $\PP(\mathcal E)>0$ for all sufficiently large $k$.
+The threshold $1/e$ is sharp for the ordinary local lemma
+product inequalities on the principal events defined below,
+with adjacency by a common bit.
+\item For every sufficiently large $k$ one can attain $\mathcal E$
+at
+\[
+ n\ge (2^{3/4}/e)2^{k/2}(k-5\sqrt k).
+\]
+Every crossing colour matrix, written with signs, has spectral norm
+at most $(1+p^{3/2})(p-1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{indep}
+Replace the internal rules by independent fair edge colours.
+In the same regime, with probability tending to one each colour
+has a clique of order at least $3\lfloor.29k\rfloor+\lfloor.15k\rfloor$
+using at most three vertices per part.
+\end{theorem}
+
+With $C_k\to C$, $A^{1/k}\to Ce/2^{5/8}$ and
+$(A/v_*)^{1/k}\to Ce/2^{3/4}$, by Stirling's formula. For the
+specific order in part 3, call the right hand side $n_*$. Take
+$p$ between $(n_*2^{-4\sqrt k})^{1/4}$ and twice this quantity
+by Bertrand's postulate, and $M=\lceil n_*/V\rceil$. Then
+$n/n_*=1+O(1/M)$ and
+$\log(m^2 A/v_*)=(-5+2\log 2)\sqrt k+O(\log k)$.
+Thus part 2 suffices.
+
+For the spectral norm, zero readings give all-ones blocks on
+directions, up to sign. Set those entries to zero in the remaining
+matrix. Rows from distinct directions are then orthogonal. Indeed,
+on all vectors of $F^2$ the two determinants vary independently,
+and the signed functions extended by zero have sum zero. Passing
+to labels divides the inner product by $|\ker N|$.
+The diagonal entries of the row Gram matrix are $p^3(p-1)$,
+and each block has size $p-1$. The assertion follows by taking
+a square root. In particular for arbitrary subsets $U,W$ of
+different parts the red minus blue edge count in absolute value
+is at most this spectral bound times $\sqrt{|U||W|}$.
+
+\paragraph{Scope.}
+The avoidance property alone would be easy if entire pairs of
+parts could have constant colours. The statements concern the
+specified model with its highly constrained and balanced crossing
+tables. In particular we study how much of the gain from the
+projective action survives the repeated readings. Our earlier
+restricted result \cite{dispersed} for affine differences also
+excludes sets on very few parts. Here highly concentrated sets
+remain a separate issue.
+
+\section{Linear and geometric facts}\label{facts}
+
+Work over $K=\OC$. Associate to a label $v$ the nonzero pure tensor
+\[
+ Z(v)=v\otimes v^p\otimes v^{p^2}\in\Tens=(K^2)^{\otimes3}.
+\]
+It is unchanged by the kernel and distinguishes labels.
+Write $\Seg$ for the cone of nonzero pure tensors and
+$\langle\ ,\ \rangle$ for the tensor product of the three
+alternating determinant pairings. It is a nondegenerate
+alternating form and yields $P$ on the labels.
+The cone has dimension four, with three projective coordinates
+and a nonzero scale. Distinct actual directions differ in all
+three projective coordinates. The map on tensors that takes
+$p$th powers and cycles columns to put the last first fixes
+all labels. In an $\F_p$-basis for the split coordinates
+of $F$, and using the scale in an affine chart, actual labels
+are parametrised by four $\F_p$ entries. Throughout, all
+dimensions are over $K$.
+
+\begin{lemma}\label{four}
+Prescribing nonzero pairings to four labels in distinct directions
+leaves at most a constant number of points of $\Seg$. Prescribing
+ratios of the four nonzero pairings determines the projective
+coordinates up to a constant number of choices. The statements
+also hold with split anchors differing in every column.
+\end{lemma}
+\begin{proof}
+Move the first anchor to infinity in each column, changing
+pairings by a common nonzero factor. Its prescribed pairing
+fixes the scale in the finite chart. The remaining three equations
+prescribe products $\prod_{i=1}^3(x_i-y_i)$.
+Their common projective closure in $(\proj^1)^3$ has no point
+at infinity. With at most two finite coordinates, the three
+products could not all vanish after homogenisation on the left,
+since each finite coordinate serves at most one anchor. Thus the
+closed fibre is affine and proper, hence finite. B\'ezout bounds
+the number by $3^3$. For ratios choose a common scale first.
+This is the finite fibre argument used for norms in
+\cite[Section 4]{lu}.
+\end{proof}
+
+We will use two other facts about tensors. If $Z,Z'$ are nonzero
+pure tensors differing projectively in all three columns,
+the two summands in $Z-Z'$ are unique as an unordered pair of
+signed tensors among such decompositions. Indeed contracting the
+first factor gives a plane of two-by-two matrices with exactly
+two rank-one lines, as is seen in bases from the two summands.
+These lines determine the two terms by linear independence.
+In particular if $Z-Z'$ is symmetric in the three columns, each
+summand is symmetric. A transposition leaves one column in place
+and cannot interchange the two summands.
+
+Next suppose a nonzero linear map $D$ of $\Tens$ takes pure
+tensors to pure tensors or zero. Then either its image is totally
+isotropic or it is a permutation of factors followed by three
+invertible two-by-two maps. To see this, write the output at
+three generic two-entry vectors as a scalar polynomial times
+a tensor product of primitive polynomial pairs. Such a factorisation
+follows by first taking the rank-one presentation over the
+fraction field, then clearing denominators in each pair and
+removing common factors. Primitivity in the polynomial unique
+factorisation domain removes all scalar denominators. Each
+nonzero coordinate product is multihomogeneous of degree
+$(1,1,1)$, so its factors are multihomogeneous and each pair
+has a common multidegree. If an output has constant projective
+coordinate, the image of the whole space has that fixed factor
+line since pure tensors span. Otherwise each of the three pairs
+must use a different input, linearly and invertibly. In the
+latter case $D^*D$ is a nonzero scalar matrix, with adjoint
+defined by $\langle Dv,w\rangle=\langle v,D^* w\rangle$.
+
+\section{Transversals and their threshold}\label{transversals}
+
+A transversal uses $k$ distinct parts. Call it good when its
+directions are distinct, any eight of its tensors are linearly
+independent and on any 27 of them a homogeneous quadratic
+polynomial vanishing there vanishes on the whole cone. The last
+condition uses the 27-dimensional space of restrictions, consisting
+of all forms of degrees $(2,2,2)$ on the three pairs of variables.
+A uniform transversal fails with probability $O(k^{27}/p)$.
+Indeed ignore the point at infinity at cost $O(k/p^3)$.
+Both evaluation determinants are nonzero polynomials by linear
+independence of the monomials over $K$. Their degrees are bounded
+after the invertible linear change from the coordinates of $F$
+in a prime-field basis to the three conjugate coordinates. The
+scale can be set to one for both tests. Apply the polynomial
+zero bound to each determinant.
+
+\begin{lemma}\label{rigid}
+On any 27 positions of a good transversal, agreement of signed
+pairings with another tuple, up to simultaneous negation, determines
+it there up to the action of
+\[
+ \GG=\{D\in\GL_2(F): N(\det D)=\pm1\}/\ker N
+                    \ \rtimes\ \langle x\mapsto x^p\rangle .
+\]
+This group has size $6L$, and acts freely on good tuples.
+Once aligned, eight further pairings to the aligned positions
+determine a label uniquely.
+\end{lemma}
+\begin{proof}
+Handle simultaneous negation by a determinant of norm $-1$.
+A basis of eight gives a unique symplectic transformation on
+$\Tens$, since the Gram matrices agree. The other positions
+follow by pairing with this basis. The quadratic condition,
+applied to the two-by-two minors of the three tensor flattenings
+after transformation, shows it preserves the cone. The minors
+test decomposability by successive rank-one factorisations.
+It commutes with the split Frobenius since it does so on
+a basis of fixed tensors. By the linear map description above,
+its permutation of columns must commute with the three-cycle,
+so remove this cyclic permutation first. The three matrix
+factors must then be conjugate successively up to scalars, by
+uniqueness of the factors of a pure tensor of matrices. In
+particular the first projective matrix is fixed under the
+$p^3$th power and has a representative in $\GL_2(F)$ by scaling
+one entry to one. The remaining common scalar on the tensor
+belongs to $\F_p^\times$, so absorb it by a scalar of prescribed
+norm. The symplectic condition gives determinant norm one.
+The kernel of the action consists of the specified scalars.
+Each of the two allowed norm values permits $|\ker N|$ determinants
+with $|\SL_2(F)|=L$ matrices per determinant. This proves the
+count, freeness by the basis property and the last assertion.
+\end{proof}
+
+The principal events are monochromaticity of good transversals,
+one per distinct pair of complementary forbidden bit patterns
+on its support. Two such events are identical just when they
+are in the same $\GG$-orbit. Indeed the support identifies the
+parts. The sign choices identify the readings up to a common
+negation, and conversely. Let $N_0$ be their number and
+$\mu=qN_0=(1+o(1))A$. The nonzero bits have common incidence
+$mN_0/v_*$ by scaling all readings and permuting the parts
+in the tuples. Here permutations need only preserve the
+supports with their multiplicities. Reordering two parts may
+reverse the readings on their pair.
+
+Two distinct bits have joint incidence at most
+$O(k^3 M^{-3}p^{-2}N_0)$. For different part pairs we must choose
+at least three prescribed parts, costing $O((k/M)^3)$, and
+two prescribed unsigned readings. The latter cost $O(p^{-2})$
+by revealing a forest, since the nonzero readings at a fixed
+anchor have equal multiplicities. For a single part pair
+joint incidence is zero. Consequently the minimum and maximum
+degrees in the principal intersection graph are both
+$(1+o(1))m^2N_0/v_*$ by summing incidences over a support and
+subtracting the pair errors and the event itself.
+
+\begin{lemma}\label{overlap}
+Fix a principal event and sum $2^t$ over the principal events
+with $t\ge1$ common bits, excluding itself and excluding events
+inconsistent with it. The sum divided by $N_0$ is
+$o(1)+o(1)/\mu$.
+\end{lemma}
+\begin{proof}
+Use a uniform second good transversal, equivalently a uniform
+principal event. Shared bits give a graph of $t$ edges on the
+second $k$ positions. On these edges consistency forces the
+same signed readings up to one common negation. Write $u=\log k$.
+For $1\le t\le k u^3$, a maximal forest of size $f$ has
+$t\le\binom{f+1}{2}$. Its choices number at most $k^{2f}$.
+Given the parts, the chance of agreement on the forest is at
+most $(3/p)^f$ before conditioning on goodness. Since
+$t/f=O(\sqrt k\,u^{3/2})=o(\lgp)$, summing gives $o(1)$.
+Only a factor $1+o(1)$ is needed for conditioning.
+
+For $ku^3<t<m/4$ take the $a$ positions of degree at least $u^2$.
+Then $a\ge(1-o(1))\sqrt{2t}$ by $t\le\binom a2+ku^2$.
+A sample at rate $1/\sqrt u$ gives four seed neighbours to
+every high position with only $o(a)$ high seeds, by a binomial
+tail bound and Markov's inequality. Specify the seed set, high
+positions and the witnesses, costing $O(k u)$ bits. Each high
+nonseed now has $O(1)$ possible labels by Lemma~\ref{four}.
+The log to base two of the weighted contribution is at most
+\[
+ t-(1-o(1))a\lgx V+O(ku)=-\Omega(ak).
+\]
+Here $a\gg\sqrt k$ and $t/(ak)\le1/4+o(1)$.
+
+For $t\ge m/4$ use degree threshold $.01k$ and sample at
+rate $1000u/k$. We may take $O(u)$ seeds and again specify
+four seed neighbours per high nonseed, also giving the part
+in the first set for each high position. This time a high
+nonseed costs probability $O(1/n)$ up to a polynomial in $k$,
+since its part is prescribed and the labels are independent.
+Sampling the parts without replacement changes the product
+bound by a factor $1+o(1)$ since $k^2=o(M)$. Thus the log
+contribution is at most $t-ak/2+O(ku)$ using $O(u)$ seeds.
+Since $t\le\binom a2+.01 k(k-a)$ and $a\ge.4k$, this
+is $-\Omega(ku^3)$ if $m-t\ge ku^3$. Indeed either $k-a$
+is at least $u^3$ or the bound on $m-t$ suffices.
+
+Finally if $m-t<ku^3$, at least $k/2$ positions have missing
+degree at most $4u^3$. Greedily pick a complete set of 27
+there. Align by Lemma~\ref{rigid}, using the sign which makes
+the common readings agree. Its common neighbours then align
+too. Every unaligned position has fewer than eight shared
+edges to aligned ones. Here alignment includes the part label.
+With $i=O(u^3)$ unaligned positions, the number of possibilities
+after alignment is at most $(kn)^i$, and $m-t\ge i(k-i-7)$.
+Count events, using at least one aligned description for each.
+Dividing by $N_0$, the contribution is bounded by
+\[
+ \frac{2}{\mu}\sum_{1\le i\le O(u^3)}
+                    (kn)^i2^{-i(k-i-7)}=o(1)/\mu .
+\]
+This proves the lemma.
+\end{proof}
+
+For the random experiment, two principal events with common
+bits are either inconsistent or have joint probability at
+most $q^2 2^t$. If $\mu\to\infty$, the second moment and
+Lemma~\ref{overlap} give a principal event with high probability.
+If $\mu$ is bounded, the dependency neighbourhood Poisson
+bound \cite{agg} gives probability $\exp(-\mu)+o(1)$ of none.
+Indeed the sum of joint probabilities on distinct neighbours
+is $o(\mu^2)+o(\mu)$, and the sum of products on closed
+neighbourhoods is $O(\mu^2 m^2/v_*+\mu q)=o(1)$.
+One may also see the assertion directly. Order the events and
+write $P_i$ for the probability of avoiding the first $i$.
+The error in $P_i=(1-q)P_{i-1}$ is at most the sum, over
+earlier neighbours, of $q^2$ plus the joint probability
+with event $i$. To see this keep only the earlier
+non-neighbours for the independence calculation and use the
+union bound on both terms when the neighbours are reinstated.
+Iteration gives $P_{N_0}=(1-q)^{N_0}+o(1)$.
+These arguments apply on subsequences and $\exp(-\mu)$ can
+be replaced by $\exp(-A)$.
+
+We record necessity for the product criterion. If the inequalities
+$q\le x_E\prod_{F\sim E}(1-x_F)$ hold with $0\le x_E<1$,
+use an event with smallest $x_E=x$ and the minimum degree $D$.
+Then $q\le x(1-x)^D\le (1+o(1))/(eD)$, giving
+$m^2 A/v_*\le1/e+o(1)$. Sufficiency with slack, even after
+the remaining prohibitions, is proved below.
+
+\section{Counting the losses from repeated bits}\label{loss}
+
+At a fixed ordered placement of the $k$ positions in parts
+choose labels independently, conditioning on distinctness
+within parts. The conditioning costs a factor $1+o(1)$
+in upper bounds. The following estimates compare the cost
+of a tuple with $q$. They concern the orders as well as the
+crossing bits.
+
+First prohibit a monochromatic clique of $T=\lceil4\ell\rceil$
+parts in the zero bits. The total probability sum is
+$O(M^T2^{-\binom T2})=2^{-\Omega(k)}$. We may therefore
+consider just tuples where a direction occurs in fewer than
+$T$ parts. In the rest of the proof the latter condition is
+called the direction restriction. The zero bits used here
+depend on the part pair only.
+
+Let $S$ be a union of occupied parts with $z\le10^{-4}k$
+positions. Assume every part outside $S$ has size at most
+$b=k^{1/100}$ and every pair of parts outside $S$ has
+distinct signed readings on its whole table. Here zero is
+allowed once. In particular two singleton parts always
+contribute one independent bit, even at a common direction.
+Inside $S$ measure the loss from $\binom z2$ by counting
+one bit per distinct nonzero unsigned reading within a
+part and per distinct nonzero signed reading between a pair
+of parts, ignoring zero. This convention is valid since
+opposite readings at a crossing give probability zero. For the
+tables from $S$ to the outside use the same rule, taking the
+loss from $z(k-z)$. Write $J$ for the sum of these losses.
+Thus the probability of monochromaticity is at most
+\begin{equation}\label{mass}
+ q\,2^{J+B_{\rm out}},\qquad B_{\rm out}=\sum_{i\notin S}\binom{s_i}2 .
+\end{equation}
+For an internal reading take just one comparison in the
+corresponding independent order. The estimate can also be
+used if we ignore some internal edges in $S$, by adding their
+number to the exponent.
+
+\begin{lemma}\label{mom}
+For the stated size bounds, $\EE 4^J\le 1+o(1)$, with the
+loss $J$ defined without imposing any conditions on the
+outside tables. In particular this applies with the additional
+indicator of the above outside-table requirement.
+\end{lemma}
+\begin{proof}
+For losses internal to $S$, take a test per zero and disjoint
+pairs of edges in each repeated class, giving at least half the
+loss in tests. A position occurs in at most $z$ tests, hence
+a maximal position-disjoint family of $f$ tests has
+$8fz$ at least the loss. For independent labels each test
+costs $O(1/p)$, including a coincidence up to sign on adjacent
+edges. Indeed these are nontrivial polynomials in the chart
+coordinates, with infinity costing $O(p^{-3})$ per test.
+The two edges are different unordered pairs. Test families cost
+$k^{O(f)}$ choices, so the positive terms are bounded by a
+geometric sum of $(2^{16z}k^{O(1)}/p)^f$.
+
+Condition now on the labels in $S$ with distinctness in each
+part. For an outside part and a position there, consider
+all edges into $S$. A collision with just this position at the
+outside end compares readings at two distinct labels in a
+single part of $S$. That test costs $O(1/p)$ since the signed linear forms on
+the cone differ. Indeed the tensors of the two anchors are
+different, the cone spans and we use the same polynomial
+bound as before. A zero also costs $O(1/p)$, as does a
+collision using two different outside positions, by independence
+and the distribution at a single anchor. Make tests as before
+across the boundary. An outside position occurs in at most
+$z$ tests, and at most two outside positions are used per test.
+Select a family disjoint in outside positions only. The same
+geometric estimate holds conditionally, uniformly on the
+given labels. Multiply the estimates and allow the negligible
+conditioning costs. The case $z=0$ is immediate.
+\end{proof}
+
+\paragraph{Small $d$.}
+For $d\le2\sqrt k$ forbid monochromaticity of all crossing
+edges of the tuple, ignoring its interior. Require the direction
+restriction and keep one representative per $\SL_2(F)$ orbit,
+using ordered tuples and dividing counts for sets as explained
+next. The group preserves signed readings and a tuple has at
+least three distinct directions for large $k$. On ordered tuples
+the action is free since a projective transformation fixing
+three directions is scalar and of the two scalar matrices of
+determinant one only the identity fixes a label. For sets we
+may use the sharper observation that the singleton parts still
+give at least three distinct directions. Thus the orbit size
+on sets is also $L$. Omit good transversals, which already
+have their principal events.
+
+Taking $S$ to consist of the nonsingleton parts uses at most
+$2d$ positions. The number of ordered part placements divided
+by $M^k$ is at most $(k^2/M)^d$ since $d$ positions must copy
+earlier parts. Counting all labels and dividing by $k!$ is
+valid for sets. Lemma~\ref{mom} and
+$\sum_i\binom{s_i}2\le\binom{d+1}2$ give a total probability
+sum for $1\le d\le 2\sqrt k$ bounded by
+\[
+ O(A)\sum_{1\le d\le 2\sqrt k}(k^2/M)^d2^{\binom{d+1}2}
+   \le A\,2^{-\Omega(\sqrt k)}.
+\]
+At $d=0$ the bad fraction among transversals gives $O(A k^{27}/p)$.
+Here $q n^k/(k! L)=(6+o(1))A$. The nonzero incident sums
+are at most $m/v_*$ times the total, by permuting parts and
+scaling readings. For the zero bits restrict to configurations
+having some two equal directions. The geometric bound with
+Cauchy--Schwarz incurs an extra factor $O(k p^{-3/2})$
+in the unrestricted sums, also using $S=\varnothing$ at $d=0$.
+Distribute this mass over the $\binom M2$ zero bits as above.
+The factor $p$ lost here is absorbed. The symmetries used for
+these bounds preserve the compatibility and support of an
+event up to the corresponding permutation of bit names. No
+symmetry between the required patterns on two different supports
+is needed.
+
+For $2\sqrt k<d\le\eps_0 k$ use individual events including
+the internal edges. Lemma~\ref{mom} with the same $S$ and
+\eqref{mass} give total probability sum bounded by
+\[
+ (1+o(1))\frac{qn^k}{k!}
+          \sum_{d>2\sqrt k}(k^2/M)^d .
+\]
+This is $2^{-\Omega(k)}$ for both the random assertion when
+$A$ is bounded and the existence assertion under its hypothesis,
+because then $qn^k/k!\le 2^{(5/4+o(1))k}$. We work under this
+last bound throughout the remaining upper estimates.
+
+\section{Encoding the part varieties}\label{encode}
+
+We turn to $d>\eps_0 k$ and \eqref{disp}, always imposing the
+direction restriction and the two deterministic exclusions
+in Section 1. Discard the parts larger than $b$ for the
+geometric argument. Call the remaining positions rows and
+let $l$ be their number. Thus
+\[
+ l\ge k-k^{.9},\quad s_i\le b,\quad
+ \max_{\text{directions}}\#\{\text{rows in that direction}\}
+ \le bT=O(k^{.51}).
+\]
+In this and the following geometric sections only the retained
+parts are used. In counting descriptions, discarded vertices
+may always be sent explicitly at a cost $O(k^{1.9})$ bits.
+We give details of the encoding to avoid assumptions about
+how generic a tuple of actual points must be.
+
+We first describe a way of enforcing almost all of the actual
+identities on products of independent varieties. Form the list
+of all ordered pairs of rows in each one part, including
+pairs with equal indices. Record conceptually the vector
+$z=(Z(x),Z(x'))$ in the 16-dimensional space $\Tens\oplus\Tens$
+at each list position. The list has length at most $kb$.
+Equip this space with the first alternating form minus the
+second, so the equality
+\[
+                   P(x,y)=P(x',y')
+\]
+is an orthogonality relation between list entries. The direction
+from the first part to the second is fixed within a table and
+can be reversed throughout it.
+
+\begin{lemma}\label{flats}
+We may specify linear spaces $L_z$ containing the list entries
+at total cost $O(k^{1.51}\log k)$ bits so that, with
+$O(k^{1.51})$ exceptions among ordered pairs of list positions,
+orthogonality of actual entries implies orthogonality of
+their spaces.
+\end{lemma}
+\begin{proof}
+Begin with the full space at every position. While some
+linear subspace contains more than $\sqrt k$ entries whose
+assigned spaces are not contained in it, replace it by the
+span of those entries and intersect their assigned spaces
+with this span. The sum of dimensions decreases by more than
+$\sqrt k$. Send a basis from the list as actual pairs of
+labels at cost $O(k)$ per vector, and specify all memberships
+for the intersections. There are $O(kb/\sqrt k)$ rounds.
+Each list position records at most 16 reductions, which
+suffices to specify its final space.
+
+At termination apply the stopping condition first to the
+orthogonal complement of each actual entry. With at most
+$\sqrt k$ exceptions per entry $z$, an orthogonal partner $w$
+has $L_w\subset z^\perp$. Now apply it to $L_w^\perp$ for
+each $w$. This costs at most another $\sqrt k$ exceptions per
+position and proves the assertion.
+\end{proof}
+
+Mark as unusable a pair of parts meeting an exception, or
+having any common direction. There are $O(k^{1.51})$ such
+pairs, using the direction bound also. For each part $i$
+take an irreducible component $V_i$ through its actual point
+of the variety of pure tensor labels subject to the specified
+linear conditions on the pairs of rows in that part. Use the
+finite or infinite chart containing each actual row, so one
+may impose the direction at infinity exactly whenever that
+chart is used. On every usable pair all actual equalities
+between the readings are identities on $V_i\times V_j$.
+Distinct actual readings are distinct functions, and nonzero
+ones are nonzero functions. We may fix either argument at
+its actual value as well.
+
+Let $D_i=\dim V_i$, $D=\sum D_i$. The total description
+cost including the labels of the parts is at most
+\begin{equation}\label{length}
+                   D\lgp+O(k^{1.9}).
+\end{equation}
+Indeed, for each part the chart equations on at most $4s_i$
+variables have bounded degrees. The sum of degrees of their
+components is at most $2^{O(s_i)}$, by the affine B\'ezout bound
+or successive cuts, imposing the nonzero scale by an auxiliary
+inverse if needed. One way to count the components is to
+branch on the components after each proper cut, keeping a node
+unchanged when an equation holds identically. On every path
+there are at most the initial dimension many proper cuts,
+each increasing the total degree by at most the fixed degree
+factor. Use fixed orderings to specify a component. In the
+chart coordinates over the prime field a variety of degree
+$d'$ and dimension $a$ has at most $d'p^a$ actual points. This
+follows by slicing with a nonconstant coordinate and induction
+on dimension, summing over components. The same proof holds
+after the invertible change to split coordinates. Send the
+index of the tuple in this list. Adding $O(k\log k+k\ell)$
+bits for positions, orientations of the charts and part indices,
+and allowing the discarded positions and Lemma~\ref{flats},
+gives \eqref{length}.
+
+\section{The triple coincidence calculation}\label{cubic}
+
+A diagonal will mean a transformed copy of the curve
+$(t,t,t)$ of projective coordinates, under changes arising
+from $\GL_2(F)$ on labels. Its actual directions are a
+projective subline over $\F_p$. Three distinct actual directions
+determine a unique such diagonal, by moving them to
+$0,1,\infty$. Its tensor span has dimension four, being the
+symmetric tensors in these coordinates.
+
+We need a classification when a row has three identical
+readings at distinct directions throughout a positive-dimensional
+set of projective coordinates. The following description also
+explains the use of orders in the construction.
+
+\begin{lemma}\label{cubicfact}
+Let three actual labels $y_1,y_2,y_3$ in one part have
+distinct directions and satisfy the internal cycle exclusion.
+Suppose a row on an irreducible variety has nonconstant
+projective tuple and identically equal nonzero readings at
+the three labels. In coordinates placing the labels at
+$0,1,\infty$, the projective image is dense in the curve of
+ordered roots of
+\begin{equation}\label{rootcurve}
+ f_t(Z)=Z^3-t Z^2+(t+c) Z-A_0,\qquad A_0\ne0,\quad f_t(1)\ne0
+\end{equation}
+for fixed constants, with $t$ varying. Its Galois group
+over $K(t)$ is $S_3$. The image spans a six-dimensional
+tensor space $W$, whose orthogonal complement consists
+of symmetric tensors in these coordinates.
+
+If two distinct actual anchors of nonzero equal reading on
+this curve have different directions, both lie on the
+associated diagonal. The same assertion holds for variable
+anchors on an independent variety, provided their directions
+differ in all columns generically. The diagonal is determined
+by the curve whenever the curve comes from such a triple.
+\end{lemma}
+\begin{proof}
+After the coordinate change the equalities give
+$\prod x_i=A_0$ and $\prod(x_i-1)=B_0$ with nonzero constants.
+Consequently the elementary symmetric functions have the
+form $(t,t+c,A_0)$ and $f_t(1)=-B_0\ne0$. The parameter
+is nonconstant since each fibre of the three elementary
+symmetric functions is finite. The rational function
+\[
+ h(z)=\frac{z^3+cz-A_0}{z^2-z}
+\]
+has degree three with poles at $0,1,\infty$.
+It is separable since $p>3$. Thus $f_t$ is irreducible
+over $K(t)$ by the degree of the function field extension.
+If the group is cyclic, a deck transformation of the
+rational line must cycle the three poles. Indeed the action
+is transitive there since the poles are simple in a Galois
+cover. It follows that the roots are given by
+$z,1/(1-z),(z-1)/z$, so $A_0=-1,B_0=1$.
+With multipliers $a_0,a_1,a_\infty$ at the three anchors
+the equations are $a_0 A_0=a_1B_0=-a_\infty$.
+Their three readings around the cycle are
+$-a_0a_1,-a_1a_\infty,a_\infty a_0$, all equal in this
+case. This contradicts the order rule.
+
+We have $S_3$, so the ordered roots are a single generic
+orbit. On their curve the eight squarefree monomials span
+dimension six. For a linear relation subtract its transform
+under a transposition of two roots. After dividing by their
+difference one obtains a constant plus a constant times the
+third root, both coefficients necessarily zero. Thus the
+relation is symmetric, and among $1,t,t+c,A_0$ the relations
+have dimension two. The two independent differences of the
+anchor tensors annihilate this span and are symmetric.
+The orthogonal complement is therefore contained in the
+symmetric tensors. The uniqueness of the rank-two decompositions
+proved in Section~\ref{facts} now gives the assertion for pairs.
+In particular any other triple defining the same curve lies
+on the same diagonal, proving uniqueness.
+\end{proof}
+
+Call such a projective curve a cubic curve in the remainder
+of the proof. In particular it has degree two over each of
+its root coordinates, and cannot be a diagonal. A row is
+said to have full projection onto a curve if the projective
+image of its variety is dense in that curve. The scale need
+not vary independently for this terminology.
+
+Here are three further consequences.
+\begin{enumerate}
+\item On a diagonal a reading at an actual anchor is, up to
+scale, a binary cubic with roots its three projective coordinates
+in the normalised chart. Equality as polynomials for distinct
+anchors forces the same conjugate triple of roots and the
+same normalised scale. If an anchor itself lies on the
+diagonal this forces equality of labels. Otherwise the three
+possible labels form a Frobenius orbit and have a nonzero
+constant reading around the cycle. At most two are present
+in one part. This also handles infinity by using binary forms.
+\item Suppose a product identity on $V_i\times V_j$ gives a
+triple of equal readings on a row of $i$ with nonconstant
+projective tuple. Fix the actual triple to obtain the cubic
+curve. The three variable anchors in $j$ lie on its diagonal
+by Lemma~\ref{cubicfact}. In this chart, write their diagonal
+coordinates as $u$ with scales $a$. The pairing with a root
+tuple is, up to a common factor depending on the root tuple,
+\[
+                    a\,\big(u^3+cu-A_0-t(u^2-u)\big).
+\]
+A common sign is immaterial here. Hence the anchors have
+equal two coefficients in $t$, using homogeneous versions
+of the polynomials in $u$ at infinity. If one direction varies,
+all do. The three coordinates are then all roots at one level
+of $h$, and given one anchor the others are algebraic over it
+including their scales. If one direction is fixed, all three
+directions are fixed. In the varying case the pairing has
+tensor rank two as a function on the two varieties, since
+both coefficient ratios vary. In the fixed case it has rank
+one. Here and below tensor rank on two varieties means the
+rank of the coefficient matrix in independent bases of
+functions on the two factors. It also equals the rank of the
+pairing between the linear spans of the two tensor images.
+\item Conversely let such a varying triple on the diagonal be
+given and an independent anchor have equal nonzero pairings
+with all three members. Its binary cubic on the diagonal is
+in the pencil spanned by $u^3+cu-A_0$ and $u^2-u$.
+Indeed at any generic three roots subtract a multiple of
+$u^2-u$ to vanish on those roots, using the prescribed scale
+ratios. The difference is proportional to the cubic of the
+fibre. A nonzero binary cubic with constant projective class
+in the pencil gives rank one. If the pairing has rank two,
+the pencil parameter varies, and the anchor has full projection
+onto the corresponding cubic curve. The same pencil test
+holds at fixed anchors. In particular an independent row with
+full projection onto any diagonal cannot give these three equal
+readings. A constant projective class of its binary cubic would fix
+all three projective coordinates up to permutation, and a varying
+class would put the diagonal on a cubic curve. Each coordinate map
+on a diagonal has degree one, while on this curve each has degree two.
+\end{enumerate}
+
+\section{Charges at the rows}\label{charge}
+
+Continue with the usable pairs from Section~\ref{encode}.
+Call a triple in a part marked if on a usable pair three
+distinct members of that part have identically equal readings
+at some row of the other part with nonconstant projective
+tuple. This definition uses the whole part varieties before
+any row orders are chosen. All the preceding conclusions for
+a triple apply, since the nonzero readings force three distinct
+actual directions within the triple. A direction is called
+fixed at a row when its entire projective tuple is constant
+on the part variety. Call a diagonal heavy if it contains
+at least $k^{.8}$ actual rows in direction, with multiplicities.
+There are $O(k^{.2})$ heavy diagonals. Indeed different
+diagonals intersect in at most two actual directions, of
+total multiplicity at most $2bT$. If there were
+$\lceil 2k^{.2}\rceil$ heavy diagonals, retaining just this
+many and subtracting the pair intersections would give more
+than $k$ rows.
+
+In each part order the following sets successively, omitting
+rows already placed.
+\begin{enumerate}
+\item Fixed rows whose directions belong to some heavy diagonal.
+\item Members of varying marked triples.
+\item All remaining rows.
+\end{enumerate}
+Within the second group take the connected components of
+the hypergraph of varying marked triples. Put each component
+consecutively, beginning with any triple it contains.
+All its rows are algebraic over any one of them, by following
+a chain of triples. Other order choices are arbitrary.
+In the function field
+of $V_i$ let $a_x$ be the transcendence degree of row $x$
+over the preceding rows of $i$ and $K$. Thus
+$0\le a_x\le4$ and $\sum a_x=D$. A row is active if $a_x>0$.
+
+For each usable pair consider the classes of positions having
+the same reading in its table. In either orientation of the
+table, take the earliest row $x$ meeting a class and let $h$
+be its number of entries in that row. The charge from this
+side is $a_x h$. The two charges may come from different
+positions of the class. In particular, a table need not
+have any distinguished corner.
+
+We will further omit $O(k^{1.82})$ whole pairs of parts.
+Here are the omissions and their bounds. The row orders and
+the markings remain fixed.
+\begin{enumerate}
+\item Omit pairs where an active row gives a reading already
+given to this target part by a preceding row. For fixed $x$
+there are at most three distinct directions of such target
+positions over all usable pairs. On specialising the other
+part at the actual tuple the readings at these anchors lie
+in the field of the predecessors. Four directions would make
+the row algebraic by Lemma~\ref{four}. This costs $O(kbT)$
+pairs. In particular, on all retained pairs every active
+row is the first row for every class that it meets.
+\item Omit pairs where any row has four occurrences of a class
+in the row. For each four positions of the target the possible
+source directions are bounded in number, again by
+Lemma~\ref{four}. The anchors differ in direction since they
+give equal nonzero readings. This costs $O(k b^4 bT)$ pairs.
+\item Omit pairs where $a_x\ge3$ and there is a repeat
+within that row. At $a_x=4$ no repeat is possible.
+Otherwise the projective image has dimension at least
+two and lies in the surface of an equation of equal products
+at two anchors, after fixing the anchors. This surface is
+irreducible. With anchors at zero and infinity its equation
+on the torus is $\prod x_i=\mathrm{const}\ne0$ and its
+multihomogeneous closure has no additional component on the
+boundary. Thus every such pair of anchors gives the same
+equation up to scale, since it is of multidegree $(1,1,1)$.
+Uniqueness for sums of two tensors forces the same two
+directions for all these pairs at $x$. The omission is
+$O(kbT)$.
+\item Omit pairs with three equal readings in any row of the
+first group of the ordering. For any one heavy diagonal and
+three actual target anchors at least one difference of the
+binary cubics is nonzero by the cycle exclusion in
+Section~\ref{cubic}. There are at most three directions on
+that diagonal giving the equality, at cost
+$O(k^{.2} k b^3 bT)$ pairs.
+\item Finally if $a_x=2$ and there are three equal readings
+in its row, Lemma~\ref{cubicfact} applies, as the scale
+alone gives at most one dimension. The row has full
+projection onto a cubic curve, with the same associated
+diagonal for all its triples. If the diagonal is not heavy,
+omit all pairs with such a triple at $x$. This costs at
+most $k^{1.8}$ pairs, by the number of rows on each such
+diagonal.
+\end{enumerate}
+These bounds are within the stated allowance. Call the pairs
+left after these omissions retained pairs. There are
+$O(k^{1.82}b^2+kb)=O(k^{1.84})$ ordered row pairs missing,
+including pairs in the same part.
+
+Let $C$ be the sum of the numbers of distinct readings over
+all unordered pairs of distinct parts among the $l$ rows
+(including pairs that were omitted). Write $w$ for the sum
+of the two charges of a class, and
+\[
+ U_+=\sum (8-w)_+,\qquad U_-=\sum(w-8)_+
+\]
+over classes of retained pairs. Since active rows are first
+on each of their entries, summing gives
+\begin{equation}\label{budget}
+                     8C-kD\ \ge\ U_+-U_- -O(k^{1.9}).
+\end{equation}
+The allowed error includes $k-l\le k^{.9}$.
+
+\section{Accounting for the cubic curves}\label{balance}
+
+We prove the estimate
+\begin{equation}\label{surplus}
+          U_-\le \tfrac34 U_++O(k^{1.84}).
+\end{equation}
+The issue is that $a_x=2,h=3$ gives six units from one side,
+leaving only two of the eight for the other. We distinguish
+rows with two different types of projection. All counts below
+refer to rows, not to the number of curves.
+\begin{itemize}
+\item Let $X$ count rows with $a_x=2$ exhibiting a triple
+on a retained pair, and $X_*$ count all rows having full
+projection onto any cubic curve of Lemma~\ref{cubicfact}.
+Thus $X_*\ge X$.
+\item Let $Y$ count rows in marked triples with $a_y=2$
+and $Y_*$ all rows having full projection onto a diagonal.
+A row counted in $Y$ belongs to a varying triple. For each
+such row take the initial triple of its component, writing
+$y=y_1,y_2,y_3$ for its members. Since $a_y=2$, it begins the component.
+Its two companions come next and are inactive. These chosen
+triples are disjoint.
+\end{itemize}
+
+On a retained pair the only possible charge above four is
+six, coming from a row counted by $X$. Its triple occupies
+three rows of the opposite part on a heavy diagonal. If the
+three have fixed directions they belong to the first group
+of the row order, so the charge on the other side is at
+most two. Otherwise they have full projection onto the
+diagonal. In that case the first row of the class on the
+other side belongs to the first two groups of the order.
+The first group gives at most two.
+For a varying member the dimension is at most two and $h$
+is at most two by the diagonal calculation. Thus $w>8$
+requires charges six and four, the latter at a row
+$y=y_1$ counted in $Y$ with two occurrences. Every such class
+has rank two as a function on the two part varieties, by
+the varying triple at the row counted in $X$. There is
+exactly one side with charge six.
+
+\subsection{Exchanging the roots}
+
+For such a class choose one of the opposite anchors $z$
+giving its reading at $y_1$. Evaluate the three functions
+\[
+           P(y_1,z),\quad P(y_2,z),\quad P(y_3,z)
+\]
+using the chosen triple of $y_1$. They are either all equal
+or pairwise distinct. Here is the precise use of the Galois
+action. The two common coefficients for the three scaled
+roots in Section~\ref{cubic} can be taken as a nonconstant
+level of the cover and a common nonzero multiplier. These
+are algebraically independent, since $a_{y_1}=2$. Over
+their field the three scaled roots admit every permutation.
+Indeed adjoining the independent multiplier to $K(t)$ is a
+purely transcendental extension, and the scales of the three
+roots are recovered from the common multiplier and the roots.
+The permutations also fix the functions on the independent
+opposite factor. The fields of the triple and the opposite
+factor are linearly disjoint over $K$ inside the function field
+of the product, since they are subfields on separate factors.
+Extend the permutation by the identity on the latter field
+and pass to fractions. We use this only for identities involving
+these roots and the opposite factor. An automorphism of the
+whole part variety is not needed.
+
+Write $N_a$ for the number of classes with $w>8$ where
+the three functions are distinct, and $N_b$ for the number
+where they are equal. We have $U_-=2(N_a+N_b)$.
+The choice of $z$ does not change this classification
+because an identity at $y_1$ persists under permuting the roots.
+When they are distinct, the two additional classes at
+$y_2,y_3$ give \emph{zero} charge from the $y$ side.
+Indeed neither function can occur at $y_1$ with any
+opposite anchor, by applying the transposition fixing
+$y_1$. Nor can it occur at an earlier row. Each of $y_2,y_3$
+still has transcendence degree two over the predecessors
+of $y_1$, by algebraicity in both directions. Its reading
+at a fixed opposite anchor with nonzero product is nonconstant
+over those predecessors, since the scale and the direction
+parameter vary independently. One may specialise the opposite
+part at the actual tuple to apply this test. Since the two
+companions immediately follow $y_1$, the earliest occurrence
+is at an inactive row.
+
+The two added classes are distinct for different original
+classes on the same side. For the same $y_1$ this follows
+by using the inverse permutation if the same root index is
+used. Equality across the two different root indices is
+impossible by a transposition fixing one of them. For
+different $y_1$ in the same part, use nonconstancy over
+the predecessors of the later one. These arguments use
+the equivalence of the actual class partition and the
+function identities on each retained pair. A zero charge
+on one side leaves at least two units of surplus on a class.
+If both sides give zero it leaves eight. Consequently
+\begin{equation}\label{nonsym}
+                          U_+\ge4N_a .
+\end{equation}
+
+\subsection{Equal values at the three roots}
+
+For $N_b$ we have two upper bounds,
+\begin{equation}\label{sym}
+               3N_b\le X Y_*,\qquad 2N_b\le Y X_*.
+\end{equation}
+The first uses the three positions at the row of charge
+six, each with full diagonal projection. For the second,
+both positions at $y_1$ use opposite anchors giving a
+common reading at the chosen triple. Since the pairing has
+rank two, each of these anchors has full projection onto a
+cubic curve by the pencil test of Section~\ref{cubic}.
+In either count, a particular position of the table is used
+for just one class.
+
+We claim
+\begin{equation}\label{same}
+             U_+\ge 2X X_*+2Y Y_*-O(k^{1.84}).
+\end{equation}
+First consider the ordered pairs consisting of a row in
+$X$ and any opposite row in $X_*$ on a retained pair.
+The second is not on the diagonal of the first generically,
+since it has full projection onto a cubic curve. Thus there
+is just one occurrence in the first row by
+Lemma~\ref{cubicfact}. The charge from the first side is two.
+The pairing between two six-dimensional spans in dimension
+eight has rank at least four. Thus the other side cannot
+charge six, since such a triple gives rank at most two.
+This pays two units per such ordered pair. They are distinct
+as oriented classes since each is first in its orientation.
+If both orientations pay, the surplus is four.
+
+Next take a chosen triple starting at a row counted by $Y$
+and an opposite row with full projection onto a diagonal.
+The three evaluations are distinct. Otherwise the latter
+row would give equal values at the three roots, impossible
+by the pencil test. As before, each of $y_2,y_3$ gives
+a class with no charge on that side. At either of these
+rows any such class has at most two entries in the row by
+the diagonal calculation. Their classes are disjoint between
+the two rows by the transposition argument and between
+different chosen triples by nonconstancy. Thus we get at
+least one oriented zero charge per pair counted in $Y Y_*$
+on retained pairs. These pay two units each, even if both
+orientations give zero. This payment and the preceding
+payment are compatible since a charge two opposite
+a charge zero leaves six units. The missing ordered pairs cost
+$O(k^{1.84})$, proving \eqref{same}.
+
+By \eqref{sym} and the geometric mean inequality,
+$2N_b\le (X X_*+Y Y_*)/\sqrt6$. Using \eqref{same}
+and \eqref{nonsym} separately gives \eqref{surplus}, since
+$1/2+1/(2\sqrt6)<3/4$.
+
+\section{Few remaining losses}\label{rigidsec}
+
+Tuples with $C-D\lgp\ge k^{1.91}$ contribute a total probability
+sum $2^{-\Omega(k^{1.91})}$ to the individual prohibitions.
+Indeed count the binary descriptions of \eqref{length} at
+each $C,D$, charging at most $2^{1-C}$ per tuple, since each
+distinct signed reading across a pair requires a distinct bit
+by compatibility. The polynomial number of possible $C,D$ is
+harmless. For all remaining tuples, since $\lgp\le k/8$,
+\eqref{budget} and \eqref{surplus} give
+\begin{equation}\label{small}
+                  U_+=O(k^{1.91}),\qquad X=O(k^{.955})
+\end{equation}
+by \eqref{same}.
+
+\subsection{Rows of intermediate dimension}
+
+Consider the $z$ rows with $1\le a_x\le3$ other than the $X$
+rows. For each of these rows $y$ the polynomial in $Z$
+\[
+       f_y(Z)=\prod_{y'}\langle Z(y)-Z(y'), Z\rangle
+\]
+uses the other rows in its part of direction different from
+its own. Then $f_y(Z(y))\ne0$. At an opposite row $x$ on a
+retained pair the test $f_y(Z(x))\ne0$ ensures that the
+reading at $y$ occurs just once in row $x$. A different
+multiplier in the same direction cannot duplicate a
+nonzero reading. If $x$ too is among the $z$ rows, the
+two charges on the class are then at most three and four.
+Both rows are first in their respective orientations. Thus
+each such ordered pair costs at least one unit of surplus,
+allowing for at most two orientations per class.
+
+Normalize each evaluation tensor projectively, using a
+single change of coordinates to keep all directions finite.
+Vanishing is unchanged. The matrix of these tests now has
+rank at most $(\lfloor b\rfloor+1)^3$ since each polynomial
+in the three affine columns has degree at most $b$ in
+each column. A matrix of rank $r'$ with nonzero diagonal
+of size $z$ has $\Omega(z^2/r')-O(z)$ nonzero off-diagonal
+entries. To see this connect indices if either entry is
+nonzero and apply the independent set bound $z^2/(z+2e)$ for a graph
+of $e$ edges. An independent set has size at most $r'$ by
+the diagonal submatrix. It follows using \eqref{small}
+and the missing pairs that
+\[
+           z=O\left(\sqrt{b^3(k^{1.91}+k^{1.84}+k)}\right)
+             =O(k^{.97}).
+\]
+Remove parts containing any row of dimension one through
+three. This removes $O(k^{.98})$ positions.
+
+\subsection{Recovering linear maps}
+
+In the remaining parts designate the rows of increment four.
+These are jointly dominant on the product of their cones,
+by adding the successive transcendence degrees. Call a pair
+complete if it is retained and every class has charge four
+on both sides. All but $O(k^{1.91})$ of the pairs are complete
+by \eqref{small}. In a complete pair there are designated rows
+on both sides. Their entries cover the table on either side
+without repetitions among them, since every entry at a
+designated row is new and has multiplicity one there.
+
+\begin{lemma}\label{triangles}
+In a triangle of complete pairs every row is designated.
+\end{lemma}
+\begin{proof}
+Fix a complete pair of parts. Use capital letters for their
+variable tensor rows on the independent factors. For each
+row $X'$ on the first side and designated row $Y$ on the
+other, coverage gives a designated $X$ and a row $Y'$ with
+\[
+              \langle X',Y\rangle=\langle X,Y'\rangle .
+\]
+Thus $X'=D X$ and $Y'=D^*Y$ for a nonzero linear map on
+$\Tens$. Indeed evaluate on the second factor at eight
+points with $Y$ a basis to solve linearly for $X'$, and
+then use dominance of $X$. Since the designated tensors
+are jointly dominant, the representation of $X'$ by a
+designated tensor and a nonzero linear map is unique. The
+same is true for the other side. The maps preserve the
+closed cone, by dominance.
+
+For each designated row take the set of maps representing
+rows from it. It contains the identity. The displayed
+argument shows that the adjoint of the set for any designated
+row is the set for any designated row opposite it, by both
+inclusions. Thus each part has a common set of maps,
+independent also of the chosen neighbour by uniqueness.
+On a triangle the three sets therefore coincide and are
+closed under adjoints. They are closed under products.
+Indeed for maps $D,H$ and designated $X,Y$, consider
+$\langle DX,HY\rangle$. It is nonzero as a function,
+by the actual tuple. Coverage gives the same function
+as $\langle X_0,H_0Y_0\rangle$ for designated $X_0,Y_0$
+and a map $H_0$ in the set. Dominance forces $X_0=X$ and
+$Y_0=Y$ (vary the scales), and $D^*H=H_0$ by spanning.
+
+In particular $D^*D$ cannot be zero. By Section~\ref{facts}
+every map in the finite set is invertible, and $D^*D$ is
+scalar. This makes the set a group. A scalar in it belongs
+to $\F_p^\times$, by applying it to an actual label.
+A nontrivial scalar of order greater than two gives a
+forbidden cycle of constant multiplier ratio in one part.
+The scalar $-1$ gives opposite readings to any nonzero
+opposite label. Hence $D^*D=1$ for every map.
+
+Finally if $D$ moves an actual designated label to another
+direction, follow its cycle. The consecutive readings are
+equal and nonzero by preservation of the alternating form,
+which is impossible by the internal order, or by alternation
+if the length is two. If it moves the label by a scalar in
+the same direction, following powers yields the same ratio
+or the same opposite-reading contradiction as before.
+Thus each actual designated label is fixed by all the maps.
+Distinct rows in a part have distinct actual labels, proving
+the lemma.
+\end{proof}
+
+All but $O(k^{.955})$ of the remaining parts belong to a
+triangle of complete pairs. Indeed the graph on the parts
+in no triangle is triangle-free, so at least a quarter of
+the square of their number minus a linear term is missing,
+by Mantel's theorem. Consequently all but $O(k^{.98})$
+of the original $k$ positions are in parts consisting entirely
+of designated rows, including the initial loss of at most
+$k^{.9}$ positions in this bound. Two such parts on a retained
+pair have a distinct signed reading at every position. Counting
+the losses on all omitted pairs and within retained parts gives
+\begin{equation}\label{remaining}
+                       m-C=O(k^{1.98}).
+\end{equation}
+
+\section{Probability estimates for the remaining tuples}\label{finish}
+
+Return to the full $k$-sets. In the graph on parts of size
+at most $b$, put an edge on a part pair having a zero or two
+equal signed readings. Let
+$f=\lfloor10^{-5} k/b\rfloor$. If there is a matching of
+size $f$, the fraction of all ordered label choices at
+the given placement that have this property is at most
+$(k^{O(1)}/p)^f$, up to a $1+o(1)$ factor. Indeed specify
+one test per pair, which gives position-disjoint nontrivial
+equations as in Lemma~\ref{mom}. By \eqref{remaining} the
+probability of monochromaticity for any tuple still under
+consideration is at most $q2^{O(k^{1.98})}$. Using
+$qn^k/k!\le 2^{(5/4+o(1))k}$ and $f\lgp=\Omega(k^{1.99})$,
+the total probability sum tends to zero as $2^{-\Omega(k^{1.99})}$.
+
+Otherwise put the parts of a maximal such matching and
+all parts above size $b$ into $S$. They have at most
+$2fb+k^{.9}\le10^{-4}k$ vertices. The outside tables between
+distinct parts meet the requirement of Section~\ref{loss}.
+We can sum over at most $2^k$ choices of $S$ given the part
+placement. Use Lemma~\ref{mom} and \eqref{mass} with
+$B_{\rm out}\le kb$, and recall that $d>\eps_0 k$.
+The resulting total probability sum is at most
+\[
+ (1+o(1))\,\frac{qn^k}{k!}\,2^{k+kb}
+                         \sum_{d>\eps_0 k}(k^2/M)^d
+                =2^{-\Omega(k^{3/2})}.
+\]
+This concludes the estimates for \eqref{disp}.
+
+\begin{proof}[Completion of Theorem~\ref{thm}]
+For the random assertion when $A$ is bounded, all the
+additional prohibitions have total probability $o(1)$.
+A failure of the required avoidance must encounter either a
+principal event or an additional prohibition. Conversely any
+principal event is a failure. The probability assertion now
+follows from Section~\ref{transversals}, which also treated
+$A\to\infty$.
+
+For the existence assertion take as independent inputs the
+individual bits and order keys. An event uses at most $2m$
+inputs, and a principal event uses $m$ bits. Besides the principal
+events the sum of probabilities per input is $o(m^{-2})$ by
+Section~\ref{loss} for the crossing-only prohibitions and
+by the total bounds for everything else.
+Give a principal event local lemma variable $eq$ and any
+other event of probability $a$ the variable $e^3a$,
+omitting impossible events. All are $o(1)$. The total of
+the variables per input is at most
+\[
+           e m\mu/v_*+o(m^{-2})\le (1-\epsilon)/m
+\]
+for large $k$ under the stated hypothesis. Since
+$\log(1-x)\ge-(1+o(1))x$ uniformly here, the product
+conditions of the local lemma \cite{lll} hold. This proves
+existence. Necessity for the specified principal criterion
+and the other assertions were established above.
+\end{proof}
+
+\section{Independent internal colours}
+
+\begin{proof}[Proof of Theorem~\ref{indep}]
+We use the mixture and second moment method of Lu
+\cite[Appendix A]{lu}, now with a fourth label parameter
+and extension degree three. Prescribe
+$m_A=\lfloor.29k\rfloor$ parts of type A and
+$m_B=\lfloor.15k\rfloor$ other parts of type B. In an A part
+take a Frobenius triple
+\[
+           (x,a),(x^p,a),(x^{p^2},a)
+\]
+in the finite chart. In a B part take a single $(t,b')$ with
+$t\in\F_p$. Start with independent uniform choices of the
+directions in $F$ and $\F_p$, respectively, and independent
+uniform nonzero multipliers in $\F_p$.
+
+Condition on all directions of the expanded tuple being
+distinct and all three relative shifts between any two A
+triples having distinct readings up to sign. This has probability
+$1-o(1)$. Indeed collisions of directions cost $O(k^2/p)$,
+and the different products for the shifts are different
+polynomials even up to sign, as seen from their linear factors
+in the split coordinates. Apply the polynomial bound and a
+union bound. Each A pair uses three crossing bits, each other
+pair one. There are also three independent internal bits
+in each A part. Hence all admissible configurations have the
+same positive probability of giving a clique in a given colour.
+
+Choose an admissible configuration and an independent second
+one. Join two indices if their part pair uses any of the same
+bits in the two configurations. Give such an edge weight three
+for two A indices and one otherwise. Give an A index a loop
+of weight three if the triple agrees as a set. No other internal
+overlap is possible, since triples are orbits. With $J'$ the
+total weight, the joint probability is at most the product
+times $2^{J'}$. We show uniformly in the first choice that
+$\EE 2^{J'}\le1+o(1)$.
+
+For an edge to an exposed index the constraint on the new
+label is one of a bounded list of specified nonzero pairings.
+Before conditioning it costs probability $O(1/p)$, by the
+multiplier. An A index with four distinct exposed neighbours
+costs $O(p^{-4})$ by Lemma~\ref{four}, moving the shift
+on the new triple to its already exposed neighbour by
+simultaneously applying an inverse power of Frobenius.
+For B two distinct exposed neighbours already give $O(p^{-2})$.
+The corresponding binary cubics on the diagonal cannot be
+proportional because their root multisets come from disjoint
+Frobenius orbits of directions. Their ratio
+therefore gives at most three directions in the projective
+line and the multiplier is fixed. A loop costs $O(p^{-4})$.
+
+To apply these estimates delete successively vertices of
+remaining nonloop degree below $\sqrt k$ until none remain.
+Record only the deletions of positive current degree or with
+a loop, recording one witness each. On the remaining set
+of $a$ indices of type A and $b'$ of type B choose
+$O((a+b')\log k/\sqrt k)$ seeds giving every nonseed four
+seed neighbours. This follows by sampling at rate
+$100\log k/\sqrt k$, a binomial tail bound and Markov's
+inequality. Specify the indices, seeds and four witnesses
+for each nonseed. Their total weight to be paid, including all
+edges within this remaining set and loops, is at most
+\[
+          3\binom a2+a b'+\binom{b'}2+3a
+              \le (1-\eta)\frac k2(a+b'/2)
+\]
+for a fixed $\eta>0$ and all large $k$. Indeed
+$3u^2+2uv+v^2-(1-2\eta)(u+v/2)$ is nonpositive on
+$[0,.29]\times[0,.15]$ for $\eta=.001$, by convexity
+and the four corners.
+
+Expose the remaining set, seeds first, and all unrecorded
+indices, the latter with no tests. Now expose the recorded
+deletions in reverse order. A witness was still present when
+its vertex was deleted, so is now available.
+Use independent choices before conditioning, retaining the
+necessary distinctness of exposed directions whenever the
+four-anchor or two-anchor estimates are used.
+The cost at each recorded deletion beyond its weight of at
+most $3\sqrt k+3$ is $\Omega(k)$ bits. On the remaining set
+we gain $(1-o(1))k(a+b'/2)/2$ bits before its weight,
+since $\lgp\sim k/8$. The number of descriptions with
+$h$ recorded deletions is $k^{O(h+a+b')}$, so all terms
+with $h+a+b'>0$ contribute $o(1)$ in total. The term
+of zero weight contributes at most one. Conditioning costs
+a factor of $1+o(1)$.
+
+Apply the second moment inequality to the fraction of
+admissible configurations that succeed (using the conditional
+sampling distribution as weights). With probability tending
+to one some configuration succeeds. A union bound gives the
+result for both colours.
+\end{proof}
+
+\section{Limitations and checks}
+
+The count of exceptional part pairs in Section~\ref{encode}
+depends on the size of the lists of row pairs. Another loss
+comes from the rank bound on the test polynomials in
+Section~\ref{rigidsec}. In particular the proof cannot simply
+discard a positive fraction of the $k$ rows with a separate
+description of each. We have no exclusion here for a general
+$k$-set with many vertices in large parts. Also, the model
+with orders is essential to the proof. Assigning fresh independent colours to their edges would not give the cycle exclusion.
+
+The companion Python program checks finite cases of the
+group action, the cubic construction and the counting estimates.
+These checks do not prove the asymptotic statements.
+Lidia L\'opez Sanz directed the project. OpenAI Codex (GPT-6)
+developed and wrote the mathematics and code. No formal
+verification, human peer review or priority determination
+is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{agg}
+R. Arratia, L. Goldstein and L. Gordon, Two moments suffice
+for Poisson approximations: the Chen--Stein method,
+\emph{Ann. Probab.} \textbf{17} (1989), 9--25, Theorem 1.
+\bibitem{projective}
+T. Bayer, T. M\'esz\'aros, L. R\'onyai and T. Szab\'o,
+\emph{Exploring projective norm graphs},
+\href{https://arxiv.org/abs/1908.05190}{arXiv:1908.05190}.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{lll}
+P. Erd\H{o}s and L. Lov\'asz, Problems and results on
+3-chromatic hypergraphs and some related questions,
+\emph{Infinite and Finite Sets}, Colloq. Math. Soc. J. Bolyai
+\textbf{10} (1975), 609--627.
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal
+Ramsey numbers}, second edition, 24 December 2026,
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688},
+Part I and Appendix A.
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/e04ebc4840f4b38256c0beed3fcf12144a6aa777/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+second version (2026).
+\bibitem{dispersed}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/abd24c88004bc1248ae35e9c74c71b1cce57a6b8/dispersed.pdf}{Dispersed cliques in the signed norm construction for diagonal Ramsey numbers},
+research manuscript (2026).
+\bibitem{spencer}
+J. Spencer, Ramsey's theorem---a new lower bound,
+\emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 108--115.
+\end{thebibliography}
+\end{document}

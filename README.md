@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Fourteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Fifteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -26,6 +26,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Full binary rank | Sublinear rank at Spencer's leading term and a tradeoff between rank and order | [PDF](globalrank.pdf) · [TeX](globalrank.tex) |
 | Alternating and symmetric groups | A grid obstruction with arbitrary interiors and sharp bounds on two product criteria after merging events | [PDF](alternating.pdf) · [TeX](alternating.tex) |
 | Ramsey multiplicity | A factor below 0.75 for all clique sizes at least six and an optimal limit within a quadratic family | [PDF](multiplicity.pdf) · [TeX](multiplicity.tex) |
+| Projective norms | Sharp thresholds for restricted clique avoidance with signed determinants and random internal orders | [PDF](projective.pdf) · [TeX](projective.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -430,6 +431,30 @@ Run `python -I -B check_multiplicity.py` from the repository root. The [code](ch
 | Sparse patterns and direct comparisons | 10,732 pattern checks, 234,219,425 ordered label quadruples counted in groups |
 | Binary transitions | 1,600 combinations of graph and probabilities |
 
+## 15. Projective norm colourings
+
+The [fifteenth paper](projective.pdf) has parts of size $(p^3+1)(p-1)$ and uses the norm of a determinant, with complementary colours on opposite nonzero readings between any two parts. It gives a colouring at
+
+$$
+ n\ge (2^{3/4}/e)2^{k/2}(k-5\sqrt k)
+$$
+
+in which **every monochromatic $K_k$ has more than $k^{9/10}$ vertices in parts containing more than $k^{1/100}$ of its vertices each**. There is also a separate exclusion for sets using at least $(1-10^{-6})k$ parts. These statements allow cliques concentrated on fewer parts and give no new leading constant for ordinary Ramsey numbers. The problem of avoiding the specified sets without the restrictions on the crossing tables would be much easier.
+
+The paper proves a probability law for this avoidance property, with leading threshold $2^{5/8}/e$ for the random experiment, and a sharp product criterion for the main events. Each crossing matrix has spectral norm at most $(1+p^{3/2})(p-1)$. Random orders inside parts are important. Using independent fair internal colours instead gives cliques of size at least $1.02k-O(1)$ in each colour with high probability, using at most three vertices per part.
+
+### Checking the fifteenth paper
+
+Run `python -I -B check_projective.py` from the repository root. The [code](check_projective.py) uses the Python standard library. Build with `tectonic projective.tex`.
+
+| Check | Expected output |
+| --- | --- |
+| Group action over the field of order 27 | 19,656 images of the triple, 1,512 of the pair, stabiliser of size 13 |
+| Order exclusions | 440 Frobenius cycles in the cubic extension of the field of order 11, overlapping triple example and two-part example |
+| Cubic polynomials | 4,340 pencils, 10 cyclic, 3,852 with two split levels and 138,672 tensor tests |
+| Pairings and subspaces | 3,844 comparisons of different pencils, 32 refinements and 257 exceptions |
+| Charges and thresholds | Joint payments and mixture parameters checked exactly |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The fourteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The fifteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
