@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Eighteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Nineteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -30,6 +30,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Internal orders | Poisson law in the critical window, including repeated directions and readings | [PDF](interiors.pdf) · [TeX](interiors.tex) |
 | Concentration | Maximum occupancy in one part, a deterministic obstruction and the effect of independent bits on zero determinants | [PDF](concentration.pdf) · [TeX](concentration.tex) |
 | Symplectic graphs | Thresholds in dimension and order, Poisson law and joint distribution of successful shifts | [PDF](dimension.pdf) · [TeX](dimension.tex) |
+| Equal norm readings | A linear upper bound and examples of linear size for disjoint lists in Lu's gradient test | [PDF](ranklemma.pdf) · [TeX](ranklemma.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -525,6 +526,28 @@ Build with `tectonic dimension.tex`. Run `python -I -B check_dimension.py` from 
 | Success counts | 8,448 assignments across three cases, with 72 having zero successes |
 | Maxima | 20,000 algebraic identities checked |
 
+## 19. Equal norm readings and cyclic bases
+
+The [nineteenth paper](ranklemma.pdf) treats a local question in Section 6 of [the ordinary Ramsey proof](loglog.pdf). Let $r$ be prime. On a variety of dimension $a\ge 2$ in $r$ split coordinates suppose there are $q\ge a$ disjoint lists of $m\ge2$ anchors, with identical norm products within each list. Put $v=r-am$ and suppose $0\le v<m$. Under the varying-coordinate and rank or Frobenius hypotheses of Theorem 1, the generic gradient rank $h$ satisfies
+
+$$
+ a(m-1)-v\le h\le r-a,\qquad q\le 75h.
+$$
+
+For $m=2$ there are examples with $q=h=a+1$ for arbitrarily large prime $r$. The pair estimate of [Lu, Lemma 7.1](https://zenodo.org/records/25605688) also holds with $m-v/a$ in place of $m-v$. The uniform bound removes a factor of order $a^2$ from the earlier estimate when $v\le m/2$ and $m\ge4$. For this particular row test, $r^2=o(k)$ now suffices. Other parts of the proof still limit the ordinary Ramsey bound.
+
+### Checking the nineteenth paper
+
+Build with `tectonic ranklemma.tex`. Run `python -I -B check_ranklemma.py` from the repository root. The [supplementary tests](check_ranklemma.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Plane intersections | 21 binary modules, 297,786 comparisons and one composite-length counterexample |
+| Sampling a basis | 3,166 exact mean comparisons |
+| Constants | 1,270,742 parameter triples |
+| Block determinants | 225 tests |
+| Examples with independent gradients | 51 cases in eight binary extensions, including 20 with $q>a$ |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The eighteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The nineteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

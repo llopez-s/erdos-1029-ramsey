@@ -1,0 +1,558 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Equal norm readings and cyclic bases},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Equal norm readings and cyclic bases}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\PPi}{\mathbb P^1}
+\newcommand{\pos}[1]{(#1)_+}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries Equal norm readings and cyclic bases\\ in the diagonal Ramsey problem}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the number of disjoint lists on which the split norm
+products in Lu's Ramsey construction agree. Suppose the variety
+has dimension $a\ge 2$, the extension degree $r$ is prime,
+the lists have size $m\ge2$ and $0\le r-am<m$. If the gradient
+rank $h$ is attained at a field point, at most $75h$ such lists
+can occur once there are at least $a$ lists. Lu's estimate gives
+$O(ra^2)$ lists when $r-am\le m/2$ and $m\ge4$. We sample bases
+of a semilinear orbit and bound the average number of repeated
+hits by intersecting $a$ hyperplane sections. The argument also
+applies on varieties invariant under the split Frobenius, without
+a field point.
+\end{abstract}
+
+\section{Equalities on a variety}
+
+Write $p$ for a prime, $r$ for a prime extension degree,
+$F=\mathbb F_{p^r}$ and $K=\overline{\mathbb F}_p$.
+Number the coordinates from $0$ to $r-1$, cyclically. For $y\in F$
+and $X\in K^r$ put
+\[
+ P_y(X)=\prod_{i=0}^{r-1}(X_i-y^{p^i}).
+\]
+At the point $\iota(x)=(x^{p^i})_i$, $x\in F$, this is
+the norm of $x-y$ to $\mathbb F_p$. By a field point we mean
+one of the points $\iota(x)$.
+
+Let $W\subset K^r$ be an irreducible closed variety of dimension
+$a\ge2$ on which every coordinate varies. Let $A_1,\ldots,A_q$
+be pairwise disjoint $m$-element subsets of $F$, and suppose
+\begin{equation}\label{sizes}
+ q\ge a,\qquad m\ge2,\qquad v=r-am,\qquad 0\le v<m.
+\end{equation}
+For each $e$, suppose that the products $P_y$ with $y\in A_e$
+agree on $W$. Write $G$ for the matrix of ambient gradients of
+the differences with a fixed member in each list, and $h$ for
+its generic rank on $W$.
+
+\begin{theorem}\label{main}
+Assume either of the following hypotheses.
+\begin{enumerate}
+\item Some field point of $W$ has gradient rank $h$.
+\item $W$ is invariant under the split Frobenius
+$\Phi(X)_i=X_{i-1}^p$.
+\end{enumerate}
+Then
+\[
+ a(m-1)-v\le h\le r-a,\qquad q\le 75h .
+\]
+\end{theorem}
+
+Lu \cite[Part I, Lemma 7.1]{lu} proved, under the first
+hypothesis and $v\le m-2$,
+\[
+ q\binom{m-v}{2}\le h\binom r2 .
+\]
+This gives $O(ra^2)$ in the range $m\ge4$, $v\le m/2$.
+His argument compactifies $W$, counts zeros of products and
+uses a minor avoiding two columns. We use these same products
+and local gradients. Our changes are to avoid a whole basis of
+columns at once, to count several orders at a zero, and to
+average the losses due to repeated hits over several sections.
+The last change allows even $v=m-1$. The numerical bound $75h$
+is uniform in $a$. We also retain the pair estimate, with an
+improved allowance for the $v$ extra coordinates.
+
+The original problem \cite{erdos} asks whether the diagonal
+Ramsey number $R(k,k)$ divided by $k2^{k/2}$ tends to infinity.
+Theorem~\ref{main} strengthens one of the local tests used in
+lower bounds for $R(k,k)$. We specify the effect on that test in
+Section~\ref{effect}. The question of divergence remains open.
+
+\section{Sampling an independent set}
+
+As before $r$ is prime. Let the $v_i$ for
+$i\in\mathbb Z/r\mathbb Z$ span a space $D$ of
+dimension $d\ge2$ over any field. Suppose that an invertible
+semilinear map $\tau$ sends $v_i$ to $v_{i+1}$. A basis will
+mean its set of indices. Every column is nonzero and no two
+columns are proportional. Indeed, any nonzero shift generates
+the cyclic group, so one proportional pair would give a single
+projective point.
+
+\begin{lemma}\label{planes}
+For $b\ne0$, put $P_i^b=\langle v_i,v_{i+b}\rangle$.
+For every subspace $Z$ of $D$,
+\[
+ \sum_i\dim(P_i^b\cap Z)\le \frac{2r}{d}\dim Z .
+\]
+\end{lemma}
+
+\begin{proof}
+The left side minus the right side is a supermodular function
+$f$ of $Z$. Indeed, for each plane $P$,
+$(P\cap Z)+(P\cap Z')\subseteq P\cap(Z+Z')$, and the dimension
+formula gives $f(Z)+f(Z')\le f(Z+Z')+f(Z\cap Z')$.
+The sum of two maximisers is therefore a maximiser.
+There is a unique largest maximiser $Z_*$, since the possible
+dimensions are bounded. The action of $\tau$ preserves $f$, so
+$\tau Z_*=Z_*$. If $\dim(D/Z_*)\ge2$, the projected columns
+still span a semilinear orbit with no proportional pair.
+The sum of the intersection dimensions is then zero. If the
+quotient has dimension one, every projected column is nonzero
+and the sum is $r\le 2r(d-1)/d$. In dimension zero the sum is
+$2r$. All three cases give $f(Z_*)\le0$.
+\end{proof}
+
+\begin{lemma}\label{sample}
+There is a distribution on bases $B$ such that for every
+$2\le a\le d$ and every set $U$ of $L\le r/a$ indices,
+\begin{equation}\label{sampleeq}
+ \EE\pos{|B\cap U|-1}
+ \ \ge\ \frac{L(L-1)}{r^2}
+       \frac{(2a/5+1)(2a/5+2)}{6}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Draw indices independently and uniformly with replacement.
+In order, accept a column when it is independent of the columns
+already accepted. Each index occurs eventually almost surely,
+so the procedure gives a basis. For $L<2$ there is nothing to
+prove.
+
+Consider draw positions $i<j$. With probability $L(L-1)/r^2$
+their values are distinct members of $U$. Condition on such
+specific values $s,s+b$. Let $Z$ be the span of the other
+$j-2$ columns up through draw $j$. Its distribution is invariant
+under $\tau$, so Lemma~\ref{planes} gives
+\[
+ \PP(P_s^b\cap Z\ne0)
+ \le \EE\dim(P_s^b\cap Z)
+ \le 2(j-2)/d.
+\]
+If the intersection is zero, both draws are accepted. Also the
+probability of an earlier draw than $i$ in $U$ is at most
+$(i-1)L/r$. Exclude both bad events. Then the $j$th draw is
+accepted in $U$ after a previous acceptance in $U$, and
+$i$ is the first draw in $U$. The latter condition makes
+these successes disjoint for different $i$ at fixed $j$.
+
+The left side of \eqref{sampleeq} counts in expectation all
+acceptances in $U$ after the first. Summing over $i<j$ and
+taking the positive part of the resulting bound for each $j$
+gives a lower bound of
+\[
+ \frac{L(L-1)}{r^2}\sum_{n\ge0}(n+1)
+ \left(1-\frac{2n}{d}-\frac{nL}{2r}\right)_+,\qquad n=j-2 .
+\]
+Here and below $w_+=\max(w,0)$. Replace the last factor by
+$(1-n/x)_+$ with $x=2a/5$. For $N=\lceil x\rceil$, $z=N-x$,
+\begin{align*}
+ \sum_{n\ge0}(n+1)(1-n/x)_+
+ &=\frac{N(N+1)(3x-2N+2)}{6x}\\
+ &=\frac{(x+1)(x+2)}6+
+   \frac{z(1-z)(3N+2-z)}{6x}.
+\end{align*}
+This proves the lemma.
+\end{proof}
+
+Primality cannot simply be dropped from Lemma~\ref{planes}.
+For example, over $\mathbb F_2$ let $w_0,w_1,w_2$ be the three
+nonzero vectors of a plane in cyclic order, and take
+\[
+ v_j=(w_{j\bmod3},j\bmod2,1)\qquad(0\le j<6).
+\]
+The three even columns are independent and $v_0+v_3=(0,1,0)$
+adds a fourth dimension. A linear map cycling the $w_i$ and
+sending the last two coordinates $(z,t)$ to $(z+t,t)$ shifts
+the list. With $b=3$ each of the six planes contains the line
+through $(0,1,0)$, so the two sides are $6$ and $3$.
+
+\section{Ranks and hyperplane sections}
+
+At a generic smooth point the gradients annihilate the tangent
+space, so $h\le r-a$. Work over $K$ with $G$ evaluated at
+the point in the first hypothesis, or over $K(W)$ with the
+generic matrix in the second. In the first case taking the
+$p$th power sends each gradient entry to the next entry of its
+row. In the second, the automorphism $\sigma$ on polynomials
+sending coefficients to their $p$th powers and $X_i$ to
+$X_{i+1}$ satisfies $(\sigma f)(\Phi X)=f(X)^p$. Thus it
+preserves the ideal of $W$ in both directions and induces an
+automorphism of $K(W)$ with the same shift of gradient entries.
+
+Take the quotient of the coordinate space by the row span.
+The images of the coordinate vectors in this quotient of
+dimension $d=r-h\ge a$ are the columns for Lemma~\ref{sample}.
+Indeed, applying the indicated automorphism to coefficients
+and shifting the coordinate vectors preserves each gradient
+row. A set $B$ of $d$ indices is a basis exactly when the
+columns of $G$ outside $B$ have rank $h$. Fix for each such
+$B$ a minor $\Delta_B$ on these columns, of order $h$ and
+nonzero generically. Under the first hypothesis we choose it
+nonzero at the specified field point.
+
+Take the closure of $W$ in $(\PPi)^r$, with coordinates
+$[U_i:V_i]$, and let $X$ be its normalisation. This is a
+projective integral variety, finite over the closure.
+Write $\cH$ for the pullback of the Segre hyperplane bundle
+$\mathcal O(1,\ldots,1)$. For $y\in A_e$ the product
+\[
+ \prod_i(U_i-y^{p^i}V_i)
+\]
+defines the same section $S_e$ of $\cH$ for all those $y$.
+The section is nonzero generically since every coordinate
+varies. A hit of $y$ at coordinate $i$ means $[U_i:V_i]=
+[y^{p^i}:1]$. At every zero of $S_e$ each $y\in A_e$ has
+at least one hit. A coordinate can hit at most one anchor
+across all lists.
+
+Use common local trivialisations of the products on the usual
+affine and reciprocal charts. In each chart take the ambient
+gradients of the differences before pulling back to $X$.
+Their rank over the function field is $h$, because the change
+of trivialisation differentiates to a term multiplied by a
+vanishing difference, and the coordinate changes are invertible
+generically. Thus the rank is at most $h$ everywhere, including
+the boundary.
+
+Intersect any $a$ of the sections. There is a common zero by
+the dimension theorem for hyperplane sections on the closure.
+At it at most $v$ of the $am$ anchors can have more than one
+hit. For each uniquely hit anchor the product has a gradient
+supported on its hitting coordinate, with nonzero entry there.
+Within a list with $L$ uniquely hit anchors this yields at least
+$L-1$ independent differences. Their supports are disjoint
+from the hits of all other lists. Hence
+\[
+ h\ge am-v-a\ge (a-1)(m-1).
+\]
+In particular $q=a$ implies $q\le 2h$. From now on assume
+$q\ge a+1$.
+
+In the common zero set of any $s\le a$ of our sections every
+irreducible component has codimension $s$. Indeed its dimension
+is at least $a-s$ by the principal ideal theorem. Any component
+of larger dimension would meet $a-s+1$ further sections by
+projectivity. The
+resulting point would have at least $(a+1)m>r$ hits.
+Here the finite map to the closure preserves dimensions.
+In particular two of the sections never share a prime divisor.
+
+\section{An average over the divisors}
+
+Put $D=\deg_{\cH}X>0$. We use degrees with respect to $\cH$
+throughout. For each prime divisor $Z$ of $S_e$, put
+$n_e(Z)=\ord_Z S_e$ and let $t_e(Z)$ be the number of
+coordinates hitting anchors of $A_e$ at its generic point.
+Let $L_e(Z)$ be the number of anchors with just one hit there.
+We use weights
+\[
+ w_e(Z)=n_e(Z)\deg Z/D,\qquad \sum_Z w_e(Z)=1 .
+\]
+The usual degree rule here follows by taking the leading
+coefficient of the Hilbert polynomial in the exact sequence
+of a nonzero section on an integral variety. More explicitly,
+on a variety $Y$ of positive dimension $s$, a section of
+$\cH^j$ cuts a scheme with Hilbert polynomial
+$P_Y(t)-P_Y(t-j)$ for the polarisation $\cH$. Its degree is
+$j\deg Y$, summing over dimension $s-1$ components with their
+generic lengths. On $X$ these lengths are the orders since
+$X$ is normal.
+
+\begin{lemma}\label{weighted}
+Choose $e$ uniformly among the $q$ lists and then $Z$ with
+weights $w_e$. Then
+\[
+ \EE(t_e(Z)-m)\le v/a,\qquad
+ \EE\big[L_e(Z)(L_e(Z)-1)\big]
+ \ \ge\ (m-v/a)(m-v/a-1).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $a$ lists. Intersect their sections successively, starting
+from $X$, at each stage using the top components with their
+generic lengths and continuing on the reduced integral components.
+All intersections are proper. The resulting zero-cycle has
+degree $D$ and is independent of the order of the sections.
+
+We recall the multiplicity argument for order independence,
+since the components need not be smooth. At a final point let
+$f_1,\ldots,f_s$ denote the remaining local equations on an
+integral component of dimension $s$. They form a system of
+parameters. The local coefficient obtained by successive cuts
+is the Euler characteristic of the Koszul complex of the
+$f_i$ over that local ring. Indeed the first equation is a
+nonzerodivisor, so this complex has the homology of the Koszul
+complex for the other equations over the quotient by $f_1$.
+That Euler characteristic is additive by the homology sequence.
+Apply a prime filtration of the quotient. Terms of dimension
+less than $s-1$ contribute zero by the multiplicity formula
+\cite[Theorem 43.15.5]{stacks}, while the top primes occur
+with their generic lengths by localisation. Induction, with
+length at dimension zero, gives the assertion. Permuting
+the equations gives an isomorphic Koszul complex. This proves
+order independence at every point without identifying the
+coefficient with the length of the final scheme.
+
+Give each final point probability its coefficient divided by
+$D$. For any one of the chosen lists $e$ we may intersect its
+section first. The contribution through each $Z$ then has mass
+$w_e(Z)$ by the degree rule at every remaining step. Every hit
+at the generic point of $Z$ persists at every point below it
+in this intersection. Thus the mean number of hits of $A_e$
+at the final point is at least $\sum_Z w_e(Z)t_e(Z)$.
+Because the final distribution is the same for every first
+choice, we may sum these inequalities. In total at most $r$
+coordinates hit anchors. Averaging over all $a$-subsets gives
+$a\,\EE t_e(Z)\le r$.
+
+Each anchor with more than one hit uses at least one of the
+$t_e(Z)-m$ extra hits. Consequently $\EE L_e(Z)\ge m-v/a>1$,
+and convexity of $x(x-1)$ gives the second inequality.
+\end{proof}
+
+\section{Several orders from the same minor}
+
+Homogenise $\Delta_B$ by multiplying its affine expression by
+$\prod_i V_i^h$, obtaining a section of $\cH^h$. This works
+because each gradient entry is of degree at most one in each
+variable. At the generic point of a divisor $Z$ as above use
+affine charts for finite coordinates and reciprocal charts for
+the remaining ones. In these trivialisations the expression of
+the homogenised minor is
+\begin{equation}\label{charts}
+ \pm\det A\prod_{\substack{i\notin B\\
+                    \text{reciprocal chart}}}(V_i/U_i)^2,
+\end{equation}
+where $A$ is the same minor matrix of local gradients. Indeed
+the local products acquire the common factor $\prod_i(V_i/U_i)$
+over reciprocal indices. On differentiating a difference the
+derivative of this factor contributes zero on $X$. Conversion
+of derivatives in each reciprocal column then gives
+\eqref{charts} by the chain rule, as in \cite[Section 7.1]{lu}.
+In particular the order is at least $\ord_Z\det A$.
+
+Let $U$ be the set of unique hitting coordinates for $A_e$
+on $Z$, of size $L_e(Z)$, and put $n=n_e(Z)$. We claim that
+\begin{equation}\label{orders}
+ \ord_Z\det A\ \ge\ n\pos{|B\cap U|-1}.
+\end{equation}
+Work over the discrete valuation ring of $Z$. If
+$|B\cap U|=s+1\ge2$, fix one of these hits and form $s$
+rows of local gradients by subtracting its product from the
+other $s$ corresponding products. In each product just the
+factor at its hit vanishes and it has order $n$. Thus on the
+$s$ nonfixed hit columns the new rows have a matrix $J$
+invertible modulo the maximal ideal. In fact its diagonal
+entries are units and all its off-diagonal entries have order
+at least $n$. On the columns outside $B$ their matrix $R$
+has all entries of order at least $n$.
+
+Let $C$ be the matrix on the $s$ nonfixed hit columns in the
+original rows used for $A$. The new rows are in the span of
+those rows over the function field since $A$ is nonsingular
+there and the full rank is $h$. Hence $J=RA^{-1}C$ and
+\[
+ \det A\det J=\det\begin{pmatrix}A&C\\-R&0\end{pmatrix}.
+\]
+The last $s$ rows on the right yield order at least $sn$.
+This proves \eqref{orders}, the other cases being immediate.
+
+Sum the orders with degree weights. No divisor is shared by
+different lists. The degree of the homogenised minor is $hD$,
+so for each $B$ we get
+\begin{equation}\label{sum}
+ h\ge\sum_{e=1}^q \sum_Z
+     w_e(Z)\pos{|B\cap U_e(Z)|-1},
+\end{equation}
+where $U_e(Z)$ denotes the corresponding set of unique hits.
+The probability law of Lemma~\ref{sample} applies to every
+one of these sets since $L_e(Z)\le m\le r/a$. Moreover the first
+two accepted indices are a uniform pair without replacement.
+Indeed the second is the first draw different from the first,
+since two distinct columns are independent. If both are in a
+set of $L$ indices they contribute at least one to the excess
+there, giving the alternative lower bound $L(L-1)/(r(r-1))$.
+Averaging \eqref{sum} and using Lemma~\ref{weighted} gives
+\begin{equation}\label{precise}
+ \frac hq\ge
+ (m-v/a)(m-v/a-1)
+ \max\left\{\frac1{r(r-1)},\
+ \frac{(2a/5+1)(2a/5+2)}{6r^2}\right\}
+ \quad(q>a).
+\end{equation}
+The first term in the maximum recovers Lu's inequality with
+$m-v/a$ in place of $m-v$. This pair bound also holds when
+$q=a$, since then $h/q\ge1/2$ and $m\le r/2$.
+For the second term use $r<(a+1)m$ and
+\[
+ \frac{(m-v/a)(m-v/a-1)}{m^2}
+ \ge \tfrac12(1-1/a)(1-1/(2a)).
+\]
+Indeed set $x=1-1/m\in[1/2,1)$. The left side is at least
+$(1-x/a)x(1-1/a)$, increasing in $x$ on this interval.
+Finally
+\[
+ (a+\tfrac52)(a+5)(a-1)(a-\tfrac12)-a^2(a+1)^2
+ =4a^3+\tfrac34a^2-15a+\tfrac{25}4>0
+\]
+for $a\ge2$. This gives $h/q\ge1/75$ and completes the proof
+of Theorem~\ref{main}.
+
+\section{Examples of linear size}
+
+The order of the uniform estimate in $h$ cannot be reduced.
+For any prime $r\ge5$ and any $a,m$ as in \eqref{sizes} set
+\[
+ q=\begin{cases}a+1& v=m-1,\\a& v<m-1,\end{cases}
+ \qquad h=(m-1)q.
+\]
+We give examples with both hypotheses of Theorem~\ref{main}.
+In particular $m=2$, $a=(r-1)/2$ gives $v=1$ and $q=h=a+1$
+for arbitrarily large $r$.
+
+Use $p=2$. In addition to the $q$ lists of size $m$, temporarily
+include $r-a-h\ge0$ auxiliary pairs. Choose $r-a$ elements of
+$F$ linearly independent over $\mathbb F_2$. Assign $b-1$ of
+them to each list of size $b$, including the auxiliary pairs,
+using each element once. For assigned elements
+$\beta_1,\ldots,\beta_{b-1}$ take as anchors the inverses of
+\[
+ u,\ u+\beta_1,\ \ldots,\ u+\beta_{b-1}.
+\]
+Choose $u$ successively to keep these values nonzero and
+disjoint from all earlier lists. There are at most $2(r-a)$
+values in total, so fewer than $2^r$ choices of $u$ are
+excluded at each step, using $m(1+2r)<2^r$ for $m\le r/2$
+and $r\ge5$.
+
+At the origin every product is $1$. The differences with the
+first member of each list have gradient rows
+$(\beta_j^{2^i})_{0\le i<r}$. Their rank is $r-a$.
+Indeed a dependence of the first $r-a$ columns would give a
+nonzero additive polynomial of degree at most $2^{r-a-1}$
+vanishing on a subspace of size $2^{r-a}$. The Jacobian
+criterion now gives a smooth point of dimension $a$ on the
+common zero set of these $r-a$ differences. Its unique
+irreducible component $W$ through the origin is preserved by
+$\Phi$, since $\Phi$ is a homeomorphism preserving all
+equations and fixing the origin. A constant coordinate on $W$
+would force all coordinates constant, so every coordinate
+varies. Retain the same $W$ and omit the auxiliary pairs from
+the gradient test. The remaining matrix has $h$ rows and
+rank $h$ at the origin, as required.
+
+\section{Effect on the row test}\label{effect}
+
+Group distinct anchors by equality of $P_y$ as functions on
+$W$. Select $q\ge a$ classes of size at least $m$ under
+\eqref{sizes}, and use $m$ anchors of each for the gradient
+test. If either hypothesis in Theorem~\ref{main} holds, the
+number $N$ of distinct anchors in the selected classes, counting
+also the unused anchors, satisfies
+\[
+ N\le qr/a\le75r(r-a)/a .
+\]
+Indeed the sections for any $a$ selected classes have a common
+zero. Every anchor in their union must be hit there. Thus the
+sum of any $a$ class sizes is at most $r$, and averaging gives
+the claim.
+
+For example, consider the contradiction argument in the row
+test of \cite[Section 6, \emph{Excluding intermediate
+dimensions}]{loglog}, following \cite[Section 8.3]{lu}.
+In the notation there suppose $2\le a<r$ and $G_x\le10^{-3}Q$
+for a remaining nonexceptional row without a decreasing target.
+At that step $m=\lceil r/(a+1/2)\rceil\ge4$ and at least $k/10$
+sample positions belong to new classes of size at least $m$
+in their target part with nonconstant products. Merge by
+functional equality. If fewer than $a$ functional classes
+occurred, their sections would have a common zero, giving
+at most $r$ anchors and thus at most $rT=o(k)$ positions.
+Hence there are at least $a$ classes. Intersecting any $a$
+gives $am\le r$, and the ceiling gives $v\le m/2$.
+From each functional class take $m$ anchors of a single such
+new class in one known target part. Thus the differences used
+in $G$ are all allowed in the row test.
+Each functional class has size at most $m+v$ by combining it
+with $a-1$ others. As two target parts have at most one common
+anchor, no class can support both, since $2m-(m+v)\ge2$.
+Within a part the anchor coordinates are distinct. The counted
+positions therefore give $N\ge k/10$ distinct anchors. For
+$ka>750r(r-a)$, in particular uniformly when $r^2=o(k)$, this
+forces a generically nonzero minor of order at most $r$ to
+vanish at the field point. This contradicts nonexceptionality.
+The former estimate used $r^2a=o(k)$ at this step. Other
+steps of the Ramsey argument have their own restrictions, so
+this change alone does not give a new bound on $R(k,k)$.
+
+\paragraph{Finite checks.}
+The accompanying \texttt{check\_ranklemma.py} tests the plane
+inequality for binary cyclic modules of small dimension,
+checks the composite counterexample, and evaluates the basis
+expectation exactly in small examples. It also checks the
+scalar inequalities, the local determinant identity and the
+examples over eight binary extensions. These
+computations are separate from the proof.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/de4feeeaee9c409d698d89e3c879ffec09be56d9/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+research manuscript (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, second edition (2026),
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688}, Part I.
+\bibitem{stacks}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/0AZZ}{Algebraic
+multiplicities, Theorem 43.15.5 (Tag 0AZZ)}, in
+\emph{The Stacks Project}.
+\end{thebibliography}
+\end{document}

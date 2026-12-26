@@ -8,6 +8,18 @@
 
 By the afternoon of 26 December the public page also listed two reader submissions dated 25 December, both reviewed on the 26th. [Txena](https://www.erdosproblemaday.com/submission/czf7zs) studies the limit of criteria using a dependency graph with independent equally biased edges and separate events for each colour and vertex set. [David Balsa](https://www.erdosproblemaday.com/submission/gqj5wm) computes three classical sufficient bounds through $k=200$. Neither submission claims the divergence assertion or the bound of [our seventh paper](loglog.pdf). We checked the second edition of Lu against the file in [Zenodo 25605688](https://zenodo.org/records/25605688). These checks cannot establish priority.
 
+### Equalities of products on one variety
+
+The [nineteenth paper](ranklemma.pdf) strengthens a local argument from [Lu's second edition](https://zenodo.org/records/25605688), Part I, Lemma 7.1. The proof of the ordinary Ramsey bound in [loglog.pdf](loglog.pdf) only uses the earlier result. Increasing the extension degree in that proof still faces several separate costs.
+
+The first approach sampled a fixed number of columns and counted just two hits per divisor. It gave $q\le1800h$ only when $m\ge4$ and $0\le v\le m/2$. Counting every acceptance after the first in a greedy basis and using a block determinant gives a better estimate. To deal with divisors where many anchors have multiple hits, the proof compares orders of intersection of the same $a$ sections via the Euler characteristic of their Koszul complex. The average number of extra hits is at most $v/a$. This includes the case $v=m-1$.
+
+The original six-element test used an affine shift on the parity marker. Adding a constant coordinate makes the map linear, as required for the counterexample. Tests over prime lengths include 21 binary modules from lengths 3, 5, 7 and 31, with the dimension limited to six. Finite tests of the block determinant use integer matrices, including cases with order greater than the lower bound.
+
+Three independent AI sessions tried to refute the draft. The review highlighted that a uniform bound of $75h$ alone could lose to the earlier estimate at small $a$. The revised argument keeps the pair estimate from the first two accepted draws. It also specifies the permitted gradient differences in the application and the component dimensions needed in the intersection argument. A construction using disjoint pairs over binary extensions led to the general examples of Section 6. The entries displayed there are chosen disjointly across all lists before inversion. The verifier uses Python 3.10 or later and checks the formula for the gradient rows. Reviewers independently calculated gradients by omitting one factor from each product.
+
+All three sessions rechecked the revised argument and reported no outstanding mathematical objection. The reviewed source has SHA-256 `BF7719C694558B4EDDC52605FFB38E49E5DEED89103A229D6BBEDECFA193AC57`. The [verifier](check_ranklemma.py) has SHA-256 `183FE3521A22886DC22327AD61358C886F75D032016B01C166553A56E8327C9E`. The examples show sharp order in $h$ for the uniform theorem. It remains to determine the best bound when the characteristic is large compared with $r$, as in the signed norm construction.
+
 ### Dimension and the law of successful shifts
 
 The [eighteenth paper](dimension.pdf) studies the first rule of [the global rank paper](globalrank.pdf) with smaller dimension and independent uniform labels. Its threshold in the order is specific to that experiment. The ordinary Ramsey lower bound in [loglog.pdf](loglog.pdf) remains the main result of this project.
