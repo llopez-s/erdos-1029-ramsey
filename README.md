@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Four manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Five manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 | Manuscript | Main conclusion | Files |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Four manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.
 | Block ranks | Matching orders of growth for the least possible maximum binary rank between parts, and a rank-two construction | [PDF](blocks.pdf) · [TeX](blocks.tex) |
 | Sparse intersections | A general counting theorem, an improved constant for the count in the first paper, and a logarithmic gain for linear hypergraphs | [PDF](sparse.pdf) · [TeX](sparse.tex) |
 | Abelian symmetries | Lower bounds on probability sums after merging identical constraints, and limits of two local lemma criteria | [PDF](abelian.pdf) · [TeX](abelian.tex) |
+| Prime cyclic groups | A parity-dependent random threshold, a count of cyclic Ramsey colourings and sharp general constants for the preceding paper | [PDF](cyclic.pdf) · [TeX](cyclic.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -115,7 +116,7 @@ Use $m,\lambda$ from Section 1 with any $n$ such that $\log_2 n=k/2+o(k)$. Merge
 
 * Always $\max_z W_z\ge (1/2-o(1))\lambda$. Proposition 5 attains the factor $1/2$ with a prime cyclic group above the local lemma range.
 * If every part using orbit colours internally has size at most $n-n^{0.99995}$, then $\max_z W_z\ge(1-o(1))\lambda$. This includes independent interiors.
-* The usual product inequalities in the intersection graph require $m\lambda\le 2/e+o(1)$ in general and $m\lambda\le 1/e+o(1)$ in the second case. The constants double for the specified graph on opposite colours. The improved constants in the second case are sharp. The optimal general product constant remains undetermined.
+* The usual product inequalities in the intersection graph require $m\lambda\le 2/e+o(1)$ in general and $m\lambda\le 1/e+o(1)$ in the second case. The constants double for the specified graph on opposite colours. The improved constants in the second case are sharp. The general constants are also sharp by [Theorem 6 of the next paper](cyclic.pdf#page=11).
 
 The theorem concerns only these models and criteria. It permits the possibility of successful colourings by other arguments. [Lu's semilinear signed construction](https://zenodo.org/records/25605688) falls outside this model.
 
@@ -131,6 +132,36 @@ Run `python -I -B check_abelian.py` with Python 3.10 or later. To build the PDF 
 | Partial spaces of relations | 1,007 sets and 48,644 independent subsets of the forest links |
 | Exponents | The original erroneous choice gives $-1/50$. Corrected margins are $1/1000$, $43/4000$ and $199/10000$. |
 
+## 5. Clique thresholds and Ramsey colourings in prime cyclic groups
+
+In the [fifth manuscript](cyclic.pdf), a bit on the pair of differences $\{d,-d\}$ colours every edge of that difference in a group of prime order $n$. The colourings use only $(n-1)/2$ independent bits.
+
+* **Theorem 1** gives the threshold for uniform random bits. Suppose $n/(k2^{k/2})$ stays between two positive constants. Write $H_a$ for the largest homogeneous set in any of $a$ prescribed colours, with $a=1,2$. Then $\Pr(H_a<k)=\exp(-aU)+o(1)$ for odd $k$ and $\exp(-aV)+o(1)$ for even $k$, where
+
+$$
+ U=\frac{n^{k-1}2^{-\binom k2}}{2 k!},
+ \qquad V=\frac{n^s2^{-s^2}}{2^s s!}\quad(k=2s).
+$$
+
+  The difference is caused by sets of opposite pairs around a common centre. If $r2^{r/2}=en$ and $j=\lfloor r-1/2\rfloor$, the clique and independence numbers both lie in $\{j,j+1\}$ with high probability. [Li, Theorem 1.2](https://arxiv.org/abs/2612.34536) proves the leading term for more general groups.
+* **Theorem 2** counts valid cyclic colourings at orders $n=(\sqrt2/e)2^{k/2}(k+\frac12\log k+\log\log k+\log\sqrt{2\pi}-2-\delta+o(1))$ for each fixed $\delta>0$. At least a fraction $\exp(-(1+o(1))2^{-m}\binom nk/n)$ are valid. This uses the [sparse intersections manuscript](sparse.pdf). Lu's bound for unrestricted existence remains stronger.
+* **Theorem 6** counts all distinct supports at $n\sim(\sqrt2/e)k2^{k/2}$. The incident mass is $(1/2+o(1))\lambda$ at every bit. Both general product constants in the abelian actions manuscript are sharp.
+
+### Checking the prime cyclic manuscript
+
+Run `python -I -B check_cyclic.py` with Python 3.10 or later. To build the PDF use `tectonic cyclic.tex`. These [finite tests](check_cyclic.py) use no floating point estimates of the asymptotic probabilities.
+
+| Check | Expected output |
+| --- | --- |
+| Sets containing 0 and 1 for five primes, $4\le k\le8$ | 1,124,524 sets in 22,796 affine classes. Equality in the projection bound occurs for 1,142 sets with distinct bits and 400 with a reflection and repeated bits. |
+| Extension from six-term relations | 1,154 samples, 101,924 ordered pairs |
+| Signed rank bound | 65,536 subfamilies |
+| Direct clique search vs. upward closure of supports | 14,400 matches. For $p=17$ and $k=4$ exactly two assignments are valid. |
+| Failed simplifications | Four half-integral vectors pass all twelve pair tests. Five-term relations do not suffice. Pairwise independence does not give joint independence. |
+| Affine dimensions and additional bits | 18,416 tests, 4,313 additional bits |
+| Marking after edge deletion | 4,185 covers, 1,518,440 triangles |
+| Short progressions with $k=8$ | 1,287 sets in 1,047 translation and inversion orbits giving just 67 supports |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The four papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The five papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

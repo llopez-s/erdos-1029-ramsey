@@ -1,0 +1,1178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Clique thresholds and Ramsey colourings in prime cyclic groups},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Prime cyclic Ramsey colourings}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\now}{\mathbin{:}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bfone}{\mathbf{1}}
+\newcommand{\bct}{\operatorname{ex}}
+\newcommand{\fix}{\operatorname{Fix}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\sm}{\mathbin{\triangle}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RRR}{\mathbb R}
+\newcommand{\bits}{\mathcal D}
+\newcommand{\cg}{\mathcal G}
+\newcommand{\cs}{\mathcal S}
+\newcommand{\cex}{\mathcal E}
+\newcommand{\cv}{\mathcal V}
+\title{\color{navy}\bfseries Clique thresholds and Ramsey colourings\\in prime cyclic groups}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniform random Cayley graph of prime order we give an
+asymptotic formula, with additive error $o(1)$, for the probability
+that the clique number is below $k$. The answer has different forms
+for odd and even $k$. At even levels, centrally symmetric sets are
+decisive. The clique and independence numbers concentrate on the same
+two consecutive integers. For existence, we count cyclic Ramsey
+colourings at orders
+$(\sqrt2/e)2^{k/2}(k+\frac12\log k+\log\log k+O(1))$.
+The main structural argument describes near equality in Li's
+projection inequality for differences. In low dimension we use
+short samples that preserve popular differences. In high dimension
+we count exceptional configurations relative to the two families
+responsible for the threshold. Counting distinct full supports
+also gives the sharp constants for two local lemma product
+criteria in the unsigned abelian model.
+\end{abstract}
+
+\section{Results}
+
+Let $n$ be an odd prime. Colour the edges on $H=\ZZ/n\ZZ$
+by giving each pair $\{x,y\}$ the colour of the bit
+$[x-y]=\{x-y,y-x\}$. The $(n-1)/2$ bits are independent and
+uniformly red or blue. A red clique is a clique in the resulting
+Cayley graph and a blue clique is an independent set. Write
+$H_a$ for the largest size of a monochromatic clique in any of
+$a$ prescribed colours, $a=1,2$.
+
+Let $k\to\infty$ and write
+\[
+ m=\binom k2,\quad C=\frac n{k2^{k/2}},\quad B=eC,\quad
+ U=\frac{n^{k-1}2^{-m}}{2 k!},\qquad
+ V=\frac{n^{s}2^{-s^2}}{2^s s!}\quad(k=2s).
+\]
+Throughout the threshold argument $C$ lies in an arbitrary fixed
+compact subinterval of $(0,\infty)$. All logarithms are natural
+unless a base is given.
+
+\begin{theorem}\label{threshold}
+In this model,
+\[
+ \PP(H_a< k)=
+ \begin{cases}
+  \exp(-aU)+o(1),& k\ \text{odd},\\
+  \exp(-aV)+o(1),& k\ \text{even}.
+ \end{cases}
+\]
+If $r$ is the positive real solution of $r2^{r/2}=en$ and
+$j=\lfloor r-1/2\rfloor$, then with probability $1-o(1)$
+both the clique and independence numbers belong to $\{j,j+1\}$.
+\end{theorem}
+
+Stirling's formula gives
+\begin{equation}\label{st}
+ U\sim\frac{B^k}{2C k\sqrt{2\pi k}},\qquad
+ V\sim\frac{B^{k/2}}{\sqrt{\pi k}}.
+\end{equation}
+Thus the critical windows have $k\log B=\tfrac32\log k+O(1)$
+at odd levels and $k\log B=\log k+O(1)$ at even levels.
+The two-point conclusion follows by applying the formula at $j$
+and $j+2$, since $1/2\le r-j<3/2$.
+In particular
+$r=2\log_2 n-2\log_2\log_2 n+2\log_2(e/2)+o(1)$.
+
+We also consider deliberately choosing the bits. Call a colouring
+\emph{valid} if it has no monochromatic $K_k$. Put
+\[
+ q=2^{1-m},\qquad
+ \lambda=q\binom{n-2}{k-2}.
+\]
+\begin{theorem}\label{cyclic}
+Fix $\delta>0$. Suppose $n$ is prime and
+\begin{equation}\label{scale}
+ n=\frac{\sqrt2}{e}2^{k/2}
+ \left(k+\frac12\log k+\log\log k+\log\sqrt{2\pi}-2-\delta+o(1)\right).
+\end{equation}
+The number of valid assignments of the $(n-1)/2$ bits is at least
+\[
+ 2^{(n-1)/2}\exp\left(-(1+o(1))\frac{2^{-m}}{n}\binom nk\right).
+\]
+\end{theorem}
+Such primes exist for every large $k$, by the prime interval
+bound with relative length $1/(25\log^2 x)$ of Dusart \cite{dusart}.
+The same observation allows one to approach either critical window
+in Theorem~\ref{threshold} with $o(1)$ error in $k\log B$.
+
+\paragraph{Context.}
+Li \cite[Theorem 1.2]{li} proves the leading term
+$(2+o(1))\log_2 n$ in much greater generality, including groups
+of generator rank $o(\log n/\log\log n)$, following earlier
+work including \cite{cfpy}. We use Li's projection argument
+\cite[Lemma 2.4 and Theorem 2.5]{li}. The stability statement below
+uses the prime order hypothesis. Our earlier counting argument for
+prime cycles \cite[Proposition 5]{abelian} controlled the full sum
+over repeated differences above $2048k^2 2^{k/2}$. Here we use
+a covering family of constraints, some strictly smaller than the
+supports they replace. Section~7 separately estimates the mass
+of all distinct full supports near the existence scale.
+
+Problem 1029 of Erd\H{o}s \cite{erdos} asks whether
+$R(k,k)/(k2^{k/2})\to\infty$. Theorem~\ref{cyclic} retains Spencer's
+leading constant \cite{spencer} while requiring cyclic symmetry.
+For unrestricted existence Lu \cite{lu} reports a stronger result.
+The divergence question remains open. Only the proof of
+Theorem~\ref{cyclic} uses the companion counting theorem
+\cite{sparse}.
+
+\paragraph{Outline.}
+For a set $A$ let $\bits(A)$ be its set of nonzero differences
+up to sign, called its support, and put $D(A)=|\bits(A)|$.
+Monochromaticity in a given colour costs $2^{-D(A)}$.
+Generic $k$-sets cost $2^{-m}$, with translations and reflections
+giving $2n$ descriptions per support. At even levels there is also
+the family of translates of $\{\pm y_1,\ldots,\pm y_s\}$, typically
+costing $2^{-s^2}$. We first cover all remaining sets at low cost.
+A common overlap argument for the two principal families then gives
+both the random threshold and the small multiple intersections
+needed for counting.
+
+\section{Stability for the projection inequality}
+
+Consider distinct $x_1,\ldots,x_l$ in $H$ and a graph $E$ on the
+indices with maximum missing degree $o(l)$ as $l\to\infty$.
+Partition its edges according to their bits. Orient each class $F$
+so that all its differences $x_i-x_j$ agree. Let $P$ be an
+orthogonal projection on $\RRR^l$ of rank $d$, killing the constant
+vector, such that $P(e_i-e_j)$ agrees within each oriented class.
+Denote the number of classes by $D$.
+
+\begin{lemma}\label{stability}
+One has $2D\ge (1-o(1))ld$, with $2D\ge ld$ for the complete
+graph. If $d\ge1$ and $2D=(1+o(1))ld$, then on passing to a
+subsequence one of the following holds.
+\begin{enumerate}
+\item $d=(1+o(1))l$.
+\item $d=(1/2+o(1))l$, and there exists $c\in H$ such that
+all but $o(l)$ of the points lie in disjoint pairs of sum $c$.
+\end{enumerate}
+In particular every subsequence of a sequence satisfying the
+hypotheses has a further subsequence of one of these two kinds.
+\end{lemma}
+
+\begin{proof}
+Write $P_i=Pe_i$, $s_i=P_{ii}=\norm{P_i}^2$. For a class $F$ of
+size $b$, let $u=P_i-P_j$ on $F$, and put $v=\sum_F(e_i-e_j)$.
+No index occurs twice in the first position or twice in the second.
+If $z$ indices occur in both, then $\norm v^2=2b-2z$ and $Pv=bu$.
+Thus
+\begin{equation}\label{defect}
+ \delta_F=1-b\norm u^2/2\ \ge z/b,\qquad
+ \norm{u-v/b}^2=2\delta_F/b-2z/b^2.
+\end{equation}
+Over all unordered pairs, the sum of $\norm{P_i-P_j}^2$ is $ld$,
+since $\sum_i P_i=0$. The missing terms cost at most $o(l)d$
+by the bound $2s_i+2s_j$. This proves the first assertion and
+under near equality gives $\sum_F\delta_F=o(D)$.
+
+First $d$ must tend to infinity. Otherwise on a subsequence
+of bounded rank at least $l/2$ of the points $\sqrt l P_i$
+are in a ball of bounded radius in bounded dimension. Cover this
+ball by a bounded number of sets of diameter one. Some member of
+this cover yields $\Omega(l^2)$ edges with $\norm u^2\le 1/l$.
+As $b\le l$, these edges require $\Omega(l)$ classes of defect
+at least $1/2$, contrary to $D=O(l)$.
+
+\paragraph{Almost constant diagonal.}
+For $(i,j)\in F$ one has $s_i-s_j=u_i+u_j$.
+In this formula the subscripts on $u$ indicate coordinates.
+Each index is used at most twice. By \eqref{defect} and
+Cauchy--Schwarz,
+\[
+ \sum_{(i,j)\in F}|s_i-s_j|
+ \le 2\sqrt b\,\norm{u-v/b}+2z/b
+ \le \sqrt{8\delta_F}+2\delta_F .
+\]
+Indeed $v_i=1$ and $v_j=-1$ except for the cancelled incidences.
+The sum over all classes is $o(D)$. Adding missing pairs costs
+$o(l)d$, so averaging over the second index gives
+$\sum_i|s_i-d/l|=o(d)$.
+
+Write $a=l/d\ge1$, so $a=o(l)$. In the rest of the proof
+\emph{typical} means outside $o(l)$ indices or $o(l^2)$ ordered
+pairs as appropriate, with all stated $o(1)$ estimates uniform
+there. Such exceptional sets may be combined a fixed number of
+times by Markov's inequality, taking error thresholds tending
+sufficiently slowly to zero.
+Choose $T$ of size $(1-o(1))l$ with $s_i=(1+o(1))/a$ there and
+$\sum_{i\notin T}s_i=o(d)$. For typical pairs $P_{ij}=o(1/a)$
+since $\sum_{i,j}P_{ij}^2=d$ and $d\to\infty$. Consequently
+$\norm{P_i-P_j}^2=(2+o(1))/a$ and their classes have
+$b\le(1+o(1))a$. Among classes of size at most $2a$, those of
+defect greater than a suitably slowly vanishing threshold contain
+$o(aD)=o(l^2)$ edges. Thus for typical pairs, orienting their
+class with $(i,j)$ in this order, we have
+\begin{equation}\label{typical}
+ b=(1+o(1))a,\quad z=o(a),\quad
+ \norm{aP_i-aP_j-v}^2=o(a),\quad \norm v^2=(2+o(1))a .
+\end{equation}
+
+\paragraph{Signed sets.}
+We next show that on typical indices $f_i=aP_i$ is within
+squared distance $o(a)$ of a vector $w_i$ with entries in
+$\{-1,0,1\}$, zero outside $T$. Choose $w_i$ by nearest entry
+rounding on $T$ (breaking ties arbitrarily), with zero elsewhere.
+For typical $i$, $\norm{f_i}^2=(1+o(1))a$ and
+$\norm{f_i|_{T^c}}^2=o(a)$, the latter by
+$\sum_i\norm{f_i|_{T^c}}^2=a^2\sum_{j\notin T}s_j=o(la)$.
+
+For $i\in T$ put $J_i=\{h\in T:|f_i(h)|>d^{-1/4}\}$,
+of size $O(a\sqrt d)$. For each such $i$,
+\[
+ \frac1l\sum_j\norm{f_j|_{J_i}}^2
+ =\frac{a^2}l\sum_{h\in J_i}s_h=O(a/\sqrt d).
+\]
+Thus for typical pairs both cross restrictions have squared
+norm $o(a)$. On $T\setminus(J_i\cup J_j)$ the coordinates of
+$f_i-f_j$ have modulus at most $2d^{-1/4}$, so by
+\eqref{typical} the squared mass of $v$ there is $o(a)$.
+It is also $o(a)$ outside $T$. On $J_i$ the vector $v$ is
+within squared distance $o(a)$ of $f_i$ restricted there, and
+on $J_j$ of $-f_j$ restricted there. On $J_i\cap J_j$ all three
+have squared mass $o(a)$. As $\norm v^2=(2+o(1))a$, both $f_i$
+on $J_i$ and $f_j$ on $J_j$ must have squared mass $(1+o(1))a$.
+Approximating $f_i$ by $v$ on $J_i$ and zero elsewhere proves
+the rounding claim.
+
+Identify indices with the corresponding points $x_i$ whenever
+forming subsets of $H$. Write $S_i^+,S_i^-$ for the two signed
+supports of $w_i$ and $S_i$ for their union. Typically
+$|S_i|=(1+o(1))a$ and
+\begin{equation}\label{round}
+ |S_i\cap S_j|=o(a),\qquad \norm{v-(w_i-w_j)}^2=o(a).
+\end{equation}
+Indeed $S_i\subseteq J_i$ for large $l$, so the cross restrictions
+bound the intersection.
+
+We will use two facts about a typical $i$. First, fix a set of
+$o(l)$ exceptional indices \emph{before} choosing $i$. For typical
+$i$ only $o(a)$ members of $S_i$ belong to that set.
+This follows by summing $a^2 s_h$ over the
+exceptional indices in $T$, since each nonzero rounded entry
+costs at least $1/4$ in squared mass. Second, for all but $o(a)$
+of the points $x_h\in S_i$,
+\begin{equation}\label{neighbours}
+ \norm{w_h-w_i(h)w_i}^2=o(a).
+\end{equation}
+In fact $f_i(h)=w_i(h)+o(1)$ there by the rounding estimate,
+and $h$ can also be taken typical by the first fact.
+Then $\norm{P_h-w_i(h)P_i}^2=o(1/a)$ by the two diagonal
+estimates and $aP_{ih}=w_i(h)+o(1)$. Rounding gives
+\eqref{neighbours}.
+
+\paragraph{Translations and reflections.}
+Fix a typical ordered pair $i,j$ and put $b_{ij}=x_i-x_j$.
+By \eqref{typical} and \eqref{round}, apart from $o(a)$ errors,
+the first endpoints of the class are $S_i^+\cup S_j^-$,
+and the second endpoints are $S_j^+\cup S_i^-$.
+For typical pairs only $o(a)$ of the edges are internal to
+$S_i$, and likewise to $S_j$. Indeed, for fixed typical $i$
+there are at most $|S_i|^2=O(a^2)$ such directed edges in total
+over $j$, as $b_{ij}$ is injective in $j$, and $a=o(l)$.
+All remaining matches must go from $S_i^+$ to $S_j^+$ or from
+$S_j^-$ to $S_i^-$. Therefore
+\[
+ |(S_i^+-x_i)\sm(S_j^+-x_j)|
+ +|(S_i^-+x_i)\sm(S_j^-+x_j)|=o(a).
+\]
+Fix a reference index for which this holds with typical other
+indices, and call its two shifted sets $U_0,V_0$. Thus for
+typical $i$,
+\begin{equation}\label{templates}
+ |S_i^+\sm(x_i+U_0)|+|S_i^-\sm(V_0-x_i)|=o(a),\qquad
+ |U_0|+|V_0|=(1+o(1))a .
+\end{equation}
+Use the two facts above with the new exceptional indices from
+\eqref{templates} included. If $|V_0|\ge a/3$, a typical $i$
+has a negative neighbour $h$ satisfying \eqref{neighbours}
+and \eqref{templates}. Then $|U_0|=|V_0|+o(a)$ since the signs
+are exchanged. In any case $|U_0|\ge(1/2-o(1))a$.
+
+For all but $o(a)$ elements $u_0$ of $U_0$, the point $x_i+u_0$
+is a positive neighbour satisfying both estimates. Hence
+$|U_0\sm(U_0+u_0)|=o(a)$. Write $Q$ for these elements.
+All shifts in $Q+Q$ satisfy the same estimate, by the triangle
+inequality for symmetric difference. Since
+$\sum_{b\in H}|U_0\cap(U_0+b)|=|U_0|^2$, we get
+\[
+ 2|Q|-1\le |Q+Q|\le(1+o(1))|U_0|.
+\]
+The lower bound is Cauchy--Davenport, using $|Q|=o(n)$ and
+primality. To see it directly, if $|Q+Q|\le 2|Q|-2$ take a
+monic polynomial of degree $2|Q|-2$ vanishing on $Q+Q$.
+Evaluated at $X+Y$, its coefficient of $X^{|Q|-1}Y^{|Q|-1}$
+is nonzero modulo $n$. But reduction modulo the two monic
+vanishing polynomials of $Q$ in $X,Y$ leaves this coefficient
+unchanged by total degree, and the remainder vanishes on the
+grid $Q\times Q$, so is zero by interpolation.
+
+As $|Q|=(1-o(1))|U_0|$, this forces $|U_0|=1$ for large $l$.
+Now $a$ is bounded, all the $o(a)$ cardinality errors vanish,
+and $|V_0|$ is zero or one (if nonempty, use a negative
+neighbour). In the second case the unique element of $V_0$ is
+a reflection sum for all but $o(l)$ vertices, with at most one
+fixed point. Passing to a subsequence with the same case proves
+the lemma.
+\end{proof}
+
+\section{A cover of the exceptional sets}
+
+Call an ordered $k$-tuple $x$ \emph{generic} if
+$\sum c_i x_i\ne0$ in $H$ for all nonzero integer vectors $c$
+with $\sum c_i=0$ and $\sum |c_i|\le16$. Thus no entries coincide,
+and all $m$ bits are different. Denote by $\cg$ the family of
+these sets taken up to translation and inversion. For $k=2s$,
+write $\cs$ for the sets $\{\pm y_1,\ldots,\pm y_s\}$ centred
+at zero for which $y$ satisfies the same genericity test without
+the condition $\sum c_i=0$. Each such set has $s^2$ bits, from
+$2y_i$ and $y_i\pm y_j$, $i<j$. We take $\cs$ empty for odd $k$.
+The support families may initially be regarded as indexed by
+these objects.
+
+\begin{lemma}\label{exceptions}
+There exists a family $\cex$ of nonempty supports of size at most
+$m$, invariant under multiplication by $H^\times$, such that
+every $k$-set outside the two families and their translates and
+reflections contains in its support some $F\in\cex$. For some
+constant $c>0$ one has
+\begin{equation}\label{lowweight}
+ \sum_{F\in\cex}2^{-|F|}
+ \le e^{-ck}(1+U+B^{k/2}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We will use a basic counting fact. On $b$ labelled entries, a
+chosen list of $t$ real-linearly independent integer equations
+of coefficient $\ell_1$ norms at most $M$, with right hand side
+zero, gives at most $M^t n^{b-t}$ tuples in $H$. Indeed a nonzero
+minor of order $t$ has absolute determinant at most $M^t$ by
+Hadamard's inequality. After the other coordinates have been
+fixed, the number of solutions is at most this absolute determinant
+by Smith normal form, even when the minor is singular modulo $n$.
+For translation-invariant equations and conditions, taking tuples
+up to translation divides this bound by $n$.
+
+\subsection{Small supports}
+
+Suppose $A$ is a $k$-set with $D(A)\le k(\log_2 k)^2$.
+Repeatedly delete a vertex having at least $k^{0.95}$ incident
+pairs whose difference classes in the current set have size
+less than $k^{0.8}$. Charge those pairs at deletion. A class
+can be charged at most $k^{0.8}$ times in total, since
+its size only decreases. Thus $O(k^{0.85}(\log k)^2)=o(k)$
+points are deleted. On the remaining set $Y$, of size $l\sim k$,
+the pairs in classes of size at least $k^{0.8}$ give a graph
+$E$ of maximum missing degree at most $k^{0.95}$.
+
+There is a subset $X\subset Y$ of at most $2k^{0.9}$ points
+such that every class of $E$ has a representative in $X$, and
+each vertex of $Y$ has a neighbour in $X$ in $E$. In fact sample
+independently with probability $k^{-0.1}$. Each class has maximum
+degree two and a matching of size at least one third of its
+size. The probability of missing the class is at most
+$\exp(-k^{0.6}/3)$. The neighbour requirement holds with probability
+$1-o(1)$ as well, and Markov's inequality controls the size.
+
+For any such $X$, let $d_X+1$ be the dimension of real functions
+on $X$ satisfying every equality of two six-term sums holding in
+$H$, with repetitions allowed. Every $y\in Y$ has a representation
+$y=x_1-x_2+x_3$ from $X$ by the two properties above. Extend a
+function by the same formula. The value is independent of the
+choice, agrees on $X$, and respects every equality of differences
+on $Y$, by substituting the triples and padding shorter equalities
+on both sides. The extension space has dimension $d_X+1$ and
+contains the constants. Its mean-zero subspace thus gives a
+projection of rank $d_X$ as in Lemma~\ref{stability}.
+
+Write $D_E$ for the number of classes on $E$. Since
+$D_E\le k(\log_2 k)^2$, the projection bound gives
+$d_X=O((\log k)^2)$. There is an absolute $\xi>0$ such that
+for all large $k$,
+\begin{equation}\label{seed}
+ D(X)\ge D_E\ge\max\{k/4,(1+\xi)k d_X/2\}.
+\end{equation}
+The first lower bound follows from $|E|\sim k^2/2$ and class
+size at most $k$. If the second fails with arbitrarily small
+positive $\xi$ along a sequence, $d_X\ge1$ and
+$2D_E\sim l d_X$ there, impossible by Lemma~\ref{stability} and
+$d_X=o(l)$.
+
+Include in $\cex$ the supports of \emph{all} nonempty samples
+of size $b\le2k^{0.9}$ satisfying
+$D(X)\ge\max\{k/4,(1+\xi)k d_X/2\}$.
+For each $b,d_X$ a basis of the $b-1-d_X$
+equations can be specified in at most $b^{12b}$ ways. The counting
+fact with $M=12$ bounds the number of samples up to translation by
+$\exp(o(k))n^{d_X}$. If $d_X=0$ use $D(X)\ge k/4$. Otherwise
+\[
+ n^{d_X}2^{-D(X)}
+ \le (Ck)^{d_X} 2^{-\xi k d_X/2}.
+\]
+Thus all these supports together cost $e^{-\Omega(k)}$.
+The smaller supports here are used to forbid monochromatic
+subsets of bits. We do not infer a small sum over the full
+supports of all the original $k$-sets.
+
+\subsection{Large supports}
+
+For an ordered $k$-set put $D=D(A)$ and take all equations
+$x_i-x_j=x_u-x_v$ that hold on it. Let $t$ be the real rank
+of their coefficient vectors, $d=k-1-t$ and $r=m-D$.
+Apply Lemma~\ref{stability} to the complete graph, using the
+space of real solutions perpendicular to constants. Thus
+\begin{equation}\label{gap}
+ \Delta=D-kd/2=kt/2-r\ge0 .
+\end{equation}
+For the rest of the proof include the full supports of exceptional
+sets with $D>k(\log_2 k)^2$. All choices of families here are
+invariant under multiplication by a nonzero field element.
+
+If $t=0$, a nongeneric tuple satisfies an extra short equation,
+so there are at most $O(k^{16})n^{k-1}$ such ordered tuples by
+a union bound. Their cost after dividing by $n k!$ and multiplying
+by $2^{-m}$ is $O(k^{16}/n)U$. For $1\le t\le k/32$, all endpoints
+of repeated pairs occur among the at most $4t$ indices of any basis
+of difference equations. Indeed any such endpoint occurs with
+nonzero coefficient in a relation, since cancellation of a shared
+index would force equal entries. Hence $r\le\binom{4t}2\le kt/4$.
+Counting bases and solutions as above, their total cost is bounded
+by
+\[
+ 2U\sum_{t=1}^{\lfloor k/32\rfloor}
+ \left(\frac{4k^4 2^{k/4}}{n}\right)^t
+ \le e^{-\Omega(k)}U.
+\]
+Division by $n k!$ is valid because every support so counted has
+at least $n$ translated sets, each with $k!$ orders. A nontrivial
+translation has order $n>k$.
+
+For $\Delta\ge 20k\log_2 k$, the cost for each $d,D$ is at most
+\[
+ k^{4t}4^t n^d 2^{-D}
+ = k^{4t}4^t(Ck)^d 2^{-\Delta}\le 2^{-\Omega(k\log k)}.
+\]
+There are only polynomially many parameters. We may therefore
+suppose $t>k/32$ and $\Delta<20k\log_2 k$. Since $D>k(\log_2 k)^2$,
+we have $2D\sim kd$. The first alternative of
+Lemma~\ref{stability} is impossible. Consequently $d\sim k/2$
+and the points are paired up to $o(k)$ exceptions about a common
+centre. These conclusions hold uniformly, since any contrary
+sequence would have a contrary subsequence.
+
+\subsection{Configurations close to a reflection}
+
+Translate the centre to zero and include all opposite pairs.
+Write the set as
+\[
+ \{\pm y_1,\ldots,\pm y_p\}\ \cup\
+ \{z_1,\ldots,z_h\}\ \cup\ Z,\qquad
+ Z\subseteq\{0\},\quad b=|Z|,\quad k=2p+h+b.
+\]
+Here $p\sim k/2$, $h=o(k)$ and the $z_j$ are nonzero and
+unpaired. Treat the $p+h$ coordinates as formal independent
+parameters for the moment. The number of formal differences
+up to sign, and the corresponding gap, are
+\[
+ D_0=p^2+2ph+\binom h2+b(p+h),\qquad
+ D_0-k(p+h)/2=\frac{h(p-1)+b(p+h)}2 .
+\]
+The equal sums of opposite pairs, also equal to twice the
+central vertex if present, are among the difference equations.
+Their real solutions have exactly the parameters above and a
+free translation. Thus after substitution the extra equations have
+rank $u=p+h-d=o(k)$. A basis uses at most $4u$ parameter indices.
+
+Any coincidence of two \emph{distinct} formal bits involves only
+vertices on these indices or the central vertex. To see this,
+orient the two differences to agree. A parameter outside the
+basis must cancel exactly. Coefficient of modulus two specifies
+the unique diameter on that index. For coefficient of modulus
+one, the remaining signed endpoint values must agree. Such an
+agreement is formal, since all vertices are distinct, all opposite
+pairs have been included, and a zero endpoint is the centre.
+Thus this cancellation cannot give two distinct formal bits.
+It follows that
+\begin{equation}\label{paired}
+ D\ge D_0-\binom{8u+1}2,\qquad
+ \Delta\ge \frac{h(p-1)+b(p+h)}2+\frac{ku}2-\binom{8u+1}2
+ \ge \frac{k}{10}(h+b+u)
+\end{equation}
+for large $k$.
+
+For fixed parameters, after specifying the $u$ additional equations
+we have at most $4^u n^d$ choices. There are at most $k^{4u}$ choices
+of equations and each set in centred form has at least $2^p p!$
+descriptions, by signs and permutations. Thus the cost is at most
+\begin{equation}\label{paircost}
+ (4 k^4)^u \frac{(Ck)^d}{2^p p!}2^{-\Delta}
+ \le B^{k/2}\, k^{O(1+h+b+u)} 2^{-k(h+b+u)/10}.
+\end{equation}
+For the inequality use $d=p+h-u$, $p=(k-h-b)/2$ and
+$p!\ge(p/e)^p$, so $(k/(2p))^p\le \exp((h+b)/2)$.
+When $h+b+u\ge1$ this gives $B^{k/2} e^{-\Omega(k)}$
+after summation. When $h=b=u=0$, we have $p=s$, $D=s^2$.
+If the tuple fails the genericity test defining $\cs$, we can
+replace $n^s$ in the direct count by $O(k^{16})n^{s-1}$
+by a union bound. This costs $O(k^{16}/n)V$ and completes
+\eqref{lowweight}.
+\end{proof}
+
+\section{An overlap estimate for both families}
+
+Work within one of $\cg,\cs$ at a time, denoted by $\mathcal A$.
+For $A\in\mathcal A$ put $F_A=\bits(A)$.
+Write $M$ for the common size of the supports, $L=|\mathcal A|$
+and $W=L2^{-M}$. The following table gives the parameters of
+representations by ordered tuples. Here $v$ is tuple length,
+$r_*$ the maximum rank of the forms defining its bits, $b_*$
+the number of tuple descriptions of a family member and
+$f(t)$ the maximum number of forms we will allow at rank $t$.
+\[
+\begin{array}{c|ccccc}
+ \mathcal A & v & r_* & b_* & M & f(t)\\ \hline
+ \cg & k & k-1 & 2n k! & m & t(t+1)/2\\
+ \cs & s & s   & 2^s s! & s^2 & t^2
+\end{array}
+\]
+Indeed a generic $k$-set is never fixed by a reflection for
+$k\ge3$, since each bit occurs once and a reflection fixing every
+edge setwise would fix every vertex. In the centred case the
+descriptions simply order and sign the pairs. A union bound over
+short equations shows $L=(1-O(k^{16}/n)) n^v/b_*$.
+Thus $W\sim U$ or $W\sim V$ respectively.
+
+\begin{lemma}\label{overlap}
+For some $c>0$, uniformly for $A\in\mathcal A$, writing
+$h(A,A')=|F_A\cap F_{A'}|$, we have
+\begin{equation}\label{ov}
+ \sum_{\substack{A'\in\mathcal A,\ A'\ne A\\ h(A,A')\ge1}}
+ 2^{h(A,A')-M}\ \le\ e^{-ck}(1+W).
+\end{equation}
+For $\cg$ the sum restricted to $h(A,A')\ge2$ is at most
+$e^{-ck}$ whenever $W\le2^{k/2}k^{O(1)}$.
+In both families different members have different supports
+for all sufficiently large $k$.
+\end{lemma}
+
+\begin{proof}
+Fix $A$ and one tuple describing it. The forms on a variable
+tuple describing $A'$ are $x_i-x_j$ for $i<j$ in $\cg$, or
+$2y_i,y_i+y_j,y_i-y_j$ for the appropriate indices in $\cs$.
+Take the $h=h(A,A')$ forms whose values up to sign lie in $F_A$.
+Let $t$ be their rank over $\FF_n$. We have
+\begin{equation}\label{forms}
+ h\le f(t).
+\end{equation}
+In the first case use the graph of these pairs. A component on
+$b$ vertices has rank $b-1$ and at most $\binom b2$ forms.
+In the second case the two kinds of pair edges can both occur
+and $2y_i$ gives a loop. A spanning tree forces all entries of a
+kernel vector on a component to be equal up to signs, so the rank
+is $b$ or $b-1$. At full rank there are at most $b^2$ forms.
+Otherwise the kernel contains a vector with every coordinate
+nonzero on this component, so there is no loop and at most one
+form per pair since $n$ is odd. Then $\binom b2\le(b-1)^2$.
+Sum over components using superadditivity of $f$.
+
+Each of $t$ basis forms can be chosen and given its oriented value
+in at most $k^4$ ways. Thus there are at most
+$k^{4t}n^{v-t}/b_*$ members of a given rank $t$.
+This bounds the contribution at rank $t$ by
+\begin{equation}\label{coarse}
+ 2 W k^{4t} n^{-t} 2^{f(t)}
+\end{equation}
+for large $k$. Set $K=\lceil100\log_2 k\rceil$.
+For $1\le t\le r_*-K$ sum \eqref{coarse} by convexity of the
+base-two logarithm after removing $2W$. The lower endpoint gives
+$2^{-k/2+O(\log k)}$, the upper endpoint at most
+$2^{-10 k\log_2 k}$, as is seen by substituting $n=Ck2^{k/2}$.
+For $h\ge2$ in $\cg$ the lower endpoint can be replaced by $t=2$,
+giving $2^{-k+O(\log k)}$.
+For $t> r_*-K$ and $h\le M-200k\log_2 k$, use this last cap on
+$h$ in place of $f(t)$ in \eqref{coarse}. Since
+$M=kr_*/2$, the result is at most $W2^{-100 k\log_2 k}$ per rank
+for large $k$.
+
+\subsection{Alignment for nearly full overlaps}
+
+It remains to consider $M-h<200k\log_2 k$. We show that
+all but $O(\log k)$ coordinates of the second tuple are drawn
+from the first one, up to a common translation and inversion for
+$\cg$, or coordinatewise signs for $\cs$. Every use of genericity
+below concerns the fixed first tuple. A formal vector $u$
+represents the element given by evaluating its coefficients on
+that tuple, with halves interpreted modulo the odd prime.
+
+\paragraph{The family $\cg$.}
+Write $a_i$ for the first tuple and $x_i$ for the second.
+Take a graph on the $k$ indices, joining two if their difference
+has a bit in $F_A$. There are $O(k\log k)$ missing edges. Choose
+two adjacent indices $i,j$ each missing $O(\log k)$ neighbours,
+possible since at least half the indices have this property.
+Write $x_j-x_i=a_b-a_c$.
+For each common neighbour $h'$ we have $x_{h'}-x_i=a_u-a_v$,
+and $x_{h'}-x_j$ also has this form. By genericity, subtracting
+the vectors $e_u-e_v$ and $e_b-e_c$ must yield a formal difference
+of two basis vectors. Thus either $u=b$ or $v=c$, with the
+remaining index distinct from $b,c$. The two groups cannot be
+adjacent across groups, since a cross difference would have
+vector $\pm(e_b+e_c-e_z-e_{z'})$ with $z,z'\notin\{b,c\}$,
+which is not a formal difference. The larger group has order
+$\Omega(k)$, so the smaller has $O(\log k)$ elements. The larger,
+with the two anchors, gives the required alignment.
+
+If any vertex is outside this translate or reflected translate
+of $A$, it can have at most three neighbours among the aligned
+vertices. After undoing the common transformation, each such
+neighbour would represent the outside vertex as $a_i+a_b-a_c$
+with distinct neighbour indices $i$. All representations must
+agree as formal vectors, by genericity. Cancellation would place
+the vertex in $A$, so the neighbour index belongs to the support
+of the common vector of $\ell_1$ norm three. In particular for
+$A'\ne A$ one has $M-h\ge k-O(\log k)$ in this case.
+
+\paragraph{The family $\cs$.}
+Write $a_i$ for the first tuple and $y_i$ for the second.
+The signed values of bits in $F_A$ are given by the vectors
+\[
+ \mathcal R=\{\pm2e_i,\ \pm e_i\pm e_j:i\ne j\}.
+\]
+All have $\ell_1$ norm two. Join two indices when
+\emph{both} $y_i+y_j$ and $y_i-y_j$ are represented by
+$\mathcal R$. There are $O(k\log k)$ missing edges.
+
+We claim that on any clique of size at least $7000$, each
+$y_i$ equals some $\pm a_j$. Indeed, using an adjacent index,
+$y_i$ is represented by $v_i$ equal to half a sum of two members
+of $\mathcal R$. We have $\norm{v_i}_1\le2$. The vectors are
+nonzero and distinct up to sign. For adjacent indices,
+$v_i+v_j$ and $v_i-v_j$ both belong to $\mathcal R$ as formal
+vectors. This follows by doubling each relation, of resulting
+integer $\ell_1$ norm at most twelve, and using genericity.
+
+Their fractional coordinates therefore have the same locations.
+If nonempty, these locations number two or four, since the sum
+of the coordinates of $v_i$ is integral. With four, the norm
+bound leaves no other coordinates. With two, each vector can
+use at most one exterior coordinate, of modulus one. Two vectors
+using distinct exterior coordinates would already have norm two
+on the exterior in both their sum and difference, yet the
+fractional coordinates could not cancel in both. Thus all the
+vectors would be supported on at most four coordinates. There
+are at most $9^4<7000$ such half-integral vectors.
+In the integral case, if some vector has norm two, then for every
+other one
+\[
+ 4=\norm{v_i+v_j}_1+\norm{v_i-v_j}_1
+ =2\sum_z\max\{|v_i(z)|,|v_j(z)|\}
+\]
+forces the other support into its at most two coordinates,
+again impossible. The remaining case consists of signed unit
+vectors, proving the claim.
+
+At least half the indices have at most $O(\log k)$ non-neighbours.
+Greedily select $7000$ of these forming a clique, possible for
+large $k$. All but $O(\log k)$ of the remaining indices extend
+that clique, proving alignment. For a coordinate $y_i$ outside
+$\{\pm a_j\}$, any aligned neighbour in the graph gives a
+representation by a vector of the form $\pm e_j+u$,
+$u\in\mathcal R$. These vectors must agree formally, and have
+norm three because cancellation would give a signed unit vector.
+The neighbour indices are distinct in the aligned tuple up to
+sign, so there are at most three such neighbours. Thus for
+$A'\ne A$, $M-h\ge s-O(\log k)$. In both families this argument
+also proves uniqueness of the member from its support.
+
+\subsection{Counting the aligned tuples}
+
+Put $j=r_*-t<K$. The number of members with this rank in the
+remaining range is at most
+\begin{equation}\label{aligned}
+ 2^{O((\log k)^2)} n^j.
+\end{equation}
+In $\cg$ choose a common translation and sign in $2n$ ways and
+in $\cs$ allow $2^s$ sign choices. Choose the at most $O(\log k)$
+exceptional positions and inject all aligned positions into the
+first tuple in at most $v!$ ways for each position set.
+The system of overlap equations on the full tuple has nullity
+$v-t$. Fixing the aligned positions kills at least the translation
+direction in $\cg$, leaving nullity at most $j$ in either case.
+A basis on the remaining positions therefore specifies all but
+at most $j$ free coordinates. This basis, including its prescribed
+values by reference to $A$, uses $O(\log k)$ equations at $k^4$
+choices each. The count obtained after dividing by $b_*$
+gives \eqref{aligned}.
+
+For $1\le j<K$ we have by \eqref{forms}
+\[
+ M-h\ge M-f(r_*-j)\ge kj-O(j^2+j).
+\]
+Using $n=Ck2^{k/2}$ in \eqref{aligned}, this gives total
+contribution $e^{-\Omega(k)}$. At $j=0$ the lower bounds on
+$M-h$ for $A'\ne A$ from the alignment arguments give the
+same conclusion. Together with the earlier estimates this
+proves the lemma.
+\end{proof}
+
+\section{The random threshold}
+
+\begin{proof}[Proof of Theorem~\ref{threshold}]
+In one of the families $\mathcal A$ consider the event $E_A$ that
+the support $F_A$ is monochromatic in any of the prescribed colours.
+Its probability is $p=a2^{-M}$, and the total mean is $aW$.
+For $A\ne A'$ with $h=h(A,A')\ge1$ the joint probability is
+$p2^{h-M}$, since the colours must agree. Disjoint supports use
+independent bits. Lemma~\ref{overlap} thus bounds the sum of
+joint probabilities over ordered intersecting pairs with distinct
+members by
+\[
+ aW e^{-ck}(1+W).
+\]
+The product of marginal probabilities is at most the corresponding
+joint probability since $a\le2$. If $W\to\infty$, the variance
+of the number of occurrences is at most $aW$ plus the displayed
+bound, so absence has probability $o(1)$.
+
+For bounded $W$, absence has probability $(1-p)^L+o(1)$.
+Indeed order the events, and at each step compare the probability
+of the current event together with avoidance of all earlier ones
+to $p$ times the earlier avoidance probability. If one drops all
+earlier intersecting events from the avoidance, the two expressions
+agree by independence. Restoring them costs at most the sum of
+joint probabilities and products of marginals with those events.
+Telescoping the resulting recurrence gives total error $o(1)$.
+Also $(1-p)^L=\exp(-aW)+o(1)$.
+
+For odd $k$ use $\cg$. If $U$ is bounded, $B^{k/2}$ grows at most
+polynomially by \eqref{st}, so the exceptional contribution is
+$o(1)$ by Lemma~\ref{exceptions} and the union bound. For even
+$k$ use $\cs$. If $V$ is bounded, we have $B^k=O(k)$, hence
+$U=o(1)$, and again the exceptional contribution is $o(1)$.
+When the relevant mean tends to infinity the single family already
+suffices. These alternatives on subsequences prove the formula in
+general, and the two-point conclusion was deduced above.
+\end{proof}
+
+\section{Choosing the colours}
+
+\begin{proof}[Proof of Theorem~\ref{cyclic}]
+Use as ordinary constraints the distinct supports of $\cg$, each
+forbidding the two constant patterns. As additional constraints take
+$\cex$ and all the supports of $\cs$, again forbidding both constant
+patterns. Avoiding these suffices by Lemma~\ref{exceptions}.
+Write $N=(n-1)/2$. For the ordinary constraints at \eqref{scale},
+\[
+ \mu=q|\cg|\sim \frac{2^{-m}}{n}\binom nk
+ \sim 2U,\qquad
+ \frac{m\mu}N\sim\frac{\lambda}{2}
+ \sim e^{-\delta}\frac{\log k}{2}.
+\]
+Indeed $\binom{n-2}{k-2}/\binom nk=m/\binom n2$, and if
+$n=(\sqrt2/e)2^{k/2}(k+b)$ with $b=O(\log k)$, Stirling gives
+$\lambda\sim e^{2+b}/\sqrt{2\pi k}$.
+Multiplication by nonzero field elements acts transitively on the
+bits preserving each family. Thus $m\mu/N$ is the total ordinary
+incident probability at every bit. Here $U=2^{k/2}k^{O(1)}$.
+By Lemma~\ref{overlap}, for every ordinary support $F$,
+\begin{equation}\label{intersection}
+ \sum_{\substack{G\ne F\ \mathrm{ordinary}\\|G\cap F|\ge2}}
+  2^{-|G\setminus F|}\le e^{-\Omega(k)}.
+\end{equation}
+Finally $B^{k/2}=2^{k/4} k^{O(1)}$, so the additional constraints
+have total probability at most $\mu e^{-\Omega(k)}$
+by Lemma~\ref{exceptions}. Their incident probability at each bit
+is at most $m/N$ times this bound by the same transitivity,
+hence at most $e^{-\Omega(k)}$.
+
+For clarity we detail how to use the counting theorem of
+\cite[Theorem 1]{sparse} with these additional constraints.
+For the ordinary system its parameter $L$ is $m\mu/N$ by
+regularity, and its $J$ is bounded by \eqref{intersection}.
+Take $\rho=1/2$ and $0<\epsilon<1-e^{-\delta}$, so
+$L\le(1-\epsilon)(\rho/2)\log m$ for large $k$.
+The theorem gives the required exponent for the ordinary system.
+To impose the additional constraints, make the following change
+in its restriction step \cite[Section 2]{sparse}.
+
+Use $w=\lfloor m^{1/4}\rfloor$, with free probability at most
+$w/m$ independently at each bit. In the first family of exclusions
+also forbid each additional support $F$ from having all its
+\emph{fixed} positions agree with one of its two patterns.
+This includes the case with no fixed positions. Its probability is
+at most
+\[
+ 2^{1-|F|}(1+w/m)^{|F|}\le e^w 2^{1-|F|}.
+\]
+Assign it twice its probability as local lemma parameter.
+All the new exclusions have at most $m$ inputs, add
+$e^{-\Omega(k)}$ to the maximum incident parameter sum and at
+most $\mu e^{-\Omega(k)}$ to the total. In particular the
+incident bound $\gamma=e^{-\Omega(w)}$ of that proof persists.
+The conditional inflation $e^{2m\gamma}$ is below two, so the
+same induction handles these new events. The large-support cap
+tests in that induction still use only ordinary clauses and
+the same bound on $\gamma$ in their disjoint-product expansion.
+The restriction thus still succeeds with probability at least
+$\exp(-\mu e^{-\Omega(w)})$. The same factor $e^{2m\gamma}$
+bounds the inflation of each ordinary edge's expected residual
+contribution.
+
+Every additional constraint is now satisfied by the fixed bits
+for every completion. The subsequent process, deterministic
+repair and reverse-path entropy argument of \cite{sparse} apply
+unchanged to the ordinary residual system. In particular the
+restriction conditioning costs $o(\mu)$ in relative entropy,
+and the final fraction of valid bit assignments is at least
+$\exp(-(1+o(1))\mu)$. This proves the theorem.
+\end{proof}
+
+\section{Full supports and sharp product constants}
+
+Let $\mathcal B$ be the family of \emph{all distinct} supports
+$\bits(A)$ of $k$-sets, without replacing any support by a subset.
+Put $p_F=2^{1-|F|}$ and
+\[
+ W_{\rm all}=\sum_{F\in\mathcal B}p_F,\qquad
+ W_z=\sum_{F\in\mathcal B:\,z\in F}p_F .
+\]
+Consider two local lemma product criteria from \cite{abelian}.
+For $\sigma=1$ the events are monochromaticity on the supports,
+with adjacency by nonempty intersection. For $\sigma=2$ split
+each event into two events specifying the colour, with adjacency
+when the colours are opposite and the supports meet, including the
+opposite event on the same support. Write $P_i$ for the event
+probabilities and $\Gamma(i)$ for the neighbours.
+
+\begin{theorem}\label{mass}
+Suppose $n\sim(\sqrt2/e) k2^{k/2}$ is prime. Then
+\[
+ W_{\rm all}\sim 2U,\qquad W_z\sim\lambda/2\quad\text{for every bit }z .
+\]
+For any fixed $\epsilon>0$, if $m\lambda\le 2\sigma/e-\epsilon$,
+there exist $0\le x_i<1$ satisfying
+\[
+ P_i\le x_i\prod_{j\in\Gamma(i)}(1-x_j)
+ \quad\text{for all }i.
+\]
+Thus the necessary constants $2\sigma/e$ of
+\cite[Theorem 1]{abelian} for general unsigned abelian actions
+are sharp.
+\end{theorem}
+
+\begin{proof}
+Here $U=2^{k/2+o(k)}$ and $B^{k/2}=2^{k/4+o(k)}$.
+By Lemma~\ref{overlap}, $\cg$ gives distinct supports of total
+mass $(1+o(1))2U$. The proof of Lemma~\ref{exceptions} for
+$D>k(\log_2 k)^2$ used full supports, and these exceptional
+supports and $\cs$ together cost $o(U)$. We must bound the mass
+of the full supports with
+\[
+ D=D(A)=Kk,\qquad K\le(\log_2 k)^2.
+\]
+We work with the weights $2^{-D}$, restoring the factor two
+at the end. There are only polynomially many values of $D$.
+
+\subsection{Small descriptions for sets with few differences}
+
+For each such $A$ take $Y$ and the sample from Section~3.1,
+and enlarge the sample by all of $A\setminus Y$. Denote the
+enlarged sample by $X$. It has size at most $3k^{0.9}$ for
+large $k$. With $Z=X-X+X$ and $P=X-X$ (including zero),
+\begin{equation}\label{ambient}
+ X\subseteq A\subseteq Z,\qquad
+ |\{y'\in Y:y-y'\notin P\}|\le k^{0.95}
+ \quad\text{for every }y\in Y .
+\end{equation}
+The first property follows from the triple descriptions in
+Section~3.1 and the second from coverage of every popular class.
+Write $d=d_X$ for the dimension modulo constants of real functions
+on $X$ preserving six-term sum equalities. As before, for given
+$d$ there are at most $2^{o(k)}n^d$ choices of $X$ up to translation.
+That estimate does not need \eqref{seed}. Representatives up to
+translation suffice throughout, since supports are unchanged.
+
+Every function in this space extends by triples to $Z$ and
+respects all equalities of differences there. The extension
+is injective as a map on functions upon restriction to $A$,
+since $X\subseteq A$. Thus $d$ is at most the dimension modulo
+constants for the difference equations on $A$.
+The complete graph projection gives $d\le 2K$. Moreover
+for an absolute $\zeta>0$,
+\begin{equation}\label{strict}
+ D\ge(1+\zeta)kd/2 .
+\end{equation}
+Indeed, project onto the extended space on $A$ perpendicular to
+constants and apply Lemma~\ref{stability}. As $d=O((\log k)^2)$,
+near equality with $d\ge1$ is impossible.
+
+We use the Pl\"unnecke--Ruzsa inequality
+\cite[Theorem 1.2]{petridis} with the two sets $-A,A$.
+Since $|A-A|=2Kk+1$, for nonnegative integers $u,v$ with
+$u+v>1$ the bound is
+$|uA-vA|\le(2K+1)^{u+v} k$. In particular
+$|Z|\le(2K+1)^3 k$. Thus the total weight for fixed $D,d$
+is bounded by
+\[
+ 2^{o(k)}n^d\binom{|Z|_{\max}}k2^{-D}
+ \le 2^{o(k)}(e(2K+1)^3)^k 2^{-\zeta Kk/(1+\zeta)},
+\]
+where the maximum is over the available samples. We used
+$(Ck)^d=2^{o(k)}$. This is $2^{-\Omega(k)}$ for
+$K\ge K_0$ with $K_0$ a sufficiently large fixed constant.
+
+\subsection{Reducing to sets with almost all differences prescribed}
+
+Suppose now $K\le K_0$ and fix $X$. All sums and differences of
+a bounded number of copies of $Z$ have size $O(k)$, with constants
+depending at most on $K_0$ and the number of copies. We show that
+there is a collection of $2^{o(k)}$ subsets $T\subseteq Z$
+such that each admissible $A$ has one of them with
+\begin{equation}\label{T}
+ |A\setminus T|=o(k),\qquad |(T-T)\setminus P|=o(k).
+\end{equation}
+
+On $Z$ join two vertices if their difference is outside $P$.
+Until the maximum degree is below $k^{0.98}$, pick a vertex
+of maximum degree, breaking ties in a fixed order. If it is not
+in $Y$, discard that vertex. If in $Y$, record it and discard it
+and its current neighbours. The record has $O(k^{0.02})$ entries.
+It determines the final set $T_0$, since one can replay the
+algorithm from the recorded vertices. By \eqref{ambient} the loss
+from $Y$ is $O(k^{0.02}(1+k^{0.95}))=o(k)$.
+Consequently $|A\setminus T_0|=o(k)$, and there are $o(k^2)$
+ordered pairs in $T_0$ whose difference is outside $P$.
+
+For completeness we localise the triangle removal argument
+to this bounded-size ambient set. Let $R=(T_0-T_0)\setminus P$.
+Use three disjoint vertex classes
+\[
+ Z,\qquad Z+T_0,\qquad Z+T_0-T_0.
+\]
+Join a vertex of the first class to one of the second when their
+forward difference is in $T_0$, one of the second to one of the
+third when their forward difference is in $-T_0$, and one of the
+first to one of the third when their forward difference is in
+$R$. Forward difference means later minus earlier.
+There are $O(k)$ vertices and $o(k^3)$ triangles, since a
+triangle specifies its starting point and a bad ordered pair.
+By triangle removal \cite{fox}, deleting $o(k^2)$ edges destroys
+all triangles. In each of the three class pairs mark a difference
+if at least $|Z|/3$ edges with that difference were deleted.
+There are $o(k)$ marked differences, since $|Z|\ge k$.
+For any $u,v\in T_0$ with $u-v\in R$, the $|Z|$ triangles
+starting at $z\in Z$ through $z+u,z+u-v$ are edge-disjoint.
+Thus one of $u,-v,u-v$ must be marked in its class pair.
+Delete from $T_0$ all points marked in the first pair or whose
+negatives were marked in the second. The remaining set $T$
+satisfies \eqref{T}. One such choice for each record suffices,
+proving the collection size bound. All errors are uniform for
+fixed $K_0$ by the graph removal lemma.
+
+\subsection{Counting distinct supports inside each set}
+
+Choose a basis modulo constants of the real functions on $X$
+used above. Extend it to $Z$ and use the evaluations as a map
+$\phi:Z\to\RRR^d$. Its image on $X$ has affine dimension $d$.
+The map respects every equality of differences. It is also
+injective on points. In fact if two triple descriptions give
+equal images, the difference of the two formal triples annihilates
+all the functions on $X$, including the constants. It therefore
+lies in the real row span of the six-term equations. Choose a
+basis of these rows, of rank $r$. A nonzero $r$-minor has
+absolute value at most $12^r<n$, since $r=O(k^{0.9})$. All
+$(r+1)$-minors after adjoining the new row vanish integrally.
+Thus the same row containment holds modulo the prime $n$.
+Evaluation on $X$ shows the two points in $H$ coincide.
+
+Fix $T$ as in \eqref{T}, put $t=|T|\ge k-o(k)$ and
+$f=\dim\operatorname{aff}(\phi(T))$. We have $1\le f\le d=O(1)$.
+Freiman, Heppes and Uhrin's difference inequality
+\cite[p.~2]{conlonlim} gives
+\[
+ |T-T|\ge|\phi(T)-\phi(T)|\ge(f+1)t-f(f+1)/2.
+\]
+The first inequality holds because equal differences have equal
+images. Except for $o(k)$ elements, $T-T$ is contained in $P$,
+hence in $A-A$. Take $d-f$ points in $X$ whose images, together
+with the affine span of $\phi(T)$, span dimension $d$. Modulo
+the direction space of that affine span, their differences from
+a fixed point of $\phi(T)$ are linearly independent. Thus the
+differences from these points of $X$ to $A\cap T$ give
+$(d-f)|A\cap T|$ additional distinct bits, outside the bits of
+$T-T$. This uses both orientations, since distinct independent
+vectors cannot coincide up to sign. We obtain
+\begin{equation}\label{volume}
+ D\ge (f+1)t/2+(d-f)k-o(k).
+\end{equation}
+
+There are at most $2^{t+o(k)}$ choices of $A$ for a fixed
+$X,T$, by \eqref{T} and $|Z|=O(k)$. Including the bound on
+the number of samples and records for fixed parameters,
+\eqref{volume} gives an upper bound on the base-two logarithm
+of the weight of
+\begin{equation}\label{entropy}
+ kd/2+t-D+o(k)
+ \le k/2-\frac{(f-1)(t-k)}2-\frac{(d-f)k}2+o(k).
+\end{equation}
+This suffices if $d>f$. If $d=f$, it also suffices whenever
+$D\ge(f+1)t/2+\eta k$ for a fixed $\eta>0$, since we then save
+$\eta k$ in \eqref{entropy}.
+
+Finally suppose $d=f$ and $D<(f+1)t/2+\eta k$. At least
+$(f+1)t/2-o(k)$ bits are already in $\bits(X)$ by
+\eqref{T} and the difference inequality. Thus the support is
+obtained by adding at most $2\eta k$ bits from $\bits(Z)$ for
+large $k$. As $|\bits(Z)|\le C_0 k$ for fixed $C_0$ depending
+only on $K_0$, choose $\eta>0$ so small that
+\[
+ \sum_{i\le 2\eta k}\binom{\lceil C_0 k\rceil}{i}\le 2^{k/4}.
+\]
+This counts distinct supports even when many $A$ represent
+one of them. Replacing $t$ in the \emph{counting term} on
+the left of \eqref{entropy} by $k/4$ saves at least
+$3k/4-o(k)$. This proves that small supports have total weight
+at most $2^{k/2-\Omega(k)}$, after summing over the polynomially
+many parameters.
+
+\subsection{Conclusion for the product inequalities}
+
+We have proved $W_{\rm all}\sim2U$. All main supports have size
+$m$ and every other support has size at most $m$. Transitivity
+of scalar multiplications gives
+\[
+ W_z=\frac1N\sum_{F\in\mathcal B}|F|p_F
+     \sim \frac{2mU}{N}\sim\frac{\lambda}{2},
+ \qquad N=(n-1)/2 .
+\]
+Each support has size at least $(k-1)/2$ by considering one
+vertex of its defining set. Put $x_i=eP_i$. These parameters
+are uniformly $o(1)$, and
+\[
+ -\log\prod_{j\in\Gamma(i)}(1-x_j)
+ \le (1+o(1)) e m \max_z W_z/\sigma \le 1
+\]
+for all large $k$ under the assumed slack. This proves the
+product inequalities.
+
+For any $0<c<2\sigma/e$ take a prime of the form
+\[
+ n=(\sqrt2/e)2^{k/2}
+ \left(k-\tfrac32\log k+\log(2c\sqrt{2\pi})-2+o(1)\right).
+\]
+Such primes exist by \cite{dusart}. The estimate of $\lambda$
+in Section~6 gives $m\lambda\to c$. Taking $c$ arbitrarily
+close to $2\sigma/e$ proves sharpness.
+\end{proof}
+
+\paragraph{Scope and attribution.}
+The threshold concerns uniform random bits, while the counting
+argument gives existence on a larger vertex set. The smaller
+supports in Lemma~\ref{exceptions} suffice for both conclusions.
+Theorem~\ref{mass} concerns only the two stated product criteria.
+Lidia L\'opez Sanz directed
+this project. OpenAI Codex (GPT-6) developed and wrote the proofs
+and code. Finite tests accompanying this manuscript are separate
+from the proofs. The work is submitted for scrutiny without a
+claim of human peer review or formal verification.
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{cfpy}
+D. Conlon, J. Fox, H. T. Pham and L. Yepremyan,
+\emph{On the clique number of random Cayley graphs and related topics},
+\href{https://arxiv.org/abs/2412.21194}{arXiv:2412.21194}.
+\bibitem{dusart}
+P. Dusart, \emph{Estimates of some functions over primes without
+R.H.}, \href{https://arxiv.org/abs/1002.0442}{arXiv:1002.0442},
+p.~2.
+\bibitem{li}
+Q. Li, \emph{Sharp Ramsey bounds and edge discrepancy of random
+Cayley graphs on abelian groups},
+\href{https://arxiv.org/abs/2612.34536}{arXiv:2612.34536}.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{abelian}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/05a58a0302f74a7d6042be1032f9b2d80f7cdf91/abelian.pdf}{Abelian symmetries and the local lemma for diagonal Ramsey numbers},
+research manuscript (2026).
+\bibitem{sparse}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/05a58a0302f74a7d6042be1032f9b2d80f7cdf91/sparse.pdf}{Counting colourings with sparse intersections},
+research manuscript (2026), Theorem~1 and Section~2.
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, second edition (2026),
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688},
+Part I and Appendix A.
+\bibitem{conlonlim}
+D. Conlon and J. Lim,
+\href{https://www.its.caltech.edu/~dconlon/diffsets.pdf}{Difference sets in $\RRR^d$},
+p.~2, citing G. Freiman, A. Heppes and B. Uhrin.
+\bibitem{petridis}
+G. Petridis, \emph{New proofs of Pl\"unnecke-type estimates for product
+sets in groups}, \href{https://arxiv.org/abs/1101.3507}{arXiv:1101.3507}.
+\bibitem{fox}
+J. Fox, \emph{A new proof of the graph removal lemma},
+\href{https://arxiv.org/abs/1006.1300}{arXiv:1006.1300}.
+\bibitem{spencer}
+J. Spencer, Ramsey's theorem---a new lower bound,
+\emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 108--115.
+\end{thebibliography}
+\end{document}
