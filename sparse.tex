@@ -1,0 +1,1043 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Counting colourings with sparse intersections},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Sparse intersections}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\now}{\mathbin{:}}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bfone}{\mathbf{1}}
+\newcommand{\bct}{\operatorname{ex}}
+\title{\color{navy}\bfseries Counting colourings with\\sparse intersections}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\HH$ be a finite linear $m$-uniform hypergraph with maximum
+edge degree at most $(\tfrac12-\epsilon)m2^{m-1}\log m$.
+For any two complementary forbidden binary patterns per edge,
+the fraction of assignments avoiding all patterns is at least
+$\exp(-(1+o(1))2^{1-m}|E(\HH)|)$. This exponent is sharp in the
+worst case. We prove a more general statement for weighted intersections.
+For cliques in complete graphs it counts Ramsey colourings and
+colourings from two-element lists at an improved order. The proof
+uses a partial assignment, a local random process with different
+acceptance rates for the two bits, a comparison with the reversed
+process and a deterministic repair.
+\end{abstract}
+
+\section{Results}
+Write $\HH$ for a finite nonempty family of distinct $m$-element
+sets on $N$ variables. Call the sets edges and let $d_v$ be the
+number containing $v$. An edge $F$ forbids one binary vector on $F$
+and optionally its complement. Write $a(F)\in\{1,2\}$ for the
+number forbidden. A full assignment is \emph{valid} if no edge sees
+a forbidden vector. Define
+\[
+ q=2^{1-m},\qquad \mu=2^{-m}\sum_{F\in\HH}a(F),\qquad
+ L=\max_{F\in\HH}\frac q m\sum_{v\in F}d_v,
+\]
+\[
+ J=\max_{F\in\HH}\sum_{\substack{G\in\HH\setminus\{F\}\\
+                            |G\cap F|\ge2}}2^{-|G\setminus F|}.
+\]
+Thus $\mu$ is the expected number of violated edges in a uniform
+assignment. All logarithms are natural.
+
+\begin{theorem}\label{main}
+Fix $0<\rho\le1$, $c>0$ and $0<\epsilon<1$. Suppose
+\begin{equation}\label{hyp}
+ J\le\exp(-c m^\rho),\qquad
+ L\le(1-\epsilon)\frac{\rho}{2}\log m.
+\end{equation}
+As $m\to\infty$ the fraction of valid assignments is at least
+\begin{equation}\label{claim}
+ \exp(-(1+o(1))\mu).
+\end{equation}
+The error is uniform in $N$, the family, and the forbidden patterns.
+The minimum over patterns for any fixed $a(F)$ is
+$\exp(-(1+o(1))\mu)$.
+\end{theorem}
+
+For the last assertion choose one uniform pattern per edge
+independently, adding its complement if required. Each fixed
+assignment survives with probability
+$\prod_F (1-a(F)2^{-m})=\exp(-(1+o(1))\mu)$. For two forbidden
+patterns this is the averaging argument for DP colour functions
+of Cui, Wan and Dong \cite[Proposition 1]{cwd}.
+Our proof gives no matching upper bound specifically for the
+ordinary prohibition of the two constant patterns.
+
+\begin{corollary}\label{simple}
+For every fixed $0<\delta<1/2$, the estimate \eqref{claim} holds
+in any linear $m$-uniform hypergraph of maximum edge degree at most
+$(1/2-\delta)m2^{m-1}\log m$. In particular such a hypergraph
+is two-colourable for large $m$. It is enough instead to bound
+the maximum vertex degree by $(1/2-\delta)2^{m-1}\log m$.
+A linear $m$-uniform hypergraph that is not two-colourable has at least
+$(1/128-o(1))4^m(\log m)^2$ edges.
+\end{corollary}
+\begin{proof}
+Linearity means any two edges meet in at most one variable,
+so $J=0$ and $\sum_{v\in F}d_v=m+\deg(F)$, where $\deg(F)$
+counts the other edges meeting $F$. Apply the theorem with
+$\rho=1$ and $\epsilon=\delta$. The vertex bound works directly.
+
+For the last claim use the trimming argument of Kozik and Shabanov
+\cite{ks}. Delete a vertex of largest original degree from each
+edge. The resulting linear $(m-1)$-uniform system is still not
+two-colourable. It has a vertex of degree at least
+$D=(1/2-o(1))2^{m-2}\log m$ by the vertex bound. More precisely
+one may take any fixed constant smaller than $1/2$ and then
+pass to the limit. Among edges still through that vertex,
+$\lfloor D\rfloor$ of them lost distinct vertices by linearity.
+Each deleted vertex has original degree at least $D$.
+The union of their original incident families has size at least
+$\lfloor D\rfloor D-\binom{\lfloor D\rfloor}{2}$ by linearity.
+This gives the claim.
+\end{proof}
+Kozik and Shabanov \cite{ks} obtain a sufficient edge degree of
+order $m2^{m-1}$ for ordinary two-colourability in this setting.
+The logarithmic gain here also holds with arbitrary incidence
+signs. A single forbidden pattern per edge includes Boolean
+clauses with $m$ distinct variables on distinct supports.
+
+\begin{corollary}\label{ramsey}
+Fix $\delta>0$ and set
+\[
+ n=\left\lfloor \frac{\sqrt2}{e}2^{k/2}
+ \left(k+\frac12\log k+\log\log k
+              +\log\frac{\sqrt{2\pi}}2-2-\delta\right)\right\rfloor,
+ \quad m=\binom k2 .
+\]
+On each $K_k$ in $K_n$ forbid an arbitrary binary pattern on its
+edges and its complement. The number of valid edge colourings is
+at least
+\[
+ 2^{\binom n2}\exp\left(-(1+o(1))2^{1-m}\binom nk\right).
+\]
+The same lower bound holds for the number of choices from arbitrary
+two-element lists on the edges that avoid a monochromatic $K_k$.
+\end{corollary}
+\begin{proof}
+The variables are graph edges. Stirling's formula gives
+$L=2^{1-m}\binom{n-2}{k-2}\sim e^{-\delta}(\log k)/2$.
+Indeed with $k+b$ in parentheses, $b=O(\log k)$, this load is
+asymptotic to $e^{2+b}/\sqrt{2\pi k}$ since
+$(1+b/k)^k\sim e^b$ and rounding is negligible.
+
+For completeness, as in Gu \cite[Lemma 3.1]{gu}, sum by the
+number $j$ of common graph vertices. For $3\le j\le k/2$
+the contribution to $J$ at $j$ is at most
+\[
+ \binom kj\binom{n-j}{k-j}2^{\binom j2-m}
+ \le L k^2\left(\frac{k^2 2^{(j+1)/2}}{n}\right)^{j-2}.
+\]
+Here $\binom{n-j}{k-j}\le\binom{n-2}{k-2}(k/n)^{j-2}$.
+For $k/2<j<k$ the bound is $(kn\,2^{-(k+j-1)/2})^{k-j}$.
+Thus $J\le 2^{-\Omega(k)}$. Use $\rho=1/2$ and
+$0<\epsilon<1-e^{-\delta}$ in \eqref{hyp}. Finally index each
+list by bits. On each clique the common colours in all its lists
+give at most two patterns, complementary if there are two.
+Complete them to a complementary pair, arbitrarily when there
+is no common colour. Every assignment counted for these pairs
+works for the lists.
+\end{proof}
+
+\paragraph{Scope.}
+The case of constant forbidden patterns in Corollary~\ref{ramsey}
+counts ordinary Ramsey colourings. Problem 1029 of Erd\H{o}s
+\cite{erdos} asks whether $R(k)/(k2^{k/2})\to\infty$.
+Our bound keeps Spencer's leading constant $\sqrt2/e$
+\cite{spencer}. Lu \cite{lu} reports a stronger result for ordinary
+existence. We improve the additive constant $-8$ of our earlier
+counting manuscript \cite{first}, and remove its regularity and
+size requirements on the original system. The edit estimate of
+that manuscript is separate. The arguments below are self-contained
+apart from standard inequalities and the local lemma, for which
+we give the conditional estimates used here.
+
+\paragraph{Plan.}
+A random restriction keeps only long dangerous clauses, with sparse
+local intersections and controlled weighted incidences. Only upper
+tails are required, even if the two signs have very different
+frequencies. A variable receives at most one offer to flip.
+The probability, averaged over its branches, is tuned to be almost
+the same at every offer, for either initial bit. The first phase
+gradually lowers the violation probability. A second phase preserves
+every satisfied clause and makes large clusters of difficulties
+unlikely. We obtain the count by comparing paths with a reverse
+experiment. The bit-dependent rates contribute log terms of
+opposite signs whose expectations cancel up to small errors.
+
+\section{Obtaining a locally sparse system}
+\subsection{Parameters and a conditioning estimate}
+All constants below may depend on the three fixed parameters in
+Theorem~\ref{main}. Omit isolated variables, whose bits can be put
+back independently. Thus $N\le m|\HH|\le m2^m\mu$.
+Take
+\begin{gather*}
+ \eta=\epsilon/100,\quad w=\lfloor m^{\rho/2}\rfloor,\quad
+ p=w/m,\quad I=[\eta w,8w]\cap\mathbb Z,\quad
+ g=\lfloor w^{1-10\eta}\rfloor,\\
+ T=\lceil w^{1-30\eta}\rceil,\quad u=w^{-1-8\eta},\quad
+ S=w^{-1+40\eta},\quad R=4T+10.
+\end{gather*}
+In particular $m=w^{O(1)}$, $gw=o(m^\rho)$, $R\log w=o(g)$,
+\begin{equation}\label{scale}
+ T wu S\sim w^{2\eta},\quad Tu=O(w^{-38\eta}),\quad
+ T(wu)^2 S=O(w^{-6\eta}).
+\end{equation}
+We use \emph{exponentially small} to mean $e^{-\Omega(w)}$.
+
+Here is the form of local conditioning we will use twice.
+Events $A_i$ are determined by sets of independent inputs called
+their supports. Write $\avo U$ for avoidance of all events indexed
+by $U$. Assign $0\le x_i\le 1/2$, and write $\gamma$ for an upper
+bound on the sum of the $x_i$ using any one input. We establish
+by induction on $|U|$ that
+\begin{equation}\label{ind}
+ \PP(A_i\mid\avo U)\le x_i\quad (i\notin U).
+\end{equation}
+The preceding induction levels give positivity of $\PP(\avo U)$.
+For \emph{any} nonnegative function $f$ of $h$ inputs, they already
+imply
+\begin{equation}\label{cond}
+ \EE(f\mid\avo U)\le e^{2h\gamma}\EE f .
+\end{equation}
+Indeed, drop from $U$ all events meeting the inputs of $f$. The
+remaining avoidance is independent of $f$. The conditional cost of
+reinstating the dropped events in the denominator is bounded by
+$\prod(1-x_i)^{-1}$ over those events, using earlier induction levels.
+This proves \eqref{cond} even at the current level. In particular
+\eqref{ind} follows directly whenever $x_i=2\PP(A_i)$ and the
+support size $h_i$ satisfies $2h_i\gamma\le\log 2$.
+Once \eqref{ind} holds, full avoidance has probability at least
+$\exp(-2\sum_i x_i)$, and \eqref{cond} applies to that conditioning.
+
+\subsection{The restriction}
+Call $v$ light if $qd_v\le(1-80\eta)\log w$. Since
+$L\le(1-90\eta)\log w$ for all large $m$, each edge contains
+at least $8\eta m$ light variables. Independently leave each light
+variable free with probability $p$. All other variables, including
+the light ones not left free, get independent fair fixed bits.
+Use one independent input at each variable.
+
+An edge is dangerous if the fixed bits on it agree with a forbidden
+pattern. On a dangerous edge with $s\in I$ free variables the pattern
+is unique since $8w<m$. The free variables form a clause $E$ of
+size $s_E=s$. Write $b_{E,v}$ for the forbidden bit at $v\in E$
+and $r_E=2^{1-s_E}$. A bit satisfies this clause at $v$ if it
+differs from $b_{E,v}$. The incidence graph has a node for each
+clause and each free variable, with edges for membership.
+All distances and girths are ordinary graph distances and cycle
+lengths in incidence edges.
+
+\begin{lemma}\label{restriction}
+There is an event $\mathcal G_1$ of probability at least
+$\exp(-\mu e^{-\Omega(w)})$ on which all dangerous edges yield
+clauses of sizes in $I$, the incidence girth exceeds $g$, and
+\begin{equation}\label{cap}
+ D_{v,c}:=\sum_{E\ni v,\ b_{E,v}=c} r_E
+ \ \le\ (1-70\eta)\log w\qquad (c=0,1).
+\end{equation}
+For $M=\sum_E2^{-s_E}$ we have
+$\EE(M\mid\mathcal G_1)\le(1+e^{-\Omega(w)})\mu$.
+\end{lemma}
+\begin{proof}
+First exclude the events $\BB$ of the following three kinds.
+\begin{itemize}
+\item An edge is dangerous with free count outside $I$.
+\item Two distinct edges sharing at least two variables are dangerous.
+\item All $t$ edges of a loose cycle are dangerous, $3\le t\le g$.
+Consecutive edges in cyclic order meet in one variable each, all
+these shared variables are distinct, and nonconsecutive edges are disjoint.
+\end{itemize}
+These tests use the original edges, including fixed variables.
+After excluding pairs a shortest incidence cycle on dangerous
+edges would be loose, since an extra shared variable gives a
+shortcut or a chord. Deleting the fixed variable nodes cannot
+create a cycle.
+
+For any given member $F$ of $\HH$, the total probability of these
+events having $F$ as a specified edge is at most
+$q e^{-\Omega(w)}$. In fact if $F$ has $\ell$ light variables,
+the length exclusion costs at most
+\[
+ q \sum_{s\notin I}\binom{\ell}{s}(2p)^s(1-p)^{\ell-s}.
+\]
+The lower tail sum is at most $10^{\eta w}e^{-0.8p\ell}$ and the
+upper at most $4^{-8w}e^{7p\ell}$, by inserting factors $10^{-s}$
+or $4^s$. The pair exclusions cost at most $2q e^{2w}J$.
+Indeed a fixed assignment on any specified union of $h$ variables
+matches wherever fixed with probability at most $2^{-h}(1+p)^h$.
+
+Write $D=\max_v d_v$ and $D_2$ for the maximum number of edges
+through two distinct variables. We have $qD\le m L$ and
+$qD_2\le q+J$ by fixing one edge through the pair and counting
+the others in $J$. There are at most
+$(mD)^{t-2}m^2D_2$ choices for a loose cycle starting at $F$,
+since the last edge uses two distinct previously seen variables.
+The union has size $t(m-1)$, so its probability cost including the
+choices of forbidden patterns is at most $q^t 2^t e^{tw}$.
+The sum over $t$ is $q e^{-\Omega(m^\rho)}$ by $gw=o(m^\rho)$.
+This establishes the bound for $F$, and multiplying by $D$ gives
+an exponentially small probability sum per input.
+
+Also exclude one event $C_v$ for each light variable. It requires
+$v$ free, no two dangerous edges through $v$ sharing another
+variable, and a violation of \eqref{cap} at $v$ counting only
+clauses with $s_E\in I$. Assign weight $2\PP(A_i)$ to events in
+$\BB$ and weight $x_*=\exp(-2^{\eta w/2})$ to the events $C_v$.
+At most $1+mD$ of the latter involve any input. Thus we can take
+$\gamma=e^{-\Omega(w)}$. Members of $\BB$ have support size at
+most $mg$, so \eqref{ind} for them follows from \eqref{cond}.
+
+To prove \eqref{ind} for $C_v$ we must handle a much larger support.
+Fix a sign $c$. For each $F\ni v$ let $Z_F$ be the contribution
+to $D_{v,c}$ computed as if $v$ were free, zero if the edge
+does not yield such a clause. It depends only on $F\setminus\{v\}$.
+Then $0\le Z_F\le B_*:=2^{1-\eta w}$ and $\EE Z_F\le q$.
+Indeed at most one pattern on $F$ has sign $c$ at $v$. Given the
+free set away from $v$, matching its fixed positions costs
+$2^{-(m-s)}$ and the weight is $2^{1-s}$ if $s\in I$.
+On $C_v$ the sets $F\setminus\{v\}$ of positive terms are disjoint.
+For $\theta=\eta/B_*$, expand
+\[
+ \ind_{C_v}\exp\left(\theta\sum_{F\ni v} Z_F\right)
+ =\ind_{C_v}\prod_{F\ni v}(1+(e^{\theta Z_F}-1)).
+\]
+Keep only products over disjoint supports and drop $\ind_{C_v}$
+after this deletion. This bounds the left side from above.
+For a product over $j$ edges, \eqref{cond} at the current level
+inflates its unconditioned expectation by at most $e^{2mj\gamma}$.
+The expectation factors and each factor is at most
+$q(e^\eta-1)/B_*$ by convexity. Summing and applying the exponential
+tail bound, the conditional probability of $C_v$ with sign $c$
+exceeding the cap is at most
+\[
+ \exp\left(\frac{\log w}{B_*}
+ \left[e^{2m\gamma}(1-80\eta)(e^\eta-1)
+              -\eta(1-70\eta)\right]\right)
+ \le x_*/2.
+\]
+The bracket is bounded above by $-7\eta^2$ for large $w$.
+Sum over both signs to complete the induction.
+
+Let $\mathcal G_1$ be avoidance of all these events. The sum of
+weights is at most $|\HH|q e^{-\Omega(w)}+Nx_*=\mu e^{-\Omega(w)}$,
+giving the probability assertion. Before conditioning, each edge's
+contribution to $M$, set to zero for free counts outside $I$,
+has expectation at most $a(F)2^{-m}$ by conditioning on the free
+set. Now apply \eqref{cond} separately with $h=m$.
+\end{proof}
+
+\section{A local process with balanced flip probabilities}
+Fix any restriction in $\mathcal G_1$. All probabilities in the next
+three sections are for this fixed system. Put
+\[
+ D_v=D_{v,0}+D_{v,1},\qquad \sum_v D_v=\sum_E s_E r_E\le16wM.
+\]
+Independently at each free variable draw a uniform initial bit,
+a time in $\{1,\ldots,2T,\infty\}$ with mass $u$ on each finite
+time and the remaining mass at infinity, and a uniform random
+number in $[0,1]$, all independent. A variable is offered a flip
+only at its time, if finite. Updates in a round are simultaneous.
+Define
+\[
+ \beta_t=t(\log w)/T,\quad x_t=e^{-\beta_t}\quad (1\le t\le T),
+ \qquad x_t=0\quad(T<t\le2T).
+\]
+Call the first $T$ rounds soft and the last $T$ rounds hard.
+Use a minus sign in $\mp$ in soft rounds and a plus in hard rounds.
+For an offered variable $v$ with bit $c$ put
+\begin{equation}\label{rates}
+ L_{v,c,t}=\prod_{E\ni v,\ b_{E,v}=1-c}
+ \left(1-(1-x_t) r_E (1\mp u)^{s_E-1}\right),
+ \qquad a_{v,c,t}=S/L_{v,c,t}.
+\end{equation}
+By \eqref{cap} and $(1+u)^{8w}=1+o(1)$ we have
+$-\log L_{v,c,t}\le(1+o(1))D_{v,1-c}$ uniformly. In particular
+\begin{equation}\label{ratio}
+ L_{v,c,t}\ge w^{-1+60\eta},\qquad
+ S\le a_{v,c,t}\le w^{-20\eta},\qquad
+ \left|\log\frac{a_{v,c,t}}{a_{v,1-c,t}}\right|\le 2D_v .
+\end{equation}
+
+Only clauses satisfied at $v$ just before the offer can block a flip.
+Count their contributions to $B$ as follows.
+\begin{itemize}
+\item In a soft round count such a clause if every other member fails
+to satisfy it and no other member is offered in this round.
+Thus clauses with multiple offers are ignored.
+\item In a hard round count such a clause if it has no satisfying
+member other than $v$ that is stationary in this round. Here
+stationary means \emph{not offered in this round}, regardless of
+the coin used for any offer.
+\end{itemize}
+Flip with probability
+\begin{equation}\label{kernel}
+ a_{v,c,t} x_t^B,\qquad 0^0=1,
+\end{equation}
+using the random number of $v$. Every satisfied clause remains
+satisfied in each hard round. Indeed if it has no stationary
+satisfier then each of its satisfying members is blocked.
+
+\subsection{Separation on local trees}
+A colour at time $t$ means the value just before round $t$, with
+$2T+1$ denoting the final observation. A branch at a variable is
+the process there with one incident parent clause deleted, or with
+no deletion. In every deletion calculation we keep the constants
+\eqref{rates} from the original residual system. We couple processes
+by the same independent inputs. To evaluate an output after $j$ rounds
+one needs inputs only within incidence distance $2j$ of that variable.
+All branch calculations also hold on the corresponding finite local
+trees, since balls of radius $R$ are trees for large $w$ by $2R+1<g$.
+
+Here are two consequences of the single offer rule.
+\begin{enumerate}
+\item Suppose $v$ initially satisfies $E$ and has received no
+offer before round $t$. Then in each earlier round $v$ was
+a stationary satisfier, so $E$ had no effect on its other members.
+In particular at an offer to such a $v$ in round $t$ their
+pre-round colours are their values in separate branches with $E$
+deleted. An offered member that happened to stay put would not
+in general be stationary in the sense required here.
+\item At any observation time,
+\begin{equation}\label{deletion}
+ \{v\text{ fails to satisfy }E\}
+ \ \subseteq\
+ \{v\text{ has bit }b_{E,v}\text{ in its branch without }E\}.
+\end{equation}
+Before the only possible offer at $v$ its value is fixed. The inputs
+to its decision coming via other clauses are thus unchanged by
+deleting $E$, by the tree property. When initially failing, $E$
+does not enter $B$. When initially satisfying, $E$ can only reduce
+the probability of flipping. There is no later offer to $v$.
+\end{enumerate}
+For example, the branch tests on the right of \eqref{deletion}
+for the different members of one clause are independent.
+
+\begin{lemma}\label{fair}
+At every round in a branch or the full process, given only an
+offer there at that round and the initial bit $c$, the probability
+of a flip is $S+e^{-\Omega(w)}$, with the error of either sign.
+At any observation time the probability of either bit is
+$1/2+e^{-\Omega(w)}$, also conditional on the variable's own
+offer time alone.
+\end{lemma}
+\begin{proof}
+Let $e$ bound the absolute errors from $S$ in all earlier rounds.
+The probability $P_{y,b}(t)$ of bit $b$ in any branch at time $t$
+differs from $1/2$ by at most $2Tu e$, by considering the possible
+earlier times and subtracting the two flip probabilities.
+Conditional on the time alone the error is at most $e$.
+
+In the branch of $v$ given the stated offer and bit, contributions
+to $B$ are independent across the remaining incident clauses with
+$b_{E,v}=1-c$. The first tree observation makes their probabilities
+\begin{equation}\label{product}
+ \prod_{y\in E\setminus\{v\}}(P_{y,b_{E,y}}(t)\mp u/2),
+\end{equation}
+where $E$ is cut at $y$. Indeed a current offer at $y$ has mass
+$u$ and leaves its pre-round bit fair. In soft rounds one needs
+failure and no offer, in hard rounds either failure or an offer.
+The product differs from $r_E(1\mp u)^{s_E-1}$ by at most
+$O(r_E w Tu e)$ as long as $w e=o(1)$, by multiplying the
+relative errors of the factors. By independence, the mean of
+$x_t^B$ is given by the product in \eqref{rates} with these
+probabilities in place of their approximations, omitting a parent
+if necessary. Telescoping products of factors in $[0,1]$, applying
+\eqref{cap} and paying $O(2^{-\eta w})$ for the omitted parent
+bounds its difference from $L_{v,c,t}$ by
+$O(w Tu e\log w+2^{-\eta w})$.
+Multiplication by $a_{v,c,t}$ gives the asserted target $S$
+with at most that error. Starting at zero, the error is bounded
+throughout by $(2w^3)^{2T+1}2^{-\eta w}=e^{-\Omega(w)}$ since
+$T\log w=o(w)$. This justifies the smallness assumption and also
+gives the marginal estimates.
+\end{proof}
+
+\subsection{The cooling estimate}
+Let $Z_t$ count violated clauses at time $t$. Write $U_{E,t}$ for
+the indicator of violation of $E$. Use $\zeta=e^{-\Omega(w)}$
+for a positive error bound that may increase from line to line.
+The deletion test and Lemma~\ref{fair} imply
+$\PP(U_{E,t}=1)\le 2^{-s_E}(1+\zeta)$ at all times.
+
+\begin{lemma}\label{track}
+For $1\le t\le T+1$,
+$\EE Z_t\le M(e^{-(t-1)(\log w)/T}+O(w^{-\eta}))$.
+In a soft round, for $s=s_E$,
+\begin{equation}\label{multi}
+ \PP(U_{E,t}\ne U_{E,t+1},\ E\text{ has multiple offers at }t)
+ \le O(2^{-s}(su)^2 S).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If a violation changes with multiple offers, choose a flipping
+member $v$ and a second offered member $y$. Because $E$ is ignored,
+the flip given $v$'s offer and bit is a branch decision of mean
+$S+O(\zeta)$ independent of the other branches. At one of the two
+observations all members other than $v,y$ must fail their deletion
+tests in the sense of having the forbidden bit there. These events
+for the remaining members have joint probability at most
+$(1/2+\zeta)^{s-2}$. Summing over choices, and the two observations,
+gives \eqref{multi}. The factor $S$ uses the change of status,
+not simply the presence of a violation.
+
+For one fixed clause put $h(t)=2^s\EE U_{E,t}$. Freeze one member
+$v$ at its forbidden bit with no offer up to round $t$. Let $f_v$
+be $2^{s-1}$ times the probability in this experiment that all
+others fail at time $t$ and none is offered at $t$. Then
+\begin{equation}\label{frozen}
+ f_v=h(t)+O(Tu+su).
+\end{equation}
+Indeed, first omit the restriction on the other offer times.
+The frozen probability with its normalisation is at most $1+\zeta$
+by deletion. In $h(t)$ this term has coefficient $1-(t-1)u$,
+from no earlier offer at $v$ and a fair initial bit. The contribution
+from an earlier offer at $v$ is at most $2(t-1)u(1+\zeta)$ by
+the deleted branches of the others. Excluding their offers at $t$
+costs $O(su)$ by a union bound and the same tests.
+
+With a single offer at $v$, to leave violation it must start at
+the forbidden bit. The other members pass the frozen test and
+the exterior branch of $v$ permits a flip with probability
+$S+O(\zeta)$ independently. To enter violation it starts at the
+satisfying bit. The other members then act in their deleted
+branches up to $t$, so the probability that they all fail and
+are not offered is $2^{1-s}((1-u)^{s-1}+O(\zeta))$ by
+\eqref{product}. The flip probability given these events is
+$x_t(S+O(\zeta))$. In both cases the exterior branch calculation
+is independent because $v$ was fixed up to its offer.
+Summing the fluxes, using \eqref{multi} and \eqref{frozen}, gives
+\[
+ h(t+1)-h(t)=suS\left(x_t-h(t)+O(wu+Tu)\right).
+\]
+With $x_0=1$ the initial discrepancy is zero,
+$|x_t-x_{t-1}|\le(\log w)/T$, and the contraction coefficient
+on the previous discrepancy is $1-suS\in[0,1)$.
+Consequently
+\[
+ |h(t+1)-x_t|=O\left(wu+Tu+\frac{\log w}{T\eta wu S}\right)
+              =O(w^{-\eta})
+\]
+by \eqref{scale}. Sum with weights $2^{-s_E}$.
+\end{proof}
+
+\section{Independence for larger collections}
+A collection of clauses is connected if one can pass between
+its clauses by sharing variables. We will need independence in
+collections much larger than the guaranteed girth.
+
+\begin{lemma}\label{geometry}
+For any connected collection $\calA$ of $t\le w^9$ clauses put
+$U=\sum_v(d_{\calA}(v)-1)$ over the variables of the collection,
+where $d_{\calA}$ counts occurrences. For large $w$,
+\begin{equation}\label{surplus}
+ U\le 1.01t .
+\end{equation}
+One can discard $O(t)$ occurrences so that each remaining variable
+appears only once in the collection and their radius $R$ balls,
+each taken after deleting its own clause, are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+For a connected graph $X$ put
+$\beta(X)=|E(X)|-|V(X)|+1$. We first record that if $X$ has
+girth greater than $g$ and at most $w^{O(1)}$ nodes, then
+\begin{equation}\label{moore}
+ \beta(X)\le 1+O(h\log w/g)
+\end{equation}
+where $h$ is the number of nodes left after successively removing
+leaves and isolated nodes. This is a form of the irregular Moore
+bound \cite{moore}. Here is the short argument. For a tree the
+claim holds. Otherwise the remaining graph is connected, has
+minimum degree two, and has the same surplus $\beta$.
+Start with a uniform directed edge and take a walk of length
+$a=\lfloor g/3\rfloor$ edges, always choosing uniformly among
+continuations other than the immediate reversal. The directed
+edge stays uniform, since each incoming choice into a vertex
+of degree $d$ has $d-1$ equally likely continuations. Every walk
+is simple and determined by its ordered endpoints by girth.
+Thus its entropy in nats is at most $2\log h$. By the chain
+rule the contribution after the first edge alone is
+\[
+ (a-1)\frac{\sum_z d_z\log(d_z-1)}{\sum_z d_z}
+ \ge (a-1)\log(\bar d-1)
+\]
+by convexity of $d\log(d-1)$ for $d\ge2$, where $\bar d$ is
+the average degree. Hence $\bar d\le 2+O(\log w/g)$,
+proving \eqref{moore}.
+
+Let $X$ consist of the clause nodes in $\calA$, all their variables
+and all their incidences. Then $U=t-1+\beta(X)$, and
+$h\le t+U$ since variables appearing just once are leaves.
+If $2t\le g$ then $X$ is a tree. Otherwise apply \eqref{moore}
+and absorb the $O(U\log w/g)$ term to get \eqref{surplus}.
+At most $2U$ occurrences are at variables appearing more than once.
+Discard them. Call the other variables private.
+
+For each private variable whose deleted-clause ball meets another
+node of $X$, take a path of length at most $R$ to its first other
+node of $X$. Discard each such variable. For the remaining private
+variables choose a maximal matching of pairs whose deleted-clause
+balls intersect. For each matched pair take a simple path of length
+at most $2R$ through the two balls joining the pair, with interior
+outside $X$. Discard both endpoints of all matched pairs. The
+remaining balls are disjoint.
+
+To count these deletions let $l$ be the number of paths chosen
+in the two steps, and $Y$ the union of $X$ and these paths.
+Each path joins distinct variables of $X$ through the exterior,
+since the only neighbours of any clause node of $X$ are in $X$.
+At least $l$ distinct edges lead out of $X$ in $Y$, by the
+distinct starting variables. Every connected component of
+$Y\setminus V(X)$ has at least two such attachment edges,
+since it contains the interior of a chosen path. A component with
+$d$ attachments contributes at least $d-1$ to the increase in
+$\beta$. Thus $\beta(Y)\ge l/2$. Only the at most $2l$ endpoints
+can keep a private leaf of $X$ in the pruned graph of $Y$.
+Hence $h(Y)\le t+U+2l+2Rl$, and $Y$ has polynomial size since
+$l\le 8wt$. Apply \eqref{moore} to obtain
+\[
+ l/2\le 1+O((t+Rl)\log w/g).
+\]
+Since $R\log w=o(g)$ this bounds $l$ by $O(t)$, as required.
+\end{proof}
+
+\section{Final exceptions and repair}
+Write $J(E)$ for the set of members satisfying $E$ at the final
+observation, $j(E)=|J(E)|$. Call a variable safe if it is not the
+unique satisfying variable of any clause. Mark $E$ if $j(E)=0$ or
+it has fewer than three safe variables.
+
+\begin{lemma}\label{cluster}
+For a specified connected collection $\calA$ of $t\le w^9$ clauses,
+the probability that
+\begin{equation}\label{rare}
+ \sum_{E\in\calA}j(E)\le 2t,\qquad
+ \#\{E\in\calA:E\text{ is marked}\}\ge t/12
+\end{equation}
+is at most
+$\exp(-t w^\eta)\prod_{E\in\calA}2^{-s_E}$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{geometry}. At each remaining occurrence $v\in E$
+write $c=b_{E,v}$ and use the following tests in the branch without
+$E$. Their joint data across different tested occurrences are
+independent since the necessary inputs are within radius $R$.
+\begin{enumerate}
+\item For $v\notin J(E)$ its final branch value must be $c$
+by \eqref{deletion}, of probability at most $1/2+\zeta$.
+\item If $E$ ends unsatisfied, it must have been unsatisfied
+throughout the hard rounds. Thus the branch value must already be
+$c$ at time $T+1$. Exclude from this event the case where $v$
+started at $c$, has a hard offer and flips in the branch.
+Such a flip would also occur in the full process since $v$ was
+fixed until this offer and $E$ did not contribute to $B$.
+This would satisfy $E$ permanently. The excluded events for
+different hard times are disjoint subsets of having branch value
+$c$ at time $T+1$. Thus the necessary test costs at most
+\[
+ 1/2+\zeta-\tfrac12 uT(S-\zeta).
+\]
+\item Suppose $v$ starts at $c$, is never offered, and every
+other incident clause $F$ with $b_{F,v}=1-c$ has another final
+satisfier. Then $v$ is safe, fails to satisfy $E$ and has final
+branch value $c$. Since $v$ stays fixed, those $F$ are inert and
+the other members' values can be tested with $F$ deleted. The
+probability of this sufficient test is at least
+\[
+ \tfrac12(1-2Tu)
+ \prod_{F\ni v,\ b_{F,v}=1-c}
+ \left(1-(1/2+\zeta)^{s_F-1}\right)
+ \ge \tfrac14 w^{-1+60\eta}
+\]
+by independence, Lemma~\ref{fair} and \eqref{cap}, as in
+\eqref{ratio}.
+\end{enumerate}
+Take a union bound over specifications, without conditioning on them.
+Designate the marked clauses and a reason for each mark. Specify
+all at most $2t$ satisfying occurrences. For clauses with fewer than
+three safe variables specify at most two exceptional occurrences
+for the possible safe members. There are $\exp(O(t\log w))$ choices,
+by summing $\binom{8wt}{i}$ over $i\le 2t$ and using $O(w^2)$
+options per clause for the marks and exceptions.
+
+Omit the satisfying and exceptional occurrences as well as those
+discarded by Lemma~\ref{geometry}, losing $O(t)$ overall.
+Use test 1 for the remaining occurrences, replacing it by test 2
+for an unsatisfied clause. For the other marked clauses use
+test 1 and exclude test 3. Thus each test costs at most
+$1/2+\zeta$, and in a marked clause at most
+$\tfrac12(1-uTS/2)$ for large $w$, by \eqref{scale}.
+At least $t\eta w/12-O(t)$ tests are in marked clauses.
+Their saving in the exponent is $\Omega(tw^{2\eta})$.
+It absorbs the specification cost, the $2^{O(t)}$ loss and the
+marginal errors. This proves the bound, including $t=1$.
+\end{proof}
+
+\begin{lemma}\label{avoid}
+With probability at least $\exp(-4M e^{-w^2})$ the event
+$\mathcal G_2$ below occurs.
+\begin{itemize}
+\item No collection in Lemma~\ref{cluster} with
+$w^2\le t\le100w^3$ has property \eqref{rare}.
+\item No variable is the unique satisfying member of $w^2$ or
+more clauses.
+\end{itemize}
+Conditioning on $\mathcal G_2$ increases the expectation of any
+nonnegative function of inputs in a radius $R$ ball by a factor
+at most $1+e^{-w^2/2}$. The change in either direction for a
+probability on those inputs is at most $e^{-w^2/2}$.
+\end{lemma}
+\begin{proof}
+Use one exclusion per specified collection, and one per specified
+star of $w^2$ clauses with a specified common variable required
+to be the sole satisfier of each. Put
+$W_v=\sum_{E\ni v}2^{-s_E}=D_v/2\le\log w$.
+The sum of $\prod_{E\in\calA}2^{-s_E}$ over connected collections
+of size $t$ whose union contains $v$ is at most
+\[
+ 4^t W_v(8w\log w)^{t-1}.
+\]
+Root a plane spanning tree at a clause containing $v$. There are
+at most $4^t$ plane tree shapes. Choose each child via one of
+the parent's variables, allowing repeats for an upper bound.
+
+For a fixed star all private branches outside the common variable
+are disjoint to the required depth, by the radius $R+2$ tree
+at its centre. By \eqref{deletion} the cost is at most
+$\prod_E 2r_E$ since the other members of each clause must all
+fail to satisfy it. Summed over unordered stars at $v$ this is
+at most $(4W_v)^{w^2}/(w^2)!$. Thus the sum of all exclusion
+probabilities anchored at $v$ as above is at most $W_v e^{-3w^2}$
+for large $w$ by Lemma~\ref{cluster} and the factorial bound.
+Summing over anchors gives at most $M e^{-w^2}$ since
+$\sum_v W_v\le8wM$.
+
+The maximum residual variable degree is at most $2^{8w}\log w$
+by \eqref{cap}. A collection exclusion needs inputs within
+distance $R$ of its variables, including tests for unique
+satisfaction. A star needs inputs within distance $R$ of its
+centre. Each ball and each exclusion support have at most
+$\exp(O(w(T+1)))=\exp(o(w^2))$ nodes. For a given input sum the
+anchor estimates over its radius $R$ ball. The total exclusion
+probability touching that input is at most $e^{-2w^2}$. Apply
+\eqref{ind}--\eqref{cond} with twice each probability as weight,
+using the complement of an event for the absolute error estimate.
+\end{proof}
+
+\begin{lemma}\label{repair}
+On $\mathcal G_2$ there is a deterministic repair satisfying all
+clauses with at most $w^2(1+8w^3)Z_{2T+1}$ changes.
+\end{lemma}
+\begin{proof}
+Keep $J(E)$ and all safety information fixed at the given assignment.
+Let $M(E)=E$ if $E$ has fewer than three safe variables, and let
+$M(E)$ consist of its safe variables otherwise. Thus $|M(E)|\ge3$.
+Starting with no active clauses, repeatedly add any inactive $E$ with
+\[
+ J(E)\subseteq\bigcup_{F\ {\rm active}}M(F).
+\]
+Stop when none qualifies. This includes all originally unsatisfied clauses.
+For every $v\in J(E)$ at the addition of $E$, choose one earlier
+active clause $F$ with $v\in M(F)$ as its witness.
+
+Call an active clause a \emph{centre} if it is marked or $j(E)\ge2$.
+Every remaining active clause is a \emph{leaf} with $j(E)=1$.
+Its unique satisfying variable is unsafe, so its witness must have
+fewer than three safe variables. Assign this leaf to that earlier centre.
+These names describe assignments only and impose no degree condition
+in the incidence graph.
+
+Components are taken in the intersection graph of the full active
+clauses. Consider any component at any stage with $b$ centres. Each leaf in
+it lies with its assigned centre. Suppose for the first time a component
+has at least $w^2$ centres. A new clause touches at most $8w$ old
+components, since all clauses through any one variable were already
+connected. Consequently
+\[
+ w^2\le b\le 8w^3+1.
+\]
+We select a small connected subcollection from this component.
+Take all $b$ centres and every leaf used as a witness by a centre.
+Contract each group consisting of a centre and its assigned leaves in
+the clause intersection graph. Choose a spanning tree on the groups.
+For each link include the two clauses realizing that adjacency if they
+are not already present. At most $2(b-1)$ extra leaves are used.
+The selected collection is connected and contains a witness for every
+satisfying occurrence of every selected clause, since the witnesses
+of leaves are centres.
+
+Temporarily its size $t$ is at most $b+8wb+2(b-1)=O(w^4)$.
+In activation order each selected clause has at least $j(E)$
+variables already present in earlier selected clauses, since the
+witnesses are present. The total number of repeated occurrences
+is exactly $U$ in Lemma~\ref{geometry}. Hence
+\[
+ \sum_{E\text{ selected}}j(E)\le 1.01t,\qquad
+ \sum_{E\text{ centre}}j(E)\le b+0.01t
+\]
+after subtracting the $t-b$ leaf contributions. The number of
+witness leaves is at most this second sum. Thus
+$t\le 3b+b+0.01t$, so $t\le5b\le100w^3$. Every unmarked centre
+has at least two satisfying occurrences. At least
+$(b-0.01t)/2\ge t/12$ centres are therefore marked, contradicting
+$\mathcal G_2$ by \eqref{rare}.
+
+Every final component has fewer than $w^2$ centres. Each centre has
+at most $8w$ variables, each the unique satisfying member of
+fewer than $w^2$ clauses by $\mathcal G_2$. Thus including their
+assigned leaves there are at most $w^2(1+8w^3)$ clauses per
+component. In each nonempty component the first active clause had
+no satisfying variable. This gives the desired bound on the total
+number of active clauses.
+
+For any subfamily of $r$ active clauses in one component, the
+number of repeated variable occurrences is at most $1.01r$
+by applying Lemma~\ref{geometry} to each connected piece.
+Restricting each clause to $M(E)$ only decreases this number.
+The union of these sets consequently has size at least
+$3r-1.01r\ge r$. Hall's theorem \cite{hall} gives distinct
+representatives, one from each $M(E)$. Set each representative
+to the bit satisfying its clause and leave all other bits unchanged.
+An inactive clause has an original satisfier outside the union of
+all active $M(E)$, so it remains satisfied. Break all ties in
+fixed orders to make the repair deterministic.
+\end{proof}
+
+\section{Entropy of paths through both phases}
+Fix the same restriction. Given the offer times, use a reverse
+experiment with the same constants \eqref{rates} and the same
+round kernels, taken in reverse order, with just one modification.
+In a hard round when $B>0$ the reverse experiment flips with
+probability $\xi=w^{-100}$ instead of zero. It thus gives positive
+probability to every reversed path of the forward process.
+Write $\mathcal L$ for the log ratio of products of the forward
+and reverse transition probabilities on a forward path, with
+initial or terminal masses excluded.
+
+\begin{lemma}\label{paths}
+For every restriction in $\mathcal G_1$,
+$\EE(\mathcal L\mid\mathcal G_2)\le(1+o(1))M$.
+\end{lemma}
+\begin{proof}
+First separate the term
+\begin{equation}\label{balance}
+ \sum_{v,t,c}\ind_{\{v\text{ flips from }c\text{ at }t\}}
+                   \log\frac{a_{v,c,t}}{a_{v,1-c,t}} .
+\end{equation}
+Before conditioning each indicated probability is
+$u(S+O(\zeta))/2$ by Lemma~\ref{fair}. By Lemma~\ref{avoid}
+it changes by at most $e^{-w^2/2}$ under conditioning. The
+logarithms for the two bits are opposite. Thus the absolute
+conditional expectation of \eqref{balance} is bounded by
+\[
+ O\left(T(u\zeta+e^{-w^2/2})\sum_v D_v\right)=o(M),
+\]
+where the absolute value is taken after expectation. In the rest
+of the proof we use only upper bounds on nonnegative local terms,
+which Lemma~\ref{avoid} multiplies by at most $1+e^{-w^2/2}$.
+
+\paragraph{Soft rounds.}
+For a clause with at most one offer, its violation status depends
+on at most one offered bit. The count $B$ of an offered variable
+counts the retained clauses it would change from satisfied to
+violated. Thus for a flip the reverse count minus the forward
+count is the number of violations removed minus those added
+among these clauses. For a nonflip the forward and reverse
+probabilities agree, since other offers can only occur in ignored
+clauses. By \eqref{kernel}, after extracting \eqref{balance},
+the log ratio in soft round $t$ is exactly $\beta_t$ times the
+decrease of violations on retained clauses. Put $\beta_0=0$.
+Adding back all clauses and telescoping gives the upper bound
+\[
+ \sum_{t=1}^T(\beta_t-\beta_{t-1})Z_t
+ +\sum_{t=1}^T\beta_t\sum_E
+  \ind_{\{E\text{ has multiple offers at }t\}}
+              |U_{E,t+1}-U_{E,t}|.
+\]
+We dropped $-\beta_T Z_{T+1}$. By Lemma~\ref{track} and
+\eqref{scale} the second term costs $O(M T(wu)^2 S\log w)=o(M)$
+in conditional expectation. The first costs at most
+\[
+ (1+o(1))M\left(
+  \sum_{t=1}^T\frac{\log w}{T}e^{-(t-1)(\log w)/T}
+                  +O(w^{-\eta}\log w)\right)=(1+o(1))M .
+\]
+
+\paragraph{Hard rounds.}
+For an offered variable that stays put, $B$ is unchanged in the
+reverse step because the stationary bits are identical. Its log
+ratio is zero unless $B>0$, when it is $-\log(1-\xi)\le2\xi$.
+The probability of an offer at $v$ and a positive $B$ before
+conditioning is $O(uD_v)$ by \eqref{product} and a union bound.
+The total conditional cost is $O(\xi Tu\sum_v D_v)=o(M)$.
+
+A hard flip necessarily had forward $B=0$. After extracting
+\eqref{balance} it contributes zero if reverse $B=0$, and otherwise
+contributes $\log(a_{v,1-c,t}/\xi)\le100\log w$.
+In the latter case choose a witnessing clause $E$ satisfied by
+the new bit with no stationary satisfier. If $v$ was its only
+offer, then $E$ was violated just before the flip and is now
+satisfied permanently. Thus these cases total at most $Z_{T+1}$
+by preservation in the hard phase. They cost
+$O(M w^{-\eta}\log w)=o(M)$ in conditional expectation.
+
+For witnesses with multiple offers, fix $v$ and another offered
+member $y$ of $E$. The initial bit at $v$ must be $b_{E,v}$,
+since it just changed to satisfy $E$. Its exterior branch decision
+therefore governs its flip. Each other member except $y$ and $v$
+must be offered or have the forbidden bit just before this round,
+and in the latter case must have that bit also in its deleted
+branch. By independence and Lemma~\ref{fair} the probability of
+this witness and flip before conditioning is at most
+\[
+ u^2(S+\zeta)(1/2+u+\zeta)^{s_E-2}
+       =O(2^{-s_E}u^2 S).
+\]
+These tests are local to the clause. Summing over ordered pairs,
+clauses and hard rounds costs $O(M T(wu)^2 S\log w)=o(M)$.
+This exhausts the log ratio.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $P$ choose the free set as in the restriction and an independent
+uniform full assignment. Fixed bits define the restriction and
+free bits start the process. Choose offer times and run all rounds,
+using identity kernels if $\mathcal G_1$ fails. A path records
+the free set, offer times and full assignments at all observation
+times. Let $Q$ choose the same free set and time law and an
+independent uniform \emph{last} assignment, running the reverse
+experiment above, also using identities outside $\mathcal G_1$.
+The fixed bits are constant along a path and specify the same
+clauses in both directions. Thus $\log(P/Q)=\mathcal L$ on
+accepted forward paths.
+
+Let $P_*$ choose the restriction conditioned on $\mathcal G_1$
+and then, at that restriction, the forward experiment conditioned
+on $\mathcal G_2$. Denote the last full assignment by $Y$.
+Write $\En$ for entropy in nats. The last marginal of $Q$ is
+uniform, so the log-sum inequality, grouping by $Y$, gives
+\begin{align*}
+ N\log2-\En_{P_*}(Y)
+ &\le\sum_{\text{paths}}P_*\log(P_*/Q)\\
+ &\le-\log\PP(\mathcal G_1)+
+ \EE\left[4Me^{-w^2}+\EE(\mathcal L\mid\mathcal G_2,
+       \text{restriction})\ \middle|\ \mathcal G_1\right]\\
+ &\le(1+o(1))\mu.
+\end{align*}
+Here Lemma~\ref{avoid} bounds the second conditioning cost at
+each accepted restriction. The last inequality uses
+Lemmas~\ref{restriction} and \ref{paths}.
+
+Let $Y'$ be the repaired assignment. A final violation is marked
+and meets \eqref{rare} for $t=1$. Lemmas~\ref{cluster},
+\ref{avoid} and \ref{repair} give expected Hamming distance
+between $Y$ and $Y'$ of at most
+\[
+ b=2w^2(1+8w^3)e^{-w^\eta}\mu .
+\]
+This is $o(N)$ since $m|\HH|=\sum_v d_v\le Nm L/q$
+and $\mu\le q|\HH|$. By subadditivity of entropy and concavity
+of binary entropy, the bitwise difference has entropy at most
+$b\log(eN/b)=o(\mu)$, using $N\le m2^m\mu$ and $m=w^{O(1)}$.
+Since the difference and $Y'$ determine $Y$, the entropy of $Y'$
+is at least $N\log2-(1+o(1))\mu$. The repaired assignment
+satisfies every clause and extends the fixed bits. It is valid.
+Its entropy is bounded above by the log number of valid assignments,
+giving \eqref{claim}.
+\end{proof}
+
+\section{Scope and verification}
+The logarithmic load in \eqref{hyp} is essential to the argument
+as given. The lower bound on $L_{v,c,t}$ pays for the probability
+of a flip and hence for the exponent saving on collections.
+For arbitrary complementary pairs there is a separate first-moment
+obstruction. With the notation of Corollary~\ref{ramsey}, once
+$L>m\log2$ the expected number of valid colourings with independent
+uniform pairs is below one. At any fixed multiple of $k2^{k/2}$
+larger than $\sqrt2/e$, $L$ grows exponentially in $k$. A result
+for all pairs at those orders is therefore impossible. Ordinary
+Ramsey colourings have additional structure.
+
+The accompanying finite tests check parts of the branch calculation,
+the path comparison and repair. They are separate from the proof.
+Lidia L\'opez Sanz directed the project. OpenAI Codex (GPT-6)
+developed and wrote the argument and computations. This is a
+research manuscript for scrutiny. No formal verification, human
+peer review or priority certification is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{moore}
+N. Alon, S. Hoory and N. Linial,
+\href{https://web.math.princeton.edu/~nalon/PDFS/ahl1.pdf}{The Moore bound for irregular graphs},
+\emph{Graphs Combin.} \textbf{18} (2002), 53--57.
+\bibitem{first}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/7a15f7e0930ef66550bf21efcf99b94215eaaea3/counting.pdf}{Counting colourings near the diagonal Ramsey bound}, research manuscript (2026).
+\bibitem{cwd}
+R. Cui, L. Wan and F. Dong, \emph{DP color functions of hypergraphs},
+\href{https://arxiv.org/abs/2503.14879}{arXiv:2503.14879}, 2025.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{gu}
+Q. (Alex) Gu, \emph{Upper and lower bounds for diagonal Ramsey numbers},
+preprint (2026), \href{https://zenodo.org/records/25225278}{Zenodo 25225278},
+Theorem~1.1, Proposition~2.1 and Lemma~3.1.
+\bibitem{hall}
+P. Hall, On representatives of subsets,
+\emph{J. London Math. Soc.} \textbf{s1-10} (1935), 26--30.
+\bibitem{ks}
+J. Kozik and D. Shabanov, Improved algorithms for colorings of simple
+hypergraphs and applications, \emph{J. Combin. Theory Ser. B}
+\textbf{116} (2016), 312--332. \href{https://arxiv.org/abs/1409.6921}{arXiv:1409.6921}.
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, second edition (2026),
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688}, Part I.
+\bibitem{spencer}
+J. Spencer, Ramsey's theorem---a new lower bound,
+\emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 108--115.
+\end{thebibliography}
+\end{document}

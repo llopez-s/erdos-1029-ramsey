@@ -1,11 +1,12 @@
 # Colourings near the diagonal Ramsey bound
 
-Two independent manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). Both give partial results. The question of divergence remains open.
+Three manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 | Manuscript | Main conclusion | Files |
 | --- | --- | --- |
 | Counting colourings | A uniform lower bound for the count and an upper bound on the number of edits needed from a random start | [PDF](counting.pdf) · [TeX](counting.tex) |
 | Block ranks | Matching orders of growth for the least possible maximum binary rank between parts, and a rank-two construction | [PDF](blocks.pdf) · [TeX](blocks.tex) |
+| Sparse intersections | A general counting theorem, an improved constant for the count in the first paper, and a logarithmic gain for linear hypergraphs | [PDF](sparse.pdf) · [TeX](sparse.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -81,6 +82,30 @@ Run `python -I -B check_blocks.py` from the repository root with Python 3.10 or 
 
 The decimal table illustrates equation (9) before rounding $M$. It does not certify any threshold at a finite $k$.
 
+## 3. Counting colourings with sparse intersections
+
+The [third manuscript](sparse.pdf) extends the counting result to finite families of distinct $m$-sets, with one forbidden binary vector and optionally its complement per set. Write $d_v$ for the number of sets containing $v$, and $\mu$ for the expected number of violations under fair bits. Put
+
+$$
+L=\max_F\frac{2^{1-m}}{m}\sum_{v\in F}d_v,\qquad
+J=\max_F\sum_{G\ne F,\ |G\cap F|\ge 2}2^{-|G\setminus F|}.
+$$
+
+If $J\le\exp(-c m^\rho)$ and $L\le(1-\epsilon)(\rho/2)\log m$ with fixed $c>0$, $0<\rho\le1$ and $0<\epsilon<1$, at least an $\exp(-(1+o(1))\mu)$ fraction of assignments are valid. The error is uniform in the size of the instance.
+
+* In the first manuscript's Ramsey count, the constant $-8$ in the expression for $n$ can be replaced by $\log(\sqrt{2\pi}/2)-2-\delta$ for any fixed $\delta>0$. This extends the count. The edit guarantee above still refers to the first manuscript's parameters.
+* For linear hypergraphs the bound applies up to maximum edge degree $(1/2-\delta)m2^{m-1}\log m$ for fixed $0<\delta<1/2$. Trimming yields at least $(1/128-o(1))4^m(\log m)^2$ edges in a non-two-colourable linear $m$-uniform hypergraph.
+
+### Checking the sparse intersections manuscript
+
+Run `python -I -B check_sparse.py` with Python 3.10 or later. To build the PDF use `tectonic sparse.tex`. The [script](check_sparse.py) uses rational arithmetic and finite systems with short clauses.
+
+| Check | Expected output |
+| --- | --- |
+| Transitions and deletion coupling | 23,328 starting states, 290,994 forward transitions and 1,210,321 paired states |
+| Direct enumeration versus branch recursion | All 60 probabilities agree exactly. In these small examples 19 differ from the asymptotic target. |
+| Deterministic repair with one cycle | 16,384 exhaustive patterns and 500 seeded samples in two orders. The largest witness collection has 43 clauses. |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The paper is a research manuscript for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The three papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

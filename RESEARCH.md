@@ -4,6 +4,18 @@
 
 [Problem 1029](https://www.erdosproblemaday.com/problem/1029) asks whether $R(k)/(k2^{k/2})\to\infty$ for ordinary two-colour Ramsey numbers. [Bloom's entry](https://www.erdosproblems.com/1029) gives the source as Erdős (1993), page 337. We consulted the [community catalogue](https://github.com/teorth/erdosproblems) and the [Problem a Day board](https://www.erdosproblemaday.com/). The public problem page showed a skipped report from July and no published reader submissions at selection. Private submissions cannot be ruled out.
 
+### Sparse intersections
+
+The [third paper](sparse.pdf) extends the count to irregular instances of unbounded size. The two constant patterns give ordinary two-colourability. For linear hypergraphs, [Kozik and Shabanov](https://arxiv.org/abs/1409.6921) prove sufficiency of maximum edge degree of order $m2^{m-1}$ and give a trimming argument for a lower bound on edge count. Our Corollary 2 adds a logarithmic factor in the sufficient degree and applies trimming again. Corollary 3 improves the additive constant in the Ramsey count. This still gives a finite limiting leading constant.
+
+The original regular-tree comparison needs rather tight estimates for both incidence signs. In a system with heavily unbalanced signs one sign can be missing altogether. The replacement uses upper bounds alone, freezes high-degree variables, and normalises each direction of a flip by its own product over clauses. One must keep the original rates when deleting the parent clause. The two log rates then cancel in expectation, up to controlled errors. The reverse experiment includes the hard rounds. Charging every simultaneous offer without requiring a change would lose a factor essential to the proof.
+
+We also replaced the assumption that an entire witness collection is acyclic. The irregular Moore bound of [Alon, Hoory and Linial](https://web.math.princeton.edu/~nalon/PDFS/ahl1.pdf) bounds repeated occurrences and intersections among the required exterior balls. Three choices per active clause suffice for the final matching.
+
+Three independent AI reviewers tried to refute [the manuscript](sparse.tex) without being told a verdict. They examined the conditioning and local distributions, geometry and repair, and path entropy. The first draft used an ambiguous description of a fixed satisfier. Two offered satisfiers can block each other even if both stay put. Section 3.1 now requires no earlier offer at the specified variable. Lemma 10 also specifies that the limit of $8w$ variables applies to each centre. A whole component may be much bigger. All three readers rechecked the corrected manuscript and reported no outstanding objection. SHA-256 of their source was `4d95ea23fdbdddd3fd32e0cce8ce42d675baa36896cd4b947a37c785ba8457d3`.
+
+[Reproducible checks](check_sparse.py) compare the joint transition kernels with the independent branch recursion on three signed trees. The finite target discrepancy is expected because deleting a parent leaves the normalising rate unchanged. Separate tests check the coupling, reverse transition ratios and repair on components with one cycle. The estimates in the manuscript are analytical.
+
 ### Block ranks and the limits of projection constructions
 
 After the first paper we examined a possible amplification by projecting each vertex into a small alphabet for each other part. Equal projections may repeat all colours into a large part. For instance, with $3k/4$ vertices in one part and pairs in $k/8$ other parts, equality of both projections of each pair towards the first part saves $3k^2/32$ conditions. Counting a set as though all its edges read distinct independent bits can fail badly.
