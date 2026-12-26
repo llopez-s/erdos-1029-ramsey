@@ -1,0 +1,1315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Dimension in shifted symplectic Ramsey graphs},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Dimension in shifted symplectic Ramsey graphs}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\moda}{\mathrm{S}}
+\newcommand{\modb}{\mathrm{I}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\nuu}{\operatorname{null}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\mm}[1]{\tbinom{#1}{2}}
+\newcommand{\ap}{A_+}
+\newcommand{\am}{A_-}
+\newcommand{\NN}{\mathcal N}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries A dimension threshold for shifted\\ symplectic Ramsey graphs}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Give vertices independent uniform binary labels in dimension
+$2r$, use an alternating form on pairs and allow one shift
+bit per pair of parts. There are $M=2^\ell$ parts with
+$\ell=\Theta(k^\alpha)$, $0<\alpha<1$. Near order
+$k2^{k/2}/(\sqrt{2}e)$ we study avoidance of monochromatic
+$K_k$ by choosing the shifts after seeing the labels.
+For orders below the critical window there is a dimension
+threshold at $r=k-(1+o(1))\sqrt{2k\ell}$. In the range
+of sufficient dimensions we find a sharp transition in
+the order, with a Poisson law for the number of successful
+assignments in the critical window. We give
+finer bounds on the dimension using random Gram matrices,
+dependent random choice and a lower-tail estimate for
+clique counts. These results concern a specific random
+labelling model motivated by Erd\H{o}s problem 1029.
+\end{abstract}
+
+\section{The model and the transition}
+
+Partition $n=MV$ vertices into $M$ parts of size $V$.
+Give each vertex $v$ a uniform independent label
+$x_v\in\bits^{2r}$. On this space use a fixed nondegenerate
+alternating form $[\,,\,]$. For any symmetric binary
+matrix $H$ of order $M$ with zero diagonal, colour the
+pair $v,w$ in parts $i,j$ by
+\[
+                        [x_v,x_w]+H_{ij}.
+\]
+Zero denotes blue and one red. In particular there is no
+shift within a part. We choose the shifts after seeing the
+labels. Let $\NN$ be the number of $H$ avoiding every
+monochromatic $K_k$ for these labels.
+
+The unrestricted problem \cite{erdos} asks if
+$R(k,k)/(k2^{k/2})\to\infty$, where $R(k,k)$ is the least
+order forcing a monochromatic $K_k$ in any two-colouring.
+The leading factor $\sqrt 2/e$ is due to Spencer
+\cite{spencer}. For improvements to lower order terms see
+\cite{lu,loglog}. Symplectic graphs also occur in
+multicolour constructions \cite{cf}. For $q=2$ and odd $t$
+in that paper the dot product on the even-weight hyperplane
+is nondegenerate and alternating. The model here is
+the first rule of \cite{global}, where labels of dimension
+$6k$ were sufficient for a counting result. We ask how
+small one can take the dimension for independent random
+labels. A decrease in dimension can make a prescribed Gram
+matrix with large radical far more probable. A shift that
+handles one choice of parts may then fail on another.
+
+All limits are as $k\to\infty$, and high probability
+refers to the labels unless specified otherwise. Use
+$\lgx$ for binary logarithms and $\log$ for natural ones.
+Fix $0<\alpha<1$ and a constant $C>0$. Write
+\[
+  \ell=\lgx M=\Theta(k^\alpha),\quad B=\binom M2,\quad
+  m=\binom k2,\quad q=2^{1-m},\qquad \mu=q\binom nk.
+\]
+We assume throughout that
+\begin{equation}\label{parameters}
+          0<\mu\le CB,\qquad |\log\mu|=O(\ell).
+\end{equation}
+In particular $\lgx V=k/2-\ell+O(\log k)$ and
+$qn^k/k!\sim\mu$. If $\mu/B\to c>0$, Stirling's formula gives
+\begin{equation}\label{normal}
+ n=\frac{2^{k/2+2\ell/k}}{\sqrt2 e}
+ \left(k+\tfrac12\log k+\log\frac{c\sqrt{2\pi}}4+o(1)\right).
+\end{equation}
+Indeed, writing $k+x$ for the parentheses gives
+$(1+x/k)^k\sim\mu\sqrt{2\pi k}/(2M^2)$. We can prescribe
+$\mu$ up to additive $o(1)$ in this range as a unit change
+in $V$ costs $O(k\mu/V)=o(1)$.
+
+Put $L_0=2^B e^{-\mu}$. By the \emph{counting conclusions}
+we mean all the following assertions, with convergence in
+probability in the middle one and in law in the last one.
+\begin{equation}\label{conclusions}
+\begin{gathered}
+  \EE\NN\sim L_0,\qquad
+  \NN/L_0\to 1\quad\text{if }L_0\to\infty,\\
+  \NN\ \longrightarrow\ \operatorname{Poisson}(\lambda_0)
+            \quad\text{if } L_0\to\lambda_0\in[0,\infty).
+\end{gathered}
+\end{equation}
+We include the following refinement in these conclusions.
+When $L_0=O(1)$ the law of the whole set of successful
+shifts has total variation distance $o(L_0)$ from
+independent selection of each shift with probability $e^{-\mu}$.
+In particular, when $L_0\to0$, $\PP(\NN>0)\sim L_0$ and,
+conditional on success, there is a unique successful shift
+with probability tending to one.
+
+\begin{theorem}\label{coarse}
+For fixed $\epsilon>0$ the following statements hold.
+\begin{enumerate}
+\item If $r\ge k-(1-\epsilon)\sqrt{2k\ell}$, the counting
+conclusions hold.
+\item If $0\le r\le k-(1+\epsilon)\sqrt{2k\ell}$, then
+$\NN=0$ with high probability. In fact a fixed part already
+contains a blue $K_k$ with high probability.
+\item For every $r\ge0$, $\EE\NN\le(1+o(1))L_0$.
+\end{enumerate}
+\end{theorem}
+
+Thus in the first range the success probability tends to
+one when $B\log 2-\mu\to+\infty$, and to
+$1-\exp(-e^{-d})$ when $\mu=B\log2+d+o(1)$ for fixed $d$.
+It tends to zero for every dimension when
+$\mu-B\log2\to+\infty$. This last assertion extends to
+larger orders beyond \eqref{parameters} by restriction to
+smaller equal parts.
+
+For the finer question assume
+\[
+                 b=k-r\sim\sqrt{2k\ell},\qquad E=k+\ell^2 .
+\]
+Write $z_+=\max(0,z)$ and use the following real maxima
+\begin{align}
+ \ap&=\max_{x\ge1}\left\{k\lgx x+(x\ell-x^2/2)_+
+                     -\frac b2(x-\sqrt{2x\ell})_+\right\},\label{upperA}\\
+ \am&=\ell^2/2+\max_{x\ge\ell}
+                \left\{k\lgx x-\frac b2(x-\ell)\right\}.\label{lowerA}
+\end{align}
+Set $F_\pm=\binom b2-k\ell+A_\pm$.
+
+\begin{theorem}\label{fine}
+For every fixed $\epsilon>0$ the following implications hold.
+\begin{enumerate}
+\item If $F_+\le-\epsilon E$, the counting conclusions hold.
+\item If $F_+\ge\epsilon E$, then
+$\EE\NN\le L_0\exp(-\Omega(B/\ell^4))$.
+For $1/3<\alpha\le1/2$ one may replace $\ell^4$ by $\ell^2$.
+\item If $F_-\ge\epsilon E$, then $\NN=0$ with high probability.
+\end{enumerate}
+\end{theorem}
+
+The scale $E$ is $o(k\ell)$. For clarity we describe the
+precision of Theorem~\ref{fine}.
+\begin{itemize}
+\item For $0<\alpha<1/3$ both maxima are
+$k\lgx(2k/(e b\log 2))+o(k)$. This gives the same
+location to error $o(k)$ in $F_\pm$ for retaining the
+count and for the dimension obstruction to existence.
+\item For $1/3<\alpha<1/2$ they are respectively
+$k\lgx(2\ell)+o(k)$ and $k\lgx\ell+o(k)$.
+For $1/2<\alpha<1$ both are $\ell^2/2+o(\ell^2)$.
+\item At the two boundary exponents use
+\eqref{upperA}--\eqref{lowerA} directly. In all cases
+$0\le\ap-\am\le k$ for large $k$.
+\end{itemize}
+Indeed for $x\le2\ell$ the first maximum on that interval
+is attained in $[\ell,2\ell]$. For $x>2\ell$ the stationary
+point solves $x-\sqrt{x\ell/2}=2k/(b\log 2)$. The second
+maximum occurs at $\max(\ell,2k/(b\log 2))$. For the lower
+comparison of the maxima evaluate at this latter point,
+using $b\ge\ell$ and $x\ell-x^2/2=\ell^2/2-(x-\ell)^2/2$
+up to $2\ell$. For the upper comparison use
+$x-\sqrt{2x\ell}\ge x/2-\ell$ beyond $2\ell$ and compare
+at $x/2$.
+
+These statements are about sequences of dimensions. They need
+no monotonicity of the success probability in $r$. The proofs
+of sufficiency and necessity differ. For sufficiency, we impose
+rank restrictions on the shifts and use factorial moments
+with respect to the labels. For necessity, we prove simultaneous realisation by
+the labels for whole families of low-rank assignments.
+A deterministic low-rank selection gives the assertion about
+\emph{every} shift. For the assertion about the number of
+shifts, we estimate a lower tail for submatrices of a random
+alternating matrix.
+
+\section{Maps with prescribed Gram matrix}\label{gram}
+
+Here and below constants implicit in $\asymp$ for finite
+linear algebra counts are absolute. Write $m_j=\binom j2$
+for integers $j\ge0$. The Gaussian coefficient counting
+$a$-dimensional subspaces of $\bits^d$ satisfies
+\[
+ \genfrac{[}{]}{0pt}{}{d}{a}_2=\prod_{i=0}^{a-1}\frac{2^d-2^i}{2^a-2^i}
+              \asymp 2^{a(d-a)} .
+\]
+This follows by counting ordered bases and using
+$\prod_{i\ge1}(1-2^{-i})>0$.
+In particular the probability that a uniform alternating
+matrix of order $g$ has nullity $u$ is
+\begin{equation}\label{nullity}
+                       \asymp 2^{-m_u}
+\end{equation}
+if $0\le u\le g$ and $g-u$ is even. To see this,
+choose the radical and a nondegenerate form on the quotient.
+The latter number in dimension $2s$ is the order of the
+general linear group divided by
+\[
+          |\mathrm{Sp}_{2s}(2)|=\prod_{i=1}^s(2^{2i}-1)2^{2i-1}.
+\]
+Indeed all nondegenerate alternating forms admit a symplectic
+basis. Select a nonzero vector, its partner with pairing one,
+then continue in their orthogonal complement. The quotient of
+the two orders is $\asymp 2^{m_{2s}}$.
+
+\begin{lemma}\label{matrix}
+Let $X:\bits^j\to\bits^{2r}$ have independent uniform columns
+and let $A$ be a fixed alternating matrix of rank $2s$ on
+$\bits^j$. The event that $X$ has Gram matrix $A$ is impossible
+if $s>r$. Otherwise put $a_0=(j-r-s)_+$. The event has probability
+\[
+                          \asymp 2^{-m_j+m_{a_0}} .
+\]
+The same estimate holds with the further requirement
+$\dim\ker X=a_0$, the smallest possible kernel. Under this
+requirement and the Gram condition the kernel is uniform
+among $a_0$-subspaces of $\rad A$.
+\end{lemma}
+\begin{proof}
+For a specified kernel of dimension $a$ in the radical,
+the required map on the quotient is injective.
+First embed a symplectic basis of the nondegenerate part.
+There are $|\mathrm{Sp}_{2r}(2)|/|\mathrm{Sp}_{2(r-s)}(2)|$
+choices. The $t=j-2s-a$ remaining basis vectors are to
+map to independent mutually orthogonal vectors in a
+nondegenerate space of dimension $2(r-s)$. This gives
+$\prod_{i=0}^{t-1}(2^{2(r-s)-i}-2^i)$ possibilities when
+$0\le t\le r-s$, and zero otherwise. Thus the probability
+for this specified kernel in the feasible range is
+\begin{equation}\label{fixedkernel}
+                     \asymp 2^{-2ra-m_{j-a}}.
+\end{equation}
+It depends only on the kernel dimension. Summing over the
+$ \genfrac{[}{]}{0pt}{}{j-2s}{a}_2$ kernels gives
+\[
+             \asymp 2^{-m_j+2a(j-r-s)-(3a^2+a)/2}.
+\]
+The first term at $a=a_0$ already has the claimed order
+and bounds the sum up to a constant by quadratic decay.
+\end{proof}
+
+We will also use a correlation bound. Write $j=k$,
+$b=k-r$ and $u=b-s\ge0$. Demand the minimal kernel of
+dimension $u$ as well as a given Gram matrix $A$ of rank $2s$.
+Consider two such tests on two $k$-sets sharing $y$ positions.
+The matrices can differ. The tests have independent remaining
+labels. Take the ranks to be equal and assume $s\le r$.
+
+\begin{lemma}\label{overlap}
+The ratio of the joint probability to the product is at most
+\begin{equation}\label{projection}
+ C 2^{m_y}\sum_{(u-k+y)_+\le a\le\min(y,u)}
+           2^{a\min(2s,k-y)-m_a}
+\end{equation}
+for an absolute $C$.
+\end{lemma}
+\begin{proof}
+Conditional on one test, consider the density of its
+restriction to the shared positions relative to uniform
+labels there. The joint ratio is the inner product of the
+two such densities. It suffices to bound the second moment
+of each, by Cauchy--Schwarz.
+
+Let $D$ be the coordinate space on the shared positions.
+The restricted kernel has dimension $a\ge(u-k+y)_+$ and
+lies in $D\cap\rad A$, of dimension at most
+$d=\min(y,k-2s)$. For any one such $a$-subspace the
+conditional probability it lies in the full kernel is at most
+\[
+ \frac{\genfrac{[}{]}{0pt}{}{k-2s-a}{u-a}_2}{\genfrac{[}{]}{0pt}{}{k-2s}{u}_2}
+                     \ll 2^{-a(r-s)}
+\]
+when $a\le u$. For a specified restricted kernel of
+positive conditional probability, the restriction is uniform
+over all maps with this kernel and the prescribed restricted
+Gram matrix. Indeed any two are related by a symplectic
+automorphism of the range. One may first match symplectic
+bases for their nondegenerate parts, then complete each
+basis of the remaining totally isotropic image to a
+symplectic basis in the orthogonal complement. Such a
+completion follows by choosing a partner pairing to one
+with the first isotropic vector and to zero with the rest,
+and repeating. Thus the numbers of extensions are equal.
+
+For a fixed $a$, by \eqref{fixedkernel} the contribution
+to the second moment is at most a constant times
+\[
+             2^{a(d-a)}\,2^{-2a(r-s)}\,2^{2ra+m_{y-a}}
+            =2^{m_y+a(2s+d-y)-m_a}.
+\]
+This proves \eqref{projection}.
+\end{proof}
+
+We next remove the kernel condition. Write $P(A)$ for
+the probability of obtaining a prescribed Gram matrix
+on $k$ columns.
+
+\begin{lemma}\label{ordinary}
+Suppose $b_+=o(k)$, with $b=k-r$. Uniformly for alternating
+$A$ of order $k$ we have
+\[
+ P(A)\ge (1-2^{-\Omega(k)})2^{-m},\qquad
+ P(A)=(1+O(2^{-\Omega_c(k)}))2^{-m}\quad
+                \text{if }\rk A\ge ck
+\]
+for each fixed $c>0$. For two tests of prescribed Gram
+matrices on $k$-sets with $y$ shared positions, without
+kernel conditions and allowing different ranks, the joint
+probability divided by the product is at most
+\begin{equation}\label{uprojection}
+            C 2^{m_y}\sum_{a=0}^y
+                 2^{a\min(2b_+,k-y)-m_a}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In a basis adapted to the rank $2s$ of $A$, first expose
+the $s$ symplectic pairs. Relative to the probability
+$2^{-m_{2s}}$ their cost contributes the factor
+$\prod_{i=0}^{s-1}(1-2^{-2(r-i)})\ge1-2^{-\Omega(k)}$
+since
+$r-s\ge(1/2-o(1))k$. The remaining $k-2s$ columns must
+be in their orthogonal complement and have Gram matrix
+zero. The former requirement has exactly the uniform
+bit cost and the latter has probability at least
+$2^{-m_{k-2s}}$ there, by exposure in order. Each earlier
+column imposes at most one linear equation. This proves
+the lower bound. If $2s\ge ck$, the contribution from
+injective maps is at most $2^{-m}$ by the products in
+Lemma~\ref{matrix}. That from all other maps divided
+by $2^{-m}$ is
+\[
+             \ll\sum_{a\ge1}2^{-2a(s-b)-(3a^2+a)/2}
+                          \le 2^{-\Omega_c(k)}.
+\]
+
+For the joint bound, conditional on the matrix $A$, the
+probability that a specified $a$-subspace of $\rad A$
+lies in the kernel is at most
+\[
+    C 2^{-2ra+m_k-m_{k-a}+m_{(b-s-a)_+}-m_{(b-s)_+}}
+             \le C 2^{-a(r-s)-a(s-b)_+}.
+\]
+Indeed require zero on the subspace and use
+Lemma~\ref{matrix} on the quotient. For the last inequality
+expand the binomials and use $m_k-m_{k-a}=ka-a(a+1)/2$.
+The same restriction argument as in Lemma~\ref{overlap}
+now gives a second moment contribution bounded by a
+constant times
+\[
+              2^{m_y+a(2s+d-y-2(s-b)_+)-m_a},
+                  \qquad d=\min(y,k-2s).
+\]
+The coefficient of $a$ in parentheses is at most both
+$2b_+$ and $k-y$. Sum and apply Cauchy--Schwarz.
+\end{proof}
+
+\paragraph{An avoidance inequality.}
+We record the version of the Suen--Janson inequality
+\cite{janson} used below, including a proof for our setting.
+For events $D_i$ on independent inputs write $i\sim j$
+for distinct indices using a common input. Put
+\[
+  U=\sum_i\PP(D_i),\quad
+  V_1=\max_i\Big(\PP(D_i)+\sum_{j\sim i}\PP(D_j)\Big),\quad
+  V_2=\sum_i\sum_{j\sim i}\PP(D_i\cap D_j).
+\]
+For $U>0$,
+\begin{equation}\label{avoid}
+ \PP(\text{none})\le
+ \exp\big(-c\min(U,U/V_1,U^2/V_2)\big)
+\end{equation}
+with an absolute $c>0$, ignoring division by zero.
+Retain each event with independent probability
+$t=\min(1,1/(10V_1),U/(10V_2))$ and include retention in
+the event. Write $D_i'$ for the result. Conditional on avoiding
+any list of other retained events, its probability is at most
+$2t\PP(D_i)$. Indeed drop the neighbours from the conditioning
+list, use independence and then divide by the conditional
+probability of avoiding those neighbours. Induction on the
+size of the list and the union bound give a denominator at
+least $1-2tV_1$ when there is a neighbour to drop. The same
+argument now bounds the conditional probability of any
+intersection $D_i'\cap D_j'$ by $2t^2\PP(D_i\cap D_j)$
+when conditioning on avoidance at other indices, using
+$1-4tV_1$ for the denominator.
+
+In a sequential test for avoidance, condition first only
+on avoiding earlier nonneighbours. Subtract the intersections
+with the earlier neighbours. The conditional probability
+of $D_i'$ given all earlier avoidances is therefore at least
+$t\PP(D_i)-2t^2\sum_{j\sim i}\PP(D_i\cap D_j)$. Multiplying
+the avoidance probabilities gives a bound
+$\exp(-tU+2t^2 V_2)$, proving \eqref{avoid}.
+
+\section{Realisation simultaneously for all shifts}\label{realise}
+
+Consider any fixed choice of $H$, a desired colour and a family
+of $k$-sets selected before sampling the labels. Assume the
+family is invariant under every permutation within each part.
+For every set the desired colour prescribes all Gram entries
+off the diagonal, with diagonal zero. Suppose the prescribed
+matrices all have rank $2s$ with $0\le s\le b=o(k)$.
+Write $T$ for the number of these sets.
+
+\begin{lemma}\label{real}
+If
+\[
+                         T2^{-m+m_{b-s}}\ge 2^{c k}
+\]
+for a fixed $c>0$, then the probability of failing to realise
+the colour on any of them is at most
+$\exp(-2^{\Omega(k)})$. The bound is uniform. In particular
+we may use the conclusion simultaneously for any fixed lists
+of at most $\exp(2^{o(k)})$ families with prescribed shifts
+and colours.
+\end{lemma}
+\begin{proof}
+Use the events of obtaining the required matrices with minimal
+kernel. Their total mass $U$ is $\asymp T2^{-m+m_u}$ where
+$u=b-s$, by Lemma~\ref{matrix}. We use \eqref{avoid}, with
+adjacency given by sharing at least one vertex.
+
+Fix one set. In a uniformly sampled member of the family the
+probability of containing any given $y$ of its vertices is at
+most $(k/(V-k))^y$, by conditioning on the part sizes and using
+the permutation symmetry. In particular $V_1/U\le k^2/(V-k)$.
+For $1\le y\le .9k$, Lemma~\ref{overlap} bounds the contribution
+from intersection size $y$ to $V_2/U^2$ by
+\[
+       C\left(\frac{k^2}{V-k}\right)^y
+                  (y+1)2^{m_y+2sy}\le 2^{-\Omega(ky)} .
+\]
+Here $s=o(k)$ and $\lgx V\sim k/2$.
+For $y=k-j>.9k$, $1\le j<.1k$, the number of second sets is
+at most $\binom kj n^j$. The sum in \eqref{projection} is at most
+$(k+1)2^{-m_u+2uj}$ since $a\le u$ and $a\ge u-j$.
+The contribution is therefore at most
+\[
+   \frac{C'(k+1)}{U}(kn)^j
+         2^{-jk+j(j+1)/2+2uj}\le U^{-1}2^{-\Omega(kj)} .
+\]
+The case $j=0$ is absent. This proves the lemma by \eqref{avoid}.
+\end{proof}
+
+For the second assertion of Theorem~\ref{coarse} take all
+$k$-sets in the first part with target zero. The base-two
+logarithm of $T2^{-m+m_b}$ is
+\[
+                 \binom b2-k\ell+O(\ell+\log k)\gg k\ell .
+\]
+This follows from \eqref{parameters} and $qn^k/k!\sim\mu$. Lemma~\ref{real} applies
+along subsequences with $b=o(k)$. If $b\ge c_0 k$ for a fixed
+$c_0>0$, use the small-intersection estimate of that proof
+up to $y\le(1-c_0/2)k$, with $s=0$. Beyond this point
+\eqref{projection} gains $2^{-\Omega(k^2)}$ since
+$a\ge b-k+y\ge c_0k/2$. This dominates the at most
+$2^{o(k^2)}$ from $(k^2/(V-k))^y2^{m_y}$. The same conclusion
+follows. These two alternatives suffice by subsequences.
+
+For the rest of the necessity arguments take
+$b\sim\sqrt{2k\ell}$. Here is a consequence for a shift graph,
+in which $H_{ij}=1$ represents a red pair of parts.
+Suppose $N$ different $g$-sets of parts induce principal
+submatrices of rank exactly $h=2s$, where $g\le k^{1-c_0}$
+for some fixed $c_0>0$ and $s\le b$. On all $k$-sets using
+exactly one such set of parts, the blue target is the
+corresponding matrix with repeated rows and columns. Its
+rank is $h$. Each choice of parts gives
+$(1-o(1))\binom{gV}k$ sets, by the bound
+$g\exp(-k/g)$ for missing at least one part. Thus
+\begin{align}
+ \lgx (T2^{-m+m_{b-s}})
+   &= m_b-k\ell+k\lgx g +\lgx N
+               -bs+(s^2+s)/2+O(\ell+\log k).
+ \label{blueproduct}
+\end{align}
+We used $qn^k/k!\sim\mu$. For each $H,g,h$ take the entire
+family of such part sets. There are only $2^B k^{O(1)}=
+\exp(2^{o(k)})$ tests. Hence, with high probability, every
+$H$ for which the right side is at least a fixed positive
+multiple of $k$ gives a blue $K_k$. This simultaneity allows
+the shift to depend arbitrarily on the labels.
+
+We will also use a red target. Set
+\begin{equation}\label{bigred}
+                   L=\lceil k^{10}2^{10\ell^2/k}\rceil .
+\end{equation}
+If $H$ has a red clique of $L$ parts, take $k$ distinct
+parts of that clique and one vertex in each. The red
+target has Gram matrix zero. The logarithm of the test
+quantity is now
+\begin{equation}\label{redproduct}
+      \lgx\left(\binom Lk V^k2^{-m+m_b}\right)
+                 = m_b-k\ell+k\lgx L+O(\ell+\log k).
+\end{equation}
+There are at most $2^M$ choices of the part set.
+In the range $F_-\ge\epsilon E$ this suffices to force red,
+since $\am\le \ell^2/2+k\lgx k$ for large $k$.
+
+\section{Finding low rank in an arbitrary shift graph}\label{arbitrary}
+
+We prove the third assertion of Theorem~\ref{fine}.
+A large red clique is already covered by \eqref{redproduct}.
+In the absence of one, we count many selections in which the
+rows come in groups. We use dependent random choice
+\cite{drc}, changing the desired group size if the blue
+density drops.
+
+\begin{lemma}\label{drclemma}
+Let $H$ have no red clique of size $L$ as in \eqref{bigred}.
+Put
+\[
+      \beta=\tfrac34\min(\alpha,1-\alpha),\qquad
+      t_0=\lceil k^\beta\rceil .
+\]
+There are at least $2^{\ell^2/2-o(\ell^2)}$ different
+sets of the same size $g_0=(1-o(1))\ell$ admitting the
+following description. The set splits into at most
+$2\ell/t_0$ ordered groups, each blue inside. Every group
+has one common colour to the entire union of the later
+groups and a remaining pool of at least
+$2^{\ell/(4\sqrt{\log k})}$ vertices outside the set.
+The colour may vary with the group and the pool may depend
+on the selection.
+\end{lemma}
+\begin{proof}
+Use $P=\lgx k$. We first give a step on any pool of size
+$N\ge2^{\ell/(3\sqrt{\log k})}$. For a size
+\[
+                t_0\le t\le k^{\beta+o(1)}
+\]
+specified by the procedure, we find at least
+\begin{equation}\label{branch}
+                         N^t 2^{-o(t\ell)}
+\end{equation}
+ordered blue $t$-cliques. Each has a common neighbourhood
+in one colour of size at least $N2^{-(1+O(1/P))t}$. The
+estimates will be uniform, including the $o(1)$ in the
+range of sizes.
+
+Begin with $t=t_0$, keeping a current pool of size $n_0$
+initially $N$. Let $\xi$ be its proportion of blue pairs.
+If $\xi<k^{-3}$, at least half the pool has blue degree
+at most $2k^{-3}n_0$. Among these vertices every set of
+size $R_*=(L+t)^t$ has a blue $t$-clique, by the elementary
+Ramsey bound $\binom{L+t-2}{t-1}$. Here
+$t\lgx(L+t)=o(\ell/\sqrt{\log k})$ by the choice of $\beta$.
+Double counting $R_*$-sets gives at least
+$(n_0/3)^t/R_*^t$ ordered choices for large $k$.
+Each has at least $n_0/2$ common red neighbours.
+
+Otherwise put $D=\max(1,\lgx(1/\xi))\le3P$.
+Suppose first every subset of size at least
+\[
+                     n_0 2^{-1000tDP}
+\]
+has blue pair density at least $2^{-2D}$. Draw
+$s=\lceil 20tDP\rceil$ independent vertices from the pool
+with replacement. Let $Y$ be their common neighbourhood in
+the majority colour of the current pool. By convexity
+\[
+              \EE |Y|\ge n_0((1-1/n_0)/2)^s
+                         \ge n_0 2^{-s-1}.
+\]
+Inside any $Y$ of size at least $\EE |Y|/2$, greedy choice
+gives at least $|Y|^t2^{-4Dt^2}$ ordered blue $t$-cliques.
+Indeed at every step in a remaining set of size $a$, at
+least $2^{-2D-2}a$ vertices have at least $2^{-2D-2}a$
+blue neighbours in it, by the density assumption. All
+sets used stay above the size cutoff. Multiply the choice
+counts, using $(2D+2)t(t+1)/2\le4Dt^2$.
+
+Thus the expected number of ordered blue $t$-cliques
+in $Y$ is at least $n_0^t2^{-st-2t-4Dt^2}$ by convexity
+on the contribution above the cutoff $\EE|Y|/2$.
+The contribution from tuples with fewer than
+$n_0 2^{-(1+1/P)t}$ common neighbours in the majority
+colour is at most $n_0^t 2^{-(1+1/P)st}$. This is less
+than half the lower bound. The remaining expectation
+bounds from below the number of good choices in the pool.
+
+When the density assumption fails, move to a witnessing
+subset and replace $t$ by $\lceil P^4 t\rceil$. Either
+the sparse case now holds or the new $D$ has at least
+doubled. Thus there are $O(\log P)$ such changes,
+$t\le t_0 2^{O((\log P)^2)}=k^{\beta+o(1)}$, and the
+cumulative loss in the logarithm of pool size is
+$O(t/P^2)$ in terms of the current $t$. This justifies
+all size estimates above, including the cutoffs. In
+particular $n_0\ge N2^{-O(t/P^2)}$ and $tP^2=o(\ell)$.
+Both successful cases therefore give \eqref{branch} and
+the stated common neighbourhood bound. Only the changes
+that actually occurred are charged.
+
+Starting with all $M$ vertices, apply the step repeatedly.
+Use a fixed rule for the choices of size and intermediate
+subsets in a given pool, and branch over the successful
+ordered groups, retaining their common neighbourhoods.
+Reset to $t_0$ at the start of each new step. Stop once
+the total length reaches $(1-1/\sqrt{\log k})\ell$.
+The overshoot is $o(\ell/\sqrt{\log k})$. At earlier
+length $z$ the logarithm of pool size is at least
+$\ell-(1+O(1/P))z$. All applications are therefore allowed,
+and the remaining pool is as large as stated.
+
+Along every path the sum of the binary logarithms of the
+branch counts is at least
+\[
+       \sum_{\text{steps}} t(\ell-z-o(\ell))
+                          \ge \ell^2/2-o(\ell^2)
+\]
+by integrating $\ell-z$ up to the stopping length.
+The number of leaves is at least two to this power,
+as seen by splitting unit mass equally at each branch.
+Selection of a common length and removal of orderings
+and group boundaries lose at most a factor
+$2^{O(\ell\log k)}$. This gives the lemma.
+\end{proof}
+
+Take $x=\max(\ell,2k/(b\log 2))$ and append
+$\lfloor x-\ell\rfloor$ arbitrary vertices from the
+remaining pool of each selection, using one such extension
+per selection. This gives
+$g=g_0+\lfloor x-\ell\rfloor=(1-o(1))x$ vertices.
+The group rows coincide within each group even after
+the extension, so the resulting rank is at most
+\[
+                   2\ell/t_0+\lfloor x-\ell\rfloor .
+\]
+The number of extensions giving the same set is at most
+$2^g$. Pigeonhole the rank $h=2s$. We obtain $\lgx N\ge
+\ell^2/2-o(E)$ in \eqref{blueproduct}, with
+$g=o(k)$ bounded by a fixed smaller power of $k$,
+$s\le b$ and
+\[
+       bs\le \tfrac b2(x-\ell)+o(E),
+\]
+since $b\ell/t_0=o(E)$. For the inequality $s\le b$,
+use $\ell=o(b)$ and $k/b=o(b)$. Consequently
+\eqref{blueproduct} is at least $F_- -o(E)$.
+Together with \eqref{redproduct} and the simultaneous
+statement following \eqref{blueproduct}, this proves the
+third assertion.
+
+\section{How many shifts exhibit the obstruction?}\label{tails}
+
+Suppose $F_+\ge\epsilon E$. We show that except for
+a fraction $\exp(-\Omega(B/\ell^4))$ of shifts, each
+fixed shift succeeds with probability at most
+$\exp(-2^{\Omega(k)})$. For $1/3<\alpha\le1/2$ we obtain
+$\exp(-\Omega(B/\ell^2))$ for the exceptional fraction.
+For $\alpha<1/3$ and $\alpha>1/2$ the previous section
+already gives the probability bound for every shift,
+by the estimates on the maxima. To handle the remaining
+range we take $H$ uniform among the $2^B$ possible matrices.
+The exceptional set will be independent of the labels.
+
+\subsection{The case of a rank condition}\label{ranktail}
+
+Let $\alpha=1/3$. For $g=\Theta(\ell)$ and
+$0\le h\le g$ even, suppose for fixed $\eta>0$ that
+\begin{equation}\label{nullgap}
+                   g-h\le(1-\eta)\sqrt{2g\ell}.
+\end{equation}
+Except for a fraction $\exp(-\Omega_\eta(M^2/g^4))$ of
+matrices, some $g$-set induces rank $h$. Indeed let $D_I$
+be the event of this rank on the $g$-set $I$. By
+\eqref{nullity}, the total mass in \eqref{avoid} is
+$U=2^{\Omega_\eta(g\ell)}$. Adjacency requires at least
+two shared vertices, giving $V_1/U=O(g^4/M^2)$.
+
+We detail the joint bound for $y=|I\cap J|$. The conditional
+law of the matrix on $I$ given $D_I$ is the law of the
+Gram matrix of $g$ uniform columns in dimension $h$,
+conditioned to span that space. In fact the maps onto that
+space realising a given rank $h$ form differ by a symplectic
+change of basis, and the spanning probability is bounded
+below by a positive constant. The same holds for $J$.
+The ratio of joint probability to product is the collision
+probability of two independent conditional restrictions
+to the $y$ vertices times $2^{m_y}$, by summing over the
+common entries. Dropping the spanning conditions costs a
+bounded factor. Two unrestricted Gram matrices in dimension
+$h$ agree if and only if their sum is zero, which is the
+zero Gram test in dimension $2h$ on the stacked columns.
+Lemma~\ref{matrix} thus gives a ratio at most
+$C2^{m_{(y-h)_+}}$. It follows that
+\[
+ \frac{V_2}{U^2}\ll\sum_{y=2}^{g-1}
+         \left(\frac{g^2}{M-g}\right)^y 2^{m_{(y-h)_+}}
+                     =O(g^4/M^2).
+\]
+For bounded $y$ this is immediate. For the tail use
+$(y-h)_+^2/y\le(g-h)^2/g\le2(1-\eta)^2\ell$ and take
+the cutoff sufficiently large depending on $\eta$.
+This proves the claim by \eqref{avoid}.
+
+Take $g$ nearest a maximiser of \eqref{upperA}, so
+$g=\Theta(\ell)$. Choose $h$ as small as possible subject
+to evenness and \eqref{nullgap}. Then
+\[
+      h\le(g-\sqrt{2g\ell})_+ +O(\eta\ell+1).
+\]
+As $b\ell=O(k)$, $b=o(k)$ and $\ell^2=o(k)$, the right side
+of \eqref{blueproduct}, with $N\ge1$, is at least
+$F_+-O(\eta k)-o(k)$. Rounding the maximiser costs $o(k)$
+by $g=\Theta(\ell)$. Choose $\eta$ sufficiently small.
+By Section~\ref{realise} this proves the required estimate,
+as $g=\Theta(\ell)$.
+
+\subsection{The case of many blue cliques}\label{kl}
+
+Suppose $1/3<\alpha\le1/2$. We need the following
+lower-tail bound for a uniform graph. Given fixed
+$\eta>0$ and $g=\Theta(\ell)$ with $g\le(2-\eta)\ell$,
+except for a fraction $\exp(-\Omega_\eta(M^2/g^2))$ of
+the shifts, the number of entirely blue $g$-sets is at least
+\begin{equation}\label{cntblue}
+                        \tfrac12\binom Mg p^{m_g}
+\end{equation}
+where $p<1/2$ is any fixed number sufficiently close to
+$1/2$ depending on $\eta$. The implicit constant in the
+exceptional fraction may also depend on $p$.
+
+To prove this, take a graph $Y$ with independent blue edges
+of probability $p$. Let $Z$ be the number of blue $g$-sets,
+$z=\EE Z$, and $Z_e$ the number containing edge $e$.
+Given that $e$ is blue, its conditional mean clique
+count is $d=z m_g/(p m_M)$. The conditional variance
+divided by $d^2$ is at most
+\[
+           \sum_{j=1}^{g-2}
+            \left(\frac{g^2}{M-g}\right)^j p^{-j(j+3)/2}
+                           = O_p(g^2/M).
+\]
+Here the subscript denotes dependence on the fixed $p$.
+Indeed take two independent uniform $g$-sets through the
+edge. With $j$ further common vertices the ratio to the
+product of conditional probabilities is
+$p^{1-m_{j+2}}$. Subtract one and use the intersection
+bound, including the case of identical sets. For bounded
+$j$ the estimate is immediate. As
+$g\lgx(1/p)\le(2-\eta/2)\ell$, each term is at most
+$2^{-\eta j\ell/8}$ for large $k$, enough beyond $16/\eta$.
+Consequently by Cauchy--Schwarz,
+\begin{equation}\label{edge2}
+ \sum_e\EE(Z_e-d)_+\ll_p m_M p d\,g/\sqrt M
+                       \ll z g^3/\sqrt M=o(z).
+\end{equation}
+
+Let $\pi$ be the probability under fair bits that the
+count is less than $z/2$. If $\pi>0$, sample a fair graph
+conditioned on this event, calling the graph $X$. Reveal
+the edges in fixed order with conditional blue probabilities
+$p_e$ given their predecessors. Using the same fresh
+uniform number at each step to sample the edge of $Y$
+at threshold $p$ couples these graphs. By factoring the
+conditional probabilities along the sequence,
+\[
+ \log(1/\pi)=\sum_e\EE\big[p_e\log(2p_e)+
+                      (1-p_e)\log(2(1-p_e))\big]
+             \ge 2\sum_e\EE(p_e-1/2)^2.
+\]
+Use continuous extension at the endpoints. The inequality
+follows by two derivatives. If $T$ counts the edges blue
+in $Y$ and red in $X$, then
+\[
+    \EE T=\sum_e\EE(p-p_e)_+
+              \le\frac{\log(1/\pi)}{8(1/2-p)}
+\]
+since $(1/2-p_e)^2\ge4(1/2-p)(p-p_e)_+$.
+At least $Z-z/2$ of the cliques of $Y$ meet these edges.
+By charging them to those edges and using \eqref{edge2},
+\[
+        z/2\le d\,\EE T+\sum_e\EE(Z_e-d)_+
+                     = d\,\EE T+o(z).
+\]
+Thus $\EE T\ge(1/2-o(1))p m_M/m_g$, proving the claimed bound.
+
+For the application the maximum in \eqref{upperA} is
+attained at some $x\in[\ell,2\ell]$, since $b\ell/k\to\infty$.
+Take $g=\lfloor(1-\eta)x\rfloor$. With \eqref{cntblue} we
+may use $h=0$ and
+\[
+ \lgx N\ge g\ell-g^2/2-O((\lgx(1/p)-1)g^2+g\log g).
+\]
+The right side of \eqref{blueproduct} is therefore at least
+$F_+-O(\eta E+(\lgx(1/p)-1)E)-o(E)$.
+First choose $\eta$ small and then $p$ close to $1/2$.
+Section~\ref{realise} now gives the required probability
+bound outside the stated exceptional fraction.
+
+\section{Counting successful assignments}\label{counting}
+
+\subsection{Uniform avoidance}
+
+Assume $b_+=o(k)$ in this subsection. Let $t$ be a
+fixed positive integer. Given $t$ shifts $H_1,\ldots,H_t$,
+each $k$-set $S$ gives two forbidden Gram matrices per
+shift, one for each colour. The two are off-diagonal
+complements. Count the number of distinct complementary
+pairs on $S$ and denote by $u$ its average over all $S$.
+Write $Q(H)$ for the sum over sets and both colours of the
+probabilities of obtaining the prescribed Gram matrices
+for $H$, with no kernel conditions.
+
+\begin{lemma}\label{fixedshift}
+Uniformly over the shifts,
+\begin{equation}\label{joint}
+     \PP(H_1,\ldots,H_t\text{ all succeed})
+                       \le\exp(-\mu u+o(1)).
+\end{equation}
+For tuples with $Q(H_i)=\mu+o(1)$ for every $i$, we have
+equality up to a factor $1+o(1)$, uniformly for uniform
+errors in this hypothesis.
+\end{lemma}
+\begin{proof}
+For each set keep one event per distinct prescribed matrix.
+Thin these events independently to bring each probability
+to $p_*=(1-2^{-\Omega(k)})2^{-m}$, common to all indices,
+using Lemma~\ref{ordinary}. Use the notation of
+\eqref{avoid} for the thinned events, with adjacency for
+sharing at least one vertex. Then
+\[
+           U=\mu u+o(1),\qquad V_1\ll t\mu k^2/n=2^{-\Omega(k)}
+\]
+since $\mu\le2^{o(k)}$. We claim $V_2=o(1)$.
+For two events on the same set the intersection is empty.
+For two different sets the ratio to the product is unchanged
+by the thinning. For overlap $1\le y\le .9k$, the contribution
+for a given $y$ is at most
+\[
+    C t^2\mu^2\left(\frac{k^2}{n-k}\right)^y
+               (y+1)2^{m_y+2b_+y}\le 2^{-\Omega(ky)}
+\]
+by \eqref{uprojection} and counting sets through $y$ given
+vertices. For $y=k-j>.9k$ with $j\ge1$, there are at most
+$\binom kj n^j$ second sets per first set and
+$aj-m_a\le(j+1)^2/2$. Thus the contribution is at most
+\[
+ C' t^2\mu (k+1)(kn)^j
+             2^{-kj+j(j+1)/2+(j+1)^2/2}\le2^{-\Omega(kj)} .
+\]
+This proves the claim. Use the sequential bound in the
+proof of \eqref{avoid} without any further thinning to give
+$\exp(-U+2V_2)$ as an upper bound. This proves \eqref{joint}.
+
+For the converse use the original events. The sum $U'$ of
+their probabilities is $\mu u+o(1)$ since the excess over
+the thinned sum is nonnegative and at most the sum of
+these excesses for the $t$ shifts separately. The incident
+mass at any vertex is at most $k U'/V$, by permutation
+symmetry within its part. Hence $V'_1\le k^2 U'/V=2^{-\Omega(k)}$
+in the same notation. In a sequential test each conditional
+probability of occurrence is at most the unconditional
+one divided by $1-2V'_1$, by the induction in the proof
+of \eqref{avoid}. Multiplication bounds the avoidance
+probability below by
+$\exp(-U'-O(V'_1 U'))=\exp(-\mu u-o(1))$.
+\end{proof}
+
+For $t=1$ the upper bound is $\exp(-\mu+o(1))$ for every
+shift. This proves Theorem~\ref{coarse}(3) in the current
+range. On subsequences with $b\ge c_0 k$ for fixed
+$c_0>0$, Section~\ref{realise} gives the stronger upper
+bound $\exp(-2^{\Omega(k)})$ per shift. This covers all
+sequences by subsequences. In Theorem~\ref{fine}(2), use
+the uniform bound \eqref{joint} for the exceptional shifts
+of Section~\ref{tails} and the much stronger bound from that
+section for all other shifts. Summing proves the assertion.
+
+\subsection{The cost of a typical shift}
+
+We show that $Q(H)=\mu+o(1)$ for a fraction $1-o(1)$
+of the shifts under the first hypothesis of
+Theorem~\ref{fine}. Use the uniform distribution on shifts.
+
+For $g\le k$ require that every principal submatrix of $H$
+of order $g$ and its off-diagonal complement have nullity
+at most
+\begin{equation}\label{cap}
+                        (1+\ell^{-1/4})\sqrt{2g\ell}.
+\end{equation}
+Failure is possible only for $g>2\ell$. The
+probability of any failure is at most
+$2^{-\Omega(\ell^{7/4})}$ by \eqref{nullity}, since
+$M^g=2^{g\ell}$ and exceeding the cutoff gives
+$m_u\ge g\ell+\Omega(g\ell^{3/4})$.
+
+Fix a colour and a $k$-set $S$ in $g$ parts. The required Gram matrix on the $k$ labels
+restricts, on taking one representative of each part, to
+a uniform alternating matrix of order $g$ before the
+restrictions. This is the matrix of shifts for blue and
+its off-diagonal complement for red. Write $h$ for the
+rank on these representatives. Rank on all $k$ positions
+is at least $h$. For $g\ge k/2$, \eqref{cap} gives $h\ge k/3$ so
+Lemma~\ref{ordinary} gives a probability
+$2^{-m}(1+O(2^{-\Omega(k)}))$. For $g<k/2$ and $h\ge2b$,
+Lemma~\ref{matrix} gives $O(2^{-m})$. The number of sets with
+$d=k-g$ is bounded above by
+\[
+                  \frac{n^k}{k!}\binom kd(k/M)^d ,
+\]
+by specifying the repeat positions and one earlier part
+per repeat. Hence all sets with $g<k/2$ have total nominal
+mass, at $q$ per set, at most
+$O(\mu(k^2/M)^{k/2})=o(1)$. It remains to control the
+actual contribution to $Q$ from $h<2b$, which may be
+much larger per set.
+
+We bound the expectation of this last contribution
+restricted to shifts satisfying \eqref{cap}.
+For $h<2b$, use at most $M^g(gV)^k/k!$ choices of set,
+use \eqref{nullity} on the shifts and Lemma~\ref{matrix}
+on the labels. For each $g,h$ the logarithm of the resulting
+bound in base two is at most
+\begin{equation}\label{expcost}
+  -k\ell+k\lgx g+g\ell-m_{g-h}+m_{b-h/2}+O(\ell+\log k).
+\end{equation}
+We show this is at most $F_++o(E)$ uniformly under
+\eqref{cap} and $h<2b$.
+
+Set $G=\max(\ell,k/b)$. Note $\ap\ge k\lgx G-O(k)$ by
+evaluating at $G$. Along any subsequence with $g/G\to\infty$,
+we have $h\ge g/2$ by \eqref{cap} and
+$m_{b-h/2}\le m_b-bh/8$ for large $k$.
+Thus the loss dominates $g\ell$ and $k(1+\lgx(g/G))$,
+as $b/\ell\to\infty$ and $bG\ge k$.
+
+It remains to examine $g=O(G)$. For $\alpha\le1/3$,
+$g\ell+g^2=o(k)$ and $b\sqrt{g\ell}=O(k)$. By \eqref{cap}
+we have
+\[
+          m_{b-h/2}\le m_b-\tfrac b2(g-\sqrt{2g\ell})_++o(k).
+\]
+This gives the assertion from \eqref{upperA}. For
+$\alpha>1/3$ we have $g=O(\ell)$ and $b\ell/E\to\infty$.
+Along a subsequence with $h=\Omega(\ell)$ the loss
+$bh/8$ suffices as before. If $h=o(\ell)$, then
+$g\le2\ell+o(\ell)$ by \eqref{cap} and
+$m_{g-h}=g^2/2+o(E)$. Evaluating \eqref{upperA} at
+$\min(g,2\ell)$ gives the assertion since replacing $g>2\ell$
+by $2\ell$ here changes $k\lgx g$ by $o(k)$.
+These subsequence arguments give the uniform bound.
+
+Only polynomially many pairs $g,h$ occur. Thus under
+$F_+\le-\epsilon E$ the expectation restricted to
+\eqref{cap} is exponentially small in $E$. Markov's
+inequality and the estimate on the probability of violating
+\eqref{cap} give the asserted typical cost. In particular
+one can fix a set of shifts of proportion $1-o(1)$ with
+a uniform error tending to zero.
+
+For Theorem~\ref{coarse}(1), use
+$b_0=\lfloor(1-1/\log k)\sqrt{2k\ell}\rfloor$ in place
+of $b$ in these upper estimates for all $r\ge k-b_0$.
+This is valid because the bound from Lemma~\ref{matrix}
+is nonincreasing in $r$ up to an absolute constant, and
+Lemma~\ref{ordinary} still applies. At $b_0$ we have
+$F_+\le-E$ for large $k$, since
+$\ap\le k\lgx k+\ell^2/2$ there.
+
+\subsection{Separation of shifts and the Poisson window}
+
+We complete the proofs of the counting conclusions.
+The preceding two subsections give $\EE\NN\sim L_0$
+by summing over shifts, using typical ones for the lower
+bound. This already settles convergence to zero when
+$L_0\to0$. Assume now $\mu\le B\log 2+O(1)$. For every
+fixed integer $t\ge2$ we prove
+\begin{equation}\label{factorial}
+       \EE\big[\NN(\NN-1)\cdots(\NN-t+1)\big]\sim L_0^t .
+\end{equation}
+For the lower bound sum the joint probabilities over
+distinct typical shifts. There are $(1-o(1))2^{tB}$ ordered
+tuples and $u\le t$, so Lemma~\ref{fixedshift} suffices.
+We give details for the upper bound. In particular it
+matters here that a shift and its off-diagonal complement
+need not succeed together.
+
+For shifts $H,H'$ put $D=H+H'$ over $\bits$, let $|D|$
+count its ones above the diagonal, and set
+\[
+  d(H,H')=\min(|D|,B-|D|),\qquad
+  p=(1-1/M)|D|/B.
+\]
+Let $W$ be the fraction of $k$-sets on which their
+complementary pairs agree. Agreement means that all
+readings of $D$ on the pairs of positions are equal,
+including readings of zero on repeated parts. Sample $k$
+vertices independently, allowing replacement, and look at
+$\lfloor k/2\rfloor$ disjoint pairs of positions. Their
+readings are independent with success probability $p$.
+The probability of repeated vertices is at most $k^2/n$.
+Thus with $h=\lfloor k/2\rfloor$,
+\[
+                 W\le p^h+(1-p)^h+O(k^2/n).
+\]
+For $d(H,H')>\delta B$ and fixed $\delta>0$ this gives
+$W\le2^{-\Omega_\delta(k)}$. For every distinct pair,
+\begin{equation}\label{separation}
+       1-W\ge c_0\min(1,k\max(d(H,H'),1)/B)
+\end{equation}
+with an absolute $c_0>0$ for large $k$. Indeed
+$\min(p,1-p)\ge\max(d(H,H'),1)/(2B)$, even for
+off-diagonal complements because then $1-p=1/M$.
+Use $1-(1-x)^h\ge(1-e^{-1})\min(1,hx)$ for $0\le x\le1/2$,
+and $2^{-h}+k^2/n=o(1/B)$.
+
+On an ordered tuple of distinct shifts form a graph joining
+indices when $d\le\delta B$, with $\delta$ small depending
+on $t$. If all components are singletons then
+$u\ge t-O_t(2^{-\Omega_\delta(k)})$ by subtracting pair
+agreements. By \eqref{joint} their total contribution is
+at most $(1+o(1))L_0^t$. Otherwise, with $a$ components,
+choose one representative in each. For every nonsingleton
+component $C$ of size $s_C$ let $d_C$ be the largest distance
+to its representative. This is at most $(t-1)\delta B$ by
+the triangle inequality for Hamming distance modulo
+complementation. Choose one more member of each such
+component attaining this distance. Estimate $u$ on these
+selected indices alone. Using \eqref{separation} within
+components and subtracting the cross-component agreements,
+\[
+        u\ge a+c_0\sum_C\min(1,k\max(d_C,1)/B)
+                       -O_t(2^{-\Omega_\delta(k)}),
+\]
+where the sum runs over nonsingleton components.
+For fixed component data and distances the number of tuples
+is at most
+\[
+         2^{aB}\prod_C
+          \left(2\sum_{d=0}^{d_C}\binom B d\right)^{s_C-1}.
+\]
+Write $f(x)=\log(2\sum_{d=0}^x\binom Bd)$ for integer $x$.
+By \eqref{joint}, dividing the contribution by $L_0^t$
+gives an upper bound whose natural logarithm is
+\[
+  -(t-a)(B\log2-\mu)
+       +\sum_C\bigg((s_C-1)f(d_C)
+         -c_0\mu\min(1,k\max(d_C,1)/B)\bigg)+o(1).
+\]
+We have $f(x)\le\log 2+x\log(eB/x)$ for $0<x\le B/2$
+by the binomial theorem, and $f(0)=\log2$.
+Consequently $f(d_C)/B$ is uniformly as small as desired
+for small enough $\delta$ and large $k$.
+
+If $\mu\le B(\log2)/2$, the first term already absorbs
+all the positive contributions with a margin $\Omega_t(B)$.
+Otherwise the first term is at most $O_t(1)$.
+For $d_C\le B/k$ use $f(d_C)=O(1+d_C\ell)$, which is
+$o(k\max(d_C,1))$. For $d_C>B/k$ use the small choice of
+$\delta$ to absorb the entropy in the negative term
+of order $B$. In both ranges we save at least
+$\Omega_t(k)$ in the logarithm. The total number of choices
+of component data and distances is $O_t((B+1)^t)=e^{o(k)}$.
+This proves \eqref{factorial}. For $L_0\to\infty$ the
+second moment now gives concentration. For a finite
+positive limit all factorial moments converge to those of
+the Poisson law, which is determined by its moments.
+
+\subsection{The distribution of the whole set of successes}
+
+Let $\mathcal S$ be the set of successful shifts and
+$\mathcal S'$ a set formed by independent selection with
+probability $e^{-\mu}$ per shift. Suppose $L_0=O(1)$.
+For each fixed $t\ge1$ we have
+\begin{equation}\label{signederror}
+ \sum_{|J|=t}\big|\PP(J\subseteq\mathcal S)
+                 -\PP(J\subseteq\mathcal S')\big|=o(L_0).
+\end{equation}
+Indeed, among tuples from the previous subsection with
+only singleton components, \eqref{joint} gives an upper
+bound $(1+o(1))e^{-t\mu}$ and for typical shifts we
+also have the matching lower bound. The others among
+these tuples constitute at most a fraction $o(1)$ of all
+tuples. These estimates also work for $t=1$.
+
+For tuples having a larger component, $\mu\ge B\log2-O(1)$.
+Divide their contribution for each choice of component
+data by $L_0^a$ instead of $L_0^t$. The logarithmic bound
+above then omits the first term $-(t-a)(B\log2-\mu)$.
+The estimate of the sum over $C$ remains valid even when
+$\mu-B\log2$ is unbounded above. Summing gives a total
+$O_t(L_0)e^{-\Omega_t(k)}$. The independent probabilities
+have this bound too, as $u\le t$ in the upper bound we used.
+This proves \eqref{signederror}.
+
+For each fixed $h\ge0$, compare the probabilities of exact
+sets $I$ of size $h$ by inclusion-exclusion. Truncate
+just before the term using $j$ further shifts, for fixed
+$j\ge1$. For either law with count $X$ the sum of absolute
+remainder bounds over all $I$ is
+\[
+           \binom{h+j}h\EE\binom X{h+j}
+                 =\frac{L_0^{h+j}}{h!\,j!}+o(L_0)
+\]
+by Bonferroni's inequalities, double counting and
+\eqref{signederror}. The sums of absolute differences for
+the retained terms are $o(L_0)$ by the same double counting,
+with zero difference for the empty containment event.
+Divide by $L_0$, take the limit superior and then let
+$j\to\infty$. This gives $o(L_0)$ total absolute difference
+at each fixed size $h$. The mass above size $H$ is
+$O(L_0/(H+1))$ for each law by its mean. Letting $H\to\infty$
+gives the claimed total variation bound. For $L_0\to0$
+the independent distribution assigns probability
+$(1+o(1))L_0$ to exactly one success and $O(L_0^2)$
+to more. This proves the remaining statements.
+This completes the proof of \eqref{conclusions}.
+
+\section{Arbitrary labels and arbitrary interiors}\label{arbitrarylabels}
+
+In the original model one always needs $2^r\,2(k-1)\ge V$
+for success, even for chosen labels. Indeed partition one
+part into cosets of a fixed maximal totally isotropic space
+$U$. In $w+U$ partition the labels $w+u$ further according
+to $[w,u]$. Each of the two groups is blue.
+
+Here is a related obstruction even if we release the rule
+within parts. The argument applies independently of the
+choice of the matrix of shifts, including when the colours
+inside the parts also depend on all the labels and shifts.
+
+\begin{proposition}\label{arbitraryprop}
+Assume $\ell=\Theta(k^\alpha)$ for $0<\alpha<1$ and
+$\lgx V\sim k/2$. Suppose the labels are arbitrary, colours
+within parts are arbitrary and only the crossing rule of
+Section 1 is required. If there is no monochromatic $K_k$, then
+\[
+           r\ge\lgx V-O\big(\sqrt{k}+(k/\ell)\log k\big).
+\]
+For labels distinct within each part the error term can be
+replaced by $O(\sqrt k)$.
+\end{proposition}
+\begin{proof}
+Call a part heavy if some label occurs at least
+$A=2^{16(k/\ell)\lgx k}$ times there. If at least $M/2$
+parts are heavy, take one such label class in each. Crossings
+between any two classes are uniform in colour. There is a
+monochromatic collection of $\lfloor\ell/3\rfloor$ classes
+by the elementary diagonal Ramsey bound. Each class contains
+a clique of the required colour of size $v=\lceil 4k/\ell\rceil$,
+since the opposite colour has no $K_k$ and
+$\binom{k+v-2}{v-1}<A$ for large $k$. Their union suffices.
+We may therefore use at least $M/2$ parts with label
+multiplicities at most $A$, and use $A=1$ directly for
+distinct labels.
+
+Set $g=\lceil\sqrt k\rceil$ and $w=4g$. We may take
+$r\ge w$, since otherwise a part of bounded multiplicities
+would require $V\le 2^{2w} A$, impossible for large $k$.
+Suppose
+\begin{equation}\label{cosetsize}
+                       V\ge 2^{r+w+8g}A.
+\end{equation}
+Choose uniformly a totally isotropic subspace $U$ of
+dimension $r-w$ and then a nonzero element of the symplectic
+quotient $W=U^\perp/U$, of dimension $2w$. Its preimage is
+a coset of size $2^{r-w}$, consisting of nonzero vectors
+with all mutual pairings zero. By symplectic symmetry a
+fixed nonzero vector belongs to this coset with probability
+\[
+                   p=\frac{2^{r-w}}{2^{2r}-1}.
+\]
+Two distinct nonzero vectors occur together with probability
+at most $3p^2$. Indeed they must be orthogonal, all ordered
+distinct nonzero orthogonal pairs are equivalent by
+completion to symplectic bases, and a given first vector
+has $2^{2r-1}-2$ possible partners.
+
+For each of our parts let $Z$ count the vertices in this
+coset. Thus $\EE Z\ge(V-A)p$ and
+$\EE Z^2\le A\EE Z+3(Vp)^2$. By \eqref{cosetsize} and
+Cauchy--Schwarz the probability of $Z\ge Vp/3$ is bounded
+below by an absolute positive constant. Such a coset has
+a monochromatic clique of size $g$ in that part, by
+$R(g,g)\le4^g$. Fix $U$ by averaging over the parts.
+For some one colour and at least $g$ distinct parts there
+are sets $Y_i\subseteq W$, each of density bounded below
+by an absolute positive constant, of cosets carrying a
+$g$-clique in that colour. Indeed a positive fraction of
+all pairs of a part and a coset work for one of the colours,
+so a positive fraction of the parts have a positive
+fraction of working cosets.
+
+Select one element of each of these $g$ sets prescribing
+arbitrary mutual pairings, in particular those that give
+the required crossing colour. To justify this, for any
+remaining set $Y\subseteq W$, the character identity
+\[
+       \sum_{x\in W}\left|\sum_{y\in Y}(-1)^{[x,y]}\right|^2
+                      =|W|\,|Y|
+\]
+shows that at most $9|W|/|Y|$ choices of $x$ leave fewer
+than $|Y|/3$ partners with a prescribed pairing. At every
+step maintain size at least $c3^{-g}|W|$ for each remaining
+set by losing at most a factor three per step, where $c$
+is the initial lower density. The total number of bad
+choices is $O(g3^g)$, less than the available number since
+$|W|=2^{8g}$. The pairings on the quotient give exactly
+the pairings across the chosen cosets. Taking the $g$ cliques
+gives $g^2\ge k$ vertices of the required colour.
+This contradicts \eqref{cosetsize} under the avoidance
+assumption, proving the proposition.
+\end{proof}
+
+\section{Scope and checks}
+
+Under the hypotheses giving \eqref{conclusions},
+$\EE\NN=(1+o(1))L_0$ even when $L_0\to0$. In that range
+$\NN/L_0$ itself is zero with high probability.
+Where the two maxima differ by order $E$,
+the exact dimension obstruction to existence remains open,
+except where the order alone forces failure in probability.
+The deterministic estimate in Proposition~\ref{arbitraryprop}
+also leaves room between its necessary dimension and
+the sufficient random dimension. Neither the order in
+\eqref{normal} nor the rank obstruction resolves the
+unrestricted divergence question.
+
+The supplementary program \texttt{check\_dimension.py}
+enumerates Gram matrices, kernels and small projections.
+It also checks collision identities, joint avoidance on
+small examples and a finite instance of the conditional
+variance calculation. None of the
+asymptotic deductions depends on these experiments.
+Lidia L\'opez Sanz directed this project. OpenAI Codex (GPT-6)
+developed and wrote the mathematics and code. No formal
+verification, human peer review or priority determination
+is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{cf}
+D. Conlon and A. Ferber,
+\href{https://arxiv.org/abs/2009.10458}{Lower bounds for multicolor
+Ramsey numbers}, arXiv:2009.10458, pp.~2--3.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{drc}
+J. Fox and B. Sudakov,
+\href{https://doi.org/10.1002/rsa.20344}{Dependent random choice},
+\emph{Random Structures Algorithms} \textbf{38} (2011), 68--99.
+\bibitem{janson}
+S. Janson, New versions of Suen's correlation inequality,
+\emph{Random Structures Algorithms} \textbf{13} (1998), 467--483.
+\bibitem{global}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/b7370de71e5421691dff3936045cbdd1ff0f5c96/globalrank.pdf}{Binary ranks of Ramsey graphs at Spencer's leading term},
+research manuscript (2026).
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/de4feeeaee9c409d698d89e3c879ffec09be56d9/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+research manuscript (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, second edition (2026),
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688}, Part I.
+\bibitem{spencer}
+J. Spencer, Ramsey's theorem---a new lower bound,
+\emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 108--115.
+\end{thebibliography}
+\end{document}

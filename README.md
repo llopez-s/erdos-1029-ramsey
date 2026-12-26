@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Seventeen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Eighteen manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -29,6 +29,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Projective norms | Sharp thresholds for restricted clique avoidance with signed determinants and random internal orders | [PDF](projective.pdf) · [TeX](projective.tex) |
 | Internal orders | Poisson law in the critical window, including repeated directions and readings | [PDF](interiors.pdf) · [TeX](interiors.tex) |
 | Concentration | Maximum occupancy in one part, a deterministic obstruction and the effect of independent bits on zero determinants | [PDF](concentration.pdf) · [TeX](concentration.tex) |
+| Symplectic graphs | Thresholds in dimension and order, Poisson law and joint distribution of successful shifts | [PDF](dimension.pdf) · [TeX](dimension.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -500,6 +501,30 @@ Build with `tectonic concentration.tex`. The proof uses the earlier [integer cer
 | Scale reconstruction | 681 seeds, 14,629 further scales |
 | Comparisons and volumes | Star orders up to seven leaves and simplex bounds through dimension 29 |
 
+## 18. Thresholds for shifted symplectic graphs
+
+The [eighteenth paper](dimension.pdf) gives a dimension threshold and a separate transition in the number of vertices for the first model of [Section 12](globalrank.pdf). In $M=2^\ell$ equal parts put independent uniform labels in a binary symplectic space of dimension $2r$. One may shift each pair of parts by its own bit after seeing the labels. Inside each part use the original pairing.
+
+Set $B=\binom M2$, $\mu=2^{1-\binom k2}\binom nk$ and $L_0=2^B e^{-\mu}$. Assume $\ell=\Theta(k^\alpha)$ for $0<\alpha<1$, $\mu>0$, $\mu=O(B)$ and $|\log\mu|=O(\ell)$. For every fixed $\epsilon>0$ the following statements hold.
+
+* For $r\le k-(1+\epsilon)\sqrt{2k\ell}$ a fixed part already forces failure with high probability.
+* For $r\ge k-(1-\epsilon)\sqrt{2k\ell}$ the number of successful shifts has mean asymptotic to $L_0$ and concentrates around that mean when it diverges. If $L_0$ converges to a finite limit, the count converges in law to a Poisson variable with that mean. For bounded $L_0$ the whole set of successes is within $o(L_0)$ in total variation of independent inclusion with probability $e^{-\mu}$.
+* For any dimension the success probability tends to zero if $\mu-B\log 2\to+\infty$.
+
+Section 6.4 covers bounded $L_0$ under the original hypotheses, including $\mu-B\log 2\to+\infty$. The finer dimension bounds in Theorem 2 depend on how often a graph on the parts contains small principal submatrices of low rank. The order here is asymptotic to $k2^{k/2}/(\sqrt2 e)$. The paper also treats a necessary dimension for arbitrary labels and arbitrary colours within parts.
+
+### Checking the eighteenth paper
+
+Build with `tectonic dimension.tex`. Run `python -I -B check_dimension.py` from the repository root. The [supplementary tests](check_dimension.py) use the standard library and elementary functions from [check_globalrank.py](check_globalrank.py).
+
+| Check | Expected output |
+| --- | --- |
+| Gram matrices and kernels | 1,377,281 maps, 12,672 entries, 7,916 parameter triples |
+| Restriction tests | 236 minimal and 236 unrestricted kernel cases, 1,152 collision identities |
+| Conditional variance | 21/16 after division by the squared conditional mean in the six-vertex example |
+| Success counts | 8,448 assignments across three cases, with 72 having zero successes |
+| Maxima | 20,000 algebraic identities checked |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The seventeen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The eighteen papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
