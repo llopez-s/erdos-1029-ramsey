@@ -1,0 +1,675 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Large cliques in symplectic colourings},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Large cliques in symplectic colourings}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\moda}{\mathrm{S}}
+\newcommand{\modb}{\mathrm{I}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\nuu}{\operatorname{null}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\mm}[1]{\tbinom{#1}{2}}
+\newcommand{\ap}{A_+}
+\newcommand{\am}{A_-}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries The largest monochromatic cliques\\ in symplectic colourings}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Give each of $M$ parts the labels of a symplectic vector
+space. Between parts $i<j$, the colour is an independent
+random function $f_{ij}$ of the symplectic product.
+Inside the parts first use independent fair bits.
+Writing $K$ for twice the binary logarithm of the part
+size, suppose that $\lgx M=o(K)$ and that $M$ grows
+faster than any power of $K$. With suitable dimension
+and field size the largest monochromatic clique has
+$(1/8+o(1))K^2$ vertices with high probability. We give
+the sharp profile in terms of the number of occupied parts,
+including the regime $\lgx M\asymp K$. At the maximum
+almost all occupied parts have nearly equal sizes.
+The proof encodes each new label using previous coincidences.
+Fresh readings pay for any remaining excess of dimension.
+With high probability over the crossing functions, the
+minimum over all interior colourings has order $K^2$.
+For fully deterministic choices the minimum possible order
+is $\Theta(K\lgx M)$.
+\end{abstract}
+
+\section{Results}
+
+Let $E$ be a vector space of even dimension $D$ over the
+finite field $\F_p$, where $p$ may be a prime power.
+Equip $E$ with a nondegenerate alternating form $[\,,\,]$.
+In each of $M$ ordered parts give the vertices all the
+labels in $E$, once each. Colour from label $v$ in part $i$
+to label $w$ in part $j>i$ by
+\[
+                        f_{ij}([v,w]).
+\]
+In the random model all values of the functions
+$f_{ij}\colon\F_p\to\{\text{red},\text{blue}\}$ and all
+internal edge colours are mutually independent and fair.
+Use binary logarithms and assume
+\begin{equation}\label{parameters}
+  L=\lgx p,\quad K=2DL,\quad \ell=\lgx M,\qquad
+  D\to\infty,\quad \frac{\min(L,\ell)}{\lgx K}\to\infty,
+       \quad \frac{2\ell}K\to\rho\in[0,\infty).
+\end{equation}
+An event holds with high probability if its probability
+tends to one under these assumptions.
+
+For an integer $g\ge1$ let $T(g)$ be the largest size
+of a monochromatic clique using exactly $g$ parts, set
+to zero if none exists. Let $T=\max_g T(g)$.
+Define
+\begin{equation}\label{profile}
+  F_\rho(x)=\frac{x}{2}\min\{1,(1+\rho-x)_+\},\qquad
+  x_\rho=\begin{cases}
+  (1+\rho)/2&0\le\rho\le1,\\
+  \rho&1\le\rho<\infty .
+  \end{cases}
+\end{equation}
+
+\begin{theorem}\label{main}
+In the random model the following statements hold with
+high probability.
+\begin{enumerate}
+\item Simultaneously for all $g$,
+$T(g)\le K^2(F_\rho(g/K)+o(1))$.
+For any deterministic sequence $g/K\to x\in(0,1+\rho)$,
+\[
+                 T(g)=(F_\rho(x)+o(1))K^2 .
+\]
+This equality also holds for either prescribed colour.
+\item The largest size satisfies
+\[
+       T=(F_\rho(x_\rho)+o(1))K^2,\qquad
+       F_\rho(x_\rho)=\begin{cases}
+       (1+\rho)^2/8&0\le\rho\le1,\\
+       \rho/2&1\le\rho<\infty .
+       \end{cases}
+\]
+Every clique of size $T-o(K^2)$ that is monochromatic
+uses $g=(x_\rho+o(1))K$ parts. Its part sizes $s_i$
+with sum $s$ satisfy $\sum_i(s_i-s/g)^2=o(K^3)$.
+Further, with $A_i$ its sets of labels,
+\[
+             \sum_{i<j}|[A_i,A_j]|=o(K^3),
+\]
+where $[A,B]$ denotes the set of all $[v,w]$ with
+$v\in A,w\in B$, and all sums are over occupied parts.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{adaptive}
+For any deterministic sequence $g/K\to x\in(0,1+\rho)$,
+with high probability over the crossing functions, every
+choice of internal colours, even after seeing the functions,
+satisfies
+\[
+                    T(g)\ge(F_\rho(x)/4-o(1))K^2.
+\]
+If all functions as well as all internal colours may be
+chosen arbitrarily, then
+\[
+                       \min T=\Theta(K\ell).
+\]
+\end{theorem}
+
+The Ramsey question of Erd\H{o}s \cite{erdos} asks whether
+$R(k,k)/(k2^{k/2})\to\infty$. Related constructions
+using bilinear forms and norm orbits include
+\cite{cf,lu}. The companion paper \cite{sym}
+uses this symplectic model with $K\sim k$,
+$D\sim10^{-4}\sqrt k$ and $99L\le\ell\le101L$. Its threshold for avoiding
+monochromatic transversals allows a divergent factor
+in the vertex count. It also locates the first positive
+number of repetitions for a monochromatic $K_k$. Here the
+typical maximum is $(1/8+o(1))k^2$ with random interiors.
+Even exceptional choices of all the colours allowed by
+the model force a monochromatic clique of order at least
+a constant times $k^{3/2}$. Consequently the large symmetry
+group does not give the desired ordinary bound by this
+construction.
+
+\section{Some uniform estimates}\label{pre}
+
+A transversal uses each of its parts once. The points in
+different parts may have the same label. The following
+estimates apply to both colours.
+
+\begin{lemma}\label{rankbound}
+With high probability for every subspace $U\subseteq E$
+on which the form has rank $r$, every monochromatic
+transversal with labels in $U$ has at most
+\[
+                           2rL+2\ell+o(K)
+\]
+vertices, with uniform error.
+\end{lemma}
+
+\begin{proof}
+The form on $U$ descends to a nondegenerate alternating
+form on the quotient by its radical $U\cap U^\perp$.
+The crossing readings depend only on the quotient labels,
+which have $p^r$ possibilities per part. For $h$ parts,
+the union bound for this subspace is
+$2^{1+(\ell+rL)h-\binom h2}$.
+For fixed $\eta>0$ take
+$h=\lceil 2(\ell+rL)+\eta K\rceil$.
+The exponent is at most $-\Omega_\eta(K^2)$.
+There are at most $p^{D^2}=2^{o(K^2)}$ subspaces, by
+listing spanning vectors with padding. Letting $\eta$
+decrease sufficiently slowly proves the lemma.
+\end{proof}
+
+In particular the number of occupied parts is at most
+$K+2\ell+o(K)$, hence at most $C K$ for a fixed constant
+$C$ depending on $\rho$. In the random model with
+independent interiors, the maximum size inside any part
+is at most $2K$ with high probability by the union bound
+$2^{1+\ell+hK/2-\binom h2}$ at $h=\lceil 2K\rceil$.
+
+There is also a fixed $C_1$ such that with high probability
+every monochromatic clique satisfies
+\begin{equation}\label{readings}
+               N=\sum_{i<j}|[A_i,A_j]|\le C_1K^3 .
+\end{equation}
+Indeed, among the choices with at most $C K$ parts
+and $2K$ labels per part the number of possibilities is
+at most $2^{O(K^3)}$ by listing the vertices. A fixed
+choice requires $N$ independent crossing bits to be the
+same. Take $C_1$ larger than the constant in the count.
+We work with these estimates in force.
+
+
+\section{An encoding using repeated readings}\label{encode}
+
+Here and below the labels in each occupied part can be
+ordered in any fixed way. We prove that with high probability
+every monochromatic clique in the random model satisfies
+\begin{equation}\label{master}
+       \sum_i s_i^2 + N \le 2s H(g)+o(K^3),\qquad
+       H(g)=\min\{K/4,(K+2\ell-g)_+/4\}.
+\end{equation}
+The argument will keep all internal costs even for the parts
+temporarily set aside.
+
+\subsection{A subspace supplied by a few parts}
+
+Call a pair of parts bad for the clique if
+$|[A_i,A_j]|>K\sqrt D$. By \eqref{readings} there are at
+most $C_1K^2/\sqrt D$ bad pairs. Set aside all parts with
+more than $K/D^{1/4}$ bad neighbours, at most
+$2C_1K/D^{1/4}$ parts.
+
+Starting from $W=0$, successively select any remaining
+part $j$ for which adjoining $A_j$ to the span increases
+its dimension by more than $D^{7/8}$. Update $W$ to the
+new span and continue until this is impossible.
+At most $D^{1/8}$ parts are selected. Call them anchors.
+Set them aside together with all their bad neighbours.
+The total number of parts set aside is $o(K)$, since each
+anchor has at most $K/D^{1/4}$ bad neighbours. Call the
+other parts ordinary. In each ordinary part $i$ there is
+a subspace $W_i\supseteq W$ containing $A_i$ with
+$\dim W_i-\dim W\le D^{7/8}$, by taking the span of
+$W$ and $A_i$.
+
+We may record the following data in $o(K^3)$ bits.
+\begin{itemize}
+\item All part indices, sizes, designations and the first
+label $x_j$ in every occupied part. Also record all labels
+in the parts set aside. This uses $O(K^2)+o(K)\cdot O(K^2)$
+bits.
+\item Bases of $W_i$ and a basis of $W$ taken from the
+anchor labels, identifying the source part of each basis
+element of $W$. Even listing $D$ vectors in each of $O(K)$
+parts costs $O(DK^2)=o(K^3)$ bits.
+\item For every ordinary part $i$ and every anchor $j$,
+the list $[A_i,A_j]$, taken in this order even if $j<i$.
+Each list has size at most $K\sqrt D$. The cost including
+lengths is
+\[
+             O\big(K D^{1/8}\cdot K\sqrt D\cdot L\big)
+                     =o(K^3).
+\]
+\end{itemize}
+Here we use fixed length binary codes for each index or field
+element, rounding lengths up. The sizes and the designations
+determine how many such lists are needed.
+
+\subsection{One vertex at a time}
+
+Take a label $v$ after the first in an ordinary part $i$.
+For each occupied part $j\ne i$, call the reading $[v,x_j]$
+old if it equals $[u,x_j]$ for an earlier label $u$ in
+part $i$. Otherwise call it fresh. Reversing the order
+of the form changes signs and preserves these tests.
+Let $U_v$ be the span of the $x_j$ with old readings,
+let $n_v$ count the fresh ones, and put
+\[
+             B_v=W\cap W^\perp\cap U_v^\perp,\qquad
+             b_v=\dim B_v .
+\]
+This choice of subspace balances the cost of describing $v$
+against the cost in random bits.
+
+First, we can describe $v$ in $b_v L+o(K)$ bits uniformly
+in the preceding choices. Record the products against the
+chosen basis of $W$ by indices in the anchor lists.
+For a basis of $U_v$ record the indices $j$ as positions
+in the list of $g$ occupied parts, and for each record
+the position within part $i$ of an earlier $u$ giving
+$[u,x_j]=[v,x_j]$. This costs
+$O(D\lgx K)=o(K)$ including lengths. In $W_i$ we now
+know the products against both $W$ and $U_v$. The possible
+vectors satisfying these linear conditions form a translate of
+\[
+                  W_i\cap W^\perp\cap U_v^\perp,
+\]
+whose dimension is at most $b_v+D^{7/8}$ by intersecting
+with $W$. An index in this translate specifies $v$ at the
+claimed cost since $D^{7/8}L=o(K)$. Each length can be
+read from the bases and the preceding data. The decoder
+uses only earlier labels of part $i$ and the previously
+recorded information. It need not infer all old positions
+in advance.
+
+Second, $B_v$ is totally isotropic, so $b_v\le D/2$ and
+the restriction to $B_v^\perp$ has rank $D-2b_v$.
+All the representatives giving old readings lie in this
+space. They form a monochromatic transversal. Thus
+Lemma~\ref{rankbound} implies
+\begin{equation}\label{fresh}
+               n_v\ge(g-2\ell-K+4 b_v L)_+-o(K),
+\end{equation}
+absorbing the omission of part $i$ in the error. This gives
+\[
+                        b_v L-n_v/4\le H(g)+o(K).
+\]
+Indeed $b_v L\le K/4$, and when $g-2\ell-K+4 b_v L>0$
+the subtraction gives $(K+2\ell-g)/4$ up to the error.
+In the remaining case use the inequality defining the case.
+
+On each ordered pair of parts the fresh readings are
+distinct as we process the first part against the fixed
+representative of the second. Hence $\sum_v n_v\le 2N$,
+allowing for both orders. The total description length
+is therefore at most
+\begin{equation}\label{description}
+                  sH(g)+N/2+o(K^3).
+\end{equation}
+
+\subsection{Counting and stability}
+
+All estimates for description length are deterministic for
+the cliques obeying the structural bounds above, including
+the uniform estimate on representatives. To see the first
+moment step explicitly, restrict to sets of labels admitting
+the description \eqref{description}. The decoder needs no
+random bits. For fixed $g,N$ and list $(s_i)$ of sizes in
+order of occupied parts there are at most
+$2^{sH(g)+N/2+o(K^3)}$ such sets, counting all strings up
+to that length. Each fixed set has probability
+\[
+                      2^{1-N-\sum_i\binom{s_i}2}
+\]
+of being monochromatic when it has at least one edge.
+There are $2^{O(K\log K)}$ choices of the parameters by
+Section~\ref{pre}. The expected number violating
+\eqref{master} by a fixed positive multiple of $K^3$
+among these sets tends to zero. This proves \eqref{master}
+with a uniform $o(K^3)$ error by taking the multiple to
+zero slowly. No probability of a fixed set was conditioned
+on the structural bounds.
+
+Now $s^2/g\le\sum_i s_i^2$. If $s$ is at least a fixed
+positive multiple of $K^2$, \eqref{master} gives
+\[
+                  s\le 2gH(g)+o(K^2)
+                      =K^2 F_\rho(g/K)+o(K^2).
+\]
+This implies the uniform upper bound, since $F_\rho$
+is nonnegative. It has a unique maximum at $x_\rho$.
+Once the matching lower bound at $x_\rho$ is proved, any
+monochromatic clique within $o(K^2)$ of the maximum must
+have $g/K=x_\rho+o(1)$ and $s=2gH(g)+o(K^2)$.
+Subtract $s^2/g$ on both sides of \eqref{master} to obtain
+both stability conclusions.
+
+
+\section{Transversals in a quotient}\label{quotient}
+
+Fix $x\in(0,1+\rho)$ and $g/K\to x$. Choose any fixed
+\begin{equation}\label{alpha}
+        0<\alpha<\min\{1/2,(1+\rho-x)/2\},\qquad
+        a=\lfloor\alpha D\rfloor,\quad r=D-2a.
+\end{equation}
+Take a totally isotropic subspace $P$ of dimension $a$,
+for instance the first vector of each of $a$ pairs in
+a symplectic basis. The space $Q=P^\perp/P$ has a
+nondegenerate alternating form and dimension $r$.
+A vertex in each copy of $Q$ represents a coset of $P$
+of size $p^a$ in the original part. Between any two such
+cosets in different parts, all the readings equal the
+product of the two quotient labels. In particular,
+a monochromatic transversal in the copies of $Q$ gives
+a list of cosets with all crossing edges of the given colour.
+
+We need to distribute these lists across the parts.
+Say that $g$ quotient labels are regular if every subset
+of at most $r/2$ positions is linearly independent and
+every subset of $2r$ positions spans $Q$. Independent
+uniform labels are regular with probability
+$1-2^{-\Omega(K)}$. Exposing labels one at a time for
+the first requirement and taking a union bound over
+hyperplanes for the second bounds the failure probability
+by
+\[
+           r g^{r/2}p^{-r/2}+g^{2r}p^r p^{-2r}
+\]
+for large $K$, since $rL=\Theta(K)$ and
+$r\lgx K=o(K)$. We use regularity also for shorter lists
+with the same requirements for subsets that exist.
+
+\begin{lemma}\label{spread}
+With high probability, for each colour there is a distribution
+on monochromatic quotient transversals of that colour with
+$g$ parts and nonzero quotient labels such that the following hold.
+Writing $\pi_i$ for the probability of using part $i$,
+\[
+                     \sum_{i=1}^M |\pi_i-g/M|=o(g).
+\]
+Given inclusion of any part of positive probability, its
+label is uniform on $Q\setminus\{0\}$.
+\end{lemma}
+
+\begin{proof}
+Prescribe a colour. Choose $g$ parts uniformly and independently
+of them a uniform regular ordered tuple, in order of parts.
+Condition this sampling on including a given part $i$.
+Let $Y_i$ be the fraction of these samples successful
+in the prescribed colour for the given functions. Over
+the random functions, $\EE Y_i=q=2^{-\binom g2}$.
+We show
+\begin{equation}\label{concentrate}
+                  \EE Y_i^2/q^2\le 1+o(1)
+\end{equation}
+uniformly in $i$. We include the details of the agreement
+estimate, a version of the argument of \cite{sym} away
+from its transition.
+
+Fix the first regular sample. The probability of exactly
+$l$ common parts with the second sample, both containing $i$,
+is at most
+\begin{equation}\label{parts}
+             \binom{g-1}{l-1}(g/M)^{l-1},\qquad 1\le l\le g,
+\end{equation}
+by prescribing $l-1$ additional parts. The ratio of the joint
+success probability for the two fixed samples to $q^2$ is
+$2^Z$, with $Z$ the number of agreeing products on these $l$
+positions, counting each pair once. To estimate its mean,
+use uniform independent second vectors on the common parts
+and include their regularity indicator. The conditioning
+on full regularity costs a factor $1+o(1)$ for an upper bound.
+
+
+Choose a fixed $\delta>0$ so small that
+$\delta K<rL/4$ eventually. Against any regular prefix
+of second vectors, for a new independent vector write $u$
+for its number of agreements to the preceding positions.
+Then
+\begin{equation}\label{peel}
+              \EE[2^u\ind_{\{u\le\delta K\}}]\le1+2^{-L/2}.
+\end{equation}
+For $j\le r/2$, the probability of at least $j$ agreements
+is at most $\binom gj p^{-j}$ by the independent linear
+equations for the prescribed products. Sum with weights
+$2^j$ for $1\le j<r/2$ and use the bound at $r/2$ with
+weight $2^{\delta K}$ for the rest. The last term is
+$2^{-\Omega(K)}$ and the earlier ones sum to $O(g/p)$.
+By iteration with the regularity indicators, for
+$l\le\delta K$ the mean with the indicator is at most
+$1+o(1)$. Equation \eqref{parts} makes the sum over
+$2\le l\le\delta K$ negligible. At $l=1$ the ratio is one.
+
+For $l>\delta K$ delete vertices of the agreement graph
+with current degree below $\delta K$ until none remain
+or the remaining graph has minimum degree at least $\delta K$.
+Fix the ordered deletion list, with $h$ positions surviving.
+Restore in reverse using \eqref{peel}. The total factor
+for restoring them is at most $1+o(1)$.
+A nonempty remainder has $h\ge\delta K$. Writing $Z_h$
+for the agreement count on these $h$ positions, we have
+\begin{equation}\label{thin}
+ \EE[2^{Z_h}\ind_{\{\text{regular},\
+             \text{minimum degree}\ge\delta K\}}]
+ \le 2\cdot 2^{\binom h2}p^{-r(h-O_\delta(r))}.
+\end{equation}
+Indeed, retain each agreeing edge independently with
+probability $1/2$. On the indicated event the retained
+graph has minimum degree at least $\delta K/4$ with
+probability at least $1/2$ by the binomial tail bound.
+Multiplying by $2^{Z_h}$ cancels the probability of each
+particular retained subgraph. We sum over graphs on $h$
+positions of minimum degree at least $\delta K/4$. For each
+graph we require agreement on all its edges and regularity.
+In a random order of its vertices the expected number having
+fewer than $2r$ earlier neighbours is $O_\delta(r)$,
+by the uniform position of each vertex among itself and
+its neighbours and $h=O(K)$. Use an order with at most
+this many exceptions. At every other vertex the products
+against the earlier neighbours determine the vector, since
+those neighbours span on a regular tuple. This gives
+\eqref{thin}, with at most $2^{\binom h2}$ graphs.
+
+The empty remainder costs one before restoration. Its
+contribution, even summing over at most $g^{l}$ deletion
+lists, is negligible by \eqref{parts} and $\ell/\lgx K\to\infty$.
+For any nonempty remainder, including \eqref{parts} and
+all choices of lists, the logarithm of the bound is at most
+\[
+ -(l-1)\ell+h^2/2-rLh+O_\delta(r^2 L+K\lgx K)
+ \le h(g/2-rL-\ell)+o(K^2).
+\]
+Here $r^2L=o(K^2)$ and $\ell=O(K)$. By \eqref{alpha},
+$g/2-rL-\ell\le-cK$ eventually for some fixed $c>0$.
+This absorbs the sum over $l,h$, proving \eqref{concentrate}.
+
+Cauchy--Schwarz and Markov's inequality now give, with
+high probability,
+\[
+                 \frac1M\sum_i |Y_i/q-1|=o(1).
+\]
+The overall success fraction $Y$ is the average of the
+$Y_i$, so $Y=(1+o(1))q$. Use the original sampling of
+parts and regular labels conditioned on success. Its
+marginals are $\pi_i=(g/M)Y_i/Y$, proving the claimed bound.
+The simultaneous symplectic action on $Q$ preserves the
+distribution, including success, and is transitive on
+nonzero vectors by extension to symplectic bases. Thus
+each conditional label is uniform on the nonzero vectors.
+Apply this argument to both colours.
+\end{proof}
+
+
+\section{Filling the cosets}
+
+Write $A=aL$, so that each coset has size $2^A$, with
+$A\sim\alpha K/2$. In the random model first use
+Lemma~\ref{spread} to take a successful transversal of a
+prescribed colour using only the crossing functions.
+In each selected coset the independent interior colours
+give a clique of that colour of size $(2-o(1))A$ with
+high probability. For completeness, for fixed $0<\eta<1$
+count the $t$-sets of this colour, $t=\lfloor(2-\eta)A\rfloor$.
+The variance divided by the squared mean is at most
+\[
+           \sum_{j=2}^t \binom tj(t2^{-A})^j 2^{\binom j2}
+                 =2^{-\Omega_\eta(A)}.
+\]
+Use the intersection size $j$ of two sets, the probability
+bound for containing a given $j$-set, and
+$j/2\le(1-\eta/2)A$. Hence with high probability all
+$g=O(K)$ selected cosets have such a clique. Their union
+is monochromatic. Taking $\eta$ arbitrarily small and
+$\alpha$ arbitrarily close to its upper endpoint in
+\eqref{alpha} gives the lower bound in Theorem~\ref{main}.
+Together with Section~\ref{encode} this proves that theorem.
+
+For arbitrary interiors recall the elementary Ramsey bound
+\begin{equation}\label{ramsey}
+            n\le\binom{u+v}{u}\le 2^{u+v}
+\end{equation}
+when the largest red and blue cliques on $n$ vertices
+have sizes $u,v$. Indeed partitioning the other vertices
+by their colour to a fixed vertex gives
+$R(u+1,v+1)\le R(u,v+1)+R(u+1,v)$, and induction gives
+$R(u+1,v+1)\le\binom{u+v}{u}$.
+
+For colour $c$ and part $i$, assign to each nonzero quotient
+label the largest size of a clique of colour $c$ in the
+corresponding coset, capped at $A$. Write $w_{i,c}$ for
+its average over these labels. By \eqref{ramsey} the sum
+of the two capped values is at least $A$ in each coset,
+so $\sum_{i,c}w_{i,c}\ge MA$. Choose the colour $c$
+with larger total and take the distribution for $c$ in
+Lemma~\ref{spread}. The expected total capped size is
+\[
+            \sum_i\pi_i w_{i,c}
+            \ge (g/M)\sum_i w_{i,c}-o(g)A
+            \ge gA/2-o(gA).
+\]
+Use a transversal attaining at least this much, and
+choose a largest clique of colour $c$ in each selected
+coset. Every part contributes at least one vertex.
+Thus $T(g)\ge gA/2-o(gA)$, simultaneously for arbitrary
+internal colours. Taking $\alpha$ to the endpoint gives the
+first assertion of Theorem~\ref{adaptive}.
+In particular, for typical crossing functions, the minimum
+of $T$ over internal colourings is $\Theta(K^2)$.
+The lower bound follows at $x_\rho$. For the upper bound,
+if no choice of interiors attains the $O(K^2)$ bound from
+Theorem~\ref{main}, the random interiors also fail it.
+An individual choice of interiors can give a much larger
+clique, for example by making every internal edge red.
+
+\section{Deterministic choices}
+
+We finish by allowing all the crossing functions to be chosen
+as well. The following consequence of \eqref{ramsey} will
+allow unbalanced colourings inside and between parts.
+\begin{equation}\label{product}
+                 \lgx n\le (2\lgx e)\sqrt{uv}.
+\end{equation}
+In fact the binomial theorem gives
+$\binom{u+v}{u}\le(1+v/u)^u(1+u/v)^v$.
+Use $\ln(1+t)\le\sqrt t$ for $t\ge0$, by comparing
+derivatives for $t>0$.
+
+Use the same totally isotropic subspace of dimension $D/2$
+in each part. Every reading between them is zero, so
+these copies interact according to the colouring of the
+$M$ parts given by $f_{ij}(0)$. Write $u_i,v_i$ for the
+largest red and blue clique sizes inside these copies of
+size $2^{K/4}$. If one size is at least $K\ell$ the lower
+bound holds. Otherwise by dyadic pigeonholing in both
+sizes there are at least $M/O((\lgx K)^2)$ parts with
+$u\le u_i<2u$ and $v\le v_i<2v$ for common $u,v$.
+Here $\ell=O(K)$. By \eqref{product}, $uv=\Omega(K^2)$.
+On the selected parts the largest red and blue cliques in the
+colouring by the zero values have sizes $u',v'$ with
+$u'v'=\Omega(\ell^2)$ by \eqref{product} again, since
+$\ell/\lgx K\to\infty$. Consequently
+\[
+                 T\ge\max\{uu',vv'\}
+                    \ge\sqrt{uv u'v'}=\Omega(K\ell).
+\]
+
+Conversely choose each crossing function constant, with the
+constants giving a colouring of the parts with largest
+monochromatic clique $O(\ell)$. In each part use a colouring
+with largest monochromatic clique $O(K)$. Both exist by
+the union bound $2^{1-\binom h2}n^h$ for independent colours
+and $h=\lceil 3\lgx n\rceil$ on $n$ vertices for large $n$.
+This gives $T=O(K\ell)$, proving Theorem~\ref{adaptive}.
+
+\paragraph{Scope.}
+The adaptive lower bound and the random upper bound differ
+by a factor of four. Determining the best possible constant
+when only internal colours are chosen remains open here.
+The deterministic bound uses the presence of all labels
+in each part. It does not settle what happens with arbitrary
+restrictions of the label sets.
+
+\paragraph{Finite checks.}
+The program \texttt{check\_maximum.py} tests the recovery of
+individual labels, dimension and reading counts, the profile
+optimisation and sampling in small quotients.
+The checks are separate from the asymptotic proofs.
+
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{cf}
+D. Conlon and A. Ferber,
+\href{https://arxiv.org/abs/2009.10458}{Lower bounds for multicolor
+Ramsey numbers}, arXiv:2009.10458, pp.~3--4.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{sym}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/8ad8dcf285f38cf1898f966d862637772e9bb6bd/symplectic.pdf}{Repeated parts in symplectic colourings at the diagonal Ramsey scale},
+research manuscript (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, second edition (2026),
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688}, Part I.
+\end{thebibliography}
+\end{document}

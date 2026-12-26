@@ -8,6 +8,14 @@
 
 By the afternoon of 26 December the public page also listed two reader submissions dated 25 December, both reviewed on the 26th. [Txena](https://www.erdosproblemaday.com/submission/czf7zs) studies the limit of criteria using a dependency graph with independent equally biased edges and separate events for each colour and vertex set. [David Balsa](https://www.erdosproblemaday.com/submission/gqj5wm) computes three classical sufficient bounds through $k=200$. Neither submission claims the divergence assertion or the bound of [our seventh paper](loglog.pdf). We checked the second edition of Lu against the file in [Zenodo 25605688](https://zenodo.org/records/25605688). These checks cannot establish priority.
 
+### The largest symplectic cliques
+
+In [maximum.pdf](maximum.pdf) a list of parts supplying most of the span gives a short description of products on that span. A second list for each vertex records old products against representatives. The loss of dimension for their transversal pays for fresh products. A separate second moment gives quotient transversals with asymptotically uniform part marginals, allowing adaptive internal choices.
+
+Three blind AI reviews identified an overstatement in the first abstract. A single interior colouring can give exponential clique size. The quadratic order under random crossing functions applies to the **minimum over interior colourings**. The revision states this, gives the deduction from the two theorems and specifies that an occupied part is identified by its position in a previously recorded list. The [checks](check_maximum.py) now include a separate decoder for the binary message of each label, given the preliminary data. They test prime fields with a single anchor and do not serialise the entire header. In independent finite experiments the reviewers also used two anchors, the four-element field and 30,720 regular quotient tuples in a separate example.
+
+All three sessions rechecked the corrections and closed without outstanding objections. The final SHA-256 values are `D0371B108D2EB4B6F423741F05EFF077FE51DC84166A31B87002A33E229D7AD0` for the text and `C19B920FB58631244D3D91C2D10C95A75209C1ADEAB9C40CD36BE2341CCB07FB` for the code. These checks do not certify priority. The argument for exceptional functions so far uses the presence of all labels. A next question is how much freedom to remove labels can be allowed.
+
 ### Repeated parts in symplectic colourings
 
 The [twenty-seventh paper](symplectic.pdf) uses the orbit size of a generic tuple for the mean. Near the gap, summing over all the lines independently costs a logarithm. Joint injectivity of two projections removes that loss. For the other direction, a second moment constructs a pair of arrangements with opposite colours and a common set of marked parts. Keeping the scalar lifts in the calculation and using a row with most agreements are needed near full overlap.

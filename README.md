@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Twenty-seven manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Twenty-eight manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -39,6 +39,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Three directions in few parts | A covering bound of $(4/5+o(1))k$ by counting products in both orientations | [PDF](threecells.pdf) · [TeX](threecells.tex) |
 | Up to five directions in few parts | Bounds of 75% asymptotically for three directions, 88% for four and 96% for five | [PDF](fivecells.pdf) · [TeX](fivecells.tex) |
 | Symplectic products | A Poisson law and a sharp gap before the first positive number of repeated parts | [PDF](symplectic.pdf) · [TeX](symplectic.tex) |
+| Largest symplectic cliques | A sharp profile for the maximum size at a given number of parts, with stability | [PDF](maximum.pdf) · [TeX](maximum.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -708,6 +709,23 @@ Build with `tectonic symplectic.tex`. Run `python -I -B check_symplectic.py`. Th
 | Marked pairs and singletons | 1,500 |
 | Group order, ordered pairs and combined colour sum | 51,840, 2,160 and 207,360 |
 
+## 28. The largest monochromatic cliques in symplectic colourings
+
+The [twenty-eighth paper](maximum.pdf) determines the typical maximum in the preceding construction with independent fair bits inside the parts. At the parameters of [symplectic.pdf](symplectic.pdf), cliques using $(x+o(1))k$ parts for fixed $0<x<1$ have maximum size $(x(1-x)/2+o(1))k^2$. The overall maximum is $(1/8+o(1))k^2$, and almost every occupied part of a near-maximum clique contains close to $k/4$ vertices. The full result also treats exponentially many parts.
+
+When internal colours can be chosen after the crossing functions are revealed, the minimum possible maximum still has quadratic order with high probability. If even the crossing functions can be chosen, the minimum is of order $k^{3/2}$ at those parameters. Thus exceptional crossing functions cannot make this construction with full label sets solve the ordinary problem.
+
+### Checking the twenty-eighth paper
+
+Build with `tectonic maximum.tex`. Run `python -I -B check_maximum.py`. The [checks](check_maximum.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Configurations, labels recovered, nontrivial fibres | 108, 1,966 and 1,484 |
+| Old and fresh products | 7,888 and 3,908 |
+| Colourings, successful draws and squared count | 4,096, 3,114 and 967,680 |
+| Profile comparisons | 464,799 |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-seven papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-eight papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
