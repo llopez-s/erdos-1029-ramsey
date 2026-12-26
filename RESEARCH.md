@@ -8,6 +8,16 @@
 
 By the afternoon of 26 December the public page also listed two reader submissions dated 25 December, both reviewed on the 26th. [Txena](https://www.erdosproblemaday.com/submission/czf7zs) studies the limit of criteria using a dependency graph with independent equally biased edges and separate events for each colour and vertex set. [David Balsa](https://www.erdosproblemaday.com/submission/gqj5wm) computes three classical sufficient bounds through $k=200$. Neither submission claims the divergence assertion or the bound of [our seventh paper](loglog.pdf). We checked the second edition of Lu against the file in [Zenodo 25605688](https://zenodo.org/records/25605688). These checks cannot establish priority.
 
+### Incomplete products and several readings
+
+The [twenty-first paper](robust.pdf) addresses the previous question on several readings. A single extra reading can already spoil pairwise orthogonality at a place of the function field. Rather than requiring strict discrepancy at each place, the proof uses the additive form of the sum over all places. Two applications of a maximum determinant argument bound maxima taken separately at each place. Assigning independent signs to the targets of the optimising rows prevents a loss of a factor equal to the number of parts. The cap of half the labels on the size of every set gives a positive diagonal correction in equation (6).
+
+The unknown locations of missing data raise a different problem. The retained minors need not imply rank one on a six-cycle. The bound on missing degree gives a common column for each triple of rows, which suffices for consistency. The count branches on proper cuts over a common list of equations instead of sending all the missing locations.
+
+Three independent AI sessions attempted to refute the argument in the source with SHA-256 `B067868AC8965912C89CAAAB2C850D3C3FDE77924E4C1AD5C98E4F79037A8B39`. They reported no unresolved mathematical objection. They confirmed the ordered pair factors, the charge for holes and the two energy estimates, including the margin $19/8000$ in the upper bound. The [checks](check_robust.py) with SHA-256 `C8C98AA563A3FC274AC4E39ADF3285BFF51473E8FECAA594C96F68276F0FAC99` test the inequalities for the two maxima on finite spans. They do not prove the determinant argument or the geometric assertions. Additional review checks included enumeration of the 209 masks of degree at most one for four rows and columns over the two nonzero elements of the field of order three.
+
+The cubic size requirement in Corollary 2 still exceeds the part sizes of order $r\log k$ in the ordinary argument. Reducing this gap, and controlling concentration in the projective construction, remain separate questions.
+
 ### Multipartite product distances
 
 The [twentieth paper](multipartite.pdf) investigates configurations where the labels in a small set of parts give a special array of squared norms. The earlier finite fibre argument in [fibres.pdf](fibres.pdf) required a large prescribed clique. Here even the ratios in each crossing block are allowed to change by separate row and column factors. The question is whether the $r$ explicit field elements in a transversal description can be replaced by only a few. Corollary 5 gives such a replacement under the stated witness conditions.

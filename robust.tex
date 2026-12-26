@@ -1,0 +1,651 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Product distances with missing entries},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Product distances with missing entries}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries Product distances with missing entries\\ and several readings per block}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let the product of $r$ coordinate differences on pairs of
+points in distinct parts be given up to independent row and
+column multipliers in each block. We prove that finite ambiguity
+modulo projective transformations survives arbitrary deletions
+of small maximum degree. Both the number of parts and their
+common size can still be linear in $r$. We also allow a bounded
+number of extra unknown factors in each block, with arbitrary
+prescribed patterns of incidence. In particular at most $c$
+different products per block suffice for affine finiteness
+when there are sufficiently large constant multiples of $r$
+parts and $c^2 r^3$ points per part. The proof sums estimates
+over places of a function field before taking the final energy
+comparison. We give bounds on witnesses in the signed norm
+construction for diagonal Ramsey numbers.
+\end{abstract}
+
+\section{Statements}
+
+Fix an algebraically closed field $K$ and $N=gs$ labels in
+$g$ parts of size $s$. Place the labels at points
+$x_u=(x_{u1},\ldots,x_{ur})$ in $K^r$, with all $N$ entries
+distinct in each column. For $u$ in part $i$ and $v$ in part
+$j$ with $i<j$, put
+\[
+ P_{uv}=\prod_{\ell=1}^r (x_{u\ell}-x_{v\ell}) .
+\]
+There are no restrictions on products within a part.
+On each crossing block prescribe nonzero constants $c_{uv}$
+and choose one of the following two rules.
+\begin{enumerate}
+\item Some pairs, called holes, carry no equations. On all
+other pairs require
+\begin{equation}\label{ordinary}
+ P_{uv}=c_{uv} z_{u,j} z_{v,i}.
+\end{equation}
+\item For $d_{ij}$ given integer arrays $b_{uv,a}$ on the
+block require
+\begin{equation}\label{extra}
+ P_{uv}=c_{uv} z_{u,j} z_{v,i}
+       \prod_{a=1}^{d_{ij}} t_{ij,a}^{b_{uv,a}} .
+\end{equation}
+\end{enumerate}
+The $z$ and $t$ are unknown nonzero field elements.
+Even the multiplier at a single label may change with the
+target part. Put $d_{ij}=0$ for the first rule and extend
+$d_{ij}$ by symmetry. Let $\Delta$ be the maximum number of
+holes at a label, counted over all other parts together. Define
+\[
+ d=\max_i\sum_{j\ne i}d_{ij},\qquad H=1+rd/g .
+\]
+
+\begin{theorem}\label{main}
+Suppose $r\ge1$ and
+\begin{equation}\label{regime}
+ g\ge32r,\qquad s\ge8192r(1+d)H,\qquad
+ \Delta\le s/(8192H).
+\end{equation}
+The possible configurations of points lie in finitely many
+orbits under independent projective transformations of the
+$r$ columns, viewed in $\proj^1(K)$.
+\end{theorem}
+
+For $d=0$ this extends the exact block result
+\cite{multi} to incomplete data. The holes need not be spread
+out among the blocks. The order of the two simultaneous
+size requirements in $r$ cannot be reduced to $o(r)$
+uniformly over fields, even for completely prescribed
+products, by the finite field construction in
+\cite[Section 4]{fibres} and \cite[Section 3.3]{multi}.
+We do not claim optimal constants or an optimal degree of
+deletion.
+
+\begin{corollary}\label{several}
+Suppose $g\ge32r$, $c\ge1$ is an integer and
+$s\ge 2^{19}c^2 r^3$. If the squared products on each crossing
+block take at most $c$ values, there are only finitely many
+configurations up to separate affine transformations in the
+columns. The lists of values can be unknown and unrelated
+from block to block.
+\end{corollary}
+
+\begin{proof}
+First restrict to exactly $32r$ parts. In each block fix the
+partition into classes of equal squared product. The common
+square root for one class can be taken as a row multiplier
+constant over the entire block. Use one extra factor per
+other class, with its indicator for the exponent array.
+There are only finitely many possible partitions and choices
+of signs for the $c_{uv}$. Thus $1+d\le32rc$ and $H\le1+rc$,
+which gives \eqref{regime}. For more parts any four labels
+are covered by such a restriction. Every cross ratio in every
+column therefore has finite image. Sending three fixed labels
+to $0,1,\infty$ in each column proves projective finiteness.
+
+For two solutions in the same projective orbit with the same
+class partitions write the transformations as
+$(a_\ell X+b_\ell)/(c_\ell X+d_\ell)$ and put
+$f_u=\prod_\ell(c_\ell x_{u\ell}+d_\ell)$. A product is
+multiplied by a common nonzero constant divided by $f_u f_v$.
+At a fixed label $v$ some $r+1$ labels $u$ in a different
+part have equal squared readings to $v$, since $s>cr$.
+Hence their $f_u^2$ are equal. As sections of
+$\mathcal O(2,\ldots,2)$ on $(\proj^1)^r$ with coordinates
+$[c_\ell:d_\ell]$ they have no common zero. Each coordinate
+can kill at most one factor position among the $r+1$ labels.
+They define a morphism with finite fibres, since its pullback
+of $\mathcal O(1)$ is ample and would be trivial on a
+positive-dimensional fibre. This leaves finitely many
+denominator tuples. Proportional denominator rows in one
+column give maps differing by affine postcomposition. This
+proves the corollary.
+\end{proof}
+
+The proof of Theorem~\ref{main} will allow the centred
+matrices in the second rule to belong to any fixed real
+linear spaces of the indicated dimensions at all places.
+We work with the same global measure of discrepancy as in
+\cite{multi}, but use its vanishing after summation.
+The key point is that the sum of certain maxima over places
+can be bounded even when the place of maximum contribution
+depends on the test. The application in Section~\ref{application}
+concerns Erd\H{o}s problem 1029 \cite{erdos}.
+
+\section{An aggregate inequality}\label{aggregate}
+
+Let $\nu$ range over a finite index set. For each $\nu$
+take $r$ laminar families of subsets of the $N$ labels.
+Within one family any two sets are disjoint or nested.
+The members $S$ have positive weights $w_S$ and sizes
+$2\le t_S\le N/2$. Treat them as indexed occurrences, so
+repetitions, even at different $\nu$, are counted separately.
+Let
+\[
+ m^\nu_{uv}=\sum_{S\text{ at }\nu} w_S\one_S(u)\one_S(v).
+\]
+Here the diagonal is included. Write $M^\nu_{ij}$ for the
+block from $i$ to $j$ and set
+\[
+ P=I-\tfrac1s\one\one^t,\qquad R^\nu_{ij}=P M^\nu_{ij} P
+ \quad(i\ne j).
+\]
+All block calculations are real. Use the same block types and
+the same holes at every $\nu$, transposing in the reverse
+direction. We assume
+\begin{enumerate}
+\item On a block of the first type $M^\nu_{ij}$ agrees with
+a row term plus a column term outside the holes.
+\item On a block of the second type all the $R^\nu_{ij}$
+belong to one space of dimension at most $d_{ij}$.
+\end{enumerate}
+Finally suppose there are real $A_u$ with
+\begin{equation}\label{sum}
+ \sum_\nu m^\nu_{uv}=A_u+A_v\qquad(u\ne v).
+\end{equation}
+
+\begin{theorem}\label{comb}
+Under \eqref{regime} all the families are empty.
+\end{theorem}
+
+We give the proof in this and the next section. Suppose
+some family is nonempty. For $k_i(S)=|S\cap i|$ use
+\[
+ L=\sum_S w_St_S^2,\qquad T=\sum_S w_St_S,\qquad
+ B=\sum_S w_S\sum_i k_i(S)(k_i(S)-1).
+\]
+The sums here include all $\nu$. For $A=\sum_u A_u$,
+summing on ordered pairs gives
+\begin{equation}\label{tot}
+ L-T=2(N-1)A>0,\quad B=2(s-1)A,\quad gB\le L.
+\end{equation}
+We will use
+\[
+ a_u=|A_u|+\frac1s\sum_{v\in i}|A_v|\quad(u\in i),\qquad
+ \sum_u a_u\le 4A\le 3B/s .
+\]
+Indeed at most one $A_u$ can be negative, and its magnitude
+is at most $A/(N-2)$ by \eqref{sum}. Define
+\[
+ D_u=\sum_\nu m^\nu_{uu}-2A_u,\qquad D_i^*=\sum_{u\in i}D_u .
+\]
+Each $D_u$ is positive. In fact $t_S-1\le(N-2)/2$ gives
+\[
+ (N-2)A_u+A=\sum_{v\ne u}\sum_\nu m^\nu_{uv}
+ \le\frac{N-2}2\sum_\nu m^\nu_{uu}.
+\]
+For a vector $f$ of sum zero on $i$,
+\begin{equation}\label{isotropy}
+ \sum_\nu f^t M^\nu_{ii} f=\sum_{u\in i}D_u f_u^2 .
+\end{equation}
+In particular $\sum_i D_i^*=T-2A\le T$ by definition.
+
+\subsection{Blocks with holes}
+
+Write $M^\nu_{ij}$ on each such block as a row term plus a
+column term plus $E^\nu_{ij}$ supported on the holes, choosing
+transposed decompositions on reversed blocks. Put
+$\delta=\Delta/s$ and
+\[
+ Y=\sum_{\nu,i\ne j\ {\rm first\ type}} \norm{E^\nu_{ij}}_1 ,
+\]
+using entrywise absolute sums. The following bounds use
+ordered pairs throughout.
+\begin{equation}\label{small}
+ Y\le24\delta B,\qquad
+ \sum_{\nu,i\ne j\ {\rm first\ type}}\norm{R^\nu_{ij}}_1\le 4Y,\qquad
+ \sum_\nu\sum_{uv\ {\rm holes}}m^\nu_{uv}\le 3\delta B .
+\end{equation}
+In fact, from double centring and \eqref{sum},
+\begin{equation}\label{entry}
+ \sum_\nu |(R^\nu_{ij})_{uv}|\le 2(a_u+a_v).
+\end{equation}
+For $E=E^\nu_{ij}$ we have $R^\nu_{ij}=PEP$.
+On the holes the row means, column means and block mean
+of $E$ each cost at most $\delta\norm{E}_1$ in absolute
+sum. Thus $(1-3\delta)Y\le4\Delta\sum_u a_u$.
+Also $\norm{PEP}_1\le4\norm E_1$, and the last bound in
+\eqref{small} follows by summing \eqref{sum} directly.
+
+\subsection{Blocks with extra factors}
+
+Here is a useful finite-dimensional observation. If $v_\nu$
+lie in a real vector space of dimension $b$ with norm
+$\max_{\phi\in\Phi}|\phi(v)|$ for a finite set of linear
+functionals $\Phi$, then
+\begin{equation}\label{basis}
+ \sum_\nu \max_{\phi\in\Phi}|\phi(v_\nu)|
+ \le b\max_{\phi\in\Phi}\sum_\nu|\phi(v_\nu)|.
+\end{equation}
+Choose $b$ functionals of maximum absolute determinant
+in fixed coordinates. Every member of $\Phi$ has coefficients
+of modulus at most one in this basis, by replacing one
+functional at a time. This gives \eqref{basis}. The
+zero-dimensional case is immediate.
+
+On each block of the second type define
+\[
+ \Phi^\nu_{ij}=\max_{u\in i,v\in j}
+ \frac{|(R^\nu_{ij})_{uv}|}{a_u+a_v},\qquad
+ C^\nu_{ij}=\max_{f,h\in\{-1,1\}^s}|f^t R^\nu_{ij}h|.
+\]
+Ratios $0/0$ are taken as zero by \eqref{entry}. We use
+\eqref{basis} on the actual span of the $R^\nu_{ij}$. By
+\eqref{entry},
+\begin{equation}\label{phi}
+ \sum_\nu\Phi^\nu_{ij}\le 2d_{ij}.
+\end{equation}
+For fixed signs $f,h$ we apply Cauchy--Schwarz to the
+Gram matrices $m^\nu$, then over $\nu$. By \eqref{isotropy},
+\[
+ \sum_\nu|f^tR^\nu_{ij}h|\le 4\sqrt{D_i^* D_j^*}.
+\]
+Indeed $Pf,Ph$ have entries of modulus at most two and
+sum zero. Applying \eqref{basis} and
+$2\sqrt{D_i^*D_j^*}\le D_i^*+D_j^*$ proves
+\begin{equation}\label{cut}
+ \sum_{\nu,i\ne j\ {\rm second\ type}} C^\nu_{ij}
+ \le 4dT .
+\end{equation}
+
+\section{Controlling the size of the sets}
+
+\subsection{One bound at each label}
+
+For every $\nu$ we will find $q_u^\nu\ge0$ with
+\begin{equation}\label{q}
+ m^\nu_{uv}\le q_u^\nu+q_v^\nu
+ \quad\text{on every crossing pair except the holes},\qquad
+ \sum_{\nu,u}q_u^\nu\le\frac{8(1+d)}s(B+T).
+\end{equation}
+At this $\nu$ let $v_u$ be the vector with entries
+$\sqrt{w_S}\one_S(u)$ over the sets at $\nu$. For each part
+take the mean $V_i$ of its vectors and write $e_u=v_u-V_i$
+for $u\in i$. Then
+\[
+ \sum_{\nu,i}\norm{V_i}^2=(B+T)/s^2,\qquad
+ \langle e_u,e_v\rangle=(R^\nu_{ij})_{uv}
+ \quad(u\in i,\ v\in j,\ i\ne j).
+\]
+Here and below vectors dependent on $\nu$ are summed only
+through scalar expressions. Adjoin $V_0=0$ and let
+$h_u^\nu=\max_{0\le j\le g}\langle e_u,V_j\rangle$.
+For $u\in i$ take
+\begin{align*}
+ q_u^\nu={}&\tfrac12\norm{V_i}^2+h_u^\nu+
+ a_u\sum_{j\ {\rm second\ type}}\Phi^\nu_{ij}\\
+ &+\sum_{j\ {\rm first\ type}}\left(
+ \frac1s\sum_{v\in j}|(E^\nu_{ij})_{uv}|
+ +\frac{1}{s^2}\norm{E^\nu_{ij}}_1\right).
+\end{align*}
+Only $j\ne i$ occur in these sums. Indeed the constant and
+linear terms in $\langle V_i+e_u,V_j+e_v\rangle$ are
+accounted for by the first two terms. On a first type
+nonhole the remainder is a signed sum of the two means and
+the block mean of $E^\nu_{ij}$. On the second type use
+$\Phi^\nu_{ij}$. This proves the pairwise bound.
+
+To sum $h_u^\nu$, assign each $u\in i$ to a maximising
+$j$, giving sets $I_{ij}$ for $0\le j\le g$.
+Put $F_{ij}=\sum_{u\in I_{ij}}e_u$. Then
+\[
+ \sum_{\nu,u} h_u^\nu
+ \le \frac{\sqrt{B+T}}s
+  \left(\sum_{\nu,j}\left\|\sum_i F_{ij}\right\|^2\right)^{1/2}.
+\]
+The diagonal terms $\sum_{\nu,i,j}\norm{F_{ij}}^2$ are
+at most $2(B+T)$. For fixed $S,i$ the coordinate contributions
+divided by $\sqrt{w_S}$ are
+$|S\cap I_{ij}|-|I_{ij}|k_i(S)/s$.
+The two lists are nonnegative and have the same sum $k_i(S)$,
+so the squared differences sum to at most $2k_i(S)^2$.
+
+For $i\ne l$ the sum $\sum_j\langle F_{ij},F_{lj}\rangle$
+is bounded in absolute value by the sign maximum for $R^\nu_{il}$.
+In fact assign independent fair signs to $0,\ldots,g$ and
+give each label the sign of its assigned index. The displayed
+sum is the expectation of the resulting bilinear test.
+This step avoids counting the same pair of parts $g$ times.
+By \eqref{small} and \eqref{cut} the cross terms therefore
+cost at most $4Y+4dT$. Combining all terms using \eqref{phi}
+gives
+\[
+ \sum_{\nu,u}q_u^\nu
+ \le \frac1s\left[
+ \frac{B+T}2+\sqrt{(B+T)(2(B+T)+4Y+4dT)}
+   +6dB+2Y\right].
+\]
+Since $Y\le .003 B$ and $\sqrt{2.012+4d}\le2+2d$,
+this proves \eqref{q}.
+
+\subsection{Marking the labels}
+
+Call a set $S$ balanced if every $k_i(S)\le t_S/2$.
+Use subscripts $0,1$ on $T,B,L$ for balanced and other
+sets respectively. In each balanced $S$ at $\nu$, choose
+a label $v$ minimising $q_v^\nu$. Mark every $u\in S$
+outside its part. There are at least $t_S/2$ marks.
+For marks on holes charge $w_S$ to $m^\nu_{uv}$. The
+total cost is at most $3\delta B$ by \eqref{small}, since
+each ordered pair uses a given occurrence of $S$ at most
+once. For the other marks at fixed $\nu,u$ in one family
+take a smallest set giving such a mark. All other sets
+giving such marks there contain its chosen $v$, by laminarity.
+Their total weight including that of the smallest set is
+at most $m^\nu_{uv}\le2q_u^\nu$. Hence
+\begin{equation}\label{t0}
+ T_0\le 4r\sum_{\nu,u}q_u^\nu+6\delta B .
+\end{equation}
+
+The remaining sets can be bounded using the exact global
+relation in \eqref{tot}. When $k_i>t_S/2$ we have $k_i\ge2$,
+$t_S\le2k_i-1$, $t_S^2\le5k_i(k_i-1)$ and
+$t_S\le(3/2)k_i(k_i-1)$. Thus $L_1\le 5 B_1$ and
+$T_1\le(3/2) B_1$. Also $B_0\ge L_0/g-T_0$ by
+Cauchy--Schwarz. Consequently
+\[
+ B_1\le L_1/g+T_0,\qquad T_1\le2T_0 .
+\]
+Equations \eqref{q} and \eqref{t0} now imply
+\[
+ T\le 96r(1+d)(B+T)/s+18\delta B
+ \le\frac{114}{8192H}(B+T).
+\]
+In particular
+\begin{equation}\label{short}
+ T\le .015 B/H .
+\end{equation}
+
+\subsection{The energy comparison}
+
+At each $\nu$ choose an order for each of the $r$ families
+in which its members are intervals. This follows by recursively
+ordering maximal proper subsets and uncovered labels at each
+node of the inclusion tree. Let $f_\ell^\nu$ assign consecutive
+$N$th roots of unity to the labels in order $\ell$. Let
+$\Pi$ be block diagonal with each block $P$. Form
+\[
+ \mathcal E=
+ \sum_{\nu,\ell}\sum_{S\text{ at }\nu}
+ w_S|\langle f_\ell^\nu,\Pi\one_S\rangle|^2 .
+\]
+All families at $\nu$ are tested against each of its orders.
+Expanding after moving $\Pi$ to $f_\ell^\nu$, the within-part
+terms are at most $4r(B+T)$, since the centred entries have
+modulus at most two. The crossing terms test $R^\nu_{ij}$
+against the original roots. Take real parts and separate
+real and imaginary coordinates. Each resulting bilinear test
+is bounded by the sign maximum, by linearity in each argument.
+Using \eqref{small}, \eqref{cut} and \eqref{short} gives
+\[
+ \mathcal E\le4r(B+T)+2r(4Y+4dT)
+ \le\left(\frac{4.06+.024}{32}+.12\right)L<.25L.
+\]
+We used $gB\le L$, $g\ge32r$ and $rd/H\le g$.
+
+For the other direction retain just the term of each set
+in its own order. Its uncentred sum has modulus
+$\sin(\pi t_S/N)/\sin(\pi/N)\ge2t_S/\pi$.
+The entire order sums to zero, so in subtracting part
+means we may centre these means at $t_S/N$. By
+Cauchy--Schwarz the total squared error, with weights, is
+at most
+\[
+ \sum_S w_S N\sum_i s(k_i(S)/s-t_S/N)^2
+ =g(B+T)-L\le gT\le .015 L.
+\]
+The triangle inequality in weighted Euclidean norm gives
+$\sqrt{\mathcal E}\ge (2/\pi-\sqrt{.015})\sqrt L>.5\sqrt L$,
+a contradiction. This proves Theorem~\ref{comb}.
+
+\section{From products to the aggregate inequality}
+
+We prove Theorem~\ref{main}. If some cross ratio of four
+entries in a column has infinite image, it is nonconstant
+on an irreducible component of the solution space. Negative
+exponents cause no problem since all multipliers are nonzero.
+Regard this cross ratio as the parameter $t$. A closed point
+of the nonempty generic fibre over $K(t)$ yields a solution
+over a finite extension of $K(t)$ with this ratio equal to $t$.
+Thus we may work in the function field of a smooth projective
+curve over $K$. Write $\nu$ for order at a point of the curve.
+
+For each column and place form
+\[
+ h^\ell_{uv}=\nu(x_{u\ell}-x_{v\ell})-
+       \min_{w\ne y}\nu(x_{w\ell}-x_{y\ell}),\qquad u\ne v.
+\]
+Only finitely many places with nonzero orders of differences
+need be considered. At each distinct positive level the pairs
+with $h^\ell_{uv}$ at least that level, including the diagonal,
+form an equivalence relation by the valuation inequality.
+Use every nonsingleton class with weight the difference
+between that level and the preceding one, starting at zero.
+This writes $h^\ell$ on distinct pairs as the sum of the
+weighted pair indicators for one laminar family.
+No class is the entire set of labels.
+
+Replace any class larger than $N/2$ by its complement,
+discarding the complement if it is a singleton. This preserves
+laminarity since the large sets form a chain, and each other
+set is contained in or disjoint from each large set.
+On distinct pairs the change of indicator on complementing
+$S$ is $1-\one_S(u)-\one_S(v)$. Discarding a singleton has
+no effect there. Thus for the resulting families
+\[
+ m^\nu_{uv}=\nu(P_{uv})+a_u^\nu+a_v^\nu\qquad(u\ne v)
+\]
+for some real numbers $a_u^\nu$. Use the same product on
+pairs within a part. Its order does not depend on orientation.
+Summing gives \eqref{sum}, since the sum of orders of a nonzero
+function is zero. On the first type of block the orders of
+\eqref{ordinary} are additive on all nonholes. On the second
+type \eqref{extra} shows that the centred block belongs to
+the span of the $d_{ij}$ doubly centred exponent arrays.
+Thus Theorem~\ref{comb} applies.
+
+No class survived. In each column at every place the
+orders of the differences are therefore additive in their
+two endpoints. All cross ratios have order zero everywhere,
+contradicting the choice of $t$. This proves finiteness of
+each cross ratio and then of the projective orbits as in
+Corollary~\ref{several}.
+
+\section{Counting witnesses in a signed norm model}\label{application}
+
+Let $F=\F_{p^r}$, $p$ an odd prime, $U=|F|$ and $N_F$ the
+norm to $\F_p$. An array of $g=32r$ rows of size $s$ consists
+of $N=gs$ distinct elements of $F$ in specified positions.
+On a pair of rows consider the rectangular matrix of
+$N_F(x-y)^2$. We use either one of the following conditions.
+\begin{enumerate}
+\item $s=8192r$. One can delete at most $r$ entries incident
+to each label in total, so that each rectangle on its
+remaining entries agrees with a rank one matrix.
+\item $s=2^{19}c^2 r^3$, with $c\ge1$ an integer.
+Each rectangle has at most $c$ distinct entries.
+\end{enumerate}
+
+\begin{lemma}\label{witness}
+For either condition the number of arrays is at most
+\[
+ W=U(U-1)(U-2)(4r N^4)^{r(N-3)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Specify the first three labels and fix their split coordinates,
+using $(x,x^p,\ldots,x^{p^{r-1}})$ for the label $x$. A squared
+norm is a squared product distance. Work on the open set where
+all labels are distinct in every column, over the algebraic
+closure of $\F_p$.
+
+In the first case choose one mask of holes witnessing the
+condition for the array. Require the vanishing of every
+two by two minor of the squared products in each rectangle
+with all four entries retained. These equations suffice.
+In one rectangle every three rows have a common remaining
+column since $3r<s$. Ratios between two rows are well defined
+using any common column, by the minors. A common column of
+three rows makes these ratios transitive, so they determine
+nonzero row factors. Dividing by them gives a single factor
+on each column of the rectangle. Taking square roots leaves
+one sign per nonhole in \eqref{ordinary}. Theorem~\ref{main}
+with $d=0$ gives finitely many projective orbits for this
+mask. The three fixed labels give at most one configuration
+in any such orbit.
+
+In the second case impose equality of entries in each class
+of the given array. Corollary~\ref{several} gives the same
+finiteness with the first three labels fixed. In both cases
+the array is an isolated solution of its selected equations
+in the open set.
+
+There is no need to specify a mask or partition. The equations
+used in either individual case come from a list of at most
+$N^4$ polynomials of degree at most $4r$, indexed by four
+labels. Start with the affine space of the $r(N-3)$ remaining
+variables. At any positive-dimensional irreducible component
+through a desired point, some selected equation cuts properly,
+since otherwise that point would not be isolated on the open
+set. Branch over all possible proper cuts and the resulting
+irreducible components. By the affine degree inequality the
+sum of degrees at the next level is at most $4r N^4$ times
+the present sum. Every cut drops dimension by one on each
+component it retains, and every desired point is reached.
+This gives the result.
+\end{proof}
+
+Consider the construction of Lu \cite{lu,loglog} with $M$
+ordered parts, each a copy of $F$. For a crossing edge from
+an earlier part to a later part use $N_F(x-y)$ on its labels.
+For each pair of parts use an independent fair bit at zero
+and an independent fair bit for each pair of opposite nonzero
+readings, assigning them opposite colours. All these bits are
+independent. Internal edges play no role here.
+
+Consider transversals, one vertex in each of $h$ parts, such
+that a single array as above exists on which each of their
+labels has the same squared reading at some $r+1$ entries.
+The reading and the entries may depend on the label.
+The array need not lie on the transversal.
+
+\begin{corollary}\label{prob}
+For either condition separately, the sum of the probabilities
+of monochromaticity over such transversals is at most
+\[
+ 2^{1-\binom h2}\binom Mh\, W
+ \left[\binom N{r+1}(2r)^r\right]^h .
+\]
+\end{corollary}
+
+\begin{proof}
+Each transversal reads independent fair bits on its part pairs.
+For each choice of $r+1$ anchors the equal squared products
+give a finite set of possible labels by the base point free
+argument of Corollary~\ref{several}. Here use the sections
+$\prod_\ell(X_\ell-y_\ell Z_\ell)^2$ at the different anchors
+$y$, with projective coordinates $[X_\ell:Z_\ell]$.
+Each equation in the affine chart has degree at most $2r$,
+so the isolated point bound gives at most $(2r)^r$ solutions,
+by cutting properly with generic linear combinations.
+Combine this with Lemma~\ref{witness} and the union bound.
+\end{proof}
+
+All logarithms in what follows are natural. If
+\[
+ \log M=o(h),\qquad \log U+rN\log(2N)=o(h^2),\qquad
+ r\log(2N)=o(h),
+\]
+the bound is at most $2^{-(1/2-o(1))h^2}$ as $h\to\infty$.
+For the first condition, with $\log U=\Theta(k)$,
+$h=\lceil k/(r\log k)\rceil$ and $\log M=o(h)$,
+it suffices that $r=o(k^{2/5}/(\log k)^{3/5})$.
+Thus the scale of the exact rank one result in \cite{multi}
+survives the deletions. For the second condition the cost
+involving $rN$ is larger. Neither result ensures that the
+required arrays occur in a general monochromatic set.
+In particular the extra repetition condition on each
+transversal label is essential to this count. These estimates
+give no further improvement of the ordinary Ramsey bound
+in \cite{loglog}. The divergence of $R(k,k)/(k2^{k/2})$
+remains open.
+
+\paragraph{Finite checks.}
+The accompanying program \texttt{check\_robust.py} checks
+numerical constants, sparse centring, the two uses of the
+maximum determinant argument, cancellation by signs and the
+test by retained minors. It also checks aggregate examples
+below the size requirements. The proof does not depend on
+these tests.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+T. F. Bloom, \href{https://www.erdosproblems.com/1029}{Erd\H{o}s problem 1029}.
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/dba1f6e974b179b91ffd7e379f607f2bf0877494/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+second version (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, \href{https://zenodo.org/records/25605688}{second edition} (2026).
+\bibitem{multi}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/afcbea0a74b44ff9cc05377f7f5842e8712f38e8/multipartite.pdf}{Rigidity of multipartite product distances with unknown scales},
+research manuscript (2026).
+\bibitem{fibres}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/5a23f3d1dac2ba8ebf0a161b77e938cd9a3ed28a/fibres.pdf}{A quadratic threshold for
+finite fibres of product distances}, research manuscript (2026).
+\end{thebibliography}
+\end{document}

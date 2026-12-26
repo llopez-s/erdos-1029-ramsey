@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Twenty manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Twenty-one manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -32,6 +32,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Symplectic graphs | Thresholds in dimension and order, Poisson law and joint distribution of successful shifts | [PDF](dimension.pdf) · [TeX](dimension.tex) |
 | Equal norm readings | A linear upper bound and examples of linear size for disjoint lists in Lu's gradient test | [PDF](ranklemma.pdf) · [TeX](ranklemma.tex) |
 | Multipartite distances | Finite ambiguity from block ratios, with independent row and column factors in every block | [PDF](multipartite.pdf) · [TeX](multipartite.tex) |
+| Incomplete product distances | Finite ambiguity after deletions and with multiple unknown readings per block | [PDF](robust.pdf) · [TeX](robust.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -569,6 +570,24 @@ Build with `tectonic multipartite.tex`. Run `python -I -B check_multipartite.py`
 | Rank one after squaring | 11,928 signed splittings and a six-point example with ratios 4, 9 and 4 |
 | Binary forms | 3,984 evaluations |
 
+## 21. Incomplete data and several readings
+
+The [twenty-first paper](robust.pdf) extends the previous theorem. If $g\ge32r$ parts each have size $s\ge8192r$, then projective finiteness survives the loss of up to $s/8192$ crossing entries per label in total. Theorem 1 also permits extra unknown multipliers with prescribed integer exponents. A consequence for complete blocks requires no rank hypothesis. If each crossing block takes at most $c$ distinct squared product values, $g\ge32r$ and $s\ge2^{19}c^2r^3$, there are only finitely many configurations up to affine transformations in each column. The $c$ values need not be prescribed.
+
+The count of witnesses with deleted entries does not require the mask to be given. It keeps the regime $r=o(k^{2/5}/(\log k)^{3/5})$ of the twentieth paper under the repetition and size conditions in Section 5. The bound for several arbitrary values needs larger arrays. Neither statement implies that every monochromatic set in the ordinary problem admits these witnesses.
+
+### Checking the twenty-first paper
+
+Build with `tectonic robust.tex`. Run `python -I -B check_robust.py`. The [checks](check_robust.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Gap between the rounded energy bounds | $19/8000$ |
+| Sparse centring and random sign identity | 570 examples |
+| Maxima under two norms | 180 inequalities |
+| Aggregate diagonal identity | 674 contrasts |
+| Retained minors and rank one completion | 4,096 cases, 128 completions and one smaller obstruction |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-one papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
