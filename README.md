@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Twenty-eight manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Twenty-nine manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -40,6 +40,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Up to five directions in few parts | Bounds of 75% asymptotically for three directions, 88% for four and 96% for five | [PDF](fivecells.pdf) · [TeX](fivecells.tex) |
 | Symplectic products | A Poisson law and a sharp gap before the first positive number of repeated parts | [PDF](symplectic.pdf) · [TeX](symplectic.tex) |
 | Largest symplectic cliques | A sharp profile for the maximum size at a given number of parts, with stability | [PDF](maximum.pdf) · [TeX](maximum.tex) |
+| Deleting vertices | A transition from quadratic to linear clique size at the square root of the part size | [PDF](deletions.pdf) · [TeX](deletions.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -726,6 +727,23 @@ Build with `tectonic maximum.tex`. Run `python -I -B check_maximum.py`. The [che
 | Colourings, successful draws and squared count | 4,096, 3,114 and 967,680 |
 | Profile comparisons | 464,799 |
 
+## 29. Deleting vertices in symplectic colourings
+
+The [twenty-ninth paper](deletions.pdf) allows each part of size $V$ in the preceding construction to be reduced to $\lceil V^{1-\gamma}\rceil$ vertices. The sets may be chosen after all colours are known. With $K=2\log_2 V$ and the growth hypotheses of that paper, for fixed $0\le\gamma<1/2$ the smallest attainable maximum monochromatic clique size is typically quadratic in $K$. Its leading term is determined even with a prescribed number of occupied parts in the stated range.
+
+For fixed $1/2<\gamma<1$ the minimum has linear order. At $\gamma=1/2$ this paper gives an upper bound of order $K^{3/2}+KD\log_2 K$ where $D$ is the dimension. The linear lower bound and this upper bound leave a gap.
+
+### Checking the twenty-ninth paper
+
+Build with `tectonic deletions.tex`. Run `python -I -B check_deletions.py`. The [checks](check_deletions.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Nonzero cosets in dimension four for fields of order 2, 3 and 5 | 45, 320 and 3,744 |
+| Independent ordered orthogonal pairs | 90, 1,920 and 74,880 |
+| Additional examples with rank-one prefixes and linear recovery | 8 |
+| Main examples, selected prefixes, coset indices, full labels and linear recoveries | 200, 52, 312, 1,465 and 2,824 |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-eight papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-nine papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

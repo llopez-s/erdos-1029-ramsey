@@ -8,6 +8,14 @@
 
 By the afternoon of 26 December the public page also listed two reader submissions dated 25 December, both reviewed on the 26th. [Txena](https://www.erdosproblemaday.com/submission/czf7zs) studies the limit of criteria using a dependency graph with independent equally biased edges and separate events for each colour and vertex set. [David Balsa](https://www.erdosproblemaday.com/submission/gqj5wm) computes three classical sufficient bounds through $k=200$. Neither submission claims the divergence assertion or the bound of [our seventh paper](loglog.pdf). We checked the second edition of Lu against the file in [Zenodo 25605688](https://zenodo.org/records/25605688). These checks cannot establish priority.
 
+### Deleting vertices
+
+The [twenty-ninth paper](deletions.pdf) studies deletion after observing the colours. A common symplectic transformation preserves quotient readings and distributes the retained labels in enough cosets. A Janson bound supplies monochromatic cliques in all sufficiently large internal sets at once. For the sparse upper bound, a vertex with few independent equations gives a short description of the labels preceding it. If too few such vertices occur, one can afford to list all their labels in full.
+
+The initial blind reviews identified two omissions. The abstract did not state the lower growth hypothesis on the number of parts and the range of the prescribed number of occupied parts. Also, the examples exercising the prefix branch all had zero-dimensional prefix spaces. The revision states the ranges explicitly and adds eight mixed tests with a rank-one space and linear recovery later in the sequence. These are two configurations over the field of order two, each with four changes of coordinates. The [checks](check_deletions.py) use structured messages, without measuring the bit length of a complete serialisation. Independent finite experiments included the moments on all subsets in dimension four over the field of order two and a test of the Janson bound on graphs with up to six vertices.
+
+Three independent AI sessions rechecked the changes and reported no outstanding objection. Final SHA-256 values are `65211E8BD5DF8085E47FA11095F617581A7C82BC34934A9228A68C490CE10EB1` for the text and `ABEFED96BA38A461A31128CA599FCCEF1BC9124940676D12951C9ECCE0B8C58A` for the code. Review did not establish priority. A next question is whether one can get a sharp leading constant for random retained sets in the sparse regime or at the boundary.
+
 ### The largest symplectic cliques
 
 In [maximum.pdf](maximum.pdf) a list of parts supplying most of the span gives a short description of products on that span. A second list for each vertex records old products against representatives. The loss of dimension for their transversal pays for fresh products. A separate second moment gives quotient transversals with asymptotically uniform part marginals, allowing adaptive internal choices.

@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Deleting vertices in symplectic colourings},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Deleting vertices in symplectic colourings}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\moda}{\mathrm{S}}
+\newcommand{\modb}{\mathrm{I}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\nuu}{\operatorname{null}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\mm}[1]{\tbinom{#1}{2}}
+\newcommand{\ap}{A_+}
+\newcommand{\am}{A_-}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries Deleting vertices in symplectic colourings\\ and the square root threshold}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Give each of $M$ ordered parts the labels of a symplectic
+space of order $V$ and colour each pair of parts by its
+own random binary function of the symplectic product.
+Colours inside parts are independent fair bits. Put
+$K=2\lgx V$. We study the smallest possible largest
+monochromatic clique when at least $V^{1-\gamma}$ labels
+must remain available per part. We assume that $M$ grows
+faster than any power of $K$, $2\lgx M/K\to\rho<\infty$,
+and the dimension and field obey growth hypotheses.
+For fixed $0\le\gamma<1/2$ we determine the leading term
+at order $K^2$, including the case of $g$ occupied parts
+with $g/K\to x\in(0,1+\rho-2\gamma)$. For fixed
+$1/2<\gamma<1$ the order drops to $K$. At the boundary we
+obtain a subquadratic bound. A random
+symplectic change of basis handles arbitrary deletions in the
+lower bound. For sparse surviving sets, a label revealing few
+linear equations about itself describes almost all preceding
+labels by a short list of cosets.
+\end{abstract}
+
+\section{Setting and results}
+
+Let $E=\F_p^D$ have a nondegenerate alternating form
+$[\,,\,]$, where $D$ is even and $p$ is a prime power.
+Use binary logarithms. Write $V=p^D$, $L=\lgx p$,
+$K=2DL$ and $\ell=\lgx M$. We assume
+\begin{equation}\label{parameters}
+ D\to\infty,\qquad
+ \frac{\min(L,\ell)}{\lgx K}\to\infty,\quad
+ \frac{2\ell}K\to\rho\in[0,\infty).
+\end{equation}
+
+Each of the $M$ ordered parts starts with all labels of
+$E$, once each. Colour from label $v$ in part $i$ to
+label $w$ in part $j>i$ by $f_{ij}([v,w])$. In the random
+model all values of the binary functions $f_{ij}$ and all
+internal edge colours are mutually independent and fair.
+With high probability means with probability tending to one
+in \eqref{parameters}.
+
+For fixed $0\le\gamma<1$ retain arbitrary sets $B_i$
+of labels with $|B_i|\ge m=\lceil V^{1-\gamma}\rceil$.
+Write $T_B(g)$ for the largest size of a monochromatic
+clique using exactly $g$ parts of these retained sets,
+zero if none exists, and $T_B=\max_g T_B(g)$.
+The deletion choices can depend on all colours. Define
+\[
+     F_{\rho,\gamma}(x)=\frac{x}{2}
+            \big(\min\{1,1+\rho-x\}-2\gamma\big)_+,
+              \qquad x\ge0 .
+\]
+
+
+\begin{theorem}\label{main}
+In the random model the following statements hold with high
+probability.
+\begin{enumerate}
+\item For $0\le\gamma<1/2$ and any deterministic sequence
+$g/K\to x\in(0,1+\rho-2\gamma)$,
+\[
+ \min_B T_B(g)=(F_{\rho,\gamma}(x)+o(1))K^2,\qquad
+ \min_B T_B=(\max_{y\ge0}F_{\rho,\gamma}(y)+o(1))K^2.
+\]
+Both hold also for either prescribed colour. The maximum
+of $F_{\rho,\gamma}$ occurs at
+$\max\{\rho,(1+\rho-2\gamma)/2\}$.
+\item At $\gamma=1/2$,
+\[
+                   \min_B T_B=O(K^{3/2}+KD\lgx K)=o(K^2).
+\]
+For $1/2<\gamma<1$ we have $\min_B T_B=\Theta(K)$.
+\end{enumerate}
+All upper bounds hold with high probability jointly over
+the colours and independent uniform choices of exactly $m$
+labels per part.
+\end{theorem}
+
+\begin{theorem}\label{adaptive}
+Suppose $0\le\gamma<1/2$ and $g/K\to x\in(0,1+\rho-2\gamma)$.
+With high probability over the crossing functions, every
+choice of internal colours and retained sets satisfies
+\[
+           T_B(g)\ge(F_{\rho,\gamma}(x)/4-o(1))K^2.
+\]
+If all colours in the model and all retained sets may be
+chosen, the minimum of $T_B$ is $\Theta(K\ell)$ for fixed
+$\gamma<1/2$, and $\Theta(K)$ for fixed $1/2<\gamma<1$.
+\end{theorem}
+
+The results concern the construction in \cite{sym}
+and generalise estimates in \cite{max}. The question of
+Erd\H{o}s \cite{erdos} is whether $R(k,k)/(k2^{k/2})\to\infty$.
+In the parameters of \cite{sym}, $K\sim k$ and
+$\ell=\Theta(\sqrt k)$. A loss by any fixed power smaller
+than the square root still leaves a deterministic obstruction
+of order $k^{3/2}$ to avoiding a monochromatic $K_k$.
+The linear order on the sparse side in Theorem~\ref{main}
+does not give a new bound on the leading constant for ordinary
+Ramsey numbers.
+
+\section{Subspaces and large retained cosets}
+
+Write $P\subset E$ for a totally isotropic subspace of
+dimension $a$, meaning $[P,P]=0$. Take $1\le a<D/2$ with
+$a/D\to\alpha$ and $\gamma<\alpha\le1/2$.
+The quotient $Q=P^\perp/P$ has a nondegenerate alternating
+form and dimension $r=D-2a$. For a nonzero quotient vector
+$z$, denote by $C_z$ the corresponding coset of $P$
+in $P^\perp$. Its size is $p^a$.
+For any two such cosets all products across them are
+constant and equal to the quotient product. The same holds
+after applying a common symplectic transformation $U$.
+
+\begin{lemma}\label{dense}
+Take $U$ uniformly from the symplectic group of $E$. For each
+fixed nonzero $z$ and each $B\subseteq E$ of size at least $m$,
+\[
+           \PP\big(|B\cap UC_z|<p^a V^{-\gamma}/2\big)=o(1)
+\]
+uniformly over these choices.
+\end{lemma}
+
+
+\begin{proof}
+Two distinct vectors in $C_z$ are orthogonal and linearly
+independent, since their images in $Q$ are the same nonzero
+vector. The symplectic group is transitive on nonzero vectors
+and on ordered independent orthogonal pairs. For the latter,
+given such a pair $u,v$ choose a vector pairing to one with
+$u$ and to zero with $v$. Its span with $u$ is nondegenerate
+and $v$ lies in its perpendicular space. Continue there
+with $v$ to obtain a symplectic basis.
+
+The number of ordered orthogonal pairs in $B^2$ is at most
+\[
+                        |B|^2/p+\sqrt V |B|.
+\]
+To see this, expand the zero indicator as the average of all
+additive characters. For a nontrivial character $\chi$, the
+matrix $\big(\chi([v,w])\big)_{v,w\in E}$ has orthogonal
+rows of squared norm $V$. Apply Cauchy--Schwarz to the
+indicator of $B$ on both sides. Since
+$p\sqrt V/|B|\le p V^{\gamma-1/2}=o(1)$, the first term
+dominates. The total number of ordered independent orthogonal
+pairs in $E$ is $(V-1)(V/p-p)$.
+
+Consequently $X=|B\cap UC_z|$ has mean
+$p^a |B\setminus\{0\}|/(V-1)\sim p^a|B|/V\to\infty$ and
+$\EE X(X-1)\le (1+o(1))(\EE X)^2$. Chebyshev's inequality
+proves the lemma.
+\end{proof}
+
+Put $A=aL-\gamma K/2=\Theta(K)$.
+For any collection $(B_i)$ there is thus a common $U$ such
+that only an $o(1)$ fraction of all pairs $(i,z)$, $z\ne0$,
+are poor, where poor means
+\[
+                         |B_i\cap UC_z|<2^{A-1}.
+\]
+Indeed the expected fraction is $o(1)$. This deterministic
+consequence holds for every collection. It does not assert
+that the same $U$ works for all collections.
+
+
+\section{Interior cliques after arbitrary deletions}
+
+We record an application of Janson's inequality
+\cite[Chapter~8]{janson}. We include the short argument
+to specify the uniformity over the subsets.
+
+\begin{lemma}\label{internal}
+With independent fair internal colours and deterministic
+$A=\Theta(K)$ as above, with high probability every subset
+of size at least $2^{A-1}$ in any one part contains a
+clique of each colour of size at least $(2-o(1))A$.
+\end{lemma}
+
+\begin{proof}
+Fix a set of $n=\lceil 2^{A-1}\rceil$ vertices and one colour.
+For fixed $0<\eta<1$, consider the events $E_i$ that the
+$t$-sets are cliques of this colour, with
+$t=\lfloor(2-\eta)\lgx n\rfloor$. Put
+$\mu=\sum_i\PP(E_i)$, and let $\Delta$ be the sum of
+$\PP(E_i\cap E_j)$ over ordered distinct pairs sharing at
+least two vertices. We use
+\[
+        \PP(\text{none})\le
+               \exp\left(-\frac{\mu^2}{2(\mu+\Delta)}\right).
+\]
+Here is a derivation. Retain each event independently with
+probability $u$ by adding a private Bernoulli requirement.
+In any order, condition on no earlier retained event
+occurring. First impose only the absence of earlier
+nonneighbours, meaning events sharing no edge with the
+current one. This leaves its probability unchanged.
+Under this conditioning the probability of its intersection
+with any earlier neighbour is at most the unconditioned
+joint probability. Indeed the intersection is increasing
+and the conditioning event decreasing in independent
+indicators for edges of the prescribed colour and private
+bits. Such events have nonpositive covariance, by induction
+conditioning on one bit at a time and using the opposite
+monotonicities of the conditional means. Now subtract the
+sum of the joint probabilities for earlier neighbours.
+Dividing by the conditional probability of their absence
+can only increase the nonnegative numerator. Thus the
+conditional probability of occurrence is at least the
+marginal minus that sum. Multiplying the absence bounds
+gives $\exp(-u\mu+u^2\Delta/2)$ for no retained event.
+No original event implies no retained event. Take
+$u=\mu/(\mu+\Delta)$.
+
+By the intersection size of two $t$-sets, including equality,
+\[
+   \frac{\mu+\Delta}{\mu^2}\le
+      \sum_{j=2}^t (t^2/n)^j 2^{\binom j2}=n^{-2+o(1)}.
+\]
+The logarithm of the summand is convex in $j$, and at $t$
+it is $-\Omega_\eta((\lgx n)^2)$. The number of choices
+of colour, part and subset is at most $2M V^n$.
+Its natural logarithm is $O(Kn)$, absorbed by the exponent
+$n^{2-o(1)}$ in the failure bound. Letting $\eta$ decrease
+slowly proves the lemma.
+\end{proof}
+
+
+\section{The lower bounds}
+
+Fix $\gamma<1/2$ and $g/K\to x\in(0,1+\rho-2\gamma)$.
+Take a small fixed $\epsilon>0$ with
+$x+\epsilon<1+\rho-2\gamma$, and set
+\[
+ h=g+\lceil\epsilon K\rceil,\qquad
+ \gamma<\alpha<\min\{1/2,(1+\rho-x-\epsilon)/2\},\qquad
+ a=\lfloor\alpha D\rfloor .
+\]
+We use the following conclusion of \cite[Lemma~4]{max}
+for this choice of $a,h$. With high probability over the
+crossing functions there is, for each colour, a distribution
+on monochromatic transversals of $h$ parts in copies of the
+quotient $Q$, using only nonzero labels and with
+\[
+   \sum_i|\pi_i-h/M|=o(h),
+\]
+where $\pi_i$ is the probability of using part $i$. Given
+inclusion, its quotient label is uniform among the nonzero
+ones. A transversal here has one vertex per occupied part.
+The hypotheses in \cite{max} are \eqref{parameters} and
+$0<\alpha<\min\{1/2,(1+\rho-\lim h/K)/2\}$.
+The quotient and its basis are fixed before the draw.
+The symplectic transformation $U$ is applied only to the
+cosets when lifting back to $E$. Even if $U$ is chosen
+after observing all the colours, the crossing readings
+are preserved.
+
+Fix any retained sets and take $U$ as in Section~2.
+Under either distribution the expected number of poor
+cosets used is $o(h)$, since their unweighted fraction is
+$o(1)$ and the part marginals have the indicated bound.
+With random interiors satisfying Lemma~\ref{internal}, for
+either colour take a transversal with at most $o(h)$ poor
+cosets. There are at least $g$ others. Fill $g$ of them
+with cliques of the given colour. The result has at least
+$(2-o(1))gA$ vertices. Taking $\alpha$ to its upper
+endpoint and $\epsilon$ down to zero gives the stated
+lower bound $F_{\rho,\gamma}(x)K^2-o(K^2)$.
+All choices of retained sets are covered on the same event.
+
+
+For arbitrary interiors, in each good coset in each part
+give the two colours weights equal to their largest surviving
+clique sizes, each capped at $A$. Give poor cosets zero
+weights. In a good coset the sum is at least $A-1$ by
+the elementary bound $n\le\binom{u+v}{u}\le 2^{u+v}$
+when $u,v$ are the largest sizes in a two-colouring on $n$
+vertices. This follows by the Ramsey recurrence, as in
+\cite[(12)]{max}. The sum of the two expected total weights,
+each under the corresponding distribution, is at least
+$(1-o(1))hA$ by the same marginal estimate. Use the colour
+with larger expectation. Restrict its distribution to
+outcomes with at most $\epsilon K$ poor cosets. The omitted
+probability is $o(1)$ by Markov's inequality and the total
+weight is at most $hA$, so there is such an outcome with
+weight at least $hA/2-o(hA)$. Discard all poor cosets and
+trim to exactly $g$ parts, losing at most $(h-g)A$.
+Filling by largest surviving cliques in the given colour
+gives the claimed factor $1/4$ in the limit.
+
+If the crossing functions are also arbitrary, instead take
+$a=D/2-1$ and a fixed nonzero $z$ in the quotient. Using
+Lemma~\ref{dense} for this $z$ gives a common $U$ such
+that in $(1-o(1))M$ parts the same coset $UC_z$ has at
+least $2^{A-1}$ retained vertices. The products between
+these copies are all zero. In each copy the product of
+the largest red and blue clique sizes is $\Omega(K^2)$
+by $\lgx n\le(2\lgx e)\sqrt{uv}$ from \cite[(13)]{max}.
+If neither size anywhere reaches $K\ell$, bin both sizes
+by factors of two to find $M/O((\lgx K)^2)$ parts with
+sizes in $[u,2u)$ and $[v,2v)$ and $uv=\Omega(K^2)$.
+On these parts the colouring by $f_{ij}(0)$ has largest
+red and blue cliques of sizes $u',v'$ with
+$u'v'=\Omega(\ell^2)$ by the same bound. The larger of
+$uu'$ and $vv'$ is $\Omega(K\ell)$, proving the deterministic
+lower bound. The matching construction in \cite[Section~6]{max}
+uses constant crossing functions and works also after
+deletions.
+
+Finally for every fixed $\gamma<1$, the ordinary bound
+$n\le 2^{u+v}$ in one retained part gives $T_B=\Omega(K)$.
+
+
+\section{Upper bound with many surviving labels}
+
+Choose each $B_i$ uniformly of size $m$, independently
+across parts and independently of the colours. A fixed
+selection of $s$ vertices with $s_i$ in part $i$ has
+probability of retention
+\begin{equation}\label{retain}
+       \prod_i \frac{(m)_{s_i}}{(V)_{s_i}}
+       \le (m/V)^s\le 2^{-\gamma Ks/2+O(s)}
+\end{equation}
+using falling factorials. Write $A_i$ for the labels of
+this selection in occupied part $i$, and put
+\[
+           N=\sum_{i<j}|[A_i,A_j]|,\qquad
+           H(g)=\min\{K/4,(K+2\ell-g)_+/4\}.
+\]
+The product set $[A_i,A_j]$ consists of all readings from
+these two parts, counted without multiplicity.
+
+We recall the precise counting input of \cite[Sections~2--3]{max}.
+There is an event of high probability in the full model
+on which every monochromatic clique uses at most $C K$
+parts, has at most $2K$ vertices per part, has $N=O(K^3)$
+and belongs to a deterministic family with at most
+\begin{equation}\label{count}
+                      2^{s H(g)+N/2+o(K^3)}
+\end{equation}
+members for given $g$, ordered list of part sizes and $N$.
+Here $C$ is fixed depending on $\rho$. The family consists
+of sets admitting the descriptions in \cite[(6)]{max}.
+The structural restrictions in that paper are applied to
+the full colouring before any deletions. The descriptions
+are decoded without access to it.
+
+For a fixed member with $s\ge2$ the probability of being
+monochromatic is $2^{1-N-\sum_i\binom{s_i}2}$.
+Multiply this by \eqref{retain} and sum over
+\eqref{count}, without conditioning on the structural event.
+Since the parameter lists have $2^{O(K\log K)}$ possibilities,
+with high probability all surviving monochromatic cliques
+satisfy
+\[
+          s^2/g\le\sum_i s_i^2+N
+               \le 2s(H(g)-\gamma K/2)+o(K^3).
+\]
+Indeed violating the second inequality by a fixed positive
+multiple of $K^3$ gives an exponentially small bound in $K^3$.
+For $s$ bounded below by a positive multiple of $K^2$ this
+gives $s\le K^2 F_{\rho,\gamma}(g/K)+o(K^2)$, proving the
+uniform upper bound at that scale. The displayed profile
+increases linearly up to $\rho$ for $\gamma<1/2$ and then
+has a concave quadratic portion, giving the stated maximiser.
+It lies in the open interval used for the lower bound.
+This proves part 1 of Theorem~\ref{main}.
+
+
+\section{A different encoding for sparse surviving sets}
+
+The error $o(K^3)$ above is too large to treat cliques of
+linear size. We give a count that does not use a typical
+property of the crossing functions.
+
+\begin{lemma}\label{encode}
+Fix $g\le CK$, an ordered list of $g$ positive part sizes
+at most $2K$ with sum $s$, and a value $N$. The number of
+vertex selections with these parameters, including all
+choices of the parts, is at most
+\begin{equation}\label{short}
+         2^{sK/4+N/2+O(K^2+sD\lgx K)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+List the part indices in order at cost $O(K^2)$ bits.
+Take the vertices in order of parts and in a fixed order
+of labels within a part. At a new vertex with label $v$
+in part $i$, consider its products $[v,w]$ against earlier
+vertices $w$ in each part $j<i$. For this paragraph all
+readings are written from part $i$ to $j$, the negatives
+of the conventional readings. Call a value old for this
+part pair if it occurred between an earlier label of part
+$i$ and any label of part $j$ already processed.
+The other distinct values against part $j$ are new.
+Let $n_v$ count these new values, summing over $j<i$,
+so $\sum_v n_v=N$. Each vertex is indexed by its position
+even if labels repeat across parts.
+
+Form a list of linear equations for $v$ as follows.
+\begin{itemize}
+\item For every old product use $[v,w]=[u,w']$ with a
+witness $u,w'$ from earlier positions in parts $i,j$.
+\item In each part $j<i$, for each new value choose
+one representative $w_0$ giving it. For each other $w$
+there giving that value use $[v,w-w_0]=0$.
+\end{itemize}
+Let $U_v$ be the span of the test vectors $w$ and $w-w_0$
+on the left. There are two ways to use these equations.
+If $\dim U_v\ge D/2$, a basis of them can be specified by
+types and indices of earlier positions at cost $O(D\lgx K)$
+bits. They leave at most $p^{D/2}$ solutions. An index
+among them costs at most $K/4+1$ bits.
+
+
+Call a position low if $\dim U_v<D/2$. For such a position
+we can instead describe earlier vertices. All the preceding
+labels outside its own part belong to the union of $U_v$
+and at most $n_v$ translates of $U_v$. Indeed a label with
+an old product is itself in $U_v$, and all labels giving
+one new value in an earlier part belong to the translate
+by its representative.
+
+If there are at most $\lceil K\rceil$ low positions, send
+their labels in full for $O(K^2)$ bits. Use the equations
+for all other positions, including a flag at each step.
+Otherwise, among the last $\lceil K\rceil$ low positions
+choose one with $n_v\le N/K$, which exists by the sum of
+the new counts. Record its position and send a basis
+of its $U_v$ in full for $O(DK)$ bits. Send the $n_v$
+translate representatives in full using at most
+\[
+                        n_v K/2+O(n_v)\le N/2+O(s)
+\]
+bits, using an index among $V$ vectors per representative
+and $n_v\le s$. For each earlier position outside part $i$
+specify a translate, including the zero translate as an
+option, and the index inside it, at cost at most
+$K/4+O(\lgx K)$ bits. This describes the prefix without
+referring to any of its labels in advance.
+
+Send the preceding labels in the same part and the chosen
+label itself in full, together with all later low positions.
+There are $O(K)$ of them by the part size limit and the
+choice of position. Describe all later positions of dimension
+at least $D/2$ by the equations in forward order. Flags,
+list lengths, indices and rounding are covered by
+$O(K^2+sD\lgx K)$ bits, since $s=O(K^2)$ and $D=O(K)$.
+Counting all strings up to the resulting length proves
+\eqref{short}.
+\end{proof}
+
+
+Combining \eqref{retain}, \eqref{short} and the colour
+probability, the logarithm of the expected count of surviving
+monochromatic cliques of the given parameters, $s\ge2$,
+is at most
+\[
+  -(\gamma-1/2)Ks/2-N/2-s^2/(2CK)+O(K^2+sD\lgx K),
+\]
+using $\sum_i s_i^2\ge s^2/g$. The hypotheses
+$g\le CK$ and $s_i\le 2K$ hold with high probability in the
+original model by \cite[Section~2]{max}. The count is again
+unconditional. The parameter lists, now allowing even
+$N\le s^2$, number $2^{O(K\lgx K)}$.
+
+If $\gamma>1/2$, the exponent is at most $-K^2$ for
+$s\ge C' K$ with $C'$ sufficiently large since
+$D\lgx K=o(K)$. For $\gamma=1/2$ the same conclusion
+holds when $s\ge C'(K^{3/2}+KD\lgx K)$, now using the
+quadratic term in $s$. This proves part 2 of
+Theorem~\ref{main}. Joint high probability implies that with
+high probability over colours there exists an appropriate
+choice of retained sets. It also gives existence when
+both colours and retained sets may be chosen, completing
+Theorem~\ref{adaptive}.
+
+\paragraph{Limitations.}
+At $\gamma=1/2$ the universal linear lower bound and our
+upper bound do not match. Above that value, the order
+estimate does not specify the leading coefficient.
+The prescribed-colour conclusion of Theorem~\ref{main}
+is confined to the quadratic regime.
+
+\paragraph{Checks.}
+The accompanying program \texttt{check\_deletions.py}
+checks coset statistics and both branches of the sparse
+description in finite examples. These do not replace the
+asymptotic proof.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{sym}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/8ad8dcf285f38cf1898f966d862637772e9bb6bd/symplectic.pdf}{Repeated parts in symplectic colourings at the diagonal Ramsey scale},
+research manuscript (2026).
+\bibitem{max}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/df3226cbda7549fc4e0bec496b960fa9f7b84553/maximum.pdf}{The largest monochromatic cliques in symplectic colourings},
+research manuscript (2026).
+\bibitem{janson}
+Y. Zhao, \href{https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec_full.pdf}{Probabilistic Methods in Combinatorics},
+MIT 18.226, Fall 2022, Chapter~8.
+\end{thebibliography}
+\end{document}
