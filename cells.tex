@@ -1,0 +1,871 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Cliques using one direction per part},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Cliques using one direction per part}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\moda}{\mathrm{S}}
+\newcommand{\modb}{\mathrm{I}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\nuu}{\operatorname{null}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\mm}[1]{\tbinom{#1}{2}}
+\newcommand{\ap}{A_+}
+\newcommand{\am}{A_-}
+\newcommand{\NN}{\mathcal N}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries Cliques using one direction per part\\ in projective norm colourings}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a projective determinant model for diagonal Ramsey numbers
+we study monochromatic cliques which may use many vertices
+per part but only one direction in each part. Write $k$ for
+the target order, and restrict to at most $\beta k$ parts,
+$0<\beta<1$. With independent colours at zero determinants
+and no small odd prime factor of $p-1$, the maximum size
+divided by $k$ converges in probability to the larger of
+$(1+\beta)/2$ and $(1+\sqrt{1+48\beta})/8$. The construction
+changes at $\beta=1/2$. For arbitrary primes the deficit
+from $k$ is at least $((3/2)^{2/3}-o(1))k^{2/3}(\log_2 k)^{1/3}$
+with high probability. This constant is attained along suitable
+primes. We describe the dependence on prime divisors of $p-1$
+at this scale, with stability at the optimum. The upper bounds
+can also be imposed in a restricted Ramsey construction with
+leading factor $2^{3/4}/e$. This still leaves the ordinary
+diagonal Ramsey question open.
+\end{abstract}
+
+\section{The model and the two scales}
+
+Erd\H{o}s problem 1029 \cite{erdos} asks whether
+$R(k,k)/(k2^{k/2})\to\infty$. The logarithmic improvements
+to the lower bound in \cite{lu,loglog} retain the leading
+constant $\sqrt2/e$. The determinant construction of
+\cite{projective} attains $2^{3/4}/e$ for a restricted
+avoidance question. It leaves cliques concentrated on
+large parts as a difficulty. The version of \cite{concentration}
+with independent comparisons at zero determinants removes
+an obstruction coming from one common direction. Here
+we allow a \emph{different} direction in every part.
+
+\paragraph{Model.}
+Let $p>3$ be prime, $F=\F_{p^3}$, and $N:F\to\F_p$ the norm.
+A label is a nonzero vector in $F^2$ modulo multiplication
+by an element of norm one. Fix a representative vector $v_d$
+of each projective direction $d\in\proj^1(F)$. The labels
+in that direction are specified by the scales $a\in\F_p^\times$,
+the norms of the multipliers of $v_d$. There are
+$V=(p^3+1)(p-1)$ labels. Their alternating reading is
+\[
+ P((d,a),(e,b))=abN(\det(v_d,v_e)).
+\]
+Use $M$ ordered parts, each a copy of the label set, and
+take the following independent random inputs.
+\begin{itemize}
+\item From an earlier to a later part use a fair bit per
+pair of parts and unsigned class $[u]=\{u,-u\}$ of nonzero
+readings. A fixed representative reads the bit and its
+negative the opposite colour. Each individual crossing
+edge with reading zero gets a separate fair bit.
+\item Within one direction of one part, group pairs of
+scales by their ratio up to inversion. For each ratio class
+except $-1$ direct the edges by multiplying by a fixed
+representative of the class. Take an independent uniform
+order on this direction for this class. Forward edges are
+red and backward edges blue. Give each pair at ratio $-1$
+a separate fair bit.
+\end{itemize}
+Independent continuous uniform keys give the random orders.
+Edges within a part between different directions play no role
+in the probability results. To apply \cite{concentration}
+we use its orders there, one per nonzero unsigned class in
+each part, directing by the representative and again using
+forward and backward for the colours.
+
+All logarithms denoted by $\lgx$ are binary. Take $k\to\infty$
+along integers, with
+\begin{equation}\label{range}
+ \ell=\lgx M=4\sqrt k+O(1),\qquad MV\asymp k2^{k/2},\qquad
+ L=\lgx p=\tfrac18 k-\tfrac14\ell+O(\log k).
+\end{equation}
+Fix $0<\beta<1$. For a given colour let $W_\beta$ be the
+largest size of a clique in this colour occupying at most
+$\lfloor\beta k\rfloor$ parts, using just one direction in
+each occupied part. Directions may recur across parts.
+All high probability conclusions hold for both colours
+simultaneously.
+
+\begin{theorem}\label{rough}
+Define
+\[
+ \tau(\beta)=\max\left\{\frac{1+\beta}2,
+                 \frac{1+\sqrt{1+48\beta}}8\right\}.
+\]
+Always $W_\beta\ge(\tau(\beta)-o(1))k$ with high probability.
+If $p-1$ has no odd prime divisor at most $k^2$, then
+$W_\beta/k\to\tau(\beta)$ in probability.
+\end{theorem}
+
+The first branch prevails up to $\beta=1/2$. It comes from
+multiplicative progressions with the same ratio. The second
+comes from singletons and pairs with independent scale choices.
+
+\begin{theorem}\label{fine}
+Put
+\[
+ S=(k/\lgx k)^{1/3},\quad D=k/S,\quad
+ f(x)=x^{-1}+x^2/3,\qquad
+ b(p,k)=\min_{\substack{q\mid p-1\\q\ {\rm odd\ prime}}} f(q/S),
+\]
+with minimum $+\infty$ for an empty set. For any fixed $B_*>0$,
+\begin{equation}\label{truncated}
+ \min\{(k-W_\beta)/D,B_*\}-\min\{b(p,k),B_*\}
+             \longrightarrow 0\quad\text{in probability}.
+\end{equation}
+Thus with high probability
+$W_\beta\le k-((3/2)^{2/3}-o(1))D$ for every sequence
+in \eqref{range}. The constant is attained if there is
+an odd prime divisor $q$ of $p-1$ with
+$q/S\to x_0=(3/2)^{1/3}$.
+\end{theorem}
+
+\begin{corollary}\label{stable}
+At the latter optimum there is the following stability
+statement. With high probability any clique of the indicated
+kind with $t=k-((3/2)^{2/3}+o(1))D$ vertices occupies
+$g\sim D/x_0$ parts. In all but $o(g)$ of them the scale set
+is a coset of a common subgroup of prime order $q\sim x_0S$
+with exactly one element removed. This subgroup can depend
+on the clique. The necessity holds along arbitrary prime
+sequences in \eqref{range}.
+\end{corollary}
+
+The convergence assertion concerns the deficit on bounded
+multiples of $D$. It gives no asymptotic formula for an
+unbounded normalised deficit. Section~\ref{choose} supplies
+primes for both theorems and a simultaneous exclusion in the
+Ramsey construction.
+
+\section{Counting the scales}\label{count}
+
+Consider a fixed candidate of size $t\le k$ with $g$ occupied
+parts. Write $A_i\subseteq\F_p^\times$ for the scale set in
+part $i$, and $s_i=|A_i|>0$. Keep only candidates with positive
+probability of the specified colour. In particular for distinct
+directions in parts $i,j$ the product set $A_i A_j$ is disjoint
+from $-A_i A_j$. Put
+\[
+ c_{ij}=\begin{cases}
+ |A_i A_j|&\text{if the two directions differ},\\
+ s_i s_j&\text{if the directions coincide}.
+ \end{cases}
+ \qquad C=\sum_{i<j}c_{ij},\qquad B=\sum_i\binom{s_i}2 .
+\]
+The crossing cost is $C$ bits. Let $J_i$ be minus the binary
+logarithm of the probability of the required internal colours in
+part $i$, and $J=\sum_i J_i$. A directed cycle in a ratio class
+is impossible. Its graph consists of paths since it comes from
+a permutation. Each path on $a$ vertices costs $\lgx(a!)$
+bits, because the required order is specified and relative
+orders on disjoint paths are independent. This is at least
+$a-1$. Including the independent edges at $-1$ gives $J\ge B$.
+The probability for the candidate is $2^{-C-J}$.
+
+\subsection{The dimension of the scale choices}
+
+Start with a rational vector space with basis $e_{iu}$ indexed
+by the positions in the occupied parts. Write $a_{iu}$ for
+their actual scales. Take the quotient by all relations
+\begin{equation}\label{relations}
+ e_{iu}-e_{iu'}+e_{jv}-e_{jv'}=0,\qquad
+ a_{iu}a_{jv}=a_{iu'}a_{jv'}
+\end{equation}
+for distinct parts with different directions. In the quotient
+let $V_i$ be the span of all differences within part $i$. Put
+\[
+ h_i=\dim V_i,\qquad h=\dim\sum_i V_i,\qquad
+ h_{i|j}=\dim(V_i+V_j)-h_j .
+\]
+The whole quotient has dimension $g+h$, since the relations
+are differences within parts and the part sums of coefficients
+are independent. Also
+\begin{equation}\label{dims}
+ h_i\le s_i-1,\qquad h\le t-g,\qquad
+ \sum_{i\ne j}h_{i|j}\ge h-h_j \quad\text{for each fixed }j.
+\end{equation}
+
+\begin{lemma}\label{cost}
+Among candidates with given $t,g,h$ the number is at most
+\[
+  2^{\,g\ell+(4g+h)L+O(k\log k)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Specify the occupied parts, sizes and one direction per
+part. A basis of the relations uses at most $t$ choices
+of four positions, at cost $O(k\log k)$. Let its matrix
+have rank $m=t-g-h$ and choose a nonsingular $m$ by $m$
+minor. The $g+h$ scales outside it are free. The equations
+are multiplicative in a cyclic group of order $p-1$.
+For their remaining variables the kernel has size at most
+the absolute determinant of the minor. This follows by
+Smith normal form, as a nonzero diagonal entry $z$ contributes
+$\gcd(|z|,p-1)$ choices. The determinant is at most $2^m$
+by the row norm bound. This accounts also for torsion,
+so that rational rank suffices for the count.
+\end{proof}
+
+By Lemma~\ref{cost}, with high probability every such
+monochromatic candidate with $t\le k$ satisfies
+\begin{equation}\label{budget}
+ 2(C+J)\le kg+kh/4+O(k\log k).
+\end{equation}
+Indeed $2g\ell+8gL=kg+O(k\log k)$ and $2L\le k/4$.
+Choose a sufficiently large absolute multiplier on the error
+to give total probability at most $2^{-k\log k}$ for all
+individual violations, summing over the integer parameters
+and both colours. We work deterministically under
+\eqref{budget} for the upper bounds.
+
+\subsection{Conditional rank and product sets}
+
+For $i\ne j$ put $z_{ij}=2c_{ij}-s_i-s_j$ and
+$Z=\sum_{i<j}z_{ij}$. We have
+\begin{align}
+ 2C&=(g-1)t+Z,\qquad z_{ij}\ge|s_i-s_j|,\label{z}\\
+ c_{ij}&\ge(1+h_{i|j})s_j.\label{base}
+\end{align}
+To see \eqref{base}, partition the positions of $i$ by their
+images in the quotient modulo $V_j$. There are at least
+$1+h_{i|j}$ classes by affine dimension. For different
+directions in $i,j$ the products against $A_j$ from different
+classes cannot overlap, by \eqref{relations}. Each class gives
+at least $s_j$ products. For equal directions \eqref{base}
+holds directly.
+
+When $s_i=s_j=s\ge2$ in fact $c_{ij}\ge s+1$.
+For different directions, equality $c_{ij}=s$ would mean
+all translates $a A_j$ for $a\in A_i$ coincide. The
+stabiliser of $A_j$ then has order at least $s$ and hence
+exactly $s$. Both sets are full cosets. An even order
+gives opposite readings. For an odd order the internal
+rule forbids a full cycle. For equal directions the claim
+is immediate.
+
+Call a pair cheap if $c_{ij}<2\min(s_i,s_j)$.
+On such a pair both conditional dimensions vanish.
+By summing \eqref{base} in both orientations over the
+other pairs and using \eqref{dims}, we have
+\begin{align}
+ Z&\ge \sum_{\{i,j\}\ {\rm cheap}} z_{ij}
+                 +\sum_j s_j(h-h_j)\nonumber\\
+  &\ge Z_0+t h-2B,\qquad
+ Z_0=\sum_{\{i,j\}\ {\rm cheap}} z_{ij}.\label{ranklower}
+\end{align}
+No data on the number of cheap pairs are assumed here.
+
+\section{Upper bound with no small odd prime factor}\label{roughupper}
+
+Suppose the condition on $p-1$ in Theorem~\ref{rough} holds.
+We claim that
+\begin{equation}\label{ken}
+ c_{ij}\ge s_i+s_j-1+h_{i|j}(s_j-1).
+\end{equation}
+This holds for equal directions since $h_{i|j}\le s_i-1$.
+Otherwise take a class of the partition used for
+\eqref{base}, with $m$ positions. Its product set with $A_j$
+has trivial stabiliser. An even stabiliser order would give
+opposite readings, and any nontrivial odd order would exceed
+$k^2$, larger than the product set. Thus Kneser's addition
+theorem \cite{kneser} gives at least $m+s_j-1$ products.
+Summing over the disjoint product sets proves \eqref{ken}.
+
+Sum \eqref{ken} over ordered pairs and use \eqref{dims}.
+Since $2B-\sum_j(s_j-1)^2=t-g$, this gives
+\[
+ 2(C+J)\ge 2tg-g^2+(t-g)h-t .
+\]
+Consequently
+\begin{equation}\label{linear}
+ (2t-g-k)g+(t-g-k/4)h\le O(k\log k).
+\end{equation}
+Fix any sufficiently small $\eps>0$ and take
+$t=\lceil(\tau(\beta)+\eps)k\rceil$. A larger clique
+can be trimmed to this order. The left side of
+\eqref{linear} is linear in $0\le h\le t-g$. At $h=0$
+it is at least $2\eps kg$. At $h=t-g$ it equals
+$t^2-k(3g+t)/4=\Omega_\eps(k^2)$, using $g\le\beta k$
+and the second branch of $\tau$. Hence $g=O_\eps(\log k)$.
+Then $t-g-k/4=\Omega(k)$ implies $h=O_\eps(\log k)$.
+But $2B\ge t^2/g-t$ already contradicts \eqref{budget}.
+This proves the upper bound in Theorem~\ref{rough}.
+
+\section{A uniform bound and stability}\label{fineupper}
+
+Now allow every prime in \eqref{range}. Fix $B_*>0$
+and consider
+\[
+          k-B_*D\le t\le k,\qquad g\le\beta k .
+\]
+We will show that under \eqref{budget} there is an odd
+prime divisor $q$ of $p-1$ with
+\begin{equation}\label{goal}
+        q\asymp S,\qquad k-t\ge (f(q/S)-o(1))D .
+\end{equation}
+In particular $t=k$ is excluded, also excluding larger
+cliques by trimming. All estimates in this section are
+uniform for fixed $\beta,B_*$.
+
+From \eqref{z} and \eqref{budget},
+\begin{equation}\label{budget2}
+ Z+2B+2(J-B)\le (k-t)g+kh/4+O(k\log k).
+\end{equation}
+Since $Z+2B\ge t h$ by \eqref{ranklower},
+\begin{equation}\label{broad}
+ Z+B+J+th=O(Dg+k\log k).
+\end{equation}
+For growing $g$ we have $Z\gg_\beta g^2$. If at least half the
+parts are singletons, their interactions with the others
+give at least $g(t-g)/2$. Otherwise any two nonsingletons
+cost at least one unit of $Z$ by \eqref{z} and the strict
+bound for equal sizes, sufficient for large $g$. For bounded
+$g$ we need only the upper bound $g=O(D)$ which already holds.
+Together with $2B\ge t^2/g-t$ this shows
+\begin{equation}\label{sizes}
+ k/\sqrt D\ll g\ll D,\qquad
+ S\ll s:=t/g\ll S\sqrt{\lgx k},\qquad
+ Z/g^2=O(\sqrt{\lgx k}).
+\end{equation}
+For the lower bound on $g$, the term $kg\log k$ is $o(k^2)$
+using the upper bound just obtained.
+
+\subsection{Almost full cosets}
+
+The sum of $|s_i-s|$ over $i$ is at most $2Z/g$, by averaging
+$|s_i-s_j|$ over $j$. Mark a pair as good when both sizes
+are within $(\lgx k)^2$ of $s$ and $z_{ij}\le(\lgx k)^2$.
+All but $o(g^2)$ unordered pairs are good by \eqref{sizes}.
+On each good pair the directions differ, the pair is cheap,
+and $c_{ij}=s+O((\lgx k)^2)$. By Kneser's theorem the
+stabiliser $H$ of $A_iA_j$ satisfies
+\[
+        |H|\ge s_i+s_j-c_{ij}>c_{ij}/2 .
+\]
+It divides $c_{ij}$ in order, so $|H|=c_{ij}$. The product
+set is a coset and each of $A_i,A_j$ is in a coset of $H$.
+Its order is odd by compatibility. Each scale set misses
+at least one element, by the cycle rule, and misses at most
+$O((\lgx k)^2)$ elements. The order of $H$ must be prime.
+Otherwise for a prime divisor $b\le\sqrt{|H|}$ the cosets
+of the order $b$ subgroup in each full coset would give at
+least $\sqrt{|H|}$ disjoint forbidden cycles, more than the
+available omissions.
+
+All good pairs at one part give the same subgroup, since
+two different subgroups of prime order intersect only at
+the identity and the scale set has at least two elements.
+The graph of good pairs has a component on $(1-o(1))g$
+parts, for instance by taking a vertex of degree $(1-o(1))g$.
+Use its common prime order $q=s+O((\lgx k)^2)$.
+On each good edge $z_{ij}\ge2$, and so
+\begin{equation}\label{cheap}
+                Z_0\ge(1-o(1))g^2 .
+\end{equation}
+
+\subsection{Probability of the internal orders}
+
+In each part of the large component let $l_i=q-s_i$.
+For each nonidentity multiplier of $H$ there is one
+$q$-cycle on the full coset. Removing $l_i$ elements leaves
+at most $l_i$ paths, including isolated vertices.
+Path sizes $a$ have sum $s_i$, and convexity gives
+\[
+ \sum_{\rm paths}\lgx(a!)
+ \ge s_i\lgx(s_i/l_i)-O(s_i).
+\]
+There are $(q-1)/2$ ratio classes up to inversion. Since
+$\lgx l_i=O(\log\log k)$ and $s_i\sim s$, it follows that
+\begin{equation}\label{inside}
+             2(J-B)\ge (1-o(1))g s^2\lgx s .
+\end{equation}
+Here the subtracted $\binom{s_i}{2}$ in each of these
+parts is lower order, and all other contributions are
+nonnegative.
+
+Substitute \eqref{ranklower}, \eqref{cheap} and \eqref{inside}
+in \eqref{budget2}. We may drop $(t-k/4)h$ from the left.
+Since $k\log k=o(Dg)$ by \eqref{sizes}, we obtain
+\begin{equation}\label{deficit}
+ k-t\ge (1-o(1))(g+s^2\lgx s)-o(D).
+\end{equation}
+This implies $s\asymp S$. Now $g/D=(1+o(1))S/q$ and
+$s^2\lgx s /D=(q/S)^2/3+o(1)$, proving \eqref{goal}.
+In particular the lower bound for the truncated deficit in
+Theorem~\ref{fine} follows, including when there is no
+clique in the indicated range.
+
+The function $f$ has unique minimum $(3/2)^{2/3}$ at $x_0$.
+At equality up to $o(D)$ in this universal bound we obtain
+$q/S\to x_0$ and $Z_0=(1+o(1))g^2$, since a fixed relative
+increase in \eqref{cheap} would increase \eqref{deficit}
+by order $D$. On good pairs in the large component we have
+$z_{ij}=l_i+l_j$. All but $o(g)$ of its parts must have
+$l_i=1$, since each larger omission count adds at least one
+to the cost of each incident good edge. This proves
+Corollary~\ref{stable}. Equivalently one may use any window
+of width $o(D)$ about the stated order, with the errors
+uniform over all cliques in that window.
+
+\section{Three constructions}\label{construct}
+
+We prove the lower bounds by the second moment. Each
+construction chooses a fixed list of $g$ distinct parts and
+positive sizes $s_i$ summing to $t$. Give each part a
+disjoint pool of $\lfloor(p^3+1)/g\rfloor$ directions.
+A candidate is an independent choice in each part, with
+direction uniform in its pool. For fixed directions these
+are the three laws on scales. The variable $X$ denotes
+the resulting tuple, sampled independently of the colouring.
+
+\paragraph{Progressions.}
+For $0<\beta\le1/2$, take $g=\lfloor\beta k\rfloor$ and
+$t=\lfloor((1+\beta)/2-\eps)k\rfloor$ for sufficiently small
+fixed $\eps>0$. Choose sizes differing by at most one.
+Use
+\[
+ A_i=a_i\{1,z,\ldots,z^{s_i-1}\}
+\]
+with a fixed generator $z$ of $\F_p^\times$ and uniform
+$a_i\in\F_p^\times$. Each internal probability is positive
+and costs $O_\beta(1)$ bits, since the sizes are bounded
+and, for each positive step, the path order has no cycle.
+The crossing classes have no opposite readings and
+$c_{ij}=s_i+s_j-1$. Write $I_i$ for the internal cost.
+
+\paragraph{Pairs.}
+For $1/2<\beta<1$, take $g=\lfloor\beta k\rfloor$ and
+$t=\lfloor(\tau(\beta)-\eps)k\rfloor$, again with
+sufficiently small fixed $\eps>0$. Use $t-g$ pairs and
+$2g-t$ singletons. Independently across parts, sample an
+ordered uniform tuple of distinct scales in each part. Here $I_i$
+is one for a pair and zero otherwise. Call a tuple admissible
+when all unsigned readings are distinct within each crossing
+block. This holds with probability $1-O(k^2/p)$ by testing
+pairs of positions, since a coincidence fixes one scale
+up to sign with all others given. We count only admissible
+tuples. They have $c_{ij}=s_i s_j$.
+
+\paragraph{Punctured cosets.}
+Suppose an odd prime $q\mid p-1$ has $q\asymp S$. Let $H$
+be the subgroup of order $q$, let $s=q-1$, and take
+\begin{equation}\label{many}
+ g=\left\lfloor\frac{k-(f(q/S)+\eps)D}{s}\right\rfloor,
+ \qquad t=gs,\qquad s_i=s .
+\end{equation}
+In particular $g\asymp D$ and $g<\beta k$ eventually.
+Take $A_i=a_i(H\setminus\{1\})$, with $a_i$ uniform over
+a fixed set of coset representatives. Between parts
+the product of the two punctured sets covers the entire
+product coset since $2(q-1)>q$. There are $q$ readings and
+no opposite pair. Each ratio class within a part is a
+cycle broken at one vertex, so the exact internal cost is
+\[
+ I_i=I=\frac{s}2\lgx(s!),\qquad
+ 2I=(q^2\lgx q)(1+o(1))=O(D).
+\]
+Since $4L=k/2-O(\sqrt k)$, \eqref{many} yields
+\begin{equation}\label{cosetslack}
+ 4L-I-q(g-1)/2\ge\eps D/4
+\end{equation}
+for large $k$. Indeed $q(g-1)=t+g-q$,
+$g/D=S/q+o(1)$, $q^2\lgx q/D=(q/S)^2/3+o(1)$ and
+$\sqrt k=o(D)$. All estimates are uniform for $q/S$ in a
+fixed compact subinterval of $(0,\infty)$.
+
+\subsection{The four-anchor calculation}
+
+With four fixed labels in distinct directions, prescribed
+nonzero signed readings at a fifth label leave at most six
+possibilities for it. We recall the proof from
+\cite{interiors}. By a linear transformation send the first
+anchor direction to infinity. All readings change by the
+same factor. With representatives $(1,0)$ and $(x,1)$ the
+first reading fixes the scale in the finite chart. The
+other three give, in split coordinates, three equations
+\[
+ \prod_{l=0}^2(X_l-y_j^{p^l})=b_j,\qquad j=1,2,3,
+\]
+with distinct $y_j$ and nonzero $b_j$.
+In $(\proj^1)^3$ a solution with a coordinate at infinity
+would need the other two coordinates to meet all three
+anchors, impossible. The closed fibre is therefore affine
+and projective, hence finite. The multihomogeneous degree
+bound is $(H_1+H_2+H_3)^3=6H_1H_2H_3$ for the three
+hyperplane classes. A field solution has $X_l=x^{p^l}$
+and so is included in this count.
+
+\subsection{Overlap estimates}
+
+In the first and third constructions all tuples are called
+admissible. For all three, the probability of the required
+clique for any admissible tuple is the same value
+$P_0=2^{-C-\sum I_i}$. Let $Z$ be the fraction of all
+candidate choices which are admissible and produce the clique
+in the fixed colour, with fractions taken in the candidate
+law. Then $\EE Z=(1-o(1))P_0$. To estimate the second
+moment, fix one admissible tuple $Y$ and draw an independent
+$X$. Let $m$ be the number of part pairs for which $X,Y$
+have some common unsigned reading, and $b$ the total number
+of shared crossing bits. Define
+\[
+ J_0=\sum_i I_i\ind_{\{\text{same direction at }i\text{ in }X,Y\}}.
+\]
+For admissible $X$ the joint probability is at most
+$P_0^2 2^{b+J_0}$. Conflicting bit requirements give
+probability zero. For different directions at a part the
+internal tests use independent inputs, and for coincident
+directions we bound the joint probability by a marginal.
+It suffices to show
+\begin{equation}\label{second}
+ \EE_X[\ind_{\{X\ {\rm admissible}\}}2^{b+J_0}]\le1+o(1)
+\end{equation}
+uniformly in $Y$.
+
+In every construction $g\gg D$, the number of bits on
+one part pair is at most $C_1 k/g$ for a constant $C_1$,
+and $\max I_i=o(k)$. By independence of direction choices,
+\[
+ \EE_X 2^{2J_0}\le
+ \prod_i(1+O(g p^{-3})2^{2I_i})=1+o(1).
+\]
+For a given forest with $a$ edges on the parts, the probability
+all its edges have shared readings is at most
+$(k^{O(1)}/p)^a$. Reveal from roots to leaves. Conditional
+on a new direction and the parent labels, an overlap with
+a specified pair in $Y$ fixes a scale of the child up to
+sign. In the progression and coset cases this gives at most
+polynomially many choices for $a_i$ on taking all possible
+positions. Even for the cosets there are $(p-1)/q$
+possible representatives. In the pairs case one specified
+scale is uniform. Thus the bound holds without conditioning
+on admissibility of $X$.
+
+Choose a sufficiently small fixed $\gamma>0$. For
+$1\le m\le\gamma g^2$ a spanning forest of the graph
+of shared pairs has $a\ge\sqrt m$ edges, since
+$m\le\binom{a+1}2$. Hence $2b\le2C_1\sqrt\gamma\, k a$.
+Taking $2C_1\sqrt\gamma<1/16$, the expectation of $2^{2b}$
+on this range is bounded by
+\[
+ \sum_{a=1}^{g-1}g^{2a}(k^{O(1)}/p)^a 2^{ka/16}=o(1).
+\]
+Cauchy--Schwarz handles the product with $2^{J_0}$. Also
+$m=0$ contributes at most $1+o(1)$ to \eqref{second}.
+
+\subsection{Dense overlap for progressions and cosets}
+
+It remains to consider $m>\gamma g^2$. Choose a small
+constant $\delta>0$ depending on $\gamma,\eps,\beta$
+and the fixed size bounds in the construction. Call a part
+high if it has at least $\delta g$ neighbours in the graph
+of shared pairs. Let $a$ be the number of high parts.
+Then $a\ge\gamma g$ for $\delta<\gamma$, by summing degrees.
+There are at most $\delta g(g-a)$ edges incident to a
+nonhigh part.
+
+There is a set of $O_\delta(\log k)$ seed parts containing
+at least four neighbours of every high part. For example
+include parts independently with probability $C_\delta\log k/g$,
+using the binomial tail bound, a union bound and Markov's
+inequality for the size. For an admissible tuple with given
+high set, reveal the seed labels. In a high part outside
+the seed, specify four seed neighbours and the four
+readings of the base label $(d_i,a_i)$ at their base labels.
+Each reading has only $k^{O(1)}$ possibilities. Indeed a
+shared reading specifies a value up to sign after dividing
+by two known powers of $z$ or two elements of $H$, choosing
+the corresponding positions. The base label in a punctured
+coset is the omitted label and the same division applies.
+The four-anchor bound gives at most six base labels.
+Every part has $2^{4L-O(\log k)}$ equiprobable base choices.
+Consequently the probability of the indicated high set
+is at most
+\begin{equation}\label{recover}
+          2^{-4La+O_\delta(k\log k)}.
+\end{equation}
+This count sums over choices of seeds and the four tests
+per high part. It uses no conditioning on how a seed set was
+chosen. We may include the cost of summing over all high
+sets in the same error term.
+
+In the progression case let $t'$ be the total number of
+positions at high parts. Within these parts the shared bits
+are at most
+\[
+           (a-1)(t'-a/2)\le a(t-g/2).
+\]
+This follows from $t'\le t-(g-a)$ and $a\le g$. But
+$t-g/2\le(1/2-\eps)k+O(1)$.
+The remaining shared bits cost at most $C_1\delta k(g-a)$,
+and $J_0=O_\beta(k)$. Since $a\ge\gamma g$, taking $\delta$
+small gives a saving $\Omega(k g)$ over \eqref{recover}.
+
+In the punctured coset case use
+$b\le q\binom a2+q\delta g(g-a)$ and $J_0\le gI$. Then
+\begin{align*}
+ 4La-b-J_0
+ &\ge a(4L-I-q(g-1)/2)\\
+ &\qquad +(g-a)(qa/2-q\delta g-I).
+\end{align*}
+The last factor is positive for $\delta<\gamma/4$ since
+$qg\sim k$ and $I=o(k)$. By \eqref{cosetslack} the saving
+is $\Omega(gD)$, which dominates $k\log k$. Both dense
+contributions are therefore $o(1)$.
+
+\subsection{Dense overlap for pairs}
+
+In this case use a graph on the $t$ positions of $X$.
+Join positions in different parts when their unsigned reading
+is shared with $Y$ on that pair of parts. For admissible
+$X$ this graph has exactly $b$ edges, and $b\ge m>\gamma g^2$.
+Mark as high those positions of degree at least $\delta k$,
+where $\delta>0$ is sufficiently small. Let $a$ be their
+number and $u$ the number of parts they meet. Then
+\[
+ a\ge\gamma' k,\qquad
+ u\ge\max\{a/2,a-(t-g)\},\qquad b\le\binom a2+\delta k^2
+\]
+for a constant $\gamma'>0$ independent of sufficiently small
+$\delta$, by summing degrees and using $g\sim\beta k$.
+
+Each high position has neighbours in at least $\delta k/2$
+parts. We may choose $O_\delta(\log k)$ seed parts meeting
+the neighbours of each high position in at least four
+different parts, as before. After giving the seeds we may
+recover each high label outside them from a polynomial list
+using the four-anchor bound. There are at most four readings
+of $Y$ on each part pair, and for each we allow either sign.
+One high position in a part fixes its direction and its scale.
+Two high positions fix the direction and both scales. Thus
+the analogue of \eqref{recover} is
+\[
+              2^{-(3u+a)L+O_\delta(k\log k)} .
+\]
+Indeed a direction pool has size $2^{3L-O(\log k)}$,
+and the ordered scale choices without replacement cost
+$L+O(1)$ bits per specified position. The probability here
+is an upper bound for admissible tuples having that set of
+high positions, measured before conditioning on admissibility.
+
+Write $d=t-g$. For $a\le2d$ we have
+$a^2/(3u+a)\le 2a/5\le 4d/5$. For $a\ge 2d$ the upper
+bound $a^2/(4a-3d)$ is increasing in $a$, and at $2d$
+it equals $4d/5$. As $t\le2g$ we have $t\ge2d$. Hence
+\[
+ \frac{a^2}{3u+a}\le\frac{t^2}{3g+t}
+                  \le(1/4-\eps')k
+\]
+for a constant $\eps'>0$ by the choice of $t$ below the
+second branch of $\tau$. Consequently $(3u+a)L-\binom a2$
+is at least a fixed positive multiple of $k^2$.
+Choose $\delta$ small enough to absorb $\delta k^2$.
+The internal cost $J_0\le g$ is negligible. This proves
+\eqref{second} also in the last case.
+
+\paragraph{Conclusion of the random lower bounds.}
+The joint estimate gives $\EE Z^2\le(1+o(1))P_0^2$, so
+$\PP(Z>0)\to1$. Use either colour and then a union bound.
+The first two constructions prove the lower bound of
+Theorem~\ref{rough}. For Theorem~\ref{fine}, whenever
+$b(p,k)\le B_*$ choose a minimising $q$ in \eqref{many}.
+Its ratio $q/S$ stays in a compact subinterval of $(0,\infty)$.
+The error from the integer part in $t$ is at most $q=o(D)$.
+For $b(p,k)>B_*$ the upper bound on the truncated deficit
+is automatic. This proves \eqref{truncated} by taking
+arbitrarily small fixed $\eps>0$.
+
+\section{Choosing the primes and combining exclusions}\label{choose}
+
+\subsection{Primes in a dyadic interval}
+
+Let $\log X=\Theta(k)$. For every sufficiently large $k$
+we can take $p\in[X,2X]$ in either of the following ways.
+For attainment in Theorem~\ref{fine} take a prime
+$q\sim x_0S$ by the prime number theorem. The
+Siegel--Walfisz theorem \cite{sw} gives primes
+$p\equiv1\bmod q$ in this interval, since $q$ is bounded
+by a fixed power of $\log X$.
+
+For Theorem~\ref{rough} we give the sieve details. We want
+$p\not\equiv1\bmod l$ for each odd prime $l\le z=k^2$.
+Put these primes into disjoint intervals
+$(z^{2^{-i-1}},z^{2^{-i}}]$, $i\ge0$, ignoring empty
+intervals. In each interval the sum of $1/(l-1)$ is bounded
+by an absolute constant $C$ by Mertens' estimate for primes,
+and the product of $1-1/(l-1)$ is at least an absolute
+$c_0>0$. Denote the number of violations in interval $i$
+by $n_i$. For a large fixed integer $C_0$ put
+$m_i=2(i+C_0)$,
+\[
+ U_i=\sum_{j=0}^{m_i}(-1)^j\binom{n_i}j,\qquad
+ B_i=\binom{n_i}{m_i+1}.
+\]
+Bonferroni gives $0\le\ind_{\{n_i=0\}}\le U_i$ and
+$U_i-\ind_{\{n_i=0\}}\le B_i$. Thus a lower bound for
+the indicator of no violations is
+\begin{equation}\label{sieve}
+          \prod_i U_i-\sum_i B_i\prod_{j\ne i}U_j .
+\end{equation}
+This follows by telescoping the two products of nonnegative
+quantities. In an independent model of violations with
+probability $1/(l-1)$, we have $\EE U_i\ge c_0$ and
+$\EE B_i\le C^{m_i+1}/(m_i+1)!$. Choose $C_0$ so that
+$\sum_i\EE B_i/\EE U_i\le1/2$. By independence the mean of
+\eqref{sieve} is at least half the full product of
+$1-1/(l-1)$, which is $\gg1/\log z$ by Mertens' theorem.
+
+The expansion of \eqref{sieve} uses squarefree products of
+primes of size at most
+$z^{\sum_{i\ge0}2^{-i}(m_i+1)}\le(\log X)^{A_0}$
+for some fixed $A_0$. Each product appears at most once,
+since the terms with $B_i$ have exactly one interval above
+the even truncation. For a product $d$ the condition is
+$p\equiv1\bmod d$. Its density in our interval of primes
+is $1/\varphi(d)+O((\log X)^{-A_0-3})$ by
+Siegel--Walfisz, uniformly including $d=1$.
+This reproduces the independent mean with error
+$o(1/\log z)$. Thus eligible primes exist. This use of
+the theorem gives no effective starting value.
+
+\subsection{Concentration required in the Ramsey construction}
+
+For a clique with occupied parts $i$, let $r_i$ be the
+largest number of its vertices in a single direction
+of part $i$. Keeping one such largest cell per part
+projects the clique to the class studied here.
+
+\begin{corollary}\label{combine}
+For every sufficiently large $k$ there are colourings of
+order at least
+\[
+              (2^{3/4}/e)2^{k/2}(k-5\sqrt k)
+\]
+satisfying the independent-zero conclusions of
+\cite[Theorem 3]{concentration} in which every monochromatic
+$K_k$ also satisfies
+\[
+      \sum_i r_i\le(\tau(1-10^{-6})+o(1))k .
+\]
+More generally, for any fixed $0<\beta<1$ we can impose
+$\sum_i r_i\le(\tau(\beta)+o(1))k$ on all such cliques
+occupying at most $\beta k$ parts.
+\end{corollary}
+
+\begin{proof}
+Use the prime with no small odd prime factor of $p-1$ in the
+interval from \cite[Section 1]{projective}. More explicitly,
+let $n_*$ be the indicated lower bound, take
+$X=(n_*2^{-4\sqrt k})^{1/4}$, and put $M=\lceil n_*/V\rceil$.
+The parameters and the local lemma estimates of
+\cite[Section 9]{concentration} hold for these choices.
+In particular that proof forbids $K_k$ occupying at least
+$(1-10^{-6})k$ parts and uses events of polynomial support
+whose summed probabilities per input are smaller than any
+inverse power of $k$, together with one internal event
+of probability $o(1)$. The latter has neighbour probability
+sum $o(1)$.
+
+Add all individual violations of \eqref{budget} for
+$t\le k$. Their total probability is $o(1)$ and each uses
+$O(k^2)$ independent inputs including order keys. Thus
+all neighbour probability sums stay $o(1)$, including at the
+internal event. As in that proof, taking twice the probability
+for each nonnull event in the product form of the local lemma
+proves simultaneous avoidance. Apply Section~\ref{roughupper}
+to the retained cells, first with fixed positive slack and
+then with slack tending to zero sufficiently slowly. This
+gives both assertions.
+\end{proof}
+
+Since $\tau(1-10^{-6})<1$, the corollary forces a positive
+fraction of any remaining clique outside these largest cells.
+It does not exclude cliques using several directions within
+parts. The ordinary question in \cite{erdos} remains open.
+
+\paragraph{Finite checks.}
+The accompanying program \texttt{check\_cells.py} tests the
+rank and cost calculations on small scale sets, the cyclic
+order probabilities, the comparison of the two branches,
+overlap inequalities, and the sieve truncation. These
+calculations are independent checks of ingredients and do
+not establish the asymptotic statements.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+T. F. Bloom, \href{https://www.erdosproblems.com/1029}{Erd\H{o}s problem 1029}.
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/dba1f6e974b179b91ffd7e379f607f2bf0877494/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+second version (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, \href{https://zenodo.org/records/25605688}{second edition} (2026).
+\bibitem{projective}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/8ddecd0b4e9808f98ecf388f39dfe527634df60b/projective.pdf}{Projective norm colourings and Ramsey cliques},
+research manuscript (2026).
+\bibitem{interiors}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/8ddecd0b4e9808f98ecf388f39dfe527634df60b/interiors.pdf}{Clique thresholds for random orders on projective norm classes},
+research manuscript (2026).
+\bibitem{concentration}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/8ddecd0b4e9808f98ecf388f39dfe527634df60b/concentration.pdf}{Concentration of monochromatic cliques in projective norm colourings},
+research manuscript (2026).
+\bibitem{kneser}
+M. DeVos,
+\href{https://arxiv.org/abs/1303.3539}{A short proof of
+Kneser's addition theorem for abelian groups} (2013).
+\bibitem{sw}
+\href{https://mathworld.wolfram.com/Siegel-WalfiszTheorem.html}{Siegel--Walfisz theorem},
+\emph{Wolfram MathWorld}. We use the prime counting version
+with moduli bounded by any fixed power of the logarithm.
+\end{thebibliography}
+\end{document}

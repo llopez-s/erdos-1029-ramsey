@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Twenty-one manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Twenty-two manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -33,6 +33,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Equal norm readings | A linear upper bound and examples of linear size for disjoint lists in Lu's gradient test | [PDF](ranklemma.pdf) · [TeX](ranklemma.tex) |
 | Multipartite distances | Finite ambiguity from block ratios, with independent row and column factors in every block | [PDF](multipartite.pdf) · [TeX](multipartite.tex) |
 | Incomplete product distances | Finite ambiguity after deletions and with multiple unknown readings per block | [PDF](robust.pdf) · [TeX](robust.tex) |
+| One direction in each part | Two sharp regimes for concentrated cliques and a bound on the largest direction cells in the restricted construction | [PDF](cells.pdf) · [TeX](cells.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -588,6 +589,32 @@ Build with `tectonic robust.tex`. Run `python -I -B check_robust.py`. The [check
 | Aggregate diagonal identity | 674 contrasts |
 | Retained minors and rank one completion | 4,096 cases, 128 completions and one smaller obstruction |
 
+## 22. Cliques using one direction per part
+
+In [the twenty-second paper](cells.pdf) we return to the independent-zero model of [concentration.pdf](concentration.pdf). Let $W_\beta$ be the largest clique of a given colour using at most $\beta k$ parts and one direction in each occupied part. Directions may differ from part to part. For $0<\beta<1$ and primes $p$ such that $p-1$ has no odd prime divisor up to $k^2$,
+
+$$
+ \frac{W_\beta}k\ \xrightarrow{\mathrm{prob.}}\ \tau(\beta)=
+ \max\left\{\frac{1+\beta}{2},\frac{1+\sqrt{1+48\beta}}8\right\}.
+$$
+
+The upper bound can be imposed simultaneously with Theorem 3 of [concentration.pdf](concentration.pdf) for the independent-zero model. Keeping the largest direction cell in each part of any remaining monochromatic $K_k$ must omit at least $(1-\tau(1-10^{-6})-o(1))k$ vertices in total.
+
+For arbitrary primes the deficit $k-W_\beta$ is at least $((3/2)^{2/3}-o(1)) k^{2/3}(\log_2 k)^{1/3}$ with high probability. Theorem 2 gives the law at this scale truncated at any fixed multiple. The optimum is attained using a coset of an odd prime order subgroup with one element deleted. Corollary 3 proves a stability statement for each near-optimal clique. These results leave the case of several directions per part in the ordinary Ramsey question.
+
+### Checking the twenty-second paper
+
+Build with `tectonic cells.tex`. Run `python -I -B check_cells.py`. The [checks](check_cells.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Scale ranks | 3,323 cases, 1,561 without a small odd factor and 1,150 with nonzero relation rank |
+| Probability of the prescribed order | 1,391 cases, including 19 cycle obstructions |
+| Dense overlaps | 1,721,400 pair and 1,147,600 progression inequalities |
+| Transition between the two branches | 999 comparisons |
+| Four anchors | 60,024 evaluations over the field of order 125, largest fibre of size six |
+| Bonferroni truncations | 10,976 comparisons |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-one papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-two papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
