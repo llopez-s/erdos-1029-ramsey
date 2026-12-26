@@ -4,6 +4,16 @@
 
 [Problem 1029](https://www.erdosproblemaday.com/problem/1029) asks whether $R(k)/(k2^{k/2})\to\infty$ for ordinary two-colour Ramsey numbers. [Bloom's entry](https://www.erdosproblems.com/1029) gives the source as Erdős (1993), page 337. We consulted the [community catalogue](https://github.com/teorth/erdosproblems) and the [Problem a Day board](https://www.erdosproblemaday.com/). The public problem page showed a skipped report from July and no published reader submissions at selection. Private submissions cannot be ruled out.
 
+### Elliptic curves force repeated readings
+
+The [ninth paper](elliptic.pdf) gives a negative answer to the proposed exclusion of dense families of step coincidences below. They can occur even for primes with $p\not\equiv\pm1\bmod r$. A pointed elliptic curve gives $(r-1)/2$ types. A comparison of divisors, followed by simultaneous negation of the two arguments, forces equality of the products for different types. The nodal specialisation shows how to choose the curve so that within each orbit all steps through half the cycle remain distinct up to sign.
+
+Choosing any curve with the required torsion would be insufficient. For $r=5$ in Tate form with $b=c=1$, the two leading coefficients agree even though the discriminant is $-11$. Also the selection of individual orbits within a type matters. The [finite checks](check_elliptic.py) retain all exceptional pairs in their tally. The proof uses a degree bound and a union bound, independently of the finite checks.
+
+Three independent AI reviews examined the translation identities, the choice of curve and the probabilistic argument. Two readings of the abstract revealed missing hypotheses there. Constant colours at zero readings permit arbitrarily large mixtures of fixed points, and with just two parts one cannot reach the asserted scale. For fixed small characteristics and growing degrees the cost of the prescribed order alone can be prohibitive. The revised abstract includes the crossing rule, part counts and growth assumptions. The text also specifies the modular curve input, the denominators in the recurrence, the coefficient at the nodal point and the event used for the internal successes. The revised TeX has SHA-256 `CBC6CCD8AFC3F90E8B09EB731F32741F1705F9979453B34E97B002AAE8AB8CBA`.
+
+The next issue for the divergence problem is how to obtain a much larger symmetry factor while preventing configurations with cheap internal and crossing constraints. The elementary product of two signed norm constructions in these ranges now faces both a probabilistic obstruction and a local lemma obstruction.
+
 ### Two norms with one order per fibre
 
 The [eighth paper](mixtures.pdf) studies the suggested modification at the end of Appendix A of [Lu](https://zenodo.org/records/25605688). Counting pairs using the expected number of complete configurations alone overlooks the requirement that the moving packets form a monochromatic clique on their own. Imposing that requirement separately changes the extremum at equal field sizes. The leading term is then exactly $k$, and keeping the next term gives $k-k/r+o(k/r)$ in the families of Theorem 1.
@@ -14,7 +24,7 @@ Three independent AI reviews examined both proofs. We clarified that the probabi
 
 In the finite optimisation test, the first implementation omitted $v\ge2a$. For $r=5$ it admitted a spurious candidate of size 634 in place of the maximum 560. The corrected [test](check_mixtures.py) compares the search with complete enumeration for $r=5,7$. A second-moment example independently checks the weighting against all assignments. No finite example proves the asymptotic statements.
 
-Next, one could try to exclude dense families of step coincidences on distinct long orbits. This is a question about actual field elements. Distinct formal polynomials alone are insufficient to establish the required uniform bound.
+Our initial plan was to exclude dense families of step coincidences on distinct long orbits. This is a question about actual field elements. Distinct formal polynomials alone are insufficient to establish the required uniform bound. The ninth paper above explains why this proposed exclusion fails.
 
 ### A further term tending to infinity
 

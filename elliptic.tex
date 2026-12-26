@@ -1,0 +1,834 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={An obstruction with two norm factors},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}An obstruction with two norm factors}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\Set}{\mathcal X}
+\newcommand{\Read}{\mathcal R}
+\newcommand{\np}{N_F}
+\newcommand{\nq}{N_E}
+\newcommand{\pp}{\lgx p}
+\newcommand{\res}{\mathfrak c}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\cost}{\mathcal D}
+\newcommand{\HHt}{\langle T\rangle}
+\newcommand{\FF}{\Phi}
+\newcommand{\Om}{\mathcal O}
+\title{\color{navy}\bfseries Elliptic curves and an obstruction to\\
+two norm factors in Ramsey colourings}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Use $M\ge2k$ parts labelled by $F\times E$, where $F,E$ are
+finite fields of odd prime characteristics and respective degrees
+$r,d$ over their prime fields. Let $k=2\lgx(|F|\,|E|)$.
+Assume $r$ is prime and tends to infinity, both field sizes
+have logarithms of order $k$, $\lgx M=o(k)$ and
+$r^2+rd+d\lgx k=o(k)$. For the signed crossing rule on the
+two norms of differences, including zero readings, with one
+random order per fibre and independent random orientation
+signs, the largest monochromatic mixture of moving and fixed
+packets has order $\Theta(kr)$ with high probability. Even
+arbitrary internal colourings independent of the crossing
+tables give a monochromatic clique of order $\Omega(k\lgx r)$
+with high probability.
+We use an elliptic curve with a rational point of order $r$.
+For each pair of constructed Frobenius orbits of distinct
+types, the norm of the difference is constant on their Cartesian
+product. This addresses the repeated readings left open by
+the transitive tournament restriction.
+\end{abstract}
+
+\section{The model and the obstruction}
+
+Erd\H{o}s \cite{erdos} asks whether
+$R(t,t)/(t2^{t/2})\to\infty$ for ordinary two-colour Ramsey
+numbers. Lu \cite[Part I]{lu} uses Frobenius symmetry in
+a signed norm construction for a lower bound, also used in \cite{loglog}. Combining two
+such factors could increase the stabiliser of two vertices.
+Lu \cite[Appendix A]{lu} gives a high-probability obstruction
+of order $k$ for independent internal colours and discusses
+a modification using one total order per fibre. In that case
+each monochromatic packet in a length-$r$ orbit gives a
+transitive subtournament. Different steps between packets can,
+however, give the same reading.
+
+In \cite{mixed} we obtain a maximum
+$(1/2+\beta)(k-k/r)+o(k/r)$ in the one-order model under
+a restriction on repeated readings and the hypotheses there.
+We now give examples with extensive repetitions. They make
+the unrestricted maximum in this model larger by a factor
+of order $r$, even with equal field sizes. We also obtain an
+obstruction for a local lemma criterion after merging equal
+events. These results concern a specific method for the
+Ramsey question. They leave the question of divergence open.
+
+\paragraph{Scales.}
+Let $F=\F_{p^r}$ and $E=\F_{q^d}$ with $p,q$ odd primes,
+$r$ an odd prime and $d\ge1$. Use binary logarithms throughout.
+Write
+\begin{equation}\label{parameters}
+ k=2\lgx(|F|\,|E|),\qquad L=\lgx |E|=\beta k/2 .
+\end{equation}
+We assume for some fixed $\epsilon>0$ that
+\begin{equation}\label{growth}
+ \epsilon\le\beta\le1-\epsilon,\qquad
+ r\to\infty,\qquad r^2+rd+d\lgx k=o(k).
+\end{equation}
+In particular $\lgx p/r\to\infty$ and $p$ exceeds every fixed
+power of $k$ for large $k$. We impose no residue condition on
+$p$ modulo $r$.
+
+\paragraph{Tables.}
+Take $M\ge2k$ ordered parts, each a copy of $F\times E$.
+For $(x,y)$ in part $i$ and $(x',y')$ in part $j>i$, use the
+pair of readings
+\[
+  u=\np(x-x'),\qquad v=\nq(y-y'),
+\]
+where the norms are to the prime fields. Write $[a]=\{a,-a\}$.
+For $uv\ne0$, use an independent table for each
+$(i,j,[u],[v])$. The colour is the entry for the exact readings
+$(u,v)$. Each entry is fair and correlations within a table are
+arbitrary. Edges with a zero reading can be arbitrary for our
+lower bounds. The choice of internal colours, inside the parts,
+is independent of the nonzero crossing tables.
+
+\paragraph{Internal rules.}
+We use either independent fair colours, arbitrary colours or
+the following one-order rule. In each fibre with fixed part
+and $y$, choose one uniform total order on $F$. Independently
+pick a fair sign for each unsigned nonzero first norm in this
+fibre. Read the difference from earlier to later and multiply
+the sign of its unsigned class by $\sgn(u)$, where $\sgn$
+takes opposite signs at opposite nonzero values.
+All these choices are independent across fibres.
+The two signs are the two colours. Other internal edges are
+unused.
+
+For the upper bounds use the one-order rule and the specific
+crossing rule of \cite{mixed}. Each table consists of one fair
+sign multiplied by $\sgn(u)\sgn(v)$ at the respective entries.
+Include independent tables of this form at zero as well, taking
+$\sgn(0)=1$.
+
+\paragraph{Mixtures.}
+Choose a single affine map $x\mapsto ax+b$ on $F$, $a\ne0$.
+Before applying this map to every first coordinate, a moving
+packet is a subset of size at least two of a length-$r$
+Frobenius orbit in $F$. A fixed packet is a singleton in
+$\F_p$. Each packet lies in one fibre. A mixture is a collection
+of packets in different parts, with the common affine map
+applied. There is no restriction on the number of repeated
+readings.
+
+\begin{theorem}\label{main}
+Under \eqref{parameters}--\eqref{growth}, with probability
+tending to one the following bounds hold.
+\begin{enumerate}
+\item With one order per fibre there are monochromatic mixtures
+of size at least $(\beta/6-o(1))kr$ in both colours.
+With the specified rule at all crossing tables and
+$\lgx M=o(k)$, every monochromatic mixture has size at most
+$(\beta/2+o(1))kr$.
+\item With independent fair internal colours each colour has
+a mixture of size at least $(\beta/3-o(1))kr$.
+The same lower bound holds with an independent order per
+unsigned norm in each fibre, as in \cite[Section A.1]{lu},
+if $r^2\lgx r=o(k)$.
+\item For arbitrary internal colourings independent of the
+crossing tables there is a monochromatic mixture in at least
+one colour of size at least $(\beta/10-o(1))k\lgx r$.
+\end{enumerate}
+All the lower bounds use only moving packets and nonzero
+crossing readings. They use the identity affine map.
+\end{theorem}
+
+The upper bound is about the mixtures alone. The lower bounds
+apply also to the largest monochromatic clique in the graph.
+Theorem~\ref{product} below gives the local lemma consequence.
+
+\section{Orbits with coincident norms}\label{geometry}
+
+Call two nonzero elements of $\mathbb Z/r\mathbb Z$ of the
+same type when they are equal up to sign. Use one representative
+per type. There are $m=(r-1)/2$ types. Let $\sigma$ be Frobenius
+on $F$.
+
+\begin{theorem}\label{orbits}
+For any prescribed list of at most $3k$ types, including
+repetitions, there exist disjoint length-$r$ orbits
+$X_i=\{\sigma^h x_i:h\in\mathbb Z/r\mathbb Z\}$ in $F$ with
+the following properties.
+\begin{enumerate}
+\item Between different types the value of $\np(x-x')$
+is constant on $X_i\times X_j$.
+\item Between two orbits of the same type the $r$ readings
+$\np(x_i-\sigma^h x_j)$ are distinct up to sign.
+\item Within each orbit the $(r-1)/2$ readings
+$\np(x_i-\sigma^h x_i)$ for $1\le h\le(r-1)/2$ are
+distinct up to sign.
+\end{enumerate}
+The assertions hold for all sufficiently large $k$.
+\end{theorem}
+
+The first identity is immediate in a special case.
+When $r\mid p-1$, take $\zeta\in\F_p$ of order $r$.
+If $\sigma x=\zeta^u x$ and $\sigma y=\zeta^v y$ with
+$u\ne v$ then $\np(x-\sigma^h y)=x^r-y^r$.
+We use translations on an elliptic curve to obtain a version
+for every sufficiently large prime in the range considered.
+
+\subsection{Translation identities}
+Let $C$ be an elliptic curve in Weierstrass form over $\F_p$
+with a rational point $T$ of order $r$. Write $O$ for its
+origin, $H=\HHt$ and $x$ for its first coordinate.
+We use standard facts about the group law and invariant
+differential \cite[Chapters III and V]{silverman}. For nonzero
+$u,v\bmod r$ define the following rational function on $C\times C$
+\[
+  B_a(P,Q)=\prod_{h\bmod r}
+  \big(x(P+huT)-x(Q+(hv+a)T)\big).
+\]
+
+\begin{lemma}\label{identity}
+If $u\ne\pm v$ the functions $B_a$ are equal for all $a$.
+If $u=v$ they are pairwise distinct even up to sign.
+\end{lemma}
+\begin{proof}
+For generic $Q$, considered as functions of $P$, the poles
+are double at the points of $H$. The zeroes, counted with
+multiplicity, are
+\[
+   Q+(a+h(v-u))T,\qquad -Q-(a+h(v+u))T .
+\]
+This follows from the degree-two map $x$, whose fibres are
+opposite pairs. For $u\ne\pm v$ these lists do not depend
+as multisets on $a$. The same holds in the other variable
+for generic $P$. Hence $B_a/B_0$ is constant, since it is
+both a function of $Q$ alone and a function of $P$ alone.
+Translation $Q\mapsto Q+T$ sends $B_a$ to $B_{a+1}$, so
+these constants have the form $\xi^a$ with $\xi^r=1$.
+Simultaneous negation of the two arguments sends $B_a$ to
+$B_{-a}$ by reversing $h$, so $\xi=\xi^{-1}$. Since $r$
+is odd this gives $\xi=1$. If $u=v$ the first list consists
+of $r$ copies of $Q+aT$ and the second list is independent
+of $a$. These divisors are different for different $a$.
+\end{proof}
+
+For $j\ne0\bmod r$ define
+\[
+ D_j(P)=\prod_{h\bmod r}
+    \big(x(P+hT)-x(P+(h+j)T)\big).
+\]
+Its poles and zeroes with cancellations are independent of
+$j$. In fact each point of $H$ is counted twice as a double
+pole and the multiset of zeroes before cancellation is
+$\{P:2P\in H\}$ with multiplicity one. To see the latter,
+each factor vanishes at $2P=-(2h+j)T$ with four simple
+solutions, and these right sides run through $H$.
+Thus $D_j/D_l$ is constant. We will choose $C,T$ so that
+\begin{equation}\label{internal}
+ D_j\ne\pm D_l\qquad(1\le j<l\le(r-1)/2).
+\end{equation}
+
+\subsection{Choice of the pointed curve}
+
+\begin{lemma}\label{moduli}
+If $r\to\infty$ through odd primes and $\pp/r\to\infty$,
+there is a pointed curve $(C,T)$ as above satisfying
+\eqref{internal}.
+\end{lemma}
+
+\begin{proof}
+Work first over $\overline{\F}_p$, with $p>r\ge5$.
+Use the Tate normal form
+\begin{equation}\label{normal}
+  y^2+(1-c)xy-by=x^3-bx^2,\qquad T=(0,0),\qquad b\ne0 .
+\end{equation}
+We recall the precise modular curve input. For $r\ge5$
+invertible in the base field, the moduli curve $Y_1(r)$ of
+elliptic curves with a point of exact order $r$ is smooth and
+geometrically irreducible. This follows from good reduction of
+the compactification with geometrically connected fibres
+\cite[Corollary 10.13.12, p.~336]{km}. The stabiliser of a
+nonzero vector modulo $r$ has surjective determinant, so no
+extra roots of unity are required. See also
+\cite[Proposition 3.1 and Corollary 3.4]{howe} with level
+parameters $1,r$. The nonsingular locus in \eqref{normal}
+with $T$ of order $r$ is the usual affine parameter space
+for this moduli problem \cite[Section 2]{sutherland}.
+For the normalisation in families see
+\cite[Proposition 3.3.5 and Corollary 3.3.6]{zerbes}.
+
+Here are details on the plane model and the size of all degree
+bounds used. A smooth marked point of order greater than three,
+also on the smooth group of a nodal cubic, gives this normal
+form uniquely. Translate it to $(0,0)$ and make its tangent
+$y=0$. The coefficient of $y$ is then nonzero and the
+coefficient of $x^2$ on the right is nonzero since the point
+is not a flex. The only remaining scaling makes those two
+coefficients equal. In particular this change replaces $x$
+by an affine function with nonzero slope.
+For $(x_h,y_h)=hT$ in \eqref{normal}, one has
+\[
+  (x_2,y_2)=(b,bc),\qquad
+  x_{h+1}=by_h/x_h^2,\quad
+  y_{h+1}=b^2(x_h^2-y_h)/x_h^3\qquad (h\ge2)
+\]
+where defined. These are the chord formulas.
+On the plane open set where $b\ne0$ and $x_2,\ldots,x_{r-2}$
+are defined and nonzero, we can compute up to $(r-1)T$. The equation
+\begin{equation}\label{raw}
+ x_{(r-1)/2}=x_{(r+1)/2}
+\end{equation}
+imposes $rT=O$, since these multiples differ by $T$.
+All nonsingular pairs with $T$ of order $r$ lie in this
+open set. The same calculation works on the smooth group of
+a singular Weierstrass cubic. Clearing denominators costs degree
+at most $2^{O(r)}$. Indeed if $x_h=A/H$ and $y_h=B/H$,
+a triple giving $x_{h+1},y_{h+1}$ is
+$(bABH,b^2(A^2-BH)H,A^3)$, so degrees at most $D$
+give degrees at most $3D+2$. The equation is nontrivial, for instance by
+choosing a point of larger order on a smooth curve.
+Consequently the irreducible plane closure of $Y_1(r)$ has
+degree at most $2^{O(r)}$.
+
+To test \eqref{internal}, take the coefficient of order $-3$
+in $D_j$ at $O$ in the parameter $z=-x/y$. Put $h_*=-j/2$
+modulo $r$. This coefficient is
+\begin{equation}\label{coefficient}
+ -2(2y_{h_*}+(1-c)x_{h_*}-b)
+ \prod_{h\notin\{0,-j,h_*\}}(x_h-x_{h+j}).
+\end{equation}
+Indeed the two pole factors have leading coefficients $1,-1$.
+The factor at $h_*$ has a simple zero and its derivative is
+twice the derivative of $x$ at $h_*T$ in the invariant
+parameter. Use $\mathrm dx/(2y+(1-c)x-b)$, with leading
+term $\mathrm dz$ at $O$. All other factors are regular
+and nonzero there. Formula \eqref{coefficient} is rational
+in $b,c$ with numerator and denominator degrees $2^{O(r)}$.
+The formula holds on the smooth part of a nodal cubic too,
+by the same calculation with the invariant differential
+on the multiplicative group.
+
+\paragraph{A point in the closure.}
+Take the nodal cubic $y^2=x^3+x^2/4$ with parametrisation
+\[
+ x(w)=\frac{w}{(1-w)^2},\qquad
+ y(w)=\frac{w(1+w)}{2(1-w)^3}.
+\]
+Its smooth group is the multiplicative group with parameter
+$w$ and origin $w=1$. This can also be checked by the
+chord rule. Take as $T$ a primitive $r$-th root $\zeta$.
+Transform to \eqref{normal}. This parameter pair is in the
+open set of \eqref{raw} and lies on the plane closure of
+$Y_1(r)$. Indeed only finitely many singular pairs in this
+open set can satisfy \eqref{raw}. Over the algebraic closure
+there is one nodal and one cuspidal Weierstrass type in
+characteristic greater than three. The additive smooth group
+of a cusp has no point of order $r$, and the multiplicative
+group has only finitely many, each giving a unique normal
+form. A plane hypersurface has no isolated point, so the nodal
+pair belongs to the closure of its nonsingular-curve locus.
+
+In the original nodal coordinates use
+\[
+ x(w)-x(v)=\frac{(w-v)(1-wv)}{(1-w)^2(1-v)^2}.
+\]
+The product defining $D_j$ becomes
+\[
+  \frac{w^r(1-\zeta^j)^r(1-w^{2r})}{(1-w^r)^4}.
+\]
+The factors $(1-\zeta^j)^r$ for $1\le j\le(r-1)/2$ are
+distinct up to sign when $p>4^r$. Otherwise for $j<l$ we
+would have $1-\zeta^j=\pm\zeta^a(1-\zeta^l)$ for some $a$.
+For a primitive complex root $\xi$ the corresponding
+difference is nonzero by the distinct chord lengths. Its
+integer norm has absolute value at most $4^{r-1}$ and is
+divisible by $p$ by reducing $\xi$ to $\zeta$, a contradiction.
+More explicitly, $z=-x/y\sim w-1$ at $O$, and the displayed
+product has leading coefficient $-2(1-\zeta^j)^r/r^3$.
+On normalising the cubic, the affine change of $x$ and the
+change of parameter multiply all leading coefficients by a
+common nonzero factor. Thus no prohibited equality in
+\eqref{coefficient} holds identically on the plane closure.
+
+\paragraph{Counting good parameters.}
+By B\'ezout, the bad comparisons, points at infinity and
+excluded denominators or discriminant together remove at
+most $2^{O(r)}$ geometric points from the plane curve.
+For example there are $O(r^2)$ comparisons, each given
+after clearing by a polynomial of degree $2^{O(r)}$.
+The normalisation of the projective closure has genus
+$2^{O(r)}$ or less by the plane genus bound. Even removing
+all plane singularities and their inverse images costs
+$2^{O(r)}$ points, by a nonzero partial derivative and the
+degree bound on the number of branches at a point.
+Hasse--Weil gives at least $p+1-2^{O(r)}\sqrt p$ rational
+points on the normalisation. Since $\pp/r\to\infty$ some
+rational pair remains and satisfies \eqref{internal}.
+\end{proof}
+
+\subsection{Actual field elements}
+\begin{proof}[Proof of Theorem~\ref{orbits}]
+Take $(C,T)$ from Lemma~\ref{moduli}.
+Write $\FF$ for the $p$-power Frobenius on the curve.
+For type $u$ choose
+\[
+   P\in V_u=\{P\in C(\overline{\F}_p):\FF P=P+uT\}.
+\]
+The endomorphism $\FF-1$ is nonconstant and surjective with
+kernel $C(\F_p)$. Hence $|V_u|=|C(\F_p)|=p+O(\sqrt p)$.
+Each such $P$ is defined over $F$ and $2P\notin H$, since
+$\FF(2P)-2P=2uT\ne O$. Thus the $r$ first coordinates
+$x(P+hT)$ are distinct and finite. They form a single
+Frobenius orbit, with the exponent $h$ in the Frobenius
+ordering corresponding to translation by $huT$.
+Internal steps give the values $D_{ju}(P)$ and
+$D_{-l}=-D_l$, so \eqref{internal} proves part 3.
+
+For points of different types the orbits cannot meet, since
+a coincidence of first coordinates identifies two translates
+up to negation. Their step norms are $B_a(P,Q)$ as $a$
+runs through all indices. Lemma~\ref{identity} gives part 1.
+
+Choose all points independently from the indicated $V_u$.
+A coincident orbit for a prescribed pair has probability
+$O(r/p)$. For the same type the functions $B_a\pm B_b$
+with $a\ne b$ are nonzero by Lemma~\ref{identity}.
+They have polar degree at most $2r$ in each variable with
+poles confined to $H$. To count zeroes on $V_u\times V_u$,
+choose one geometric first argument outside $H$ making the
+function of the second argument nonzero. There are then
+at most $2r$ exceptional second arguments for which it can
+vanish identically as a function of the first. Otherwise
+there are at most $2r$ zeroes in the first variable.
+Thus each bad equality has probability $O(r/p)$.
+The union bound over $O(k^2r^2)$ tests is $o(1)$.
+\end{proof}
+
+\section{Choosing the second coordinates}
+
+We give the probability estimate explicitly. It adapts the
+weighted overlap method of \cite[Appendix A]{lu}.
+In $a\le 2k$ different parts designate one disjoint orbit
+per part from Theorem~\ref{orbits}. In part $i$ allow any
+$y_i$ in a prescribed subset $U_i\subseteq E$ of size at least
+$|E|/2$. For each such choice specify a nonempty subset of
+the orbit as a packet, possibly depending on $y_i$.
+Set
+\[
+  w_{ij}=1+(r-1)\ind_{\{\text{types of }i,j\text{ equal}\}} .
+\]
+When the $y_i$ are distinct, each pair of packets uses at most
+$w_{ij}$ independent tables. Within one table the packets
+request one exact entry, since all first differences with the
+same unsigned norm have the same directed norm by
+Theorem~\ref{orbits}. Here and below direct a difference
+from the earlier part to the later.
+
+\begin{lemma}\label{overlap}
+Fix a colour. Suppose the prescribed internal event in each
+chosen fibre suffices for the packet to have that colour,
+is independent across fibres and of crossing tables, and
+has probability at least $2^{-b_*}$ with $b_*=o(k)$ uniformly.
+Deterministic success is allowed. Suppose also that for
+some fixed $\delta>0$ every subset $S$ of the $a$ parts satisfies
+\begin{equation}\label{weight}
+ \sum_{\{i,j\}\subseteq S} w_{ij}\le (L-\delta k)|S| .
+\end{equation}
+Then with probability tending to one there is a choice of
+distinct $y_i\in U_i$ making the union monochromatic in the
+specified colour.
+\end{lemma}
+
+\begin{proof}
+Sample the second coordinates independently and uniformly
+in their allowed sets, conditioning on distinctness at cost
+$1+O(k^2/|E|)$. For a candidate $Y$ let $I_Y$ indicate all
+prescribed internal successes and the required crossing
+colours. Put $\pi_Y=\PP(I_Y=1)>0$ with the candidate fixed.
+Over the random colouring the variable
+$Z=\EE_Y I_Y/\pi_Y$ has mean one.
+Fix $Y$ and sample an independent $Y'$.
+Join $i,j$ if
+$[\nq(y_i-y_j)]=[\nq(y'_i-y'_j)]$, and mark $i$ for
+$y_i=y'_i$. The ratio of the joint success probability to
+$\pi_Y\pi_{Y'}$ is at most
+\[
+   2^{b_*\,\#\{\text{marks}\}+\sum_{ij\ \mathrm{joined}}w_{ij}}.
+\]
+At a shared table even arbitrary correlations cost at most
+a factor two since each entry is fair. Only marked vertices
+can share an internal event.
+
+Put $B=\lfloor L/(4r)\rfloor$, which exceeds $d$ for large
+$k$. Repeatedly remove vertices of remaining degree below $B$,
+recording any with a mark or at least one remaining neighbour.
+Write $s$ for the number of records and $t$ for the number
+of vertices left. Bound the total weighted probability by
+specifying witnesses and exposing $Y'$ first on those left.
+For now use independent draws, retaining distinctness on
+every prefix in all upper bounds. The conditioning cost
+is applied only once at the end.
+
+We use the following norm count from \cite[Lemma 3]{mixed},
+based on \cite[Lemma 4.1]{lu}. Prescribing $h\le d$ unsigned
+norms at distinct anchors in $E$ leaves at most
+$(2d)^h q^{d-h}$ choices. Indeed in split coordinates a
+complete list of $d$ signed values gives a finite fibre.
+In $(\mathbb P^1)^d$ a solution at infinity would have to
+hit $d$ different anchors in fewer than $d$ finite coordinates.
+The fibre is thus both affine and proper. Completing any
+$h$ prescriptions to $d$ shows that the dimension for the
+$h$ equations is at most $d-h$, by mapping to the remaining
+values. Their degree sum is at most $d^h$. Slice components
+in basis coordinates by nonconstant coordinate functions to
+get the stated point bound, with two sign choices per anchor.
+
+If $t>0$, there is an order of the remaining vertices with
+at most $td/(B+1)$ vertices having fewer than $d$ earlier
+neighbours. Use the mean for a uniform order. Specify their
+indices, the order, these exceptions and $d$ earlier neighbours
+for each nonexceptional vertex at cost $O(td\lgx k)$ bits.
+Each nonexceptional vertex costs probability at most
+$2(2d)^d/|E|$ by the norm count. Since $Ld/(B+1)=O(rd)$,
+the weighted contribution, including choices, marks and all
+edges on these vertices, is at most
+\[
+ 2^{-Lt+O(t(rd+d\lgx k))+b_*t+(L-\delta k)t}
+ \le 2^{-\delta kt/2}
+\]
+by \eqref{growth}. No list of the other joined pairs is needed.
+
+Now expose unrecorded removed vertices freely, then the
+recorded ones in reverse order of removal.
+For each record specify its index, mark, degree $z<B$ at
+removal, and, if unmarked, $h=\min(z,d)$ neighbours still
+present then. These anchors are already known. Include the
+choice of order by listing the indices in order. If marked,
+the probability cost is at most $2/|E|$, and if unmarked
+it is at most $2(2d)^h q^{-h}$. In either case pay at most
+$2^{rz}$ for edges at removal. A mark or $z\ge d$ therefore
+gives total exponent at most
+\[
+ -L+L/4+b_*+O(d\lgx k)\le -L/2 .
+\]
+For an unmarked vertex with $1\le z<d$ this exponent is at
+most $-zL/d+rz+O(z\lgx k)\le-zL/(2d)$.
+These bounds allow the indices, degrees, flags and witness
+choices, since each specified index uses $O(\lgx k)$ bits.
+Equivalently, for a given degree pay for its witnesses first,
+then sum over at most $2k$ degrees, within the same error.
+Thus the $s$ records cost at most $2^{-\Omega(sL/d)}$.
+
+Summing over $t+s>0$ gives $o(1)$. For $s=t=0$ there is
+no shared randomness and the ratio is one. Multiplying by
+the conditioning factor yields $\EE Z^2\le1+o(1)$.
+The second moment inequality proves the claim.
+\end{proof}
+
+\subsection{Applications to the internal rules}
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{main}]
+First take $a=\lfloor(\beta/3-\eta)k\rfloor$ slots with types
+as balanced as possible, for an arbitrarily small fixed
+$\eta>0$. Each type occurs at most $\lceil a/m\rceil$ times.
+The maximum weighted degree is at most
+\[
+  a-1+(r-1)(\lceil a/m\rceil-1)\le 3a .
+\]
+This gives \eqref{weight} for some fixed $\delta>0$.
+Use $U_i=E$ and take the orbits of Theorem~\ref{orbits}.
+
+With one order, take the first $(r+1)/2$ consecutive
+Frobenius powers in each orbit, starting at its basepoint.
+Insist on their increasing exponent order. Then the positive
+steps used have distinct unsigned norms by part 3 of
+Theorem~\ref{orbits}, and the same directed norm at every
+occurrence of a step. Requiring at most $(r-1)/2$ signs
+suffices. The negative log probability is $O(r\lgx r)=o(k)$.
+With independent internal edges we take the full orbit,
+at cost $\binom r2=o(k)$ bits.
+
+For a separate independent order per unsigned class,
+take the orbit minus one point. Each step up to sign gives
+a directed cycle of length $r$ before this deletion, because
+$r$ is prime. After deletion require the order of its path or
+its reverse, as appropriate to the prescribed colour and
+orientation. The orders needed for different steps are
+independent, so the cost is $O(r^2\lgx r)=o(k)$ under
+the extra hypothesis. This works also with fixed orientation
+representatives. The argument for the one-order case above
+uses the random signs.
+In all three cases use the event that the chosen packet has
+the specified colour, whose probability is at least that of
+the sufficient conditions just given. Apply Lemma~\ref{overlap}
+for each colour and a union bound, then let $\eta$ decrease to zero.
+
+For arbitrary interiors, condition on them first. Take
+$N=\lfloor 2k\rfloor$ slots with balanced types. For each
+of their orbits and each $y\in E$, the ordinary Ramsey bound
+$R(s,s)\le\binom{2s-2}{s-1}$ gives a monochromatic subset of
+size $s=\lfloor(\lgx r)/2\rfloor$, at least two for large $r$.
+Choose one such packet by a fixed rule. Each slot has a
+colour available on at least $|E|/2$ values of $y$.
+Some common colour works this way in $g\ge N/2$ slots.
+Take $a=\lfloor(\beta/5-\eta)k\rfloor$ of them. If a type
+has $g_j$ good slots, choose either $\lfloor ag_j/g\rfloor$
+or $\lceil ag_j/g\rceil$ of them to reach the given total.
+The maximal type size is at most
+\[
+  \frac{2a}m+O(1).
+\]
+Thus the weighted degree is at most $5a+O(r)$, and
+\eqref{weight} holds. Use the allowed $y$ sets and packets
+chosen above, with deterministic internal successes.
+Lemma~\ref{overlap} is uniform in all these choices.
+Finally let $\eta$ decrease to zero.
+\end{proof}
+
+\section{An upper bound for all mixtures}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+Assume $\lgx M=o(k)$ and the specified sign rule at all
+tables. With high probability no monochromatic mixture
+occupies $2k$ or more parts. Otherwise by choosing one
+representative in $\lceil2k\rceil$ parts one pays at most
+$2(M|F|\,|E|)^{\lceil2k\rceil}2^{-\binom{\lceil2k\rceil}2}$
+in probability. Here each part pair gives an independent bit,
+also at zero.
+
+Each monochromatic moving packet has size at most $(r+1)/2$.
+From its earliest point two opposite exponent steps to other
+points would give opposite internal colours by invariance of
+the norm, even after the common affine map. Delete all packets
+of size below $\sqrt r$, losing $O(k\sqrt r)=o(kr)$ positions.
+Write $a\le2k$ for the number left. We claim that with high
+probability every such remaining list satisfies
+$a\le\beta k+o(k)$.
+
+We can assume $a\ge\epsilon k/2$. For the pair $i,j$ write
+$c_{ij}$ for the number of unsigned first norm readings,
+including zero if used, and let $W=\sum_{i<j}c_{ij}$.
+With high probability there is no such monochromatic list
+with $W>3k^2$. In fact a list for a specified colour has
+probability at most $2^{-W}$, by independence across the
+part pairs and readings. There are at most
+\[
+  |F|^2 (M |F|\,|E|\,2^r)^a
+\]
+choices, by the common map, bases, second coordinates and
+exponent subsets. Summing suffices.
+
+Suppose $W\le3k^2$. We count in the coordinates before
+the affine map, which preserves $c_{ij}$. Except for $o(k)$
+slots $i$, at least $a/2$ other slots $j$ have
+$c_{ij}\le r^{1/4}$. Indeed the number of exceptional slots
+is $O(k^2/(a r^{1/4}))$. No orbit is used by more than
+$r$ packets. For this, choose two exponents in each packet
+on the same orbit. As in \cite[Lemma 6]{mixed}, their sums
+modulo $r$ must be distinct. Two equal sums yield opposite
+nonzero steps across the packets, by ordering the pairs to
+make the first difference nonzero. The two first readings
+are then opposite and the second reading is the same even
+if it is zero, contradicting the sign rule.
+
+We can send all first coordinates of this list using
+$o(k^2)$ bits. Give the exponents and the exceptional slots,
+sending the latter's bases freely. For each nonexceptional
+slot there are at least $a/(2r)$ distinct neighbouring
+orbits as above. Independently include each slot in a sample
+with probability $r^{-1/4}$. With positive probability
+the sample has $o(k)$ slots and supplies at least
+$\lceil\sqrt r\rceil$ such distinct orbits for every
+nonexceptional slot. Indeed choose one neighbour per orbit
+for each slot before sampling. The mean is at least
+$a/(2r^{5/4})$, much larger than both $\sqrt r$ and
+$\lgx k$ by $r^2=o(k)$. Use the binomial tail bound and
+a union bound, and bound the sample size by twice its mean.
+Send the sampled bases freely too.
+
+For each remaining slot choose a base in its own packet.
+Use $r$ distinct anchor coordinates from packets in
+$\lceil\sqrt r\rceil$ of these sampled orbits.
+This is possible since the packet sizes are at least $\sqrt r$.
+For each chosen neighbour record its list of at most
+$r^{1/4}$ unsigned readings, using $O(r^{3/4}\pp)$ bits
+in total per slot, besides $O(r\lgx k)$ bits for indices,
+lengths and signs. Prescribe in this way the $r$ signed norms
+from the chosen base to these anchors. There are at most
+$r^r$ possibilities by the finite fibre argument.
+All of this costs $o(k)$ bits per remaining slot, proving
+the claim about the description. The exponent sets can
+always be given relative to the bases actually sent.
+
+The total log count, including the second coordinates,
+part labels and common map, is therefore at most
+$aL+o(k^2)$. The crossing cost is at least $\binom a2$
+bits. For $a\ge(\beta+\eta)k$ with any fixed $\eta>0$ the
+union bound tends to zero. This proves the claimed bound on
+$a$, and the result follows using the maximal packet size.
+\end{proof}
+
+\section{A consequence for the product local lemma}
+
+Use independent random variables for the crossing tables,
+one per part pair and pair of unsigned readings.
+Inside the parts use the independent choices specified by
+the one-order rule or by independent fair internal colours.
+Take the natural bad events that a particular
+$\lceil k\rceil$-set is monochromatic. One can instead
+split the two colours into separate events. In either
+version merge events identical as subsets of the probability
+space, also allowing equality up to probability zero.
+Join events sharing an essential variable. An essential
+variable is one on which the event indicator depends, even
+after null sets are ignored. Consider the inequalities
+\begin{equation}\label{lll}
+ \PP(B)\le x_B\prod_{D\sim B}(1-x_D),\qquad 0\le x_B<1 .
+\end{equation}
+
+\begin{theorem}\label{product}
+For either of these internal rules, some nonzero crossing
+table is essential to distinct bad events of total probability
+at least
+\[
+    2^{(\beta-o(1)) k^2/r}.
+\]
+In particular \eqref{lll} cannot hold. It suffices to use
+events involving only the first $\lfloor2k\rfloor$ parts
+and no zero crossing readings.
+\end{theorem}
+
+\begin{proof}
+Put $s=(r+1)/2$, $n=\lceil k\rceil$ and $a=\lceil n/s\rceil$.
+Take $a$ orbits in balanced types as in Theorem~\ref{orbits}
+and $s$ consecutive exponents per orbit, truncating the last
+packet to reach $n$. An individual vertex is allowed here.
+For each tuple of distinct $y_i$ the crossing bits cost
+$O(a^2+ar)$, by the weighted degree bound. Internal colours
+cost at most $O(ar^2)$ bits under either rule by the
+construction above. Thus all these events have probability
+at least $2^{-o(k^2/r)}$, since $r^2=o(k)$, also if the
+colour is prescribed.
+
+Each crossing table used is essential. For a prescribed
+colour, fix all other requirements to succeed, an event of
+positive probability. In the two-colour event together one
+can also fix a second crossing table to enforce that colour.
+The chosen varying table uses one fair entry. Different
+sets of crossing tables must therefore give different events.
+
+Fix the first $d$ second coordinates to be distinct anchors.
+This is possible since $d=o(a)$. Among the
+$(1-o(1))|E|^{a-d}$ distinct completions, a given set of
+crossing tables permits at most $((2d)^d)^{a-d}$ tuples.
+Indeed for each new slot read its unsigned second norms to
+the $d$ anchors from the table indices and use the finite
+fibre bound. Consequently we have at least
+$2^{(a-d)(L-O(d\lgx k))-O(1)}
+=2^{(\beta-o(1))k^2/r}$ distinct events.
+There are at most $O(k^2pq)$ crossing tables on these parts,
+with logarithm $O(k)=o(k^2/r)$. Pigeonholing, with the
+probability lower bound, proves the assertion.
+
+For a fixed table the events using it form a clique of the
+dependency graph. The sum of the right sides of \eqref{lll}
+over this clique is at most one. After dropping factors from
+outside the clique the sum is the probability of exactly one
+success for independent Bernoulli variables of parameters
+$x_B$ in the clique.
+\end{proof}
+
+\section{Scope and checks}
+The obstruction persists for random tables with arbitrary
+internal colours independent of them. The estimates leave
+open which exceptional deterministic crossing tables might
+work, and they do not cover every choice of events or
+dependency graph in a local lemma argument.
+For the specific one-order distribution a factor of three
+remains between the constants in our upper and lower bounds.
+
+The accompanying Python checks concern finite fields, the
+product identities and the weighted estimates. No finite
+test is used in the proofs. Lidia L\'opez Sanz directed the
+project. OpenAI Codex (GPT-6) developed and wrote the
+mathematics and code. No formal certification, human
+peer review or priority determination is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems
+in graph theory, \emph{Quaestiones Mathematicae}
+\textbf{16} (1993), 333--350, p.~337.
+See \href{https://www.erdosproblems.com/1029}{Erd\H{o}s problem 1029}.
+\bibitem{howe}
+E. W. Howe, On the group orders of elliptic curves over
+finite fields, \emph{Compositio Math.} \textbf{85} (1993),
+229--247, \href{https://arxiv.org/abs/math/0110262}{arXiv:math/0110262}.
+\bibitem{km}
+N. M. Katz and B. Mazur, \emph{Arithmetic Moduli of Elliptic
+Curves}, Annals of Mathematics Studies 108, Princeton, 1985.
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/9be01e5b778bb796b32df45c6b77096ad4591a1e/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+second version (2026).
+\bibitem{mixed}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/9be01e5b778bb796b32df45c6b77096ad4591a1e/mixtures.pdf}{Mixed cliques in two norm factors} (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, \href{https://zenodo.org/records/25605688}{second edition}
+(2026), especially Appendix~A.
+\bibitem{silverman}
+J. H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second edition, Graduate Texts in Mathematics 106, Springer, 2009.
+\bibitem{sutherland}
+A. V. Sutherland, Constructing elliptic curves over finite fields
+with prescribed torsion, \emph{Math. Comp.} \textbf{81} (2012),
+1131--1147, \href{https://arxiv.org/abs/0811.0296}{arXiv:0811.0296}.
+\bibitem{zerbes}
+S. Zerbes, \href{https://metaphor.ethz.ch/x/2022/fs/401-4118-22L/notes/modular-curves-notes.pdf}{\emph{Modular curves}},
+ETH Z\"urich lecture notes (2022), pp.~17--18.
+\end{thebibliography}
+\end{document}

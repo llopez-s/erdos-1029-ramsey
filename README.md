@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Eight manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Nine manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -20,6 +20,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Shared binary vectors | Optimal leading dimension for a common vector across all blocks in a range of part sizes and a bound for few parts | [PDF](shared.pdf) · [TeX](shared.tex) |
 | Logarithmic term | A further $\frac13\log\log k$ in the ordinary diagonal Ramsey lower bound | [PDF](loglog.pdf) · [TeX](loglog.tex) |
 | Two norm factors | Second-order threshold for mixtures of orbits and fixed points, and a criterion allowing repeated readings | [PDF](mixtures.pdf) · [TeX](mixtures.tex) |
+| Repeated norms | Unrestricted mixtures of order $kr$ with one order per fibre, using elliptic curves | [PDF](elliptic.pdf) · [TeX](elliptic.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -267,6 +268,30 @@ Run `python -B check_mixtures.py` from the repository root. The [checks](check_m
 | Size optimisation | 83,796 checks, including a comparison with exhaustive search for the two smallest degrees tested |
 | Exponent sums and weighted exposure | 6,239 reused sums and 4,341 exposure laws |
 
+## 9. Coincident norms from elliptic curves
+
+The [ninth paper](elliptic.pdf) addresses the case of extensive repetitions left out of the threshold in Section 8. Keep the notation there and write $d=[E:\mathbb F_q]$. Take $r$ a growing odd prime, both fields of odd characteristic, $\beta$ bounded away from 0 and 1, and $r^2+rd+d\log_2 k=o(k)$. There are at least $2k$ parts. In the signed random model of Section 1 of the paper, including zero readings, with one order per fibre, independent random orientation signs and $\log_2 M=o(k)$, the largest monochromatic mixture has size between
+
+$$
+ (\beta/6-o(1))kr \quad\text{and}\quad (\beta/2+o(1))kr
+$$
+
+with high probability. The maximum is over all mixtures as defined in the paper. Even with arbitrary internal colours independent of the random crossing tables, one colour contains a clique of size at least $(\beta/10-o(1))k\log_2 r$ with high probability. Theorem 6 shows failure of the product local lemma for the specified events even after identical events are merged.
+
+Theorem 2 constructs many disjoint Frobenius orbits. For a pair of different types, the norm of the difference is constant across the whole Cartesian product of the two orbits. The construction uses translation by a point of order $r$ on an elliptic curve over the prime field. It works without a congruence assumption on $p$ modulo $r$ in the stated growth range. The result obstructs a random construction. It leaves exceptional choices of the crossing tables open.
+
+### Checking the ninth paper
+
+Run `python -I -B check_elliptic.py` from the repository root. The [code](check_elliptic.py) uses the Python standard library. Build with `tectonic elliptic.tex`.
+
+| Check | Expected output |
+| --- | --- |
+| Curves and orbits | 10 curves and 113 orbits, with seven examples having $p\not\equiv\pm1\bmod r$ |
+| Direct products | 698 internal and 5,566 crossing products, 522 pairs of different types |
+| Pairs of the same type | 16 separated and 178 exceptional in these small examples |
+| Exact second moment | 241/6 in each of two examples with 16,384 table assignments each |
+| Nodal specialisation and allocation | 16 coefficients and 75,918 weighted allocations |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The eight papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The nine papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
