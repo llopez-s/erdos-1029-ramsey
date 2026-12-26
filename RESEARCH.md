@@ -4,6 +4,16 @@
 
 [Problem 1029](https://www.erdosproblemaday.com/problem/1029) asks whether $R(k)/(k2^{k/2})\to\infty$ for ordinary two-colour Ramsey numbers. [Bloom's entry](https://www.erdosproblems.com/1029) gives the source as Erdős (1993), page 337. We consulted the [community catalogue](https://github.com/teorth/erdosproblems) and the [Problem a Day board](https://www.erdosproblemaday.com/). The public problem page showed a skipped report from July and no published reader submissions at selection. Private submissions cannot be ruled out.
 
+### A further term tending to infinity
+
+The [second version of the seventh paper](loglog.pdf) gives a lower bound with $+\tfrac13\log\log k$ in addition to the $\tfrac56\log k$ term, up to an absolute constant inside the parentheses. It includes the earlier arguments so that readers can work from one text. The local inputs from Lu and the sparse intersection result are still needed.
+
+Increasing the extension degree in the first version without changing the proof fails in two places. With the new scales, $KX_0/k^2$ and $D/G^2$ both tend to infinity. The first estimate no longer permits the removal of whole parts. The second permits an error in every table of a family of order $G$ parts. Section 8 now transmits three components explicitly. Within each sample a previously decoded representative and a short index determine each other member of the class. This permits a separate, less expensive description. Two other arguments exclude small transversals witnessed by a common set of anchors and recover a subgroup from incomplete tables.
+
+Three independent AI reviews examined the dependence on the new parameters, the use of conditional dimensions and the three samples, the coverage argument, the smaller prohibitions and the estimates for the exterior. The revised exposition explains which data are transmitted before the priority order is chosen. It also gives an example where a non-strict version of the small product inequality fails. The [finite diagnostics](check_loglog.py) cover these phenomena in small fields and groups. No finite computation is an input to the asymptotic conclusion.
+
+The current TeX source has SHA-256 `F77BB482E60C3D848AE112983237DDB522B9DBE59B33C76E16C024E14E90FEA6`. The first version remains available below. A further increase of the extension degree in this scheme would have to address the simultaneous requirements $kr=o(G^2)$ and $K=o(Q\ell)$, which are used in different parts of the proof. Neither version settles the leading-factor problem.
+
 ### A uniform deficit at the logarithmic term
 
 The [seventh paper](endpoint.pdf) concerns ordinary existence. In the notation $L_k=(\sqrt{2}/e)2^{k/2}$ it gives $R(k,k)/L_k>k+\frac56\log k-C$ with an absolute constant for all sufficiently large $k$. Theorem 1.1 in the [second edition of Lu's paper](https://zenodo.org/records/25605688) gives the bound with each fixed coefficient strictly below $5/6$. That lower limit alone would allow an unbounded deficit such as $\sqrt{\log k}$. We rely on local results in Part I of that edition. Its PDF, dated 24 December 2026, has 48 pages and SHA-256 `36F6122DAA32B59E8A585C04E1B1A017F14C8131F564B6DEC2ACDCBFD8C14965`.
