@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Ten manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Eleven manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -22,6 +22,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Two norm factors | Second-order threshold for mixtures of orbits and fixed points, and a criterion allowing repeated readings | [PDF](mixtures.pdf) · [TeX](mixtures.tex) |
 | Repeated norms | Unrestricted mixtures of order $kr$ with one order per fibre, using elliptic curves | [PDF](elliptic.pdf) · [TeX](elliptic.tex) |
 | Product distances | Quadratic threshold for finite ambiguity of nonzero tables after normalisation | [PDF](fibres.pdf) · [TeX](fibres.tex) |
+| Dispersed cliques | An improved logarithmic term with simultaneous exclusion in two ranges of occupied parts | [PDF](dispersed.pdf) · [TeX](dispersed.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -316,6 +317,42 @@ Run `python -I -B check_fibres.py` from the repository root. The [code](check_fi
 | Norm examples | 240 parameters and eight distinct tables over the field with 243 elements |
 | Binary forms | 126 forms, 100 tables, 30 pairs of different forms giving equal data |
 
+## 11. Two ranges of occupied parts
+
+The [eleventh paper](dispersed.pdf) improves the logarithmic term for a restricted family in Lu's signed norm construction. Let $u=\log k$ with natural logarithms and take $k^{-1/4}\sqrt{u}\le\delta\le1$. For some absolute $C$ and every sufficiently large $k$ there is a colouring on at least
+
+$$
+ \frac{\sqrt2}{e}2^{k/2}\left(k+u+\frac12\log u+\log\delta-C\right)
+$$
+
+vertices, in $2^{(1+o(1))\sqrt{ku}}$ equal parts. In the **same colouring** every monochromatic copy of $K_k$ must meet a number $g$ of parts satisfying
+
+$$
+ \sqrt{k/u}<g<\delta k.
+$$
+
+The theorem counts such assignments and bounds the discrepancy on every pair of parts. For instance, with $\delta=u^{-1/4}$ the term after $k$ becomes $\log k+\frac14\log\log k-C$ and any monochromatic copy meets $o(k)$ parts. The intermediate range is open in this construction. The bound for ordinary Ramsey numbers is still the one in Section 7.
+
+### Reading guide
+
+- Sections 2–4 adapt the sparse counting argument. The number of active vertices in a shared forest controls the low overlap range. A common neighbourhood of $r+1$ well chosen anchors suffices near full agreement. Several simultaneous reading equations at one row control a linear range of repeated positions.
+- Sections 5–8 use the prime extension degree $r$. In an intermediate dimension $a$ a new class of size $c<r$ contributes at least $1/r$ in absolute value to the rounding error. A matching of pairs of parts with equal tables then forces a dimension loss. Equality would give a subgroup too small to exist.
+- Section 9 uses the fact that any two parts in a compatible set share at most one coordinate. It modifies the sampling bound of Lu for the few parts that more than double the cumulative size in the description.
+
+### Checking the eleventh paper
+
+Run `python -I -B check_dispersed.py` from the repository root. The [code](check_dispersed.py) uses the Python standard library. Build with `tectonic dispersed.tex`.
+
+| Check | Expected output |
+| --- | --- |
+| Nonempty graphs through six vertices | 33,861 graphs, 113 attaining the active-vertex bound |
+| Signed tables over the field of order 27 | 1,458 Gram identities and 18,850 accepted tuples out of 18,954 for the multiplicity cutoff |
+| Pairs of disjoint tests over the field of order $7^5$ | 120 systems, maxima 510, 514 and 516 |
+| Order and rounding identities | 1,344 priority systems and 139,880 intermediate dimensions with class data |
+| Semilinear maps over the field of order 343 | 58,653 maps, only the identity squaring to the identity |
+| Few parts | 2,625 pairwise intersection systems and 55,986 arrival orders |
+| Sampling in two fields | 16 and 4,096 masks with detection probabilities $3/4$ and $3367/4096$ |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The ten papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The eleven papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.

@@ -1,0 +1,1363 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Dispersed cliques in the signed norm construction},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Dispersed cliques in the signed norm construction}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\En}{\operatorname{Ent}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\avo}{\operatorname{avoid}}
+\newcommand{\logg}{\log\log}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\lgx}{\log_2}
+\newcommand{\trd}{\operatorname{trdeg}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OC}{\overline{\mathbb F}_p}
+\newcommand{\A}{\mathcal A}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EP}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\jp}{\varkappa}
+\newcommand{\vtx}{\mathcal V}
+\newcommand{\src}[1]{\cite[#1]{lu}}
+\newcommand{\ov}{\overline}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\gl}{\mathfrak g}
+\newcommand{\ssum}{\textstyle\sum}
+\newcommand{\zetaA}{\delta}
+\newcommand{\dis}{\mathcal D}
+\newcommand{\NN}{\mathcal N}
+\title{\color{navy}\bfseries Dispersed cliques in the signed norm\\
+construction for diagonal Ramsey numbers}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $k^{-1/4}\sqrt{\log k}\le\delta\le1$. In a two-colouring with
+$2^{(1+o(1))\sqrt{k\log k}}$ equal parts we can exclude every
+monochromatic $K_k$ meeting at least $\delta k$ parts and also
+every one meeting at most $\sqrt{k/\log k}$ parts. We obtain
+both restrictions at order at least
+\[
+ (\sqrt2/e)2^{k/2}\big(k+\log k+\tfrac12\log\log k
+                              +\log\delta-C\big)
+\]
+for an absolute constant $C$. Here $\log$ denotes the natural
+logarithm, and the number of parts uses base two. Every crossing
+pair is coloured by the signed norm of a difference and satisfies
+a uniform discrepancy bound. We also count colourings.
+For fixed $\delta$ this gives coefficient one at the logarithmic
+term for the two ranges. The intermediate numbers of occupied
+parts remain a separate problem.
+\end{abstract}
+
+\section{Statement}
+
+Write $R(k,k)$ for the ordinary two-colour diagonal Ramsey
+number, $L_k=(\sqrt2/e)2^{k/2}$, $u=\log k$ and $\lgx$ for
+the binary logarithm. Erd\H{o}s \cite{erdos} asks whether
+$R(k,k)/(k2^{k/2})\to\infty$. The signed norm construction of
+Lu \cite{lu} and the counting method in \cite{sparse}
+give, with the additional steps of \cite{loglog}, the bound
+$R(k,k)>L_k(k+\tfrac56u+\tfrac13\log u-O(1))$.
+Here we study simultaneous avoidance for sets meeting many
+parts or very few parts. The conclusion depends on using the
+signed norm model. Its crossing colours are highly constrained
+even on a single pair of parts.
+
+\paragraph{Model.}
+There are $M$ ordered parts, each a copy of $F=\F_{p^r}$,
+$U=|F|$, with $p,r$ odd primes and $n=MU$. Inside each part
+there is one bit per edge. Between parts $i<j$ use one bit
+for zero and one per pair $\{a,-a\}$ in $\F_p^\times$,
+separately for each pair of parts. The edge from $x$ in $i$
+to $y$ in $j$ reads the bit at $N(x-y)$, where $N$ is the
+norm to $\F_p$, reading opposite colours at $a$ and $-a$.
+Choose representatives arbitrarily. The bit counts are
+\[
+ v_*=\binom M2(p-1)/2,\qquad
+ V=v_*+\binom M2+M\binom U2 ,
+\]
+for the nonzero crossing variables and the entire model,
+respectively. Distinct assignments give distinct colourings
+by surjectivity of the norm.
+
+\begin{theorem}\label{main}
+There are absolute constants $C,c_1,c_2>0$ such that
+for every sufficiently large $k$ and $k^{-1/4}\sqrt{\log k}\le\delta\le1$
+we may take parameters with
+\begin{gather}
+ n_* =L_k(k+u+\tfrac12\log u+\log\delta-C),\qquad
+ n_*\le n\le (1+k^{-2})n_*,\nonumber\\
+ c_1\delta\sqrt{k/u}\le r\le c_2\delta\sqrt{k/u},
+ \qquad |\lgx M-\sqrt{ku}|\le 2r . \label{size}
+\end{gather}
+Put $m=\binom k2$, $q=2^{1-m}$ and
+$\lambda=q\binom{n-2}{k-2}$. The number of assignments in
+which every monochromatic $K_k$ meets a number $g$ of parts
+satisfying
+\[
+           \sqrt{k/u}<g<\delta k
+\]
+is at least
+\begin{equation}\label{count}
+ 2^V\exp\left(- (1+o(1))\,\frac{\lambda v_*}{mr}\right).
+\end{equation}
+Every assignment has the following discrepancy property.
+For $A,B$ in two different parts, the difference between
+the number of edges of each colour in $A\times B$ has
+absolute value at most
+\[
+  (1+\sqrt{pU})\sqrt{|A|\,|B|}.
+\]
+\end{theorem}
+
+For example, one can take $\delta=u^{-1/4}$. The correction
+in parentheses above the term $k$ is then
+$u+\tfrac14\log u-O(1)$ and every monochromatic $K_k$ in a
+successful assignment uses more than $\sqrt{k/u}$ and
+only $o(k)$ parts. This does not imply
+the same correction for $R(k,k)$.
+
+\paragraph{Discrepancy.}
+Represent the colours by signs. Ignore the zero entry for a
+moment. On $\F_p^\times$ the signs have mean zero. In their
+expansion in multiplicative characters the constant term
+vanishes and the sum of absolute coefficients is at most
+$\sqrt{p-1}$ by Parseval. Composing with $N$ gives nontrivial
+characters of $F^\times$. Their convolutions on the additive
+group of $F$, with value zero at zero, have operator norm
+$\sqrt U$ by the elementary Gauss sum identity. Indeed,
+squaring the modulus of a sum against a nontrivial additive
+character and substituting $x=ty$ gives inner sums $U-1$
+at $t=1$ and $-1$ otherwise, with total $U$. The trivial
+additive character gives zero. The zero entry adds a scalar
+operator of norm one, proving the displayed estimate by
+Cauchy--Schwarz.
+
+\paragraph{Proof outline.}
+The overlap estimate for transversals uses a forest when the
+ratio of shared edges to forest edges is small. Near full
+overlap we need common neighbours of only $r+1$ low-deficit
+positions. For a small linear number of repeated positions
+we expose entire parts in sequence and charge several disjoint
+equations at a single position. For more repetitions, if
+the number of parts is still large it gives a lower bound for
+the total rounding error in every intermediate dimension.
+A matching can then be moved to immediately after an initial
+segment of the description. This rules out the resulting
+constant-size or slowly growing packets by the absence of small
+subgroups. At the opposite extreme of very few parts we use
+a bound on pairs of repeated coordinates, separating out parts
+which more than double the cumulative size in the order.
+The proof uses local results of \cite{lu}, the
+second edition dated 24 December 2026, and the companion
+papers \cite{loglog,sparse}. We specify below where each
+of these inputs enters.
+
+
+\section{A sufficient criterion and the scales}
+
+An ordinary prohibition specifies two complementary patterns
+on an $m$-element support, with distinct supports for different
+prohibitions. Its mass is $q$. Write $\mu$ for their total
+mass. An additional prohibition specifies one pattern on a
+support of size $1\le l\le m$, with mass $2^{-l}$. We can use both
+complementary patterns as separate additional prohibitions.
+Incident mass at a variable sums masses over all prohibitions
+using it. There are $V$ independent fair bits to begin with.
+
+\begin{lemma}\label{crit}
+Suppose $V\le m2^m\mu$ and ordinary incident masses are at
+most $(\log m)/100$. For each ordinary support $D$ suppose
+\begin{equation}\label{ov}
+ J_D=\sum_{\substack{D'\ \mathrm{ordinary},\ D'\ne D\\
+                  |D'\cap D|\ge2}}2^{-|D'\setminus D|}
+ \le e^{-m^{1/4}} .
+\end{equation}
+Suppose additional incident masses are at most
+$e^{-2m^{1/5}}$ and the total additional mass is at most
+$\mu e^{-2m^{1/5}}$. Then at least
+$2^V\exp(-(1+o(1))\mu)$ assignments avoid all prohibitions,
+with the error uniform as $m\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Use \cite[Theorem 1 and Sections 2--5]{sparse} with
+$\rho=1/4$, $\epsilon=1/2$ and $w=\lfloor m^{1/8}\rfloor$.
+The bound on the incident masses implies the required bound
+on their average over each ordinary support. Here are the
+details of the extension to counting with additional patterns,
+following \cite[Section 11]{loglog} for existence.
+
+In the first restriction, variables absent from the ordinary
+system are fixed by independent fair bits. Free probabilities
+are at most $w/m$. For each additional pattern exclude agreement
+on all its fixed positions. This has probability at most
+$2^{-l}(1+w/m)^l\le2^{-l}e^w$. Use twice this upper bound
+as a parameter. Each support is nonempty, so the individual
+parameter and the increase in the sum of parameters per
+input are at most $2\exp(w-2m^{1/5})$. The bound
+$\gamma=e^{-\Omega(w)}$ of that proof persists, so the
+conditional inflation factor $e^{2m\gamma}$ for each new
+event is below two. This establishes the required induction
+step for each new event. For the original events the same
+argument still works. In particular the large events use
+only ordinary edges in their disjoint expansions and the
+bound $e^{2mj\gamma}$ for a product over $j$ edges.
+
+The increase in the sum of parameters is at most
+$2\mu\exp(w-2m^{1/5})$. Thus the first accepted event still
+has probability at least $\exp(-\mu e^{-\Omega(w)})$.
+The bound $(1+o(1))\mu$ for the conditional mean of the sum
+of the residual clause probabilities still follows by applying
+the conditional estimate with $m$ inputs to each ordinary
+edge. Every completion now respects the additional constraints.
+The deterministic hypotheses for Sections 3--5 of \cite{sparse}
+hold for the residual ordinary clauses. The accepted restriction
+is determined by the free set and fixed bits in both path
+directions. The terminal entropy estimate therefore applies
+to all $V$ bits with the same two conditioning costs and the
+same log ratio bound. The repair touches only free bits and its
+entropy cost uses $V\le m2^m\mu$, as assumed. The resulting
+entropy is at least $V\log 2-(1+o(1))\mu$, proving the lemma.
+\end{proof}
+
+We will obtain the parameters of \eqref{size} and prohibitions
+covering the required sets, satisfying Lemma~\ref{crit} and
+\begin{equation}\label{mass}
+ 1\le\mu\le (1+1/k)\lambda v_*/(mr).
+\end{equation}
+It suffices to do this with $C=2\log j$, $c_1=1/j$ and
+$c_2=2/j$ for some fixed integer $j\ge2$ and all sufficiently
+large $k$, uniformly in $\delta$. Suppose otherwise. Along
+failures choose $j\to\infty$ and $u\ge e^j$, and work along
+this sequence. We take primes by Bertrand's postulate, with
+\[
+  \frac{\delta}{j}\sqrt{\frac{k}{u}}\le r\le
+  \frac{2\delta}{j}\sqrt{\frac{k}{u}},\qquad
+  X\le p\le2X,\qquad X=(n_*2^{-\sqrt{ku}})^{1/r}.
+\]
+Put $M=\lceil n_*/U\rceil$, $\ell=\lgx M$, $T=\lceil4\ell\rceil$,
+$b=ru$, $Q=k/r$. Then \eqref{size} holds since
+$\ell=\sqrt{ku}+O(r)$ and $n/n_*=1+O(1/M)$. We have
+\begin{gather}
+ \lgx U=k/2-\ell+O(u),\qquad \lgp\sim Q/2,\qquad
+ \ell=o(Q),\qquad b=o(\ell),\qquad 1/\delta=o(r),\label{scales}\\
+ rT=o(\delta k),\qquad kb/\ell=o(\delta k),\qquad
+ kb=o((\delta k)^2),\qquad kbr=o((\delta k)^2).\label{use}
+\end{gather}
+Here $\delta^2\sqrt{k/u}\ge\sqrt u$. If the number $g$ of
+occupied parts satisfies $g\ge\delta k$, then
+$kb=o(gQ)$ and $Q=o(g)$.
+Stirling's formula gives
+\begin{equation}\label{load}
+ \lambda\sim\frac{e^2\delta\sqrt{ku}}{\sqrt{2\pi}\,j^2},
+ \qquad \lambda/r=O(u/j)=o(u).
+\end{equation}
+
+\paragraph{Symmetries and geometry.}
+Let $\HH$ consist of $x\mapsto ax^{p^v}+c$, $a,c\in F$,
+$0\le v<r$, $N(a)=\pm1$. Let $\GG$ be its subgroup with
+$N(a)=1$. Then $|\HH|=h_0=2rU(U-1)/(p-1)$. The group $\GG$
+has no subgroup of order between $2$ and $r-1$. Indeed the
+factors in its order are $r,U$ and $(p^r-1)/(p-1)$.
+A prime divisor of the last factor is either $r$ or gives
+multiplicative order $r$ for $p$, and $p>r$.
+
+Over $\OC$ use split coordinates
+$\iota(x)=(x,x^p,\ldots,x^{p^{r-1}})$ and put
+$P(X,Y)=\prod_{\nu=1}^r(X_\nu-Y_\nu)$,
+$P_y(X)=P(X,\iota(y))$. Prescribing $P_y$ at $r$ distinct
+anchors $y$ leaves at most $r^r$ solutions, by
+\src{Lemma 4.1}. In $(\mathbb P^1)^r$ any point with a
+coordinate at infinity would need $r$ distinct finite
+coordinates to hit the anchors. So the affine fibre is
+proper and finite, and B\'ezout applies. This argument also
+works at anchors distinct in each column over any extension.
+For prescribed squares we may use $(2r)^r$.
+On a variety of degree $D$ and dimension $a$ the number
+of actual tuples is at most $Dp^a$ by the affine point
+bound in basis coordinates, as in \src{Section 4}. The
+passage to split coordinates is an invertible linear change
+over $\OC$.
+
+\section{Transversals and the overlap sum}\label{ordinary}
+
+For each $k$-set use the increasing order of the parts. A
+transversal uses $k$ different parts. Put
+$A=\lfloor k/100\rfloor$ and $D_1=b\sqrt j$, so
+\[
+ b=o(D_1),\qquad rD_1=o(k),\qquad (2r)^{4r}=p^{o(1)}.
+\]
+
+\begin{lemma}\label{align}
+Except for a fraction $2^{-\Omega(k)}$, tuples in $F^k$
+have distinct coordinates, no three collinear over $\F_p$,
+and the following two properties.
+\begin{enumerate}
+\item Agreement of squared norm readings of two field elements
+against at least $A/4$ tuple positions forces the elements
+to be equal.
+\item On a graph with vertex set $[k]$ and more than $m-kD_1$
+edges suppose the squared readings of the tuple agree on all
+edges with those of a second tuple having distinct coordinates.
+Then some $h\in\HH$ sends the first tuple to the second at
+least $.9k$ nonisolated positions.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the three tests in the proof of \src{Lemma 4.2}. We recall
+the information from those tests, since here we cannot demand a
+complete rectangle with both sides of size $A$. For two lists
+of $r$ anchors each, distinct within each list, the variety of
+agreement on these pairs of anchors in variables $(X,Y)$ has
+finite fibres over both factors. Its components have dimension
+at most $r$. The first test on an additional source anchor
+excludes identities on full-dimensional components where the
+two spans of squarefree monomials differ. On a component with
+equal spans, $Y$ is an invertible coordinatewise affine
+function of permuted $X$, by the multiaffine argument there.
+The second test, for the two lists and an additional pair,
+excludes on the source side the lower components and proper
+cuts by the additional equation, and also the hyperplanes
+where an affine graph can have actual points without coming
+from $\HH$. Thus if the additional source avoids the first
+test and a common neighbour avoids the second, its pair is
+related by a map of $\HH$ fitting the initial anchors.
+The third test is $P_y^2=P_z^2$ for $y\ne z$.
+
+Each test has dimension at most $r-1$ and degree at most
+$(2r)^{4r}$, as in that proof. Since $r^2=o(A)$ and
+$A\lgp/k\to\infty$, the probability any test contains at least
+$A/4$ positions is bounded by
+\[
+  3p^{r(2r+2)}\binom{k}{\lceil A/4\rceil}
+          p^{-(1-o(1))\lceil A/4\rceil}=2^{-\omega(k)} .
+\]
+Coincidences and collinear triples cost $O(k^3p/U)$.
+At least half the positions have missing degree at most
+$4D_1$. Take $r$ of them for the initial anchors, then one
+more of them outside the first test. These $r+1$ have at
+least $k-(r+1)(4D_1+1)=k-o(k)$ common neighbours. All but
+fewer than $A/4$ of these avoid the second test. The maps
+for all these neighbours fit the same three noncollinear
+initial anchors and so coincide. Indeed, after normalising
+two fixed points, a relative map is a Frobenius power and a
+nonidentity power fixes only the prime field. This proves
+both properties.
+\end{proof}
+
+Call a tuple good if it satisfies the conclusions of
+Lemma~\ref{align}. These conclusions are invariant under
+permutations and common invertible affine semilinear changes,
+since these scale squared readings by a common nonzero factor
+and normalise $\HH$.
+Use one ordinary support per $\HH$-orbit of good transversals.
+The two patterns for monochromaticity are unchanged as a pair,
+because all signs are preserved or all reversed. The orbit
+size is $h_0$ by the three-point argument. Equal supports
+imply the same parts, and by the second and then the first
+property the same orbit.
+
+The resulting mass is
+\begin{equation}\label{mu}
+ \mu=(1-2^{-\Omega(k)})\,q\binom Mk U^k/h_0
+       \sim \lambda v_* /(mr)=p^{1+o(1)} .
+\end{equation}
+Indeed $v_* h_0=r M(M-1)U(U-1)/2$ and the probability of
+distinct parts in a uniform $k$-set is $1-O(k^2/M)$.
+The upper ratio to $\lambda v_* /(mr)$ is at most
+$n(n-1)/(M(M-1)U(U-1))$, giving \eqref{mass}. Also
+$V\le n^2\le m2^m\mu$. The supports are transitive on the
+$v_*$ variables by scaling and permuting the parts. Thus the
+maximum ordinary incident mass is $m\mu/v_*=o(u)$.
+
+\begin{lemma}\label{overlap}
+For the ordinary supports $J_D\le 2^{-\Omega(Q)}$ uniformly.
+\end{lemma}
+
+\begin{proof}
+Fix $D$. Draw the $t=|D\cap D'|$ shared edges on the $k$
+parts of $D'$, since each specifies its two parts and squared
+norm. We bound with weights $q2^t$, as in \src{Lemma 4.3}.
+
+\paragraph{Small overlaps.}
+Let $2\le t<m/4$ and let a maximal forest have $f$ edges.
+For $t/f\le(\lgp)/10$, fix the parts of $D'$ and draw its
+coordinates uniformly and independently. For a specified forest
+each edge costs at most $3/p$ by exposure from the roots.
+There are at most $k^{2f}$ choices. We may divide the resulting
+bound on the number of good tuples by $h_0$, since the shared
+graph is constant on an orbit. By \eqref{mu} this gives
+\[
+  p^{1+o(1)}\sum_{t,f} 2^t (3k^2/p)^f\le p^{-7/10},
+\]
+using $f\ge2$.
+
+Otherwise fewer than $20t/\lgp$ vertices are nonisolated,
+as each component with an edge has at most twice as many
+vertices as forest edges. Call a vertex high if its degree
+is at least $1000r$, and let $a$ be their number. Edges at
+the remaining vertices number $O(rt/\lgp)=o(t)$. Thus
+$a\ge(1-o(1))\sqrt{2t}$ and $2t/(ak)\le1/2+o(1)$.
+A sample at rate $.05$ contains at most $.1a$ high vertices
+and at least $r$ neighbours of each high vertex for some
+choice of sample, by Markov's inequality and binomial tails
+($r\gg\log k$ with ratio tending to infinity).
+With the parts fixed, specify the high vertices outside
+the sample and for each of them $r$ such neighbours.
+This takes $O(aru)$ bits. No record of the remaining sample
+is needed. Count all coordinates freely except those of these
+high vertices outside the sample. At a good tuple their
+anchors are distinct and already specified, giving at most
+$(2r)^r$ choices per constrained coordinate. Relative to the
+uniform count, we gain a factor
+$((2r)^r/U)^{.9a}$ before the cost of the specifications.
+Again by \eqref{mu}, the binary log of the weighted sum for
+given $a,t$ is at most
+\[
+  t-.9a(k/2-\ell)+O(aru+Q)=-\Omega(ak).
+\]
+Here $Q=o(k)$ and $\ell=o(k)$.
+
+\paragraph{Middle overlaps.}
+For $t\ge m/4$ and $m-t\ge kD_1$ use the high threshold
+$.01k$ and sample at rate $400r/k$. There can be at most
+$800r$ sampled vertices while providing at least $r$ sampled
+neighbours to each high vertex, by the same argument. This
+time count even the choices of parts freely at the sampled
+and low vertices, allowing $n$ choices per vertex. Specify
+the high positions, their labels in $D$ and the neighbour
+lists including their labels, in $O(kb)$ bits. High positions
+outside the sample again have at most $(2r)^r$ choices each.
+Since $qn^k=2^{O(ku)}$, this gives log mass at most
+$t-ak/2+O(kb)$. We have
+$t\le\binom a2+.01k(k-a)$ and hence $a\ge.4k$. If $k-a\ge D_1$
+this gives $t-ak/2\le-.19k(k-a)$. Otherwise use
+$m-t\ge kD_1$ directly. Both bounds save $\Omega(kD_1)$.
+
+\paragraph{Nearly full overlaps.}
+For $t>m-kD_1$, match the shared part labels and complete
+arbitrarily to a bijection of positions. By Lemma~\ref{align}
+we may transform the tuple of $D'$ so that at least $.9k$
+vertices agree, including their parts. Each unaligned vertex
+shares fewer than $A$ edges to aligned vertices, by the first
+property there (a missing part shares none). Deleting the
+unaligned positions and choosing replacements gives the bound
+\[
+  2\sum_{1\le i\le k/10}(kn)^i 2^{-i(k-i-A)}=2^{-\Omega(k)} .
+\]
+Here $i=0$ would give $D'=D$. These estimates absorb all
+polynomial factors in the summations and prove the lemma.
+\end{proof}
+
+\section{A linear range for few repetitions}
+
+A compatible set reads no two opposite nonzero values on a
+part pair. All other sets are automatically safe. For occupied
+parts $i$ let $s_i$ be their sizes in a set. Write $c_{ij}$
+for the number of distinct directed readings on a pair of
+parts, including zero if present. Put
+\[
+ d=k-g,\qquad B=\sum_i\binom{s_i}2,\qquad
+ C'=\sum_{i<j}c_{ij},\qquad L_1=m-B-C'.
+\]
+Here $C'$ is unrelated to the constant $C$ in \eqref{size}.
+The mass of monochromaticity for a compatible set is
+$2^{1-B-C'}$. For two parts exposed in either order,
+$L_1$ charges the number of entries beyond the first in each
+value class of their table.
+
+First prohibit every monochromatic $K_T$ on the zero variables
+of the part pairs. Its total cost summed over all choices
+is at most $\binom MT 2^{1-\binom T2}=2^{-\Omega(\ell^2)}$.
+This covers every monochromatic set with any coordinate seen
+in $T$ or more parts. Write $\mathcal T$ for the condition
+that all coordinate multiplicities are at most $T$.
+
+\begin{lemma}\label{loss}
+Fix sizes and occupied parts with $d\le k/1000$. Draw the
+coordinates uniformly without replacement within each part,
+independently between parts. Then
+\[
+ \EE[2^{2L_1}\ind_{\mathcal T}]\le 1+2^{-\Omega(Q)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Expose nonsingleton parts first, one entire part at a time,
+row by row within it. Then expose the singletons. At each row
+$x$ charge losses only in tables into finished parts. Tables
+between two singletons have no loss and can be ignored.
+There are at most $2d$ nonsingleton positions, so the loss
+$z$ in a row is at most $2d$. If a prefix has already exceeded
+multiplicity $T$, set all further charges to zero.
+
+With the prefix fixed, in each target part mark all positions
+of readings already attained in its table by earlier rows of
+the source part. Pair disjointly the positions in each class
+of equal new values, leaving at most one unpaired per class.
+Each mark gives $P_y(X)$ equal to a specified old value, and
+each pair gives $P_y(X)=P_{y'}(X)$ with distinct anchors.
+There are at least $z/2$ tests on disjoint positions, since a
+new class of size $c$ loses $c-1$ and gives $\lfloor c/2\rfloor$
+tests. A coordinate among anchors occurs at most $T$ times.
+Selecting one test and deleting those meeting either of its
+coordinates removes at most $2T$ tests. Thus for $z>0$ we
+can retain
+\[
+ l=\min\big(\lceil z/(4T)\rceil,\lfloor r/2\rfloor\big)
+\]
+tests using disjoint field elements.
+
+Complete the list of their anchors to $r$ distinct elements.
+The map to the $r$ products has finite fibres. In its target
+the tests are $l$ independent affine equations, so their
+inverse image has dimension at most $r-l$. The sum of
+degrees is at most $r^l$ by successive intersections, retaining
+components on which an equation is identically satisfied.
+Thus at most $r^l p^{r-l}$ values of $x$ are possible.
+All choices of the tests, including which old readings to use,
+take at most $k^{O(l)}$ possibilities. The conditional probability
+of the given loss $z$ is at most $2(k^{O(1)}/p)^l$, since at
+least $U-k$ elements remain available for the draw.
+
+For the uncapped choice of $l$, $2z\le8Tl=o(l\lgp)$.
+At the cap we have $2z\le4d\le .004k$, while
+$\lfloor r/2\rfloor\lgp\sim k/4$. Thus summing positive
+losses gives conditional second exponential moment at most
+$1+2^{-\Omega(Q)}$. Iteration proves the assertion, since
+on $\mathcal T$ none of the losses is suppressed.
+\end{proof}
+
+\paragraph{Additional prohibitions.}
+We give the count to track both the incident and the total
+mass. Use all compatible sets with $\mathcal T$ and
+$0\le d\le k/1000$, omitting the good transversals.
+When the coordinates are all distinct, follow
+\src{Section 4.2}. For $B\le\lgx h_0$ forbid monochromatic
+crossing edges per $\HH$-orbit. For $B>\lgx h_0$ forbid the
+full monochromatic patterns separately per set. With a
+repeated coordinate use $\GG$ instead of $\HH$ in the first
+case since a zero reading does not flip. There are at least
+two distinct coordinates by $\mathcal T$. The stabiliser
+has order at most $rk^2$, by specifying two images and the
+automorphism.
+
+For fixed $d$ the number of sets is at most
+$n^k(k^2/M)^d/k!$ by indicating repetitions of parts in
+an ordered list. The mass per set, distributing the cost
+of an orbit over its elements when applicable, is at most
+\[
+ \frac{2rk^2q}{h_0}\,2^{L_1}
+        2^{\min(B,\lgx h_0)}.
+\]
+Since $B\le\binom{d+1}2$, the last exponent is at most
+$2d\sqrt k$ (use also $\lgx h_0\le 2k$).
+For distinct coordinates the total is bounded by
+\[
+ O\left(\frac{rk^2 q n^k}{h_0 k!}\right)
+ \left(2^{-\Omega(k)}+
+       \sum_{d=1}^{\lfloor k/1000\rfloor}
+       (k^2/M)^d 2^{2d\sqrt k}\right)
+ \le\mu 2^{-\Omega(\ell)}
+\]
+by Lemmas~\ref{align} and \ref{loss} and $\sqrt k=o(\ell)$.
+For incident mass multiply by $m/v_*$ or $m/(M\binom U2)$
+on nonzero crossing or internal variables respectively,
+by transitivity. Indeed permutations of parts, translations
+and common field scalings preserve the support counts and
+the choices based on sizes, and permute the orbits. Here
+$\mu m/v_*$ and $\mu m/(M\binom U2)$ are polynomially bounded.
+
+For repeated coordinates use Cauchy--Schwarz in
+Lemma~\ref{loss} and the repetition probability $O(k^2/U)$.
+Even including $d=0$ in the sum this costs
+$O(rk^2\mu k/\sqrt U)=2^{-\Omega(k)}$ globally since
+$\mu=2^{o(k)}$. We conclude that the additional masses so
+far are at most $2^{-\Omega(\ell)}$ per variable and at most
+$\mu 2^{-\Omega(\ell)}$ in total.
+
+\section{Descriptions for many repetitions}\label{encode}
+
+We first consider compatible sets with
+$d>k/1000$, $\mathcal T$ and $g\ge\delta k$. Write
+\[
+  F_*=2(B+C')+k=\sum_i s_i^2+2C'.
+\]
+We adapt \src{Section 5}. We use only uniform random orders,
+send the distinguished group in full and need no costs for
+describing a part via external anchors before that order.
+
+Set aside every set admitting a description in our formats
+of length at most $B+C'-kb$ bits. This costs at most
+$4(m+1)2^{-kb}$ in total mass by counting binary strings
+for each possible integer $B+C'$ separately, using a fixed
+choice of one string per set. All formats include any needed
+type and parsing information. A bounded number of orders,
+groupings, subsets, lists of dimensions and matchings cost
+$O(ku)$ bits. A description length bound in expectation
+suffices because some choice costs at most its expectation.
+We show that no set remains after this exclusion.
+
+\paragraph{Rows and groups.}
+Fix an order of the rows of each part. In a row $x$ of part
+$i$ distinguish readings into part $j\ne i$ already attained
+by earlier rows of $i$ into $j$ (old) and partition the
+remaining positions by equality into new classes. Use the
+orientation from $i$ to $j$ throughout. Write $w_{xj}$ for
+the number of new classes and $A_i$ for the rows of $i$.
+Then $\sum_{x\in A_i} w_{xj}=c_{ij}$.
+
+Put $D_0=10\lceil u\rceil$ and $h=10^4 rD_0=O(b)$.
+Parts of size at least $h$ form groups by themselves.
+The remaining parts are put in groups of sizes from $h$
+to $10h$, with each coordinate of multiplicity at most $D_0$
+per group. Call these latter groups small. We can separate
+the two parts of at least half the pairs of any prescribed
+list of pairs of different original parts.
+
+Indeed let $v$ be the total number of positions in parts
+smaller than $h$. Then $v\ge g-k/h=(1-o(1))g$,
+since $k/r=o(g)$. As in \cite[Section 4]{loglog}, use
+$\lfloor v/(2h)\rfloor$ bins. Place each such part uniformly
+in a bin of current size at most $5h$, so their final sizes
+are at most $6h$ and the conditional probability of choosing
+any specified bin is $O(h/v)$. The probability that any bin
+has a coordinate occurring at least $\lceil D_0/6\rceil$
+times is at most
+\[
+ k^2\big(O(Th/(D_0 v))\big)^{\lceil D_0/6\rceil}=o(1)
+\]
+by a union bound over occurrences and $rT=o(g)$.
+At least a fifth of the bins have size at least $h$, by the
+mean and maximum. Assign bins of size below $h$ randomly
+to four slots per such larger bin, without replacement.
+The resulting groups have the desired size and multiplicity
+on the event above. A specified pair of parts coalesces with
+probability $O(h/v)$, including this last step. Markov's
+inequality gives the assertion.
+
+\paragraph{Local dimension and costs.}
+Use $I$ for a source group, $J$ for a different group and
+$s_J$ for the number of its positions. Let $A$ be a set of
+known target groups outside $I$. With earlier rows of part
+$i$ given, at $x\in A_i$ impose the following equations to
+the targets in $A$. A zero reading fixes $X$ to the split
+vector of its anchor. An old reading fixes $P_y(X)$ to the
+earlier value, using the old row and its corresponding anchor.
+Equal readings in a row within one target part impose
+$P_y(X)=P_{y'}(X)$. Write $a=a_x(A)$ for the maximum dimension
+of a component through $\iota(x)$ of this locus, and
+$a_J=a_x(A\cup\{J\})$. This dimension is nonincreasing under
+addition of targets.
+
+A row with these data can be sent in $a\lgp+O(ru)$ bits.
+Starting in affine space, impose any of the equations not
+identically true on the current irreducible variety and take
+a component through the point. Use scalar equations for vector
+equalities. After at most $r$ proper cuts the dimension is at
+most $a$. Each cut is specified by a bounded number of position
+or column indices. For a fixed list of $l$ cuts, the sum of
+degrees over paths of component choices is at most $r^l$,
+retaining only proper cuts. Thus the path index costs $O(ru)$
+bits, and the rank of the point in a fixed ordering costs
+$a\lgp+O(ru)$ by the degree bound. This is \src{(5.2)}.
+Only the specified equations are needed to decode.
+
+Write $w_{xJ}=\sum_{j\in J}w_{xj}$ and define
+\[
+ w_x=\sum_{J\ne I} w_{xJ},\qquad Z_x=\sum_{J\ne I}(a-a_J),
+ \qquad m_x=\frac1k\sum_{J\ne I}s_J a_J/r,\qquad
+ \Delta_x=w_x-km_x.
+\]
+Write $\Delta_x=G_x-L_x$, summing positive and negative
+parts separately over new classes of size $c$ with
+contribution $1-ca_J/r$ and old positions with contribution
+$-a_J/r$. Use $G_{xJ}$ for the positive sum at group $J$.
+
+Give groups independent uniform priorities in $[0,1]$.
+Take $A$ to consist of the groups before the source. Independently
+pick one distinguished group with probability $s_J/k$ for
+each $J$ and send it first in full. Send the remaining groups
+in priority order, using all preceding groups, including the
+distinguished group, as targets. In units of $\lgx U$ bits,
+each row outside the distinguished group, counted with the
+indicator of being outside, has expected cost $\EE m_x$
+before overhead. Let $W$ be the total expected unit cost.
+Then
+\begin{align}
+ F_*-kW&=\sum_x\EE\Delta_x+O(kb),\label{sum}\\
+ S&=F_*-kW+2\ell(W-g)\le O(kb).\label{budget}
+\end{align}
+Indeed $kW=\sum_J s_J^2+k\sum_x\EE m_x$.
+The sum of $w_x$ counts the readings between groups twice,
+and within small groups the error is bounded by a constant
+times the sum of their squared sizes, $O(kb)$.
+The binary length, including part labels, is at most
+\[
+ g\ell+W\lgx U+O(kb)=B+C'-S/2+O(kb)
+\]
+since $W\le k$. This proves \eqref{budget} by our exclusion
+of short descriptions. The upper bound on $S$ also applies
+with a modified expected cost for our later description.
+
+We use three simple averaging bounds from \src{(5.8)--(5.9)}.
+Let
+\[
+ J_0=\sum_{\rm first}\PP(a<r),\qquad
+ N_0=\sum_{\rm other}\EE m_x,
+\]
+where the first row starts an original part. Then
+\begin{equation}\label{av}
+ \EE Z_x\le r,\qquad
+ W-g\ge N_0-2J_0-O(b),\qquad W\ge N_0 .
+\end{equation}
+In fact, for the mean dimension $f(t)$ when targets are
+sampled independently at rate $t$, differentiate the product
+measure to get $\EE(Z_x\mid t)=-(1-t)f'(t)$ at source
+time $t$, and integrate. For each $J$ the probability of
+$a_J<r$ at source time $t$ is increasing in $t$, so weighting
+by $t$ and integrating retains at least half its integral.
+The weighted integral is at most $\PP(a<r)$ since $J$ has
+probability $t$ of already being present and the test for
+$a_J$ does not depend on that choice. Thus the first rows
+give at least $g-2J_0-\sum_i s_{I(i)}/k$ units, where
+$I(i)$ denotes the group of part $i$. The last sum is $O(b)$,
+using the size bound on small groups and summing the large
+individual parts. This proves \eqref{av}.
+
+\section{Paying for intermediate dimensions}
+
+\begin{lemma}\label{local}
+There exist nonnegative quantities $b_x,c_x$ such that
+$b_x=0$ if $a=0$ or $r$, and
+\begin{align}
+ L_x&\le D_0 c_x+T b_x,\qquad \EE c_x\le 2r,\label{charge}\\
+ b_x&\le 1+2r G_{xJ}/s_J+2(a-a_J)\qquad(J\ne I).
+ \label{whole}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+These are \src{Lemmas 5.3--5.4 and (5.13)} with uniform
+priorities. We give details to record the factors of $D_0$
+and $T$.
+
+On the distinct coordinates among known targets form a graph.
+Join equal readings within one target part and mark old and
+zero positions. Use the actual readings, identifying identical
+coordinates. For $0<z\le1$ let $B_z(A)$ consist of coordinates
+in components having a mark or more than $1/z$ vertices. Set
+\[
+ b_x=\int_0^{a/r}|B_z(A)|\,\dd z,\qquad
+ c_x=\int_0^1\sum_{J\ne I:\, a_J\ge rz}
+ |B_z(A\cup\{J\})\setminus B_z(A)|\,\dd z .
+\]
+On a component of dimension $a>0$ through the row, the
+products of marked components of the graph are constant.
+Group the other nonconstant products by equality as functions.
+Constant anchors together with any $a-1$ or fewer nonconstant
+classes contain at most $r-1$ distinct coordinates by the
+finite fibres at $r$ anchors. Also any $a$ or fewer nonconstant
+classes contain at most $r$ coordinates. Indeed the ratios at
+$r+1$ such anchors would have transcendence degree at most
+$a-1$. Their fibres are finite wherever all the products
+are nonzero by dividing by one product and inverting the
+differences from its anchor in each column. This turns the
+ratios into scalar multiples of absolute products at $r$
+anchors distinct in every column, as in \src{Lemma 4.1}.
+In particular the union of classes larger than $r/a$ and
+constant anchors has size at most $2r$, giving
+$|B_z(A)|\le2r$ for $a\ge rz$. When $a=r$ the equations
+hold on the whole space, so there are no marks or equalities
+between distinct anchors.
+
+At level $z$ with $a_J\ge rz$ charge each old position
+and each position of a new class of size $>1/z$ in $J$.
+Integrating gives exactly $L_x$. A charged coordinate is in
+$B_z(A\cup\{J\})$. If it is already in $B_z(A)$, it can be
+charged at most $T$ times altogether, and otherwise at most
+$D_0$ times in $J$. This proves the first inequality of
+\eqref{charge}. At fixed $z$ insert targets in their order.
+The increments in $|B_z|$ up to the last insertion with
+dimension at least $rz$ sum to at most $2r$ by monotonicity.
+The expected contribution of $J$ to the integrand of $c_x$
+is at most its expected increment counted this way. Conditioning
+on the source time $t$ gives the same distribution of other
+targets as at insertion time $t$ for $J$, but with a factor
+$1-t$ as $J$ must be absent. Integration gives the assertion.
+
+For \eqref{whole} first suppose $0<a<r$ and the group $J$
+is known. Use the component and functional classes just
+considered. There are at least $a$ nonconstant classes,
+since $s_J\ge10rD_0$. Write $m'$ for the $a$th largest
+class size, $v'=r-am'\ge0$ and $H_c$ for the number of
+constant anchors. By the bound for $a-1$ classes,
+\[
+ H_c+\sum_{D} (|D|-m')_+
+     \le m'+v'-1 ,
+\]
+where $D$ ranges over the nonconstant classes. Enlarging graph components
+to functional classes only increases the integral bound, so
+\[
+ b_x\le aH_c/r+\sum_D(|D|a/r-1)_+\le 1+av'/r .
+\]
+Remove the constant anchors and largest $a-1$ classes.
+At least $s_J/2$ positions of $J$ remain by multiplicity.
+They are new, and each actual new class there meeting them
+lies entirely among them and has size at most $m'$.
+Their positive contribution is at least
+$(s_J/2)(1/m'-a/r)\ge s_J a v'/(2r^2)$.
+This gives \eqref{whole} for known $J$. For an arbitrary
+$J$ use that bound after adjoining it on $0<z\le a_J/r$,
+and use $|B_z(A)|\le2r$ for the remaining interval.
+The cases $a_J=0$ and $a=r$ are immediate.
+\end{proof}
+
+\begin{lemma}\label{strong}
+Uniformly in the allowed orders and groupings,
+\begin{equation}\label{paid}
+ \ell(J_0+N_0)+\sum_x\EE(G_x+L_x)=O(kb),
+ \qquad |S|=O(kb).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Outside the source group the small groups have total size
+at least $g/2$ for large $k$, since $h=o(g)$ and $k/h=o(g)$.
+Average \eqref{whole} over these groups proportionally to
+size, using $s_J\le10h$ for them. Put
+$E_x=\ind_{\{0<a<r\}}$. By \eqref{charge},
+\begin{equation}\label{losscharge}
+ L_x\le D_0 c_x + T E_x + (4rT/g) G_x
+                           +(40hT/g) Z_x .
+\end{equation}
+The key point is that the term $T E_x$ can be paid for
+even at dimension one.
+
+Suppose $0<a<r$. At least $g/2$ original parts outside
+the source group have size less than $r$, since $k/r=o(g)$.
+They are in small groups. If at least $g/4$ of these parts
+belong to groups with $a_J=0$, then $Z_x\ge g/(40h)$.
+Otherwise at least $g/4$ have $0<a_J<r$. In each such
+part every new class has size $1\le c<r$, so
+\[
+   |1-ca_J/r|\ge 1/r
+\]
+by primeness of $r$. Each old position also contributes
+at least $1/r$ in absolute value. Thus $G_x+L_x\ge g/(4r)$.
+Since $rT=o(g)$, in all cases for large $k$,
+\begin{equation}\label{round}
+ 20T E_x\le (G_x+L_x)/100+(800hT/g)Z_x .
+\end{equation}
+For $a=0$ on a first row one has $G_x=w_x\ge g-10h-1$,
+since every other part outside the source group gives at
+least one new reading.
+
+Combining \eqref{losscharge} and \eqref{round} gives, with
+$F_x$ indicating a first row,
+\begin{equation}\label{positive}
+ \Delta_x\ge \tfrac15(G_x+L_x)+8\ell F_x\ind_{\{a<r\}}
+                -3D_0 c_x-(2000hT/g)Z_x .
+\end{equation}
+Indeed use $\Delta_x=G_x+L_x-2L_x$ and
+$8\ell\le2T$, absorbing the first row term at $a=0$
+by $G_x$ directly. By \eqref{charge} and \eqref{av},
+the expected total of the two error terms is
+$O(kD_0r+khTr/g)=O(kb)$. Now use \eqref{sum},
+\eqref{budget} and $W-g\ge N_0-2J_0-O(b)$ from
+\eqref{av}. This bounds the left side in \eqref{paid}
+and gives the lower bound on $S$ as well.
+\end{proof}
+
+\section{A dense graph of equal tables}
+
+Call an original part regular if every one of its rows
+has no zero and no repetitions within that row into each
+other part. For every irregular part start with a witnessing
+row, and use a grouping separating at least half the pairs
+with the witnessing targets. For each separated pair, placing
+that target earlier imposes a proper equation on the first
+row. Indeed products at two distinct anchors are different
+polynomials. Hence the number of irregular parts is at most
+$4J_0=O(kb/\ell)=o(g)$ by Lemma~\ref{strong} and \eqref{use}.
+
+Fix orders and a grouping. Write $C_i=\sum_{j\ne i}c_{ij}$.
+A first row contributes at most $k$ new values. All later
+rows combined contribute at most $kN_0+O(kb)$ by the
+definition of $\Delta_x$, \eqref{paid} and the allowance
+for pairs within the same small group. On the other hand
+each regular target gives at least $s_i$ values, by taking
+a row in the reverse direction. Thus
+\[
+  \sum_i(C_i-k)_+=o(gk),\qquad C_i\ge(g-o(g))s_i .
+\]
+It follows that $\sum_i|s_i-k/g|=o(k)$. Indeed multiply
+the positive deviations by $g$ and use the two bounds and
+$\sum_i s_i=k$, then use equality of the two deviation sums.
+So $g-o(g)$ parts are regular with sizes in
+$[k/(2g),2k/g]$. Call them retained. All are in small groups
+since $k/g=o(r)$.
+
+\begin{lemma}\label{graph}
+There is a graph on $g-o(g)$ retained parts all of a common
+size $s\sim k/g$, with $2\le s<r$, of minimum degree at least
+$.8g$. Each edge $ij$ satisfies $c_{ij}=s$.
+\end{lemma}
+
+\begin{proof}
+For retained $i,j$ we have $c_{ij}\ge\max(s_i,s_j)$.
+We bound the number of ordered pairs with $c_{ij}>s_j$.
+Pairs in a common group number $O(gh)=o(g^2)$. Otherwise
+there is a nonfirst row $x$ of $i$ contributing a new
+class into $j$, as the first row gives exactly $s_j$ values.
+Choose one such row and one such class per pair. For each
+priority order use the target group $J$ of $j$.
+
+If $a_J=r$ then $j$ contributes $s_j/k\ge1/(2g)$ to $m_x$.
+These charges add over target parts even within one group,
+so this case accounts for at most $2gN_0=o(g^2)$ pairs in
+expectation. If $a_J<r$, the class contributes at least $1/r$
+to $G_x+L_x$, also when $a_J=0$, since $s_j<r$.
+This accounts for $O(kbr)=o(g^2)$ pairs by \eqref{paid}
+and \eqref{use}. The bound holds for the fixed set of pairs
+by adding the expectations.
+
+Two different sizes now cost at least one such ordered pair.
+There is some retained part in only $o(g)$ pairs of different
+sizes, so all but $o(g)$ parts have a common size $s$.
+Join those of this size when $c_{ij}=s$. Only $o(g^2)$ edges
+are missing, so delete the $o(g)$ vertices missing more than
+$g/10$ edges. The degree assertion follows. The deviation
+sum above gives $s\sim k/g$. Since $g<.999k$, size one
+is impossible for large $k$, and $s<r$ was already ensured.
+\end{proof}
+
+\section{A joint description on a matching}
+
+\begin{lemma}\label{couple}
+Consider an edge of the graph of Lemma~\ref{graph}. Suppose
+the coordinates of some other parts are already given. On
+each side of the edge suppose that into those parts each
+nonfirst row has at least $r$ distinct anchors at which
+its reading equals a reading of the first row in the same
+target part. Then both parts on the edge together can be
+specified in at most
+\[
+    (2r-1)\lgp+O(sru)
+\]
+bits, given the earlier data.
+\end{lemma}
+
+\begin{proof}
+Write the two tuples as $(X_1,\ldots,X_s)$ and
+$(Y_1,\ldots,Y_s)$ in split coordinates, with $X=X_1$ and
+$Y=Y_1$. For each nonfirst row specify $r$ anchors and the
+respective first-row comparisons in the hypothesis, and
+impose the corresponding polynomial equations. Also impose
+for every position of the mutual table equality with one
+position of its first row. This is possible by regularity
+and $c_{ij}=s$. There are $O(sr+s^2)=O(sr)$ equations of
+degree at most $r$ specified in $O(sru)$ bits.
+
+The variety has dimension at most $2r$ by finite fibres
+over $X,Y$, since each other row has $r$ prescribed products
+once its first row is fixed. Similarly each side projects
+into a variety of dimension at most $r$. The sum of degrees
+of the components is at most $r^{O(sr)}$ by B\'ezout.
+Under the split Frobenius, which sends each column to the
+$p$th power of the preceding column cyclically, every
+actual point is fixed and components map to varieties of
+the same degree. This action is just the field automorphism
+on points followed by the column permutation. For a component
+not stable under this action, all its actual points lie in
+its intersection with its image, of strictly smaller dimension
+and degree at most the square of its degree. Thus a rank
+among actual points with rows distinct within each part
+costs at most the asserted number of bits if no stable
+component of dimension $2r$ contains any such point.
+
+Suppose there is such a component, and fix such a point on
+it. The component is the product of the
+closures of the projections to the two sides, by irreducibility
+and equality of dimensions. Both factors are stable, and the
+first rows are dominant on their respective factors, again
+by finite fibres. We give the single-base-row argument from
+\cite[Section 8]{loglog} here.
+
+For any $X_i$ there is some $Y_j$ with the identity
+\[
+ P(X_i,Y)=P(X,Y_j).
+\]
+Since $Y$ is dominant on its own factor, the squarefree
+monomials in $Y$ are independent. Evaluating at $2^r$
+points of that factor with invertible evaluation matrix
+shows that every squarefree monomial in $X_i$ lies in the
+span of those in $X$. Each output coordinate is therefore
+multiaffine in $X$. No input can occur in two outputs,
+as their product would have a nonzero quadratic coefficient
+in that input. Every input occurs, by the coefficient of
+$\prod_\nu X_\nu$ on the right, which is one. No output
+can be constant, since the same coefficient on the left
+would then contain a nonconstant factor of the form
+$c-Y_\nu$, impossible by independence of $Y$. Thus $X_i=h_i X$
+with $h_i$ a permutation of the columns followed by affine
+maps with nonzero slopes of product one.
+
+Stability and uniqueness of this affine expression imply
+that $h_i$ commutes with the split Frobenius. Explicitly,
+applying the split Frobenius to the expression gives a
+second expression with column permutation conjugated by the
+cycle and with constants and slopes shifted and raised to
+the $p$th power. Dominance of $X$ forces equality. The
+permutation is a cyclic shift and the two lists of coefficients
+are conjugate tuples. Thus $h_i\in\GG$ in split coordinates.
+
+For all $i,l$ we have for some $t$
+\[
+ P(X,Y_t)=P(h_i X,Y_l)=P(X,h_i^{-1}Y_l).
+\]
+Comparing coefficients of degree $r-1$ in $X$ gives
+$Y_t=h_i^{-1}Y_l$. The $h_i$ are distinct by the actual
+tuple and $h_1$ is the identity. Taking $l=1$ shows that
+the $Y_t$ are exactly the $h_i^{-1}Y$, by dominance of $Y$.
+Using all $l$ now shows that the finite set of inverse maps
+is closed under composition. It is a subgroup of $\GG$ of
+size $s$, contradicting $2\le s<r$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the bound for $g\ge\delta k$ and $d>k/1000$]
+Return to the random order used in \eqref{sum}. Use the
+distinguished group and all groups with priority below
+$1/3$ as an initial segment, in their original sending
+order. With probability $1-o(1)$ there are at least $g/2$
+graph vertices outside it and every such vertex has at
+least $g/10$ graph neighbours in the segment. Indeed the
+sums counting graph parts in the sampled groups have weights
+at most $10h$ and sums of squared weights $O(gh)$. For
+each vertex we may omit its own group of at most $10h$
+parts. Apply the bounded independent sum inequality of
+Hoeffding and a union bound, using $hu=o(g)$, and note
+that the extra distinguished group adds at most $10h$
+graph vertices.
+
+Every graph part outside the segment costs exactly one
+unit before overhead in the original description. Its first
+row is unrestricted by regularity. For each nonfirst row,
+every entry to the graph neighbours in the segment is old
+and agrees with some entry in the first row of the same
+table. These neighbours contain $\Omega(gs)=\Omega(k)$
+positions, hence at least $r$ distinct anchors by $rT=o(k)$.
+The dimension is therefore zero.
+
+On the stated high probability event, take a matching of
+$\Omega(g)$ edges among the outside graph vertices,
+excluding pairs in the same group. Indeed the resulting
+minimum degree is at least $.8g-g/2-10h\ge g/4$ for large
+$k$, and a maximal matching suffices. Right after the
+segment send these pairs by Lemma~\ref{couple}. Resume
+the original order skipping the parts already sent. No
+remaining row loses any previously available target or
+predecessor, and we may use the very same equations. If
+the event fails, keep the original description. Sending
+the extra order information and all the equations and
+ranks beyond their dimension costs still requires only
+$O(kb)$ bits of overhead, since $gs=O(k)$.
+
+This replaces $W$ by $W'\le W-\Omega(g/r)$ in expectation.
+Consequently the corresponding $S'$ is
+\[
+ S'=S+(k-2\ell)(W-W')\ge -O(kb)+\Omega(gQ),
+\]
+contradicting $S'\le O(kb)$ since $kb=o(gQ)$.
+Thus every remaining compatible set in this range
+admits a short description, and its family has total mass
+at most $4(m+1)2^{-kb}$.
+\end{proof}
+
+\section{The opposite range of very few parts}\label{veryfew}
+
+\begin{lemma}\label{few}
+The total mass of compatible sets occupying
+$g\le\sqrt{k/u}$ parts is at most $4(m+1)2^{-kb}$.
+\end{lemma}
+
+\begin{proof}
+Here we allow any coordinate multiplicities. We return to
+the descriptions in Section~\ref{encode}, again excluding all
+sets with a description of length at most $B+C'-kb$.
+We take each part as a group by itself. In particular
+$D_0=1$, and the bound $\EE c_x\le 2r$ still holds by the
+graph argument of Lemma~\ref{local}, which has no lower
+size requirement. Fix the orders within parts.
+
+For the distinguished part only, use the cost $\omega_i$
+of \src{Section 5}. Choose any set of outside positions
+and specify their coordinates outright. We may use them
+as anchors in the row equations, now even allowing the two
+anchors in an equation to belong to different target parts.
+Write $a_x^\#$ for the local dimension with these equations
+and let $\omega_i$ be the minimum over such choices of the
+number of positions chosen plus $\sum_{x\in A_i}a_x^\#/r$.
+This is at most $s_i$ by taking none. Sending the positions
+again at their own parts is permitted. With
+$P_0=\sum_i s_i(s_i-\omega_i)$, we get exactly
+\begin{equation}\label{fewsum}
+ F_*-kW=P_0+\sum_x\EE\Delta_x,\qquad
+ S=F_*-kW+2\ell(W-g)\le O(kb).
+\end{equation}
+All other costs and priorities are as before.
+We will prove
+\begin{equation}\label{fewgoal}
+ \sum_x\EE\Delta_x\ge -P_0/2-o(k\ell).
+\end{equation}
+
+\paragraph{Repeated coordinates.}
+Two parts share at most one coordinate. Otherwise the two
+off-diagonal entries from two common coordinates would be
+opposite nonzero readings. If $d_y$ counts the parts
+containing $y$ then
+\[
+  \sum_y d_y(d_y-1)\le g(g-1).
+\]
+Thus any $l$ distinct coordinates account for at most
+$l+g\sqrt l$ positions, by Cauchy--Schwarz on $d_y-1$
+for present coordinates. Put $t_0=20(r+g\sqrt r)$.
+For a row with $v$ positions in the preceding parts $A$,
+the proof of \eqref{charge} gives
+\begin{equation}\label{repl}
+ L_x\le c_x+b_x+g\sqrt{b_x}.
+\end{equation}
+Indeed, for the charge on coordinates already in $B_z(A)$
+use the preceding multiplicity estimate and integrate,
+applying Cauchy--Schwarz in $z$ on an interval of length
+at most one. Since $b_x\le 2r$, this costs $c_x+O(t_0)$.
+
+For $v\ge t_0$ we have also $b_x\le 1+2rG_x/v$.
+To see this for $0<a<r$, repeat the functional class
+argument of Lemma~\ref{local} on all $v$ known positions.
+The constant anchors and largest $a-1$ classes have at
+most $r-1$ distinct coordinates, so deleting them removes
+at most $r+g\sqrt r$ positions. At least $v/2$ positions
+remain, giving the asserted estimate just as there, with
+$a_J=a$ for known groups. The other dimensions have $b_x=0$.
+Consequently
+\begin{equation}\label{replbig}
+ L_x\le c_x+G_x/2+O(g+rg^2/v)\qquad (v\ge t_0)
+\end{equation}
+by the elementary product inequality, using $2r/v\le 1/10$.
+
+\paragraph{Parts with moderate increments.}
+For a given order call part $i$ a jump if $s_i>\max(v,t_0)$
+when it arrives, with $v$ the preceding total, computed
+before moving the distinguished part. There are $O(u)$ jumps
+since the cumulative size more than doubles at each one.
+In the rest, the parts arriving with $v<t_0$ have combined
+size at most $2t_0$, while for $v\ge t_0$ the sum of $s_i/v$
+is $O(u)$ by integrating $1/t$ over $[v,v+s_i]$ and using
+$s_i\le v$. Thus by \eqref{repl} and \eqref{replbig},
+over all rows of parts other than jumps,
+\begin{equation}\label{nojump}
+ \sum_x(\Delta_x+c_x)\ge
+       -O(t_0^2+kg+rg^2u).
+\end{equation}
+
+\paragraph{A jump and its small targets.}
+Call an individual target small in this section if it has
+size below $10r$. Each other target $j$ contributes at worst
+$-1$ to $\Delta_x$. In fact, its loss is at most
+$b_x(A\cup\{j\})$ by integration, since each coordinate in
+this part occurs only once, and this is at most
+$1+2rG_{xj}/s_j$ by Lemma~\ref{local} for this known part
+at dimension $a_j$. The proof there needs only $s_j\ge10r$
+when the target has multiplicity one.
+
+For $x$ in a jump $i$ write $m_x(y)$ for the number of
+occurrences of $y$ in small target parts at old positions
+or in new classes of size at least two. This notation with an
+argument denotes a count, distinct from the unit cost $m_x$.
+Set
+\[
+ M_x=\max_{|Y|\le2r}\sum_{y\in Y}m_x(y).
+\]
+Then $\Delta_x+c_x\ge-g-M_x$. For the small targets, the
+charge from coordinates new to $B_z$ is included in $c_x$.
+At each level, those already in $B_z(A)$ involve at most
+$2r$ distinct coordinates, and each charged occurrence is
+among those counted in $m_x(y)$.
+
+We give the truncated sampling argument that is needed
+for a jump. Let $v'$ be the total number of positions in
+its small targets, so $v'\le10rg$. For any integer $H\ge1$,
+\begin{equation}\label{trunc}
+ \sum_{x\in A_i}M_x
+ \le C_0\big(rv'u+rH(s_i-\omega_i)+s_i g^2/H\big)
+\end{equation}
+with an absolute constant $C_0$. To prove it, fix maximisers
+$Y_x$. For each row the coordinates with $m_x(y)>H$ contribute
+at most $g^2/H$ by the bound on $\sum d_y(d_y-1)$, since
+$m_x(y)>H$ implies $d_y-1\ge H$.
+
+For the rest apply the sampling of \src{Lemma 6.1} only up
+to height $H$. For dyadic $h'\le\min(H,g)$, specify one
+representative for every coordinate occurring at least $h'$
+times among the small targets. Independently sample each
+of the $v'$ positions in all small target parts at rate
+$1/h'$, regardless of multiplicity. The expected number
+of specified positions is at most $2v'/h'$.
+For $y\in Y_x$ with $h'\le m_x(y)<2h'$, choose one partner
+for each constrained occurrence. This is the anchor of the
+earlier equal reading in the old case, or another member
+of its new class otherwise. The partners are in distinct
+target parts and hence distinct positions. With probability
+at least $1-e^{-1}$ some partner is sampled, detecting $y$
+via its representative and a comparison allowed for $\omega_i$.
+
+On any draw the number of detected coordinates for a row
+is at most $6(r-a_x^\#)$. Indeed let $d'=r-a_x^\#$.
+For $d'\ge(r-1)/2$ use $|Y_x|\le2r$. Otherwise the
+equations of detection give marks of fixed products and
+edges of equal products on distinct coordinates. Retain
+a spanning forest and at most one mark per component.
+If there were $d'+1$ retained equations we could take
+that many using at most $2(d'+1)\le r$ anchors. These
+are independent affine conditions in the products, so the
+finite fibre argument would give dimension at most
+$r-d'-1$. Thus at most $d'$ remain, incident to all
+detected coordinates. The definition of $\omega_i$ gives
+\[
+ \sum_{x\in A_i}(r-a_x^\#)\le r(s_i-\omega_i+\#\text{ specified positions}).
+\]
+Take expectations, multiply by $O(h')$ and sum over the
+dyadic heights. This proves \eqref{trunc}.
+
+If $s_i\ge 8 C_0r$, use $H=\lfloor s_i/(4C_0r)\rfloor$
+in \eqref{trunc}, increasing $C_0$ first so $C_0\ge1$.
+Otherwise use $M_x\le2r+g\sqrt{2r}$ directly. Thus in
+either case a jump costs at most
+\[
+ \sum_{x\in A_i} M_x
+ \le \tfrac12s_i(s_i-\omega_i)+O(r^2 g u+rg^2+r^2).
+\]
+Combining with \eqref{nojump}, summing the jump bound and
+using $\sum_x\EE c_x\le 2kr$, we obtain
+\[
+ \sum_x\EE\Delta_x\ge-P_0/2-
+       O(kr+kg+rg^2u+r^2gu^2).
+\]
+Each error is $o(k\ell)$. In particular
+$r^2gu^2\ll (\delta^2/j^2)k\sqrt{ku}$ and
+$rg^2u\le rk$. This proves \eqref{fewgoal}.
+
+\paragraph{Contradiction.}
+Equations \eqref{fewsum} and \eqref{fewgoal} give
+$P_0=o(k\ell)$ and $W=o(k)$, since $b=o(\ell)$ and $g=o(k)$.
+Hence $F_*=o(k^2)$. The parts of size at least $\ell/3$
+cover at least $k/2$ positions for large $k$ and
+$\ell/r\to\infty$. As in \src{Lemma 5.2}, retain such
+a part $i$ if there is another such part $j$ with
+$s_j\le s_i$ and $c_{ij}\le s_i s_j/40$. Then
+$\omega_i\le s_i/2$. Indeed take
+$v''=\min(s_j,\lfloor s_i/4\rfloor)$ anchors in $j$.
+After removal of at most $2r$ coordinates for each row,
+all remaining anchors are new in classes of size at most
+$r/a_x^\#$ when $a_x^\#>0$, by the functional class argument.
+Count first occurrences among just these $v''$ anchors,
+giving
+\[
+ \omega_i\le v''+(c_{ij}+2rs_i)/v''\le s_i/2
+\]
+for large $k$. Between any two discarded parts the crossing
+count exceeds the product of their sizes divided by $40$,
+so the discarded total is at most $\sqrt{40F_*}=o(k)$.
+Cauchy--Schwarz on the retained parts now gives
+$P_0=\Omega(k^2/g)=\Omega(k\ell)$, a contradiction.
+This proves Lemma~\ref{few}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Combining Lemma~\ref{few}, the bound of Section 8 for
+$g\ge\delta k$ and the estimates in Section 4 gives additional mass
+at most $\mu 2^{-\Omega(\ell)}$ in total and
+$2^{-\Omega(\ell)}$ per variable. These meet the additional
+bounds of Lemma~\ref{crit}. By Lemma~\ref{overlap},
+\eqref{ov} holds since $Q/\sqrt k\to\infty$.
+The remaining conditions and \eqref{mass} were verified
+in Section~\ref{ordinary}. This contradicts the failures
+chosen in Section 2, proving \eqref{count} with fixed
+absolute constants. The discrepancy was proved in Section 1.
+\end{proof}
+
+\section{Scope and reproducibility}
+
+The logarithmic gain at fixed $\delta$ is for a restricted
+family of $k$-sets in a structured colouring. At intermediate
+numbers of parts the comparison $rT=o(g)$ may fail, and the
+absolute errors of small classes may not pay the loss in
+\eqref{losscharge}. Also, size $r$ itself allows a subgroup
+from Frobenius. The proof gives no conclusion excluding all
+the remaining cliques. In particular it leaves the divergence
+question in problem 1029 open.
+
+The companion program checks finite examples of the reading
+constraints, the rounding argument and the group obstruction.
+The asymptotic proof is independent of those examples.
+Lidia L\'opez Sanz directed the project. OpenAI Codex (GPT-6)
+developed and wrote the mathematics and code. No formal
+certification, human peer review or priority determination
+is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/e04ebc4840f4b38256c0beed3fcf12144a6aa777/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+second version (2026).
+\bibitem{sparse}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/e04ebc4840f4b38256c0beed3fcf12144a6aa777/sparse.pdf}{Counting colourings with sparse intersections},
+research manuscript (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal
+Ramsey numbers}, second edition, 24 December 2026,
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688},
+Part I, pp.~1--34.
+\end{thebibliography}
+\end{document}
