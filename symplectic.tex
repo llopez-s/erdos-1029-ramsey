@@ -1,0 +1,844 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{15334A}
+\definecolor{teal}{HTML}{02685C}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Repeated parts in symplectic colourings},pdfauthor={Lidia Lopez Sanz research project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Repeated parts in symplectic colourings}
+\fancyhead[R]{\small\color{teal}Erd\H{o}s problem 1029}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lgx}{\log_2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\proj}{\mathbb P}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cost}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\lgp}{\lgx p}
+\newcommand{\moda}{\mathrm{S}}
+\newcommand{\modb}{\mathrm{I}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\nuu}{\operatorname{null}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\mm}[1]{\tbinom{#1}{2}}
+\newcommand{\ap}{A_+}
+\newcommand{\am}{A_-}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\allowdisplaybreaks[2]
+\title{\color{navy}\bfseries Repeated parts in symplectic colourings\\ at the diagonal Ramsey scale}
+\author{Lidia L\'opez Sanz research project\\[2pt]
+\small Mathematical development and writing by OpenAI Codex (GPT-6)}
+\date{26 December 2026 \quad $\cdot$ \quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a random colouring with $M$ ordered parts of size
+$p^D$, using an independent random binary function of a
+symplectic product on each pair of parts. We take $D$ even
+and a small constant times $\sqrt k$, with $\lgx p\sim k/(2D)$.
+At the transition for monochromatic transversals of size $k$
+the number of vertices is $k2^{k/2+D/4+O(1)}$.
+The transversal count modulo symmetries has a Poisson limit.
+With high probability there is a gap after the transversals.
+The least positive value of $k$ minus the number of parts
+occupied by a monochromatic $K_k$ is
+$2\lgx p+O(1)$, simultaneously for every colouring inside
+the parts. A lower bound comes from coincidences supported
+on lines and planes. For the upper bound we control agreement
+of symplectic Gram matrices and construct two configurations
+with a common list of marked parts. The existence of these
+cliques limits this approach to the ordinary Ramsey problem.
+\end{abstract}
+
+\section{The model and the gap}
+
+Write $R(k,k)$ for the least order of a complete graph in
+which every red-blue colouring has a monochromatic $K_k$.
+Erd\H{o}s \cite{erdos} asks whether
+$R(k,k)/(k2^{k/2})\to\infty$.
+Spencer \cite{spencer} reached leading constant $\sqrt2/e$.
+The refinements of Lu \cite{lu} and \cite{loglog} concern
+lower order terms. Here the number of vertices divided by
+$k2^{k/2}$ tends to infinity. We obtain avoidance for a
+restricted family and prove that the same experiment fails
+for the ordinary question with high probability.
+
+We use a nondegenerate alternating form $[\,,\,]$ on
+$E=\F_p^D$, where $p$ is an odd prime. There are $M$ ordered
+parts, each containing one vertex for each vector of $E$,
+including zero. For $i<j$ colour the edge from $x$ in $i$
+to $y$ in $j$ by
+\[
+                        f_{ij}([x,y]).
+\]
+All values of all the $f_{ij}\colon\F_p\to\{0,1\}$ are
+independent fair bits. Colours inside parts may be chosen
+arbitrarily, even after seeing these functions.
+For $k$ selected vertices in $g$ parts write $d=k-g$.
+At $d=0$ call the set a transversal. A selection is
+\emph{crossing monochromatic} if its edges between different
+parts have one common colour.
+
+Write $L=\lgx p$, $\ell=\lgx M$, $V=p^D$, $n=MV$,
+$m=\binom k2$, $q=2^{1-m}$. All logarithms below use base two
+unless indicated otherwise. Let $S_r$ be the order of the
+symplectic group in even dimension $r$ over $\F_p$, and put
+\[
+             \lambda=q\binom Mk V^k/S_D .
+\]
+For definiteness take sequences with
+\begin{equation}\label{parameters}
+  D\sim 10^{-4}\sqrt k,\quad D\text{ even},\qquad
+  \frac{k}{2(D+100)}\le L\le \frac{k}{2(D+100)}+1,\qquad
+  k^{-1}\le\lambda\le k .
+\end{equation}
+
+\begin{theorem}\label{result}
+Under \eqref{parameters} the following hold.
+\begin{enumerate}
+\item Let $X$ count the monochromatic transversals up to the
+simultaneous action of $\Sp_D(\F_p)$ on the labels.
+If $\lambda\to a<\infty$, then $X$ converges in law to
+$\operatorname{Poisson}(a)$. Throughout the stated range
+$\PP(X=0)=\exp(-\lambda)+o(1)$.
+\item There is an absolute $C$ such that with probability
+tending to one both of the following assertions hold.
+There is no crossing monochromatic selection with
+$1\le d<2L-C$. For every choice of internal colours there is
+a monochromatic $K_k$ with $1\le d\le 2L+C$.
+\end{enumerate}
+\end{theorem}
+
+We will have
+\begin{equation}\label{order}
+ \lgx n=k/2+\lgx k+\frac{\lgx S_D}k+O(1)
+          = k/2+\lgx k+D/4+O(1),\qquad
+ 99L\le\ell\le101L .
+\end{equation}
+In particular we can take $\lambda\to0$, giving examples
+with no crossing monochromatic selection for
+$0\le d<2L-C$. The constant in the error on $d$ is
+independent of $k$, though large. Without additional
+structure such a restricted conclusion would be easy by
+colouring entire blocks uniformly when $M$ is small.
+Here with high probability, for any two parts and any
+$A,B\subset E$, the absolute red minus blue edge count
+between $A,B$ is at most
+\begin{equation}\label{disc}
+ 20\sqrt{L/p}\,|A||B|+\sqrt{pV|A||B|}.
+\end{equation}
+
+Bilinear forms occur in the multicolour construction of
+Conlon and Ferber \cite{cf}. For a different use of binary
+symplectic forms see \cite{dimension}. Here the labels fill
+a whole space and each field value has its own bit. The
+orbit count for transversals is motivated by Lu's use of
+norms \cite{lu} and by signed projective readings
+\cite{projective}. One advantage of a large group is the
+size of the orbits. A disadvantage is that many vertices
+may be indistinguishable to a large family of other vertices.
+We quantify both effects.
+
+\section{Scales and linear algebra}
+
+An ordered symplectic basis can be chosen by taking a
+nonzero first vector, choosing a second vector with product
+one against it and continuing on their perpendicular space.
+This gives, by the simply transitive action on such bases,
+\[
+ S_r=\prod_{j=1}^{r/2}(p^{2j}-1)p^{2j-1},
+ \qquad
+ \lgx S_r=\frac{r(r+1)}2 L+O(1).
+\]
+In particular the group is transitive on ordered pairs
+with product one. Two spanning ordered tuples with the same
+Gram matrix are related by a unique symplectic transformation.
+Indeed the kernel of the map from coefficients to linear
+combinations of the tuple is exactly the kernel of its Gram
+matrix. The induced identification preserves the form.
+
+A prime in \eqref{parameters} exists by Bertrand's postulate.
+The lower bound on $\lambda$, using $\binom Mk\le M^k/k!$
+and Stirling's formula, already gives a lower bound on $\ell$ of
+$100L-D+D/4+O(\lgx k)$.
+Here $D/L\to2\cdot10^{-8}$.
+Now $\binom Mk\sim M^k/k!$ gives
+\[
+ \lgx n=\frac{k-1}2+\lgx k-\lgx e+
+              \frac{\lgx S_D}{k}+O((\log k)/k).
+\]
+The term $(\lgx S_D)/k$ is $D/4+O(1)$, since $D^2=O(k)$.
+Consequently
+\[
+ \ell=100L+D/4-(D+100)\beta+O(\lgx k),\quad
+ \beta=L-k/(2(D+100))\in[0,1].
+\]
+This gives \eqref{order}. For desired $\lambda_*$ in the
+range of \eqref{parameters}, round
+$M_*=(\lambda_* k! S_D/q)^{1/k}/V$ to an integer.
+Since $M_*\gg k^2$ with $k^2/M_*\to0$, this gives relative
+error $o(1)$ in $\lambda$ by the binomial approximation.
+For example one may take the least $M$ with $\lambda\ge k^{-1}$.
+
+For \eqref{disc}, each sign function $(-1)^{f_{ij}}$
+has mean of absolute value at most $20\sqrt{L/p}$ with
+high probability simultaneously, by the exponential moment
+bound $2\exp(-200L)$ per pair and $\ell\le101L$.
+Expand each in additive characters with coefficients
+normalised by averaging. Their squared moduli sum to one.
+For any nontrivial character $\chi$ the matrix
+$(\chi([x,y]))_{x,y\in E}$ has orthogonal rows of squared
+norm $V$, by nondegeneracy. Cauchy--Schwarz on the
+nonconstant coefficients proves \eqref{disc}.
+
+\section{Repetitions before the gap}\label{lower}
+
+We prove the lower bound on positive $d$. Take
+$1\le d\le 2L$ and assign each of $k$ numbered positions
+to a part, using $k-d$ distinct parts. At most $2d$ positions
+lie in nonsingleton parts. Write $a$ for the number of
+singleton positions, so $a\ge k-2d$. Sample all labels
+independently uniformly from $E$, ignoring tuples with a
+duplicate in the same part. That is, these tuples contribute
+zero, without renormalisation.
+
+Let $T$ count the distinct random bits read by crossing
+edges. If $G_0$ is the pointwise stabiliser of the tuple in
+$\Sp_D$, a union bound for crossing monochromatic selections
+at this $d$ is
+\begin{equation}\label{orbitunion}
+  (1+o(1))\lambda (k^4/M)^d\,
+            \max\EE[|G_0|\,2^{m-T}\ind_{\rm valid}].
+\end{equation}
+The maximum is over placements, with validity meaning no
+within-part duplicate. Indeed one can name the copied
+positions and their earlier originals in at most $k^{2d}$
+ways and name the other parts in $M^{k-d}$ ways. The
+action on unordered selections has stabiliser of size at
+most $|G_0|$ times the product of the within-part factorials,
+at most $|G_0| k^{2d}$. Divide the count of ordered tuples
+by $k!$ and weight each selection by the reciprocal of its
+orbit size. Each orbit needs just one event of probability
+$q2^{m-T}$. This proves \eqref{orbitunion}.
+
+\subsection{The loss at one singleton}
+
+Fix the nonsingleton labels, assumed valid. Write $A_i$
+for their sets in the nonsingleton parts and $s_i=|A_i|$.
+For a singleton label $y$ put
+\[
+ b(y)=\sum_i (s_i-|\{[x,y]:x\in A_i\}|),\qquad
+ \Xi=\EE_y\, 2^{b(y)} .
+\]
+Then $0\le b(y)\le d$ and
+\begin{equation}\label{crossloss}
+ m-T\le2d^2+\sum_{\rm singletons} b(y),
+\end{equation}
+since there are fewer than $2d^2$ edges among the other
+positions, and singleton pairs read distinct bits.
+
+Let $\D$ be the set of nonzero differences of two labels
+in the same nonsingleton part. It has size at most $4d^2$.
+For a subspace $W$ write $b(W)$ for the total loss obtained
+by projecting each $A_i$ modulo $W$, using the same definition
+as for $b(y)$ with the number of images in the quotient.
+Let $b_j$ be the maximum of $b(W)$ over spaces spanned by
+at most $j$ members of $\D$, for $j=1,2$.
+For $W$ a line, write $W\in\mathcal L$ when it meets $\D$.
+We have
+\begin{equation}\label{moment}
+ \Xi\le 1+\sum_{W\in\mathcal L} 2^{b(W)-L}
+            +(4d^2)^2 2^{b_2-2L}
+            +(4d^2)^3 2^{d-3L}.
+\end{equation}
+Indeed consider the dimension of the span of the differences
+perpendicular to $y$. Its span gives exactly $b(y)$.
+In dimensions one and two take a basis, and in dimension
+at least three use any independent triple. Each prescribed
+independent list of length $j$ is perpendicular to $y$
+with probability $p^{-j}$.
+
+For two different lines $W,W'$ put $c=d-b(W)$ and
+$c'=d-b(W')$. The numbers of distinct images of $A_i$
+modulo the two lines are $1+c_i$ and $1+c'_i$ with
+$\sum_i c_i=c$ and $\sum_i c'_i=c'$. The two projections
+together are injective, so
+\begin{equation}\label{unique}
+                  d\le c+c'+cc'.
+\end{equation}
+In particular when $b_1\ge 7L/4$ and $d-b_1\le L^{1/3}$,
+at most one line has loss greater than $d-2L^{1/3}$.
+This uniqueness will remove a logarithm in the final bound.
+
+Over the independent nonsingleton labels we also have,
+for $1\le b\le d$ and $j=1,2$,
+\begin{equation}\label{forest}
+ \PP(b_j\ge b,\ {\rm valid})\le
+           p^{jD}(4d^2)^b p^{-(D-j)b}.
+\end{equation}
+Specify $j$ arbitrary vectors spanning a candidate space.
+Inside each part connect labels projecting to a common
+point by trees. At least $b$ forest edges can be chosen.
+Each requires a fresh label to lie in a known coset of
+size at most $p^j$, by exposing from the roots.
+The choices of edges give the displayed factor.
+
+\subsection{Stabilisers and the final estimate}
+
+If all labels together have span of codimension at least
+three, the singleton labels all lie in a common subspace of
+codimension three. There are at most $p^{3D}$ such spaces.
+Bounding $|G_0|\le p^{D^2}$ and $b(y)\le d$, the contribution
+to the expectation in \eqref{orbitunion} is at most
+\[
+      2^{2d^2} p^{D^2+3D}2^{(d-3L)a}=2^{-\Omega(kL)}
+\]
+by \eqref{parameters}. At codimension at most two,
+$|G_0|\le p^{2D}$ since specifying the images of two more
+vectors suffices.
+
+If $b_1\le L/2$ and $b_2\le3L/2$, \eqref{moment} gives
+$\Xi-1\le 2^{-.4L}$. For the full span use $|G_0|=1$.
+If the span is proper, take a hyperplane containing it.
+The contribution of one singleton, with the membership
+indicator, is at most $1/p+\Xi-1$. Thus even allowing
+$p^D$ choices of hyperplane and the factor $p^{2D}$,
+this case adds at most $2^{-\Omega(kL)}$. The full span
+contribution in this range is at most $(1+o(1))2^{2d^2}$.
+Its contribution to \eqref{orbitunion} summed over $d\ge1$
+is $o(1)$ by $\ell\ge99L$ and $\lambda\le k$.
+
+In all other cases put $b=b_2>L/2$, since $b_2\ge b_1$.
+Use \eqref{forest} for this $b$ with $j=2$,
+\eqref{crossloss} and the bound $p^{2D}$.
+For fixed $d,b,b_1$ the binary logarithm of the resulting
+bound in \eqref{orbitunion} is at most
+\begin{equation}\label{logloss}
+     -kb/2+k\lgx\Xi+O(k)
+\end{equation}
+where we use the largest allowed $\Xi$. Here
+$DL=k/2+O(L)$, $d=O(L)$ and $L^2=O(k)$, with absolute
+constants in our regime. By \eqref{moment},
+$\lgx\Xi\le (b_1-L)_++O(\log k)$.
+If $b_1\le L$ the saving is $\Omega(kL)$. If $b_1>L$
+the saving before errors, divided by $k$, is at least
+\[
+           b_1/2-(b_1-L)= (2L-b_1)/2.
+\]
+Thus only $b_1\ge 7L/4$ with $d-b_1\le L^{1/3}$
+needs a better estimate. Here by \eqref{unique} the sum on
+lines is at most $(1+o(1))2^{b_1-L}$ and the other terms
+in \eqref{moment} are polynomial in $k$. We can use
+$\lgx\Xi\le b_1-L+o(1)$ in \eqref{logloss}. For
+$d<2L-C$ with $C$ sufficiently large, this gives a saving
+of at least $k$ bits. The polynomial number of parameters
+is harmless. This proves the claimed exclusion.
+
+
+\section{Agreement of two Gram matrices}\label{overlap}
+
+This estimate will be used twice. Let $r=D$ or $D-2$,
+write $E_r$ for a symplectic space of dimension $r$, and
+put $m_l=\binom l2$.
+Call a tuple of at most $k$ vectors \emph{regular} if
+any at most $r/2$ of them are independent and every
+$2r$ of them span $E_r$. These requirements concern
+distinct positions. A uniform independent tuple is regular
+with probability $1-2^{-\Omega(k)}$. Indeed for the first
+failure expose successively at most $r/2$ vectors, using
+a union bound of $r k^{r/2}p^{-r/2}$ up to a polynomial
+factor. For the second use $k^{2r}p^r p^{-2r}$ by choosing
+a hyperplane. Here $r\lgx k=o(k)$ and $rL\sim k/2$.
+
+\begin{lemma}\label{gram}
+Fix a regular tuple of $l\le k$ vectors, and draw a second
+tuple independently uniformly in $E_r^l$. Let $Z$ count
+the agreeing off-diagonal entries of the two symplectic
+Gram matrices above the diagonal. Set
+\[
+      U_l=\EE[2^Z\ind_{\rm second\ regular}],\qquad
+      A_l=2^{m_l}p^{-rl}S_r .
+\]
+Uniformly in the first tuple,
+\begin{enumerate}
+\item $U_l\le 1+o(1)$ for $l\le .01k$,
+\item $U_l\le 2^{O(k\log k)}+
+          \ind_{\{l\ge.9k\}}(1+o(1))A_l$ for all $l$.
+\end{enumerate}
+If $l\ge.9k$ and in the expectation one excludes identical
+Gram matrices, one can replace $(1+o(1))A_l$ by $o(A_l)$.
+\end{lemma}
+
+\begin{proof}
+Draw the agreement graph on the $l$ positions. First
+consider a new vertex against any given regular list
+of previous vertices in the second tuple. Let $a$ be
+the number of agreements to the list. The conditional bound
+\begin{equation}\label{peel}
+              \EE[2^a\ind_{\{a\le.01k\}}]\le1+2^{-L/2}
+\end{equation}
+holds. For $1\le j\le r/2$, the probability of at least $j$
+agreements is at most $\binom kj p^{-j}$ by independence of
+the corresponding linear equations. Use the sum with weights
+$2^j$ for $j<r/2$, and the bound at $r/2$ with weight $2^{.01k}$
+for the rest. Since regularity is inherited by subtuples,
+iteration proves the first assertion.
+
+\paragraph{A core of minimum degree.}
+We bound the expectation with the further restriction that
+the agreement graph on $s$ given positions has minimum degree
+at least $.01k$, counting only those positions. Write $Z_s$
+for their number of agreements. On this event retain each
+agreement independently with probability $1/4$. With probability
+at least $1/2$ the retained graph has minimum degree at least
+$.001k$, by the binomial tail bound. Thus
+\begin{align}
+ &\EE\left[(4/3)^{Z_s}
+   \ind_{\{\text{regular},\ \text{minimum degree}\ge .01k\}}\right]
+       \nonumber\\
+ &\quad\le 2\sum_{F:\,\delta(F)\ge .001k}
+         3^{-|F|}\PP(F\text{ agrees and the tuple is regular})
+       \le 2(4/3)^{m_s}p^{-r(s-2000r)}.\label{thin}
+\end{align}
+Here $F$ runs over graphs on the $s$ positions, and $|F|$
+is its edge count. For the last bound, in a random order of
+its vertices the expected number having fewer than $2r$
+earlier neighbours is at most $2000r$, since a vertex is
+uniformly placed among itself and its neighbours. Fix such
+an order with at most this many exceptions. At every other
+step the earlier neighbours span on a regular tuple, so the
+new vector is determined by the required products.
+This bounds the probability by $p^{-r(s-2000r)}$.
+The sum of the weights over all graphs is $(4/3)^{m_s}$.
+
+Multiplying \eqref{thin} by $(3/2)^{m_s}$ gives an upper
+bound for the corresponding expectation of $2^{Z_s}$.
+For $.01k\le s<.9k$ this is $2^{-\Omega(k^2)}$, since
+$2000r^2L=O(kD)=o(k^2)$ and $rL\sim k/2$.
+For $s\ge.9k$ and $Z_s\le m_s-BkD$, take instead
+$(3/2)^{m_s-BkD}$ with $B=10000$. The bound in this
+range is $o(A_s)$, since $2000r^2L\le1100 kD$
+for large $k$.
+
+\paragraph{Almost full agreement.}
+Suppose $s\ge.9k$, $m_s-Z_s<BkD$ and both tuples are
+regular on the $s$ positions. Choose $2r$ reference positions
+each missing at most $4BD$ incident agreements. This is
+possible by summing missing degrees. They have a common
+neighbour set $J$ of size at least $s-2r-8BrD>.89k$
+for large $k$, by our choice of $D$.
+The two lists on $J$ agree up to a single invertible
+linear map $A$. In fact evaluation against the reference
+vectors embeds $E_r$ linearly in $\F_p^{2r}$ on each side.
+The two images agree since the vectors on $J$ span, and
+the agreeing evaluations there give the map.
+
+This map is symplectic. At least $2r$ positions of $J$
+each agree with at least $2r$ others in $J$, by the
+missing degree sum. At each such position $x$ we have
+$[Ax,Ay]=[x,y]$ for a spanning set of $y$, and these
+$x$ span as well.
+After alignment by this map any position not aligned can
+agree with at most $2r-1$ aligned positions, since their
+vectors would otherwise span. With $b$ unaligned positions
+we lose at least $b(s-b-2r)$ agreements. Thus the expectation
+in this range is bounded by
+\[
+ A_s\sum_{0\le b\le .12k}
+    \binom sb\, p^{rb} 2^{-b(s-b-2r)}=(1+o(1))A_s .
+\]
+We have counted the choice of symplectic map, the unaligned
+positions and their arbitrary values. If the two Gram
+matrices must differ, the term $b=0$ drops out, leaving
+$o(A_s)$.
+
+\paragraph{Restoring removed vertices.}
+Delete vertices with current degree below $.01k$ until the
+graph is empty or has the minimum degree used above.
+For a specified ordered list of $l-s$ deletions, expose
+the surviving positions first and restore the others in
+reverse order using \eqref{peel}. The extra factor is $1+o(1)$.
+There are at most $k^{l-s}$ lists for this $s$. Empty cores
+and cores smaller than $.9k$ contribute at most $2^{O(k\log k)}$.
+For $.9k\le s<l$ use
+\[
+          A_s/A_l\le 2^{-.3k(l-s)}
+\]
+by subtracting exponents. Thus even including the choices
+of lists, their sum is $o(A_l)$. At $s=l$ use the bounds
+above, with the exclusion of full agreement when applicable.
+\end{proof}
+
+\section{Transversals}\label{transversals}
+
+For a given set of $k$ parts, unlabelled by vectors so far,
+a regular tuple of labels has orbit size $S_D$.
+The expected number of monochromatic regular orbits
+is $\lambda_0=(1-2^{-\Omega(k)})\lambda$.
+The expected number of other monochromatic orbits is $o(1)$.
+For spanning irregular tuples use the same orbit size.
+For nonspanning tuples use the probability bound $p^{D-k}$
+for a random tuple to lie in some hyperplane, even
+multiplying the resulting estimate by $S_D$.
+It tends to zero since $D^2/k\to10^{-8}$.
+
+The support of a regular orbit consists of its $m$ crossing
+bits. Supports are distinct since the unordered part pairs
+give the set of parts, and the Gram matrix determines the
+orbit. Use the event of monochromaticity per support.
+Events on disjoint supports use independent bits.
+Two part sets sharing at most one part cannot have a common
+bit. In general with $l$ shared parts the common bits are
+precisely the agreements in the two Gram matrices restricted
+to them, once each part is identified with itself.
+
+Fix one regular orbit. For a second one on a different
+support, the probability of joint monochromaticity is at most
+$q^2 2^Z$, with $Z$ the number of common bits.
+In the following sums a uniformly chosen part set for the
+second orbit gives overlap $l$ with probability at most
+\begin{equation}\label{partfactor}
+   \binom kl (k/M)^l ,
+\end{equation}
+by the probability that a given $l$-subset is included.
+At $l=k$ we can use $1/\binom Mk$. Within its parts,
+uniform regular orbits have the distribution of uniform
+independent vectors conditioned on regularity, since all
+such orbits have the same size. We may drop regularity
+off the overlap for an upper bound and pay a factor
+$1+o(1)$ for conditioning.
+
+By Lemma~\ref{gram}, the sum of joint probabilities over
+ordered pairs of distinct regular supports with at least two
+common parts is
+\begin{equation}\label{pairs}
+                        o(\lambda_0^2)+o(\lambda_0).
+\end{equation}
+Here are the estimates. For $2\le l\le .01k$ use
+$\sum_{l\ge2}(k^2/M)^l=o(1)$ over $l\le k$. For
+$l>.01k$ the bound $2^{O(k\log k)}$ is absorbed by
+\eqref{partfactor}. For the $A_l$ terms in dimension $D$,
+\[
+                 A_k/\binom Mk=2/\lambda .
+\]
+When $.9k\le l<k$, the exact overlap probability divided
+by that at $k$ is $\binom kl\binom{M-k}{k-l}\le(kM)^{k-l}$.
+This factor is absorbed by $A_l/A_k\le2^{-.3k(k-l)}$.
+At $l=k$ identical Gram matrices are excluded. This proves
+\eqref{pairs} after multiplying by $\lambda_0^2$.
+
+If $\lambda\to\infty$, the second moment gives the asserted
+vanishing probability of no transversal. For bounded $\lambda$
+we give the elementary Poisson argument. Independently keep
+each regular orbit with probability $t\in[0,1]$.
+Order the events that the orbit is kept and monochromatic,
+calling two events neighbours if they share two or more parts.
+Each event is independent of the family of its nonneighbours.
+For an event $B$ of probability $b$, the probability of
+no earlier event and $B$ occurring differs from $b$ times
+the probability of no earlier event by at most
+\[
+ \sum_{B'\text{ earlier neighbour}}
+        \big(\PP(B\cap B')+b\PP(B')\big).
+\]
+Indeed first omit earlier neighbours on both sides, then
+bound the changes by union bounds. Iteration compares the
+probability of no events with the product of $1-b$.
+The errors sum to $o(1)$ by \eqref{pairs} and
+\eqref{partfactor}. The product equals $\exp(-t\lambda)+o(1)$
+since all $b\le q$. Thus $\EE(1-t)^X=\exp(-t\lambda)+o(1)$,
+including the negligible irregular orbits. This gives
+Poisson convergence and the stated formula at $t=1$.
+Applying these conclusions on subsequences handles the
+whole range of $\lambda$.
+
+
+\section{An arrangement with many pairs}\label{witness}
+
+The rest of the proof gives the upper bound on the least
+positive $d$. Take
+\[
+           d=\lceil 2L+C_0\rceil,\qquad
+           t=2d,\qquad \nu=k-3d
+\]
+for a sufficiently large absolute constant $C_0$.
+In particular $d\le3L$ eventually, and all error estimates
+below are uniform for $2L\le d\le3L$.
+
+Fix $v,w\in E$ with $[v,w]=1$. Identify the perpendicular
+space of their span with $E_r$, $r=D-2$. In each of the
+first $t$ parts take a pair
+\[
+          x_i,\ x_i+w,\qquad x_i=v+u_i+a_i w,
+          \qquad u_i\in E_r,\quad a_i\in\F_p.
+\]
+Use $\nu$ further parts, with one label
+$y_j=z_j+b_j w$ in each, $z_j\in E_r$, $b_j\in\F_p$.
+Call the first $t$ parts marked. The three types of readings
+are
+\begin{align}
+  & [z_j,z_{j'}] &&\text{between singletons},\nonumber\\
+  & [u_i,z_j]+b_j &&\text{from a marked part to a singleton},
+       \label{types}\\
+  & [x_i,x_{i'}]+\{-1,0,1\}
+       &&\text{between marked parts}.\nonumber
+\end{align}
+Each product is written from the earlier part to the later
+one. The middle reading is identical for the two members
+of the pair. Call this arrangement successful in a prescribed
+colour if \emph{all} crossing edges have that colour.
+It uses $k+d$ vertices in $k-d$ parts.
+
+\begin{lemma}\label{both}
+With probability tending to one there are successful
+arrangements of both colours, with the same marked parts.
+\end{lemma}
+
+\subsection{Choice of parts and agreement counts}
+
+Divide the parts after the first $t$ into $\nu$ disjoint
+successive lists of size at least $M/(2k)$, discarding
+any surplus. Choose one part independently uniformly from
+each list. Choose all vectors $u_i,z_j$ in $E_r$ and
+scalars $a_i,b_j$ in $\F_p$ independently uniformly,
+conditioning on regularity of the combined tuple of vectors.
+This conditioning has probability $1-o(1)$.
+A fixed arrangement has probability
+\[
+            2^{-\binom{\nu}2-t\nu-3\binom t2}
+\]
+of success in the specified colour. Let $Y$ be the fraction
+of successful arrangements in the sampling distribution.
+In $\EE Y^2/(\EE Y)^2$ sample two arrangements independently.
+The ratio is the mean of $2^H$ where $H$ counts the common
+crossing bits of the two arrangements. This follows by
+independence and requiring one specified colour everywhere.
+
+Fix the first regular arrangement. If the second agrees
+in $l$ singleton part choices, the probability of this is
+at most
+\begin{equation}\label{lists}
+            \binom{\nu}l(2k/M)^l .
+\end{equation}
+Only these $l$ singleton positions and the $t$ marked parts
+matter. We can drop regularity off them and divide by
+$1-o(1)$ as before. In what follows use unconditioned
+expectations with the regularity indicators included.
+Denote by $H_1,H_2,H_3$ the numbers of common bits
+of the three types in \eqref{types}. Thus $H_1$ is
+the agreement variable of Lemma~\ref{gram} on $l$ positions.
+
+\paragraph{No common singleton.}
+For $l=0$ the expectation is at most $1+o(1)$.
+Expose the marked positions one at a time in the second
+tuple, denoting its variables by primes. For a common
+reading with an earlier marked part, the base product
+$[x'_i,x'_{i'}]$ must take one of at most five prescribed
+values. Condition on all the scalars $a'_i$.
+As in \eqref{peel}, for $1\le j\le r/2$ the chance that
+a new position agrees in this sense with at least $j$
+earlier ones is at most $\binom tj(5/p)^j$ for a regular
+prefix. Each agreement weighs at most eight. Up to $r/2$
+sum with weights $8^j$, and above that use the probability
+at $r/2$ with weight $8^t$. Since $t=O(L)=o(k)$ this
+gives a factor at most $1+2^{-L/2}$ per step.
+
+\paragraph{Few common singletons.}
+For $1\le l\le .01k$ bound $H_2\le tl$ and use the
+preceding bound for the marked positions and Lemma~\ref{gram}
+for the singletons separately, dropping joint regularity
+but retaining each separate requirement. The resulting
+sum is $o(1)$ by \eqref{lists}, since $t\le 6L$ and
+$\ell\ge99L$.
+
+\subsection{Many common singletons}
+
+Take $l>.01k$. The crude cost of $H_3$ is at most
+$3\binom t2=O(k)$ in the exponent. To use the second
+bound of Lemma~\ref{gram} we need a more precise estimate
+for $H_2$ when $l\ge.9k$.
+
+\begin{lemma}\label{radial}
+Fix the regular vectors $z'_j$ at the $l$ common singleton
+positions with $l\ge.9k$. Over the uniform independent $b'_j$
+and $u'_i$, with no further regularity requirement,
+\[
+           \EE 2^{H_2}\le
+            2^{t(l-rL)-lL+O(k)} .
+\]
+\end{lemma}
+
+\begin{proof}
+With $b'_j$ fixed, the number $h_i$ of agreements of row
+$i$ is the number of equations
+\[
+                  [u'_i,z'_j]=[u_i,z_j]+b_j-b'_j
+\]
+that hold. For each row at most a bounded number of
+vectors can satisfy at least $.01k$ of its equations.
+Indeed for two different vectors the agreement sets against
+the prescribed right sides meet in fewer than $2r$ indices
+by regularity. If there are $J$ such vectors, using
+Cauchy--Schwarz on the numbers of their sets at each index
+gives
+\[
+            (.01kJ)^2\le l(lJ+2rJ^2).
+\]
+Since $r=o(k)$ this gives $J=O(1)$. For the contributions
+with $h_i\le.01k$ use the proof of \eqref{peel}. Thus,
+uniformly for integers $0\le m'\le l$ and all $b'_j$,
+\begin{equation}\label{truncated}
+   \EE_{u'_i}[2^{h_i}\ind_{\{h_i\le m'\}}]
+         \le 1+2^{-L/2}+O(2^{m'-rL}).
+\end{equation}
+
+Select a row attaining the maximum $m'$ of the $h_i$.
+For this row first fix its vector and choose $m'$ agreements
+in at most $2^l$ ways. They prescribe the $m'$ corresponding
+$b'_j$, at probability $p^{-m'}$. The weight of the row
+is $2^{m'}$. With the scalars now given, apply
+\eqref{truncated} independently to all other rows.
+Summing over the choice of maximum and of row gives
+\[
+  \lgx\EE 2^{H_2}\le O(k)+
+        \max_{0\le m'\le l}\{t(m'-rL)_+-m'L\}.
+\]
+The convex expression attains its maximum at an endpoint.
+For $l\ge.9k$ the value at $l$ is positive, since $t\ge4L$
+and $rL\sim k/2$. This gives the claim.
+\end{proof}
+
+\subsection{Summing the overlap contributions}
+
+Use \eqref{lists} and Lemma~\ref{gram} for $H_1$.
+For the term $2^{O(k\log k)}$ of that lemma, just use
+$H_2\le tl$. Its contribution summed over $l>.01k$ is $o(1)$
+since $\ell-t\ge93L$. For the other term, which occurs only
+at $l\ge.9k$, first use Lemma~\ref{radial} conditional on
+the second singleton vectors. This is possible since $H_1$
+depends only on these vectors after fixing the first tuple
+and the part choices, and we have bounded $H_3$ outright.
+In detail, for $l\ge.9k$ the conditional expectation for
+$2^{H_2}$ is bounded uniformly by the minimum of the two
+bounds. We may therefore apply either one to each summand
+of the upper bound for the $H_1$ moment.
+The binary logarithm of the resulting contribution at $l$
+is at most
+\begin{align}
+   &-l(\ell-\lgx k)+\binom l2-rl L+\lgx S_r
+                     +t(l-rL)-lL+O(k)\nonumber\\
+   &\quad\le -l(k-l)/2+kL+t k/2
+                +(k-l)(\lgx S_D)/k+O(k) . \label{last}
+\end{align}
+Here use \eqref{order}, $S_r\le S_D$ and
+$rL=k/2+O(L)$ with $tL=O(k)$.
+The right side without its error is increasing in $l$
+for $.9k\le l\le\nu$. At $\nu=k-3d$, since $t=2d$ and
+$d^2+dD=O(k)$, it is
+\[
+                        k(L-d/2)+O(k).
+\]
+The constants are independent of $C_0$ once $d\le3L$.
+Take $C_0$ large enough to give a saving of at least $k$
+bits. Thus all terms with $l\ge1$ contribute $o(1)$ in
+total. We get $\EE Y^2/(\EE Y)^2\le1+o(1)$ and hence
+$\PP(Y>0)=1-o(1)$. Applying the argument to both colours
+proves Lemma~\ref{both}.
+
+\section{Choosing the internal pairs}
+
+Fix crossing colours for which Lemma~\ref{both} gives both
+arrangements. Now fix \emph{any} internal colours. In each
+of the first $t$ parts consider the proportion of red edges
+on ordered pairs with symplectic product one. Summing these
+proportions and doing the same for blue gives a combined
+sum of $t$. Choose a colour for which the sum is at least
+$t/2=d$.
+
+Take the successful arrangement in this colour. Apply a
+common uniform symplectic transformation to all its labels.
+All crossing readings are preserved. In each marked part
+the two labels have product $[x_i,x_i+w]=1$, so by transitivity
+their image is uniform among the indicated ordered pairs.
+The expected number of marked pairs with the required colour
+is at least $d$. Some transformation attains at least this
+number. Keep both positions in $d$ such parts and just one
+position in each other marked part. Keep all $\nu$ singleton
+positions. The resulting clique has
+$\nu+t+d=k$ vertices and uses $\nu+t=k-d$ parts, as required.
+This completes the proof of Theorem~\ref{result}.
+
+\paragraph{Scope.}
+The two arrangements use the same marked parts, though
+their singleton parts and labels may differ. The argument
+with the group therefore permits fully adaptive internal
+colours. It applies to a typical draw of the crossing
+functions. Whether there are exceptional choices avoiding
+the resulting cliques is a different question. In particular
+this paper gives no divergent factor for ordinary Ramsey
+numbers.
+
+\paragraph{Finite checks.}
+The accompanying program \texttt{check\_symplectic.py}
+tests projected coincidences, symplectic orbits, agreements
+and the selection of internal pairs over small fields.
+The finite tests do not certify the asymptotic estimates.
+
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{cf}
+D. Conlon and A. Ferber,
+\href{https://arxiv.org/abs/2009.10458}{Lower bounds for multicolor
+Ramsey numbers}, arXiv:2009.10458, pp.~3--4.
+\bibitem{erdos}
+P. Erd\H{o}s, Some of my favorite solved and unsolved problems in
+graph theory, \emph{Quaestiones Mathematicae} \textbf{16} (1993),
+333--350, p.~337, (4). See also T. F. Bloom,
+\href{https://www.erdosproblems.com/1029}{Erd\H{o}s Problem 1029}.
+\bibitem{dimension}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/5fefeff7dd0138f75b5f8840e969fbfdae927ab6/dimension.pdf}{A dimension threshold for shifted symplectic Ramsey graphs},
+research manuscript (2026).
+\bibitem{projective}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/5fefeff7dd0138f75b5f8840e969fbfdae927ab6/projective.pdf}{Projective norm colourings and Ramsey cliques},
+research manuscript (2026).
+\bibitem{loglog}
+L. L\'opez Sanz research project, OpenAI Codex,
+\href{https://github.com/llopez-s/erdos-1029-ramsey/blob/de4feeeaee9c409d698d89e3c879ffec09be56d9/loglog.pdf}{A $\log\log k$ gain in the lower bound for diagonal Ramsey numbers},
+research manuscript (2026).
+\bibitem{lu}
+Z. Lu, \emph{Norm orbits and two-column descent for diagonal Ramsey
+numbers}, second edition (2026),
+\href{https://zenodo.org/records/25605688}{Zenodo 25605688}, Part I.
+\bibitem{spencer}
+J. Spencer, Ramsey's theorem---a new lower bound,
+\emph{J. Combin. Theory Ser. A} \textbf{18} (1975), 108--115.
+\end{thebibliography}
+\end{document}

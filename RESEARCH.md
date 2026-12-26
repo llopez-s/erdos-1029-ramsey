@@ -8,6 +8,14 @@
 
 By the afternoon of 26 December the public page also listed two reader submissions dated 25 December, both reviewed on the 26th. [Txena](https://www.erdosproblemaday.com/submission/czf7zs) studies the limit of criteria using a dependency graph with independent equally biased edges and separate events for each colour and vertex set. [David Balsa](https://www.erdosproblemaday.com/submission/gqj5wm) computes three classical sufficient bounds through $k=200$. Neither submission claims the divergence assertion or the bound of [our seventh paper](loglog.pdf). We checked the second edition of Lu against the file in [Zenodo 25605688](https://zenodo.org/records/25605688). These checks cannot establish priority.
 
+### Repeated parts in symplectic colourings
+
+The [twenty-seventh paper](symplectic.pdf) uses the orbit size of a generic tuple for the mean. Near the gap, summing over all the lines independently costs a logarithm. Joint injectivity of two projections removes that loss. For the other direction, a second moment constructs a pair of arrangements with opposite colours and a common set of marked parts. Keeping the scalar lifts in the calculation and using a row with most agreements are needed near full overlap.
+
+Three independent AI sessions tried to refute the manuscript and rechecked the final SHA-256 `C24CD6824787A186248041536621C163F7B78C967052B768ED14E6577D63EC0C`. The [checks](check_symplectic.py) have SHA-256 `4F1E4CB78A11A583F402AA0240D64C719A3BDDC5BDD25518B8FD1827DE5A89E4`. Review led to more explicit wording on the marked parts, the integer rounding of the number of parts and use of the minimum of two conditional estimates. At the lower boundary one takes the least number of parts meeting the lower constraint. All three reviews closed without an unresolved mathematical objection. Additional independent finite checks included 96,642 selections for the stabiliser calculation, the 28,224 ordered pairs of regular orbits in one small example and a test of the row decomposition with 1,594,323 evaluations. These checks do not certify the asymptotics. The review did not certify priority.
+
+This leaves the question of larger cliques with many repetitions and of exceptional crossing functions.
+
 ### Up to five directions in few parts
 
 The [twenty-sixth paper](fivecells.pdf) replaces the first estimate in [threecells.pdf](threecells.pdf) for four and five directions. A rational quotient records simultaneous equalities, with Smith normal form accounting for torsion. When the contribution from a single rectangle falls short, the four-anchor bound controls the number of opposite directions possible for the same class. The comparisons between cells in a part are used through an iterated Hölder estimate. The second sample now misses less than the square of the quantile mass, so a target below the cutoff still exists after the geometric exclusions. Two component counts deal with parts of large rank.

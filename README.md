@@ -1,6 +1,6 @@
 # Colourings near the diagonal Ramsey bound
 
-Twenty-six manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
+Twenty-seven manuscripts investigate [Erdős problem 1029](https://www.erdosproblemaday.com/problem/1029). All give partial results. The question of divergence remains open.
 
 The [current version of the seventh paper](loglog.pdf) gives a direct improvement to the lower bound for ordinary diagonal Ramsey numbers. For some absolute $C$ and every sufficiently large $k$ it gives
 
@@ -38,6 +38,7 @@ All logarithms in this statement are natural. [Lu's second edition](https://zeno
 | Threshold for two directions | Bounded error in the largest clique size for half or more of the reference number of parts, with a robust upper bound | [PDF](coverage.pdf) · [TeX](coverage.tex) |
 | Three directions in few parts | A covering bound of $(4/5+o(1))k$ by counting products in both orientations | [PDF](threecells.pdf) · [TeX](threecells.tex) |
 | Up to five directions in few parts | Bounds of 75% asymptotically for three directions, 88% for four and 96% for five | [PDF](fivecells.pdf) · [TeX](fivecells.tex) |
+| Symplectic products | A Poisson law and a sharp gap before the first positive number of repeated parts | [PDF](symplectic.pdf) · [TeX](symplectic.tex) |
 
 [Research history and adversarial reviews](RESEARCH.md)
 
@@ -690,6 +691,23 @@ Build with `tectonic fivecells.tex`. Run `python -I -B check_fivecells.py`. The 
 | Synthetic tables | 4,293 tables, 21,949 component assignments and 15,716 rectangles |
 | Constant rectangles in the rational partition | 1,273 without zeros, including 4 with at least eight positions on the two sides together |
 
+## 27. Repeated parts in symplectic colourings
+
+The [twenty-seventh paper](symplectic.pdf) uses every vector of a symplectic space over the field of order $p$ in each part. Each part pair has an independent random function of the symplectic product. At the transition for monochromatic transversals, the order is $k2^{k/2+D/4+O(1)}$ for even dimension $D\sim10^{-4}\sqrt k$. At bounded limiting mean the number of monochromatic transversal orbits converges to a Poisson variable.
+
+The least **positive** value of $k$ minus the number of parts used by a monochromatic $K_k$ is $2\log_2 p+O(1)$ with high probability. The gap below this point holds even if one ignores all internal edge colours. At the upper end there is a genuine monochromatic clique for every choice of internal colours, including choices made after the crossing functions are revealed. This rules out this random experiment as a typical way to obtain a diverging factor for the ordinary problem.
+
+### Checking the twenty-seventh paper
+
+Build with `tectonic symplectic.tex`. Run `python -I -B check_symplectic.py`. The [checks](check_symplectic.py) use the standard library of Python 3.10 or later.
+
+| Check | Expected output |
+| --- | --- |
+| Projections and comparisons between two lines | 240 and 4,713 |
+| Spanning fibres and agreements missing one edge | 286 and 144 |
+| Marked pairs and singletons | 1,500 |
+| Group order, ordered pairs and combined colour sum | 51,840, 2,160 and 207,360 |
+
 ## Attribution and status
 
-Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-six papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
+Lidia López Sanz directed this research project. OpenAI Codex (GPT-6) developed and wrote the argument and code. Separate AI sessions attempted to refute the argument. They identified an error in an earlier transition rule, which was replaced and checked again. See the [review notes](RESEARCH.md). The twenty-seven papers are research manuscripts for external scrutiny. Human peer review, formal verification and priority certification have not taken place.
