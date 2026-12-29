@@ -268,6 +268,8 @@ def weighted_order_check():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O so assertions are active")
     internal_order_check()
     field = Cubic(7)
     examples = norm_packets(field)
