@@ -387,6 +387,8 @@ def check_exponents():
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit("Run without -O so assertions are active")
     check_sl()
     assert collision(11) == (11,1,[1,4,6],[6,3,4],12)
     overlapping_triples()

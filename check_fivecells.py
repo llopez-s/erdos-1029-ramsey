@@ -219,5 +219,7 @@ def trials():
 
 
 if __name__=="__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O so assertions are active")
     constants()
     trials()
